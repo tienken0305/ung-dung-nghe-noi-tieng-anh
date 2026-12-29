@@ -12,7 +12,7 @@ function vid(key){
   if(m=VOA.find(x=>x.id===key)){ const d=CANH[key]?mmss(CANH[key].d):m.d; return {key,kind:'voa',t:m.t,no:`Bài ${m.n}, cấp ${m.lv}`,ch:'VOA Learning English',acc:'us',lv:m.lv===1?'A1–A2':'A2–B1',dur:d,sec:secs(d),yt:m.yt,url:m.yt?'https://www.youtube.com/watch?v='+m.yt:`https://learningenglish.voanews.com/a/${m.u}.html`,page:`https://learningenglish.voanews.com/a/${m.u}.html`,s:m.s,L:m} }
   if(m=key.match(/^t-([a-z]+)-(\d+)$/)){ const x=TOPICS[m[1]]?.[m[2]]; if(x) return {key,kind:'topic',th:m[1],t:x[1],ch:x[2],acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6]} }
   if(m=key.match(/^f-(\d+)$/)){ const x=FILMS[m[1]]; if(x) return {key,kind:'film',t:`${x[1]}: ${x[2]}`,film:x[1],ch:'Cảnh phim',acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6],th:x[7]} }
-  if(key.startsWith('my-')){ const x=DB.videos[key]; if(x&&/^https:\/\//.test(x.url||'')) return {key,kind:'my',t:x.t||'Video của tôi',ch:x.ch||{yt:'YouTube',tt:'TikTok',fb:'Facebook'}[x.src]||'Liên kết',acc:'',lv:'',dur:x.len?mmss(x.len):'',sec:x.len||0,yt:'',url:x.url,s:x.s||''} }
+  if(key.startsWith('my-')){ const x=DB.videos[key], h=/^https:\/\//.test(x?.url||''); if(x&&!x.xoa&&(h||x.src==='may')) return {key,kind:'my',src:x.src,may:tepMay.co(key),t:x.t||'Video của tôi',ch:h?x.ch||{yt:'YouTube',tt:'TikTok',fb:'Facebook'}[x.src]||'Liên kết':'Video trong máy',acc:'',lv:'',dur:x.len?mmss(x.len):'',sec:x.len||0,yt:'',url:h?x.url:'',s:x.s||''} }
   return null;
 }
 const vst = key=>DB.videos[key]||{}, seen = key=>(vst(key).laps||0)>=1;

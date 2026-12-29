@@ -51,6 +51,15 @@ Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên 
 
 Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 giây, chậm lại, bật chữ Anh và chữ Việt.
 
+## Video của bạn: YouTube, TikTok, Facebook
+
+Vào **Nghe**, mục **Video của bạn**. Trên bản GitHub Pages, video nào mang vào đây cũng có chữ Anh, chữ Việt, lặp một câu, dừng sau mỗi câu, nói theo từng câu.
+
+- **YouTube:** dán link là xem được ngay.
+- **TikTok, Facebook:** hai nơi này không cho trang khác lấy tiếng từ đường dẫn. Lưu video về máy (TikTok: Chia sẻ, Lưu video) hoặc quay màn hình đoạn cần học, rồi bấm **Chọn video trong điện thoại**.
+- **Phụ đề** do Google Gemini nghe và dịch, dùng khoá miễn phí của người học. Với video chọn từ máy, app chỉ gửi phần tiếng, và chỉ gửi khi người học bấm **Làm phụ đề Anh + Việt**. Bản miễn phí cho phép Google dùng lại nội dung gửi lên, nên đừng gửi video riêng tư.
+- Video chọn từ máy chỉ nằm trong trình duyệt của máy đó, không vào file sao lưu.
+
 **Đổi câu** nằm ở trang Nói: nghe ba câu cùng khung, rồi thay bằng chuyện của mình. Nối với Claude thì được chữa ngay.
 
 Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp còn nằm ở trang Hôm nay, nghe lúc nào cũng được.
@@ -146,6 +155,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
 | `canhphim.js` | Mục Phim ảnh: cảnh phim chính hãng trên YouTube xếp theo 12 chủ đề và theo từng bộ phim; danh sách nằm ở `FILMS` trong `videos.js` |
 | `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Kho này không chứa lời thoại phim |
+| `tepmay.js` | Trang Video của bạn, video chọn từ máy: cất, làm ảnh bìa, nhặt phần tiếng để làm phụ đề, chỉ cách lưu video TikTok và Facebook |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
 | `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
@@ -168,7 +178,8 @@ node chat.js page pin key stream voice norange     # đường dẫn sang claude
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
-node phude.js khoa lam cau loi dai san            # phụ đề Anh + Việt và nghe lại từng câu, với máy chủ Google giả
+node phude.js khoa lam cau loi dai san nhin       # phụ đề Anh + Việt và nghe lại từng câu, với máy chủ Google giả
+node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
@@ -184,7 +195,7 @@ node year.js                                       # cả năm 2027, chạy lâu
 
 ## Không đưa lên đây
 
-Khoá Claude API, khoá Azure và file sao lưu tiến độ (`fluentia-….json`, bản cũ là `mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
+Khoá Claude API, khoá Azure, khoá Gemini, video người học chọn từ máy và file sao lưu tiến độ (`fluentia-….json`, bản cũ là `mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
 
 ## Nguồn
 
