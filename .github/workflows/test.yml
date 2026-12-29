@@ -1,0 +1,52 @@
+# Chạy thử mỗi lần đẩy mã lên hoặc mở PR: ghép bản chạy riêng, rồi mở mọi trang ở cỡ máy tính và cỡ iPhone.
+name: Thử ứng dụng
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      # Chỉ lấy lần lưu mới nhất; bỏ qua video/ và audio/ vì bài thử này không cần phim và giọng thu (thiếu file thì trang vẫn chạy)
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/video/
+            !/audio/us/
+            !/audio/uk/
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Cài Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Ghép bản chạy riêng (node build.js)
+        working-directory: .
+        run: node build.js
+
+      - name: Mở mọi trang, cỡ máy tính
+        run: node smoke.js
+
+      - name: Mở mọi trang, cỡ iPhone
+        run: node smoke.js 390

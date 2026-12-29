@@ -1,0 +1,11 @@
+{
+  "name": "mo-mieng-tests",
+  "private": true,
+  "description": "Bộ chạy thử của Mở miệng 2027. Cài: npm ci && npx playwright install --with-deps chromium",
+  "scripts": {
+    "smoke": "node smoke.js && node smoke.js 390"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
