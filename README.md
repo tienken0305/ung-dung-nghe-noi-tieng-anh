@@ -144,6 +144,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `rooms3.js` | Soi chỗ nối âm trong một câu, phòng đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
+| `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Kho này không chứa lời thoại phim |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
 | `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
@@ -165,6 +166,7 @@ node chat.js mo viet giu app                       # lời mở đầu, nói ti�
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
+node phude.js khoa lam loi dai                    # phụ đề Anh + Việt, với máy chủ Google giả
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
