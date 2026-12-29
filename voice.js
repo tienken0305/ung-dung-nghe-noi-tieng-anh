@@ -134,7 +134,7 @@ function sayBox(el,text,o={}){
   const draw=()=>{
     if(!el.isConnected&&st.res) return; const az=azure.on(), h=st.busy==='hear', t=st.busy==='tape', kind=az?'azure':earKind();
     el.innerHTML=`<p class="en ${text.length>70?'long':''}">${o.hide&&!st.res?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res):plainWords(text)}</p>${o.vi?`<p class="vi">${esc(o.vi)}</p>`:''}
-    <div class="pair"><button type="button" class="btn soft" data-model>${ico('play')}<span>Giọng mẫu</span></button><button type="button" class="btn soft" data-mine ${st.url?'':'disabled'}>${ico('play')}<span>Giọng của tôi</span></button>${st.url?`<button type="button" class="btn soft wide" data-both>${ico('redo')}<span>Nghe hai giọng liền nhau</span></button>`:''}</div>
+    <div class="pair"><button type="button" class="btn soft" data-model>${ico('play')}<span>${o.mau?'Nghe câu này':'Giọng mẫu'}</span></button><button type="button" class="btn soft" data-mine ${st.url?'':'disabled'}>${ico('play')}<span>Giọng của tôi</span></button>${st.url?`<button type="button" class="btn soft wide" data-both>${ico('redo')}<span>Nghe hai giọng liền nhau</span></button>`:''}</div>
     <div class="mics"><button type="button" class="btn big mic ${h?'on':''}" data-mic aria-pressed="${h}">${ico(h?'stop':'mic')}<span>${h?'Đang nghe, bấm để dừng':st.res?'Nói lại':'Nói để chấm'}</span></button>${az||!hasTape?'':`<button type="button" class="btn line ${t?'on':''}" data-tape aria-pressed="${t}">${ico(t?'stop':'rec')}<span>${t?'Đang ghi, bấm để dừng':st.url?'Ghi lại':'Ghi âm giọng tôi'}</span></button>`}</div>
     <p class="live" aria-live="polite">${esc(st.live)}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}
     ${st.typed?`<form class="typed"><label>Đọc to câu trên, rồi gõ lại đúng những gì bạn vừa nói. Trên điện thoại: chọn bàn phím tiếng Anh rồi bấm micro của bàn phím.<textarea rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en"></textarea></label><button class="btn">Chấm</button></form>`:''}
@@ -151,12 +151,13 @@ function sayBox(el,text,o={}){
   }
   const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob };
   async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
-  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
-    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real})) await playUrl(st.url); return }
+  const mau=()=>o.mau?o.mau():say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real}); // o.mau: tự phát câu mẫu (câu trong video), o.dung: dừng nó lại trước khi thu
+  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; if(!('model' in b.dataset||'both' in b.dataset)) o.dung?.();
+    if('model' in b.dataset) return talking?hush():mau(); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await mau()) await playUrl(st.url); return }
     if('mic' in b.dataset) return mic(); if('tape' in b.dataset) return rec(); if('show' in b.dataset){ o.hide=false; return draw() }
     if(b.dataset.w){ const x=st.res.words[b.dataset.w]; return wordSheet(x.w,x.h,x.st) } if(b.dataset.pw!==undefined) return wordSheet(b.dataset.pw,b.dataset.h||'') };
   el.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); const v=$('textarea',el).value; if(v.trim()){ st.typed=false; st.msg=''; done(matchWords(text,v)) } };
-  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real})};
+  draw(); return {st,draw,mic,play:mau};
 }
 
 // ---- tờ giấy của một từ: phiên âm, khẩu hình từng âm, nghe chậm, nói thử ----

@@ -24,7 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
- ['phude','2026-12-30','Phụ đề Anh + Việt cho mọi video','#phu-de'],
+ ['phude','2026-12-30','Phụ đề Anh + Việt, nghe lại từng câu','#phu-de'],
  ['rm','2026-12-30','Xem phim 3 lần như RM của BTS','#phim-f-12']
 ];
 const moiDong = ()=>{ const xem=ls.get('moi-xem',[]), m=MOI.find(x=>{ const d=ddiff(x[1],TODAY); return d>-2&&d<14&&!xem.includes(x[0]) }); return m?`<a class="moi" href="${m[3]}" data-moi="${m[0]}"><em>Mới</em><span>${esc(m[2])}</span>${ico('right')}</a>`:'' };

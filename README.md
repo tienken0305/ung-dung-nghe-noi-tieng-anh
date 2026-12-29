@@ -166,7 +166,7 @@ node chat.js mo viet giu app                       # lời mở đầu, nói ti�
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
-node phude.js khoa lam loi dai                    # phụ đề Anh + Việt, với máy chủ Google giả
+node phude.js khoa lam cau loi dai                # phụ đề Anh + Việt và nghe lại từng câu, với máy chủ Google giả
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude

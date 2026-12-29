@@ -143,6 +143,8 @@ function pdGan(el,xong){
   if(!pdBox.ban&&!pdBox.tot) pdBox.msg=''; ve(); pdBox.msg='';
 }
 const pdMo = ()=>sheet('<div class="wsheet"><h2>Phụ đề Anh và Việt</h2><div class="pdb"></div></div>',d=>pdGan($('.pdb',d),()=>setTimeout(shut,1400)));
+// nói theo một câu trong video: nghe đúng câu đó, nói lại, máy chấm từng từ
+const pdNoi = (x,nghe)=>sheet('<div class="wsheet"><h2>Nói theo câu này</h2><div class="sb" data-live></div></div>',d=>{ sayBox($('.sb',d),x.t,{vi:x.vi,mau:nghe,dung:()=>tube.pause()}); nghe(); d.onclose=()=>{ silence(); tube.pause(); d.onclose=null } });
 ROOMS['phu-de']={open(root){
   const el=frame(root,{title:'Phụ đề Anh và Việt',sk:'nghe',lead:'Mọi video YouTube trong app có chữ Anh to, chữ Việt nhỏ ở dưới, khớp từng câu. Bấm vào từ nào là xem nghĩa từ đó.',back:['#nghe','Nghe']});
   el.innerHTML='<div class="card pdb pdt"></div><div class="btns"></div>'; const nut=()=>{ $('.btns:last-child',el).innerHTML=gem.on()?`<a class="btn big" href="#phim-${nextFilm()}">${ico('film')}<span>Mở một cảnh phim</span></a>`:'' }; pdGan($('.pdb',el),nut); nut();
