@@ -1,12 +1,12 @@
 // Phim người thật: mỗi bài là một tập phim ngắn của VOA (thuộc phạm vi công cộng), nằm sẵn trong thư mục video/ nên chạy thẳng trong trang, không qua YouTube.
 // CANH (phim.js): khoá bài -> {d: độ dài, l: [[người nói, câu, nghĩa, giây bắt đầu, giây kết thúc, mốc từng từ], …]}
 const canh = (()=>{
-  const BASE=(FILE1?WEB:'')+'video/', kho=new Map(); let v=null, xong=null, raf=0, hen=0, khoa='';
+  const BASE=(FILE1?WEB:'')+'video/', kho=new Map(); let v=null, xong=null, raf=0, hen=0, khoa='', cam0=[];
   // trang trên claude.ai không chứa hết phim, nên phim nằm trong kho riêng của trang; video/kho.json (chỉ có ở đó) ghi mã của từng tập
   let ma=null; const duong=k=>(ma??=fetch(BASE+'kho.json').then(r=>r.ok?r.json():{}).catch(()=>{ ma=null; return {} })).then(m=>m[k]?'/_blob/'+m[k]:BASE+k+'.mp4');
   // ở đó cũng không xin được từng khúc của file, nên tải cả tập một lần rồi giữ lại
   const nguon=k=>SOLO?BASE+k+'.mp4':kho.get(k)||(()=>{ const p=duong(k).then(u=>fetch(u)).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))); p.then(u=>kho.set(k,u),()=>kho.delete(k)); kho.set(k,p); if(kho.size>5){ const [o,x]=kho.entries().next().value; kho.delete(o); Promise.resolve(x).then(u=>URL.revokeObjectURL(u)).catch(()=>{}) } return p })();
-  const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
+  const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); if(cam0.length&&v) v.muted=false; cam0=[]; v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
   const stop=()=>het(false), toi=t=>{ if(v&&!xong) try{ v.currentTime=t }catch{} };
   function close(){ stop(); if(v){ v.removeAttribute('src'); v.load(); v.remove(); v=null } khoa='' }
   function open(box,k,t=0){
@@ -15,11 +15,11 @@ const canh = (()=>{
   }
   // chỉ lấy hình, tắt tiếng: nơi gọi tự kéo hình chạy theo tiếng của mình
   function cam(box,k,t){ open(box,k,t); if(v){ v.muted=true; v.setAttribute('muted','') } return v }
-  // phát từ giây a tới giây b. true: phát hết, false: bị ngắt, null: không phát được
-  function play(a,b,{rate=1,tick}={}){
+  // phát từ giây a tới giây b. true: phát hết, false: bị ngắt, null: không phát được. im: [[giây đầu, giây cuối], …] những khúc tắt tiếng để bạn lồng tiếng vào
+  function play(a,b,{rate=1,tick,im=[]}={}){
     stop(); if(!v) return Promise.resolve(null); if(talking) hush();
-    return new Promise(ok=>{ const my=v; xong=ok; const cua=()=>xong===ok&&v===my; clearTimeout(hen); hen=setTimeout(()=>{ if(cua()&&my.readyState<3) het(null) },20000); my.parentElement.classList.add('chay');
-      const xem=()=>{ if(!cua()) return; const t=my.currentTime; if(t>=b-.03||my.ended) return het(true); tick?.(t); raf=requestAnimationFrame(xem) };
+    return new Promise(ok=>{ const my=v; xong=ok; cam0=im; const cua=()=>xong===ok&&v===my; clearTimeout(hen); hen=setTimeout(()=>{ if(cua()&&my.readyState<3) het(null) },20000); my.parentElement.classList.add('chay');
+      const xem=()=>{ if(!cua()) return; const t=my.currentTime; if(t>=b-.03||my.ended) return het(true); if(im.length) my.muted=im.some(([x,y])=>t>=x-.03&&t<y); tick?.(t); raf=requestAnimationFrame(xem) };
       const di=()=>{ if(!cua()) return; my.playbackRate=rate; if(Math.abs(my.currentTime-a)>.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-.03) het(true) }; xem(); tell('phim') } };
       my.onerror=()=>{ if(cua()) het(null) }; if(my.readyState>=1) di(); else { my.addEventListener('loadedmetadata',di,{once:true}); my.play()?.catch?.(()=>{}) } });
   }

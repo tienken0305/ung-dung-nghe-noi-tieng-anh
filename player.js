@@ -27,5 +27,7 @@ const tube = (()=>{
   // khung không trả lời thì vẫn biết bạn vừa bấm vào nó: trang mất tiêu điểm vào đúng khung đó
   addEventListener('blur',()=>setTimeout(()=>{ if(me&&!me.live&&document.activeElement===me.f) begin() },0));
   const pause=()=>{ if(me?.st===1) send({event:'command',func:'pauseVideo',args:[]}) }; hearBus('talk',()=>{ if(talking) pause() });
-  return {ok:v=>OK&&!!ytId(v),open,close,pause,on:()=>me?.st===1,live:()=>!!me?.live};
+  // điều khiển khi luyện shadowing: tới giây t, đổi tốc độ, chạy tiếp; luc: đang ở giây bao nhiêu
+  const lenh=(func,...args)=>{ if(me) send({event:'command',func,args}) };
+  return {ok:v=>OK&&!!ytId(v),open,close,pause,on:()=>me?.st===1,live:()=>!!me?.live,luc:()=>me?.at||0,toi:t=>{ if(me){ me.at=t; lenh('seekTo',t,true) } },toc:r=>lenh('setPlaybackRate',r),chay:()=>lenh('playVideo')};
 })();
