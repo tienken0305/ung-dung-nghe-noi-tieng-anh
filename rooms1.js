@@ -1,4 +1,4 @@
-// Các phòng luyện (phần 1): nghe video, chép chính tả, nói nhại, kể lại, phản xạ. Phòng trò chuyện nằm ở talk.js.
+// Các phòng luyện (phần 1): nghe video, kể lại, phản xạ. Chép chính tả nằm ở canh.js, shadowing ở shadow.js, trò chuyện ở talk.js.
 const ROOMS = {}, cur = {step:null,hash:'',off:null};
 const SKVI = {nghe:'Nghe',noi:'Nói',doc:'Đọc',viet:'Viết'};
 
@@ -75,28 +75,6 @@ function watchRoom(mode){ return {open(root,key){
   const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); if(tb) play(); draw(); return ()=>{ R.close(); document.removeEventListener('visibilitychange',vis) };
 }} }
 ROOMS.xem=watchRoom('xem'); ROOMS.on=watchRoom('on'); ROOMS.phim=watchRoom('phim');
-
-// ---- câu để chép và nhại ----
-function linesOf(key,n,min=4){
-  const v=vid(key), les=LESSONS.find(l=>l.id===key), F=cauThat(key), all=F.length?F:v?.L?v.L.l.map(([w,t,vi])=>({who:w,t,vi})):les?les.lines.map(([w,t,vi])=>({who:w,t,vi})):THEMES.flatMap(t=>t.id===key?t.chunks.map(([vi,t])=>({who:'A',t,vi})):[]);
-  all.forEach((x,i)=>{ x.i=i; x.v=lineVoice(key,x.who); x.pack=F.length||v?.L||les?key:'t-'+key }); const len=x=>wordsOf(x.t).length, good=all.filter(x=>len(x)>=min&&len(x)<=14), rest=all.filter(x=>!good.includes(x));
-  return [...good.slice(0,n),...rest.slice(0,Math.max(0,n-good.length))].sort((a,b)=>a.i-b.i);
-}
-const keyName = k=>vid(k)?.t||LESSONS.find(l=>l.id===k)?.title||themeBy(k).en;
-const namesIn = t=>[...new Set(wordsOf(t).filter((w,i)=>isName(w)||(i&&/^[A-Z][a-z]/.test(w)&&!/^(I|I'|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|American|British|Vietnamese)/.test(w))).map(w=>w.replace(/[^\w']/g,'').replace(/'s$/,'')))];
-
-// ---- nói nhại (shadowing): bốn lượt một câu ----
-ROOMS.nhai={open(root,key){
-  const n=cur.step?.n||5, L=linesOf(key,n,3), el=frame(root,{title:'Nói nhại',sk:'noi',lead:`${esc(dot(keyName(key)))} ${L.length} câu, mỗi câu 4 lượt. Bắt chước cả lên xuống giọng, không chỉ chữ.`}); if(!L.length) return lost(root);
-  const R=[['Nghe','Nghe trọn câu, nhìn miệng. Chưa cần nói.'],['Nói cùng thầy','Thầy đọc, bạn nói đè lên cùng lúc.'],['Nói sau thầy','Bạn tự nói, máy chấm từng từ.'],['Không nhìn chữ','Nhớ và nói lại cả câu.']];
-  const pv=ls.get('r-nhai'), was=pv?.k===key&&pv.d===TODAY&&pv.i<L.length?pv:null; let i=was?.i||0, r=was?.r||0, box=null; const got=was?.got||[];
-  const draw=()=>{ const x=L[i]; el.innerHTML=`<p class="cnt">Câu ${i+1} trong ${L.length}</p><ol class="rounds">${R.map(([t],k)=>`<li class="${k<r?'done':k===r?'now':''}" ${k===r?'aria-current="step"':''}>${t}</li>`).join('')}</ol><p class="lead2">${R[r][1]}</p>
-    ${r<2?`<div class="lis" data-live>${voFace(x.v)}</div><p class="en">${plainWords(x.t)}</p><p class="vi">${esc(x.vi)}</p><div class="btns"><button type="button" class="btn big" data-act="go">${ico('play')}<span>${r?'Bắt đầu, nói cùng thầy':'Nghe câu này'}</span></button>${r?`<button type="button" class="btn soft" data-act="slow">${ico('slow')}<span>Chậm hơn</span></button>`:''}<button type="button" class="btn line" data-act="next">${ico('next')}<span>Lượt sau</span></button></div>`:`<div class="sb" data-live></div><div class="btns"><button type="button" class="btn ${box?'big':'line'}" data-act="next">${ico('next')}<span>${r===3?(i+1<L.length?'Câu tiếp':'Xong'):'Lượt sau'}</span></button></div>`}`;
-    if(r>=2) sayBox($('.sb',el),x.t,{vi:x.vi,v:x.v,pack:x.pack,hide:r===3,onScore:res=>{ got[i]=Math.max(got[i]||0,res.pct); const b=$('[data-act=next]',el); b.classList.remove('line'); b.classList.add('big') }}) };
-  const speak=async(rate,times=1)=>{ if(talking) return hush(); const at=[i,r]; const same=()=>at[0]===i&&at[1]===r&&el.isConnected&&!ear.cur; for(let k=0;k<times;k++){ if(!same()||!await say(L[i].t,{rate,v:L[i].v,pack:L[i].pack})) return; if(k<times-1) await wait(300) } if(same()){ const b=$('[data-act=next]',el); b?.classList.remove('line'); b?.classList.add('big') } };
-  acts(root,{go:()=>speak(r?.9:1,r?2:1),slow:()=>speak(.72),next:()=>{ silence(); r++; if(r>3){ r=0; i++ } ls.set('r-nhai',i<L.length?{k:key,d:TODAY,i,r,got}:null); if(i>=L.length){ const g=got.filter(x=>x!=null), p=Math.round(avg(g)); return finish(el,{title:'Miệng đã nóng',line:esc(g.length?`${L.length} câu, mỗi câu 4 lượt. Câu rõ nhất ${Math.max(...g)}%, trung bình ${p}%.`:`${L.length} câu, mỗi câu 4 lượt.`)}) } draw(); if(r<2) speak(r?.9:1,r?2:1) }});
-  el.addEventListener('click',e=>{ const b=e.target.closest('[data-pw]'); if(b&&!b.closest('.saybox')) wordSheet(b.dataset.pw) }); clips.ready(L[0].pack); draw(); if(was) toast(`Học tiếp từ câu ${i+1}.`);
-}};
 
 // ---- kể lại / nói theo chủ đề: 60, 45, 30 giây ----
 const RETELL = ['Who is in it, and where are they?','What happens first?','What happens next, or at the end?','What did you like, or what surprised you?'];
