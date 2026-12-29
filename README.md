@@ -62,7 +62,7 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/` và `audio/`; trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/` và `audio/`. Một trang trên claude.ai chỉ nhận tối đa 512 file, nên giọng Anh được gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên đó. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
@@ -99,7 +99,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `art.js`, `img/` | Khuôn mặt vẽ cho thầy và người trò chuyện, cảnh theo mùa, ảnh minh hoạ và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
-| `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc |
+| `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc, gộp gói cho trang trên claude.ai |
 
 ## Thử sau khi sửa
 
@@ -113,7 +113,7 @@ node chat.js live call errors script               # trò chuyện: có Claude, 
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node rooms3.js soi tai typed y nguoc lap laptay doi doinoai loa giong   # luyện tai, nghe ngược, nghe lặp, đổi câu, giọng Claude
-node audio.js file cau                             # câu nào trong bài cũng có bản thu, file khớp mục lục
+node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
 node azure-phone-offline.js azure realsdk phone offline fail noai

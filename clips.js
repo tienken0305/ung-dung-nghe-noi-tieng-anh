@@ -1,9 +1,10 @@
 // Giọng thu sẵn: mọi câu và từ trong bài được thu một lần bằng giọng tự nhiên, gói theo từng bài thành file mp3 trong thư mục audio/.
 // audio/us.json và audio/uk.json: tên gói -> "mã câu:độ dài mã câu:độ dài …". Câu nằm ở đâu trong file = tổng độ dài các câu đứng trước.
+// Dòng mở đầu bằng ">file:chỗ" là gói nằm chung file với gói khác (tools/gop.js làm cho trang trên claude.ai, nơi chỉ nhận 512 file).
 const clips = (()=>{
   const BASE=(FILE1?WEB:'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
   let end=null, guard=0, woke=false;
-  const index=acc=>idx[acc]??=fetch(BASE+acc+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() }).then(j=>{ const at=new Map(), by={}; for(const p in j){ const m=by[p]=new Map(); let o=0; for(const x of j[p].split(' ')){ const [h,l]=x.split(':'), c={p,o,n:parseInt(l,36)}; if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
+  const index=acc=>idx[acc]??=fetch(BASE+acc+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() }).then(j=>{ const at=new Map(), by={}; for(const p in j){ const m=by[p]=new Map(); let f=p, o=0; for(const x of j[p].split(' ')){ const [h,l]=x.split(':'); if(h[0]==='>'){ f=h.slice(1); o=parseInt(l,36); continue } const c={p:f,o,n:parseInt(l,36)}; if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
   // tìm cả câu; một từ thì bỏ dấu câu rồi tìm; nhiều câu thì ghép từng câu lại
   function find(I,text,pack){
     const get=t=>{ const h=hid(t); return I.by[pack]?.get(h)||I.at.get(h) }, t=text.trim(), a=get(t); if(a) return [a]; if(!/\s/.test(t)){ const w=get(t.toLowerCase().replace(/’/g,"'").replace(/[^a-z']/g,'')); return w?[w]:null }
@@ -36,7 +37,7 @@ const clips = (()=>{
     return {url:URL.createObjectURL(new Blob(out,{type:'audio/mpeg'})),at,dur:ms/1000};
   }
   // vào một bài thì tải sẵn cả gói để bấm là nghe
-  const ready=(pack,only)=>{ if((!only&&conf('voice')!=='auto')||navigator.connection?.saveData) return; const acc=only||conf('accent'); index(acc).then(I=>I?.by[pack]&&full(acc,pack)).catch(()=>{}) };
+  const ready=(pack,only)=>{ if((!only&&conf('voice')!=='auto')||navigator.connection?.saveData) return; const acc=only||conf('accent'); index(acc).then(I=>{ const c=I?.by[pack]?.values().next().value; return c&&full(acc,c.p) }).catch(()=>{}) };
   // iPhone chỉ cho phát tiếng sau một cú bấm: cú bấm đầu tiên trong trang mở khoá máy phát này
   const QUIET='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133);
   addEventListener('click',()=>{ if(woke||end) return; woke=true; A.src=QUIET; A.play()?.catch(e=>{ if(e?.name==='NotAllowedError') woke=false }); if(isIOS) try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch{} },true);
