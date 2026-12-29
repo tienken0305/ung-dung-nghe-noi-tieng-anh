@@ -11,7 +11,7 @@ function vid(key){
   if(!key) return null; let m;
   if(m=VOA.find(x=>x.id===key)){ const d=CANH[key]?mmss(CANH[key].d):m.d; return {key,kind:'voa',t:m.t,no:`Bài ${m.n}, cấp ${m.lv}`,ch:'VOA Learning English',acc:'us',lv:m.lv===1?'A1–A2':'A2–B1',dur:d,sec:secs(d),yt:m.yt,url:m.yt?'https://www.youtube.com/watch?v='+m.yt:`https://learningenglish.voanews.com/a/${m.u}.html`,page:`https://learningenglish.voanews.com/a/${m.u}.html`,s:m.s,L:m} }
   if(m=key.match(/^t-([a-z]+)-(\d+)$/)){ const x=TOPICS[m[1]]?.[m[2]]; if(x) return {key,kind:'topic',th:m[1],t:x[1],ch:x[2],acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6]} }
-  if(m=key.match(/^f-(\d+)$/)){ const x=FILMS[m[1]]; if(x) return {key,kind:'film',t:`${x[1]}: ${x[2]}`,film:x[1],ch:'Cảnh phim',acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6]} }
+  if(m=key.match(/^f-(\d+)$/)){ const x=FILMS[m[1]]; if(x) return {key,kind:'film',t:`${x[1]}: ${x[2]}`,film:x[1],ch:'Cảnh phim',acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6],th:x[7]} }
   if(key.startsWith('my-')){ const x=DB.videos[key]; if(x&&/^https:\/\//.test(x.url||'')) return {key,kind:'my',t:x.t||'Video của tôi',ch:x.ch||{yt:'YouTube',tt:'TikTok',fb:'Facebook'}[x.src]||'Liên kết',acc:'',lv:'',dur:x.len?mmss(x.len):'',sec:x.len||0,yt:'',url:x.url,s:x.s||''} }
   return null;
 }
@@ -21,7 +21,7 @@ const oldest = keys=>[...keys].sort((a,b)=>{ const x=vst(a).last||vst(a).done||'
 const voaIdx = ()=>doc('prog','voa')?.i||0;
 const nextVoa = (skip=0)=>{ let n=0; for(let i=voaIdx();i<VOA.length;i++) if(!vst(VOA[i].id).done&&n++===skip) return VOA[i].id; return VOA.find(v=>!vst(v.id).done)?.id||oldest(VOA.map(v=>v.id)) };
 function nextTopic(th){ const L=TOPICS[th].map((x,i)=>({k:`t-${th}-${i}`,acc:x[3],lv:x[4],i})), want=conf('accent')==='uk'?['uk','au']:['us','ca'], rank=l=>l<'B1'?0:1; const free=L.filter(x=>!vst(x.k).done&&!vst(x.k).skip); const s=(free.length?free:L).sort((a,b)=>rank(a.lv)-rank(b.lv)||(want.includes(b.acc)-want.includes(a.acc))||a.i-b.i); return s[0].k }
-const nextFilm = ()=>{ const i=FILMS.findIndex((_,k)=>!vst('f-'+k).done&&!vst('f-'+k).skip); return i<0?oldest(FILMS.map((_,k)=>'f-'+k)):'f-'+i };
+const nextFilm = (day=TODAY)=>phimKe(themeOf(day).id); // canhphim.js
 // vòng đầu đi lần lượt 13 âm; sau đó chọn âm yếu nhất theo lỗi thật
 function nextSound(){ const p=doc('prog','sounds')||{}, n=p.n||{}; const first=SOUNDS.find(s=>!n[s.id]); const bad=Object.entries(p.bad||{}).sort((a,b)=>b[1]-a[1])[0]; if(first){ if(bad&&bad[1]>=6&&!n[bad[0]]) return bad[0]; return first.id } return [...SOUNDS].sort((a,b)=>((p.bad?.[b.id]||0)/(n[b.id]||1))-((p.bad?.[a.id]||0)/(n[a.id]||1)))[0].id }
 const lastDone = (kind,n)=>Object.entries(DB.videos).filter(([k,v])=>v.done&&vid(k)?.kind===kind).sort((a,b)=>a[1].done<b[1].done?1:-1).slice(0,n).map(x=>x[0]);
@@ -41,7 +41,7 @@ function planFor(day,min,did=[]){
   else if(d===2){ const sc=SCENE_OF[th.id][w%2]; L=[S('xem',A,cap(len(A)),it?2.9:1),tai(3),S('chep',coPhim(A),8,2.5),S('nhai',A,8,2),S('goi',sc,8,4),S('cum','',5,5),S('phan',th.id,8,6)]; more=[nghi,nhat,choi] }
   else if(d===3){ const t=lastDone('topic',1)[0]; L=[S('am',nextSound(),12,1),...(t?[S('on',t,len(t,1),3)]:[]),S('nghi','',7,2),S('doi',th.id,7,2.8),S('doc',th.id,7,4),S('cum','',5,5),S('nhat','',8,6)]; more=[tai(),phan,goi(),choi] }
   else if(d===4){ const g=nextNguoc(), v=lastDone('voa',3).filter(k=>k!==catKhoa(g)[0]), sc=SCENE_OF[th.id][(w+1)%2]; L=[tai(),...v.slice(0,1).map(k=>S('on',k,len(k,1),3.5)),nguoc(2.2),S('goi',sc,10,1),S('phan',th.id,8,3),S('nhat','',8,5),S('loi','',5,6)]; more=[S('cum','',5),nghi,choi] }
-  else if(d===5){ const f=keep1(/^f-/,nextFilm); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),S('nghi','',7,3),S('cum','',5,4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
+  else if(d===5){ const f=keep1(/^f-/,()=>nextFilm(day)); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),S('nghi','',7,3),S('cum','',5,4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
   else L=[...lastDone('voa',1).map(k=>S('on',k,len(k,1),4)),...(testDue(day)?[S('do','',12,1)]:[]),S('loi','',6,2),S('cum','',5,3),S('tuan','',5,1.5)], more=[goi(1),choi,nghi,phan];
   // chọn theo ưu tiên cho vừa số phút, giữ thứ tự làm; video quá dài so với buổi học thì để hôm khác, và chưa xem thì chưa kể lại
   const kho1=s=>s.k==='cum'&&did.some(x=>x.k==='kho'), did1=s=>kho1(s)||did.some(x=>x.id===s.id||(x.k===s.k&&!/^(on|ke|goi)$/.test(s.k))); L=L.filter(s=>!did1(s)); more=more.filter(s=>!kho1(s)&&!did.some(x=>x.k===s.k));

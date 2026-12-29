@@ -39,7 +39,7 @@ const RM3 = 'Xem 3 lần như RM của BTS học qua phim Friends: chữ Việt,
 const ytFind = q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const vidMeta = v=>[v.ch,v.no,v.acc?'giọng '+ACC[v.acc]:'',v.lv,v.dur].filter(Boolean).map(esc).join(' · ');
 function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế hoạch hôm nay
-  mut('videos',key,v=>{ v.skip=true }); const m=key.match(/^t-([a-z]+)-/), nk=m?nextTopic(m[1]):nextFilm();
+  mut('videos',key,v=>{ v.skip=true }); const m=key.match(/^t-([a-z]+)-/), nk=m?nextTopic(m[1]):phimKe(vid(key).th||themeOf(TODAY).id);
   lockPlan(); mut('days',TODAY,d=>{ d.plan=d.plan.map(s=>s.a===key?{...s,a:nk,id:s.k+'-'+nk}:s) }); return nk;
 }
 function watchRoom(mode){ return {open(root,key){
