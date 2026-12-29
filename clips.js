@@ -1,7 +1,7 @@
 // Giọng thu sẵn: mọi câu và từ trong bài được thu một lần bằng giọng tự nhiên, gói theo từng bài thành file mp3 trong thư mục audio/.
 // audio/us.json và audio/uk.json: tên gói -> "mã câu:độ dài mã câu:độ dài …". Câu nằm ở đâu trong file = tổng độ dài các câu đứng trước.
 const clips = (()=>{
-  const BASE=(FILE1?'https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/':'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
+  const BASE=(FILE1?WEB:'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
   let end=null, guard=0, woke=false;
   const index=acc=>idx[acc]??=fetch(BASE+acc+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() }).then(j=>{ const at=new Map(), by={}; for(const p in j){ const m=by[p]=new Map(); let o=0; for(const x of j[p].split(' ')){ const [h,l]=x.split(':'), c={p,o,n:parseInt(l,36)}; if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
   // tìm cả câu; một từ thì bỏ dấu câu rồi tìm; nhiều câu thì ghép từng câu lại

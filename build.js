@@ -1,5 +1,5 @@
 // Ghép mọi file thành một bản chạy riêng: node build.js
-// Kết quả: mo-mieng.html (mở bằng Chrome), solo.json (để trang trên claude.ai cho tải bản đó về)
+// Kết quả: mo-mieng.html (mở bằng Chrome)
 // và thư mục lich/ (file lịch nhắc cho từng giờ học, để trang trên GitHub Pages mở thẳng được trên iPhone).
 const fs=require('fs'), path=require('path'), D=__dirname, rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 let h=rd('index.html');
@@ -15,6 +15,6 @@ h=h.replace(/<link rel="(?:manifest|apple-touch-icon)"[^>]*>\n/g,'').replace(/(h
 const sdk=safe(rd('vendor/speechsdk-1.53.0.min.js').replace(/\n?\/\/# sourceMappingURL=.*$/m,''),'speechsdk');
 const lic=safe(rd('vendor/speechsdk-LICENSE.txt'),'license').trim(), csdk=safe(rd('vendor/anthropic-sdk-1.21.0.min.js'),'anthropic-sdk'), clic=safe(rd('vendor/anthropic-sdk-LICENSE.txt'),'license').trim();
 h=h.replace('</body>',()=>`<script type="text/plain" id="azsdk">/*\nMicrosoft Cognitive Services Speech SDK for JavaScript 1.53.0\n${lic.replace(/\*\//g,'* /')}\n*/\n${sdk}\n</script>\n<script type="text/plain" id="claudesdk">/*\nAnthropic SDK for TypeScript 1.21.0\n${clic.replace(/\*\//g,'* /')}\n*/\n${csdk}\n</script>\n<script>window.MO_MIENG_SOLO=true;window.MO_MIENG_PIC=${JSON.stringify(pics)}</script>\n${js.map(f=>`<script>\n${safe(rd(f),f)}</script>`).join('\n')}\n</body>`);
-fs.writeFileSync(path.join(D,'mo-mieng.html'),h); fs.writeFileSync(path.join(D,'solo.json'),JSON.stringify([h]));
+fs.writeFileSync(path.join(D,'mo-mieng.html'),h);
 const {CALTIMES,calPath,calText}=require('./calendar.js'); fs.mkdirSync(path.join(D,'lich'),{recursive:true}); for(const t of CALTIMES) fs.writeFileSync(path.join(D,calPath(t)),calText(t));
 console.log('mo-mieng.html',(h.length/1024).toFixed(0)+' KB,',js.length,'file js');

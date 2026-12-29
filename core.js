@@ -10,6 +10,7 @@ const mmss = s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+Strin
 const secs = t=>{ const p=String(t||'').split(':').map(Number); return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0) };
 const ls = { get(k,d){ try{ const v=localStorage.getItem('mm-'+k); return v===null?d:JSON.parse(v) }catch{ return d } }, set(k,v){ try{ v===null?localStorage.removeItem('mm-'+k):localStorage.setItem('mm-'+k,JSON.stringify(v)); return true }catch{ return false } } };
 // FILE1: bản ghép một file. SOLO: mọi nơi ngoài claude.ai, kể cả trang đặt trên GitHub Pages. PINNED: mở từ biểu tượng trên màn hình chính
+const WEB = 'https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/'; // bản trên GitHub Pages
 const FILE1 = !!window.MO_MIENG_SOLO, SOLO = FILE1||(!window.claude?.use&&!/claude/i.test(location.hostname)), PINNED = navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 
 // ---- ngày theo giờ máy của người học ----

@@ -46,7 +46,7 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html`, `solo.json` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và `solo.json`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/` và `audio/`; trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
@@ -93,7 +93,6 @@ node chat.js live call errors script               # trò chuyện: có Claude, 
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
 node audio.js file cau                             # câu nào trong bài cũng có bản thu, file khớp mục lục
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
-node solo-button.js                                # nút tải bản chạy riêng
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
