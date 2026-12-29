@@ -1,0 +1,676 @@
+## v1-1
+0|Chào bạn! Bạn là Anna phải không?
+1|Vâng! Chào bạn!
+2|Bạn là Pete à?
+3|Mình là Pete.
+4|Rất vui được gặp bạn.
+5|Mình làm lại nhé. Mình là Anna.
+6|Rất vui được gặp bạn.
+7|Mình là Pete. "Anna" viết là A-N-A à?
+8|Không. A-N-N-A.
+9|Vậy thì Anna có hai chữ "n"... chào mừng bạn đến...
+10|số 1400 phố Irving!
+## v1-2
+0|Này Pete! Bạn của cậu là ai thế?
+1|Cô ấy là Anna.
+2|Cô ấy mới đến D.C.
+3|Bạn từ đâu đến?
+4|Mình đến từ một thị trấn nhỏ.
+5|Chào mừng bạn đến D.C.
+6|Cảm ơn bạn.
+7|Mình là Jonathan.
+8|Mình ở căn hộ B4.
+9|Mình ở căn hộ C2.
+10|Marsha là bạn cùng nhà của mình.
+11|Mình biết Marsha.
+12|Cô ấy dễ thương lắm.
+13|Còn mình ở căn hộ D7.
+14|Giờ mình phải đi rồi.
+15|Ồ!
+16|Nhớ gọi cho Marsha ở chỗ làm nhé.
+17|Báo cô ấy là bạn đến rồi.
+18|Đúng rồi, cảm ơn Pete.
+19|Rất vui được gặp bạn!
+20|Mình cũng vậy, tạm biệt.
+21|Căn hộ C2, mình đến đây!
+## v1-3
+0|Mình đang ở trong căn hộ mới! Tuyệt quá!
+1|Mình ở với Marsha. Bọn mình là bạn cùng nhà.
+2|Mình muốn nấu bữa tối.
+3|Gần đây có siêu thị không nhỉ?
+4|Marsha biết đấy. Số điện thoại chỗ làm của Marsha là 555-8986.
+5|A lô.
+6|Marsha đấy phải không?
+7|Anna đây.
+8|Cô gọi nhầm số rồi.
+9|Đây có phải số 555-8986 không ạ?
+10|Không. Đây là 555-8689.
+11|Ồ. Xin lỗi anh!
+12|Không sao. Chào nhé.
+13|Thử lại lần nữa. 555-8986.
+14|Mong là Marsha.
+15|A lô. Marsha nghe đây.
+16|Đúng rồi, Marsha. Mình muốn nấu bữa tối.
+17|Gì cơ? Anna à?
+18|Bạn đấy à?
+19|À, đúng rồi. Mình đến rồi!
+20|Tốt quá. Bạn đến rồi.
+21|Mình muốn tìm siêu thị.
+22|À, được. Siêu thị ở số 1500 phố Irving.
+23|Nó ở gần căn hộ.
+24|Tuyệt! Chào nhé!
+25|Chào Anna.
+26|Có một siêu thị lớn ngay trên phố nhà mình.
+27|Và Marsha bảo mình nấu ăn giỏi đấy!
+28|Hẹn lần sau nhé! Tạm biệt!
+## v1-4
+0|Pete, chào! Chào, bọn mình đến rồi!
+1|Chào Anna! Chào Marsha!
+2|Chào!
+3|Hai bạn khỏe không?
+4|Mình khỏe lắm!
+5|Pete biết không, mình mới đến D.C.
+6|Thành phố này rộng quá.
+7|Ừ. Nhưng mỗi ngày bạn biết thêm một chút.
+8|Căn hộ mới thế nào?
+9|Căn hộ mới tuyệt lắm!
+10|Đi uống cà phê đi!
+11|Anna, bạn có bút không?
+12|Có. Mình có một cây bút trong túi.
+13|Mình có một...
+14|Đấy đâu phải bút.
+15|Đấy là quyển sách.
+16|Một quyển sách to.
+17|Ừ. Đúng thế, Pete.
+18|Nhưng mình biết là mình có bút mà...
+19|Mình có một...
+20|Không phải bút, Anna ơi... đồ chơi à?
+21|Mình có một...
+22|Và đấy là cái gối!
+23|Pete, Marsha, mình biết chắc là mình có bút.
+24|Anna, đấy là bản đồ.
+25|Sao bạn lại có bản đồ thế giới?
+26|Pete, Marsha. Giờ thì mình chắc là có bút.
+27|Còn giờ thì bạn có cái đèn.
+28|Anna.
+29|Mình có bút rồi!
+30|Đi uống cà phê thôi!
+## v1-5
+0|Chào mọi người! Hôm nay bạn mình là Marsha đang ở nhà bạn của cô ấy.
+1|Cô ấy bảo nhà đẹp lắm.
+2|Mình muốn xem ngôi nhà này!
+3|Đến nơi rồi!
+4|Marsha, mình đang ở trong bếp!
+5|Căn bếp đẹp quá!
+6|Đẹp thật.
+7|Chúng ta nấu ăn trong bếp.
+8|Mình ăn trong bếp.
+9|Chúng ta nghỉ ngơi ở phòng khách.
+10|Mình nghỉ ngơi ở phòng khách.
+11|Marsha, lên tầng đi!
+12|Anna? Bạn ở đâu?
+13|Marsha, mình ở trong phòng tắm!
+14|Mình tắm rửa trong phòng tắm.
+15|Mình ở trong phòng ngủ.
+16|Chúng ta ngủ trong phòng ngủ.
+17|Mình ngủ trong phòng ngủ!
+## v1-6
+0|Chào bạn! Mình là Anna, mình sống ở Washington, D.C.
+1|Mỗi ngày mình biết thêm về thành phố tuyệt vời này.
+2|Người ở Washington thích tập thể dục!
+3|Chào Pete.
+4|Dạo này thế nào?
+5|Chào Anna. Mọi chuyện tốt lắm.
+6|Còn bạn thế nào?
+7|Mọi thứ tuyệt lắm!
+8|Pete, mình muốn tập thể dục.
+9|Phòng gym ở đâu?
+10|Phòng gym ở đối diện phòng chờ.
+11|Nó ở cạnh phòng thư.
+12|Đi lối kia.
+13|Cảm ơn Pete!
+14|Không phải, Anna! Không phải lối đó!
+15|Đi lối kia!
+16|Ơ, Pete. Đây đâu phải phòng gym.
+17|Đúng rồi, Anna.
+18|Đây là phòng thư.
+19|Phòng gym ở đối diện... cái gì?
+20|Phòng gym ở đối diện phòng chờ.
+21|Đối diện phòng chờ. Rồi. Cảm ơn!
+22|Pete! Đây không phải phòng gym!
+23|Phòng gym ở đối diện phòng chờ.
+24|Nó ở phía sau sảnh.
+25|Rồi. Rồi. Gặp sau nhé.
+26|Gặp sau nhé, Anna!
+27|Gặp sau nhé.
+28|Gặp sau nhé, Anna.
+29|Đây không phải phòng gym.
+30|Đây là nhà để xe.
+31|A lô? Pete?
+32|Đây không phải phòng gym.
+33|Đây là sân thượng.
+34|Mình cũng muốn tập! Tập cùng mình đi!
+35|Thôi, mình khỏi.
+## v1-7
+0|Mời vào.
+1|Anna, chào mừng em.
+2|Chị là sếp của em, Caty Weaver.
+3|Nhưng cứ gọi chị là Caty nhé.
+4|Em cảm ơn chị Weaver.
+5|Vâng ạ, chị Weaver.
+6|Được rồi. Em có háo hức không?
+7|Có, em háo hức lắm!
+8|Xin lỗi em, nhưng chị đang bận.
+9|Em ra làm quen với đồng nghiệp đi.
+10|Nhưng nhớ là họ đang bận làm việc.
+11|Vâng. Cảm ơn chị Weaver.
+12|Chào bạn! Mình là Anna.
+13|Chào Anna. Mình là Anne.
+14|Rất vui được gặp bạn.
+15|Bạn đang làm gì thế?
+16|À, mình đang viết.
+17|Bạn đang viết!
+18|Bạn viết nhiều thật!
+19|Ôi! Ôi trời.
+20|Không! Không! Không sao.
+21|Không sao. Thật mà.
+22|Làm ơn. Làm ơn. Dừng lại giùm. Làm ơn.
+23|Xin lỗi. Xin lỗi.
+24|và mọi người khắp thế giới đang chờ tin về vị tổng thống tiếp theo...
+25|Jonathan, chào! Nhớ mình không?
+26|Mình ở cùng tòa nhà với bạn.
+27|À. Chào Anna.
+28|Bạn đang làm gì thế?
+29|Mình đang làm chương trình của mình!
+30|Ôi, xin lỗi. Bạn đang thu âm à?
+31|Đúng! Và giờ mình phải thu lại!
+32|Xin lỗi. Chúc chương trình suôn sẻ.
+33|Cảm ơn.
+34|Xin lỗi.
+35|Mình là Anna!
+36|Chào bạn. Mình là Amelia.
+37|Rất vui được gặp bạn!
+38|Bạn đang làm gì thế?
+39|Mình đang đọc.
+40|Bạn đang đọc tin tức à? Chào!
+41|Không, mình đọc cho chương trình của mình.
+42|Mình đọc tiếp được chưa?
+43|Xin lỗi.
+44|Anna! Chào em! Em đang làm gì đấy?
+45|Em đang làm phiền mọi người, chị Weaver ạ.
+46|Vào phòng chị nói chuyện đi.
+47|Em thích nói chuyện với chị lắm, chị Weaver.
+48|Vâng. Cảm ơn... chị Weaver.
+## v1-8
+0|Chào mọi người. Mình đang ở chỗ làm mới đây!
+1|Hôm qua, ngày đầu mình đi làm...
+2|Thôi đừng nhắc chuyện hôm qua.
+3|Hôm nay là một ngày mới!
+4|Hôm nay mình muốn xin lỗi đồng nghiệp.
+5|Chào Anne. Bạn có bận không?
+6|Chào Anna. Có.
+7|Lúc 10 giờ sáng.
+8|Mình đang viết.
+9|Ngày nào mình cũng làm chương trình buổi sáng. Xin lỗi nhé!
+10|Được rồi. Chắc gặp bạn sau vậy.
+11|Chắc mình gặp bạn sau.
+12|Chào Jonathan. Bạn có bận không?
+13|Có, mình đang bận.
+14|Khi đèn phòng thu sáng là mình đang thu chương trình buổi tối.
+15|Ừ. Xin lỗi chuyện hôm qua nhé.
+16|Không sao đâu.
+17|Cho mình xem phòng thu được không?
+18|Để lần khác nhé?
+19|Giờ mình đang bận.
+20|Được. Thôi, chào nhé.
+21|Chào.
+22|Chào Amelia! Bạn có bận không?
+23|Mình hơi bận một chút.
+24|Mình muốn xin lỗi chuyện hôm qua.
+25|Không sao đâu, Anna.
+26|Nhưng mình xin lỗi thật.
+27|Không sao đâu, Anna.
+28|Chiều nay ghé qua nhé.
+29|Được.
+30|Anna.
+31|Vâng, chị Weaver.
+32|Em có bận không?
+33|Có ạ, chị Weaver.
+34|Em đang bận.
+35|Phòng chị. 5 giờ chiều.
+36|Vào đi.
+37|Bất ngờ chưa!
+38|Một bữa tiệc! Tuyệt quá!
+39|Và mình vẫn còn việc làm!
+40|Hẹn lần sau nhé!
+## v1-9
+0|Ồ, chào mọi người!
+1|Ở Washington, DC này, thời tiết hay thay đổi.
+2|Hôm thì lạnh và nhiều gió.
+3|Nhưng hôm sau lại ấm và nắng!
+4|Nên ngày nào mình cũng xem dự báo. Điện thoại ơi?
+5|Hôm nay bao nhiêu độ?
+6|Hôm nay 18 độ...
+7|Độ! Lạnh thế!
+8|Độ C.
+9|À, độ C. Tức là 65 độ F. Thế là ấm.
+10|Vâng, Anna. Trời ấm.
+11|Này, điện thoại ơi.
+12|Hôm nay có gió không?
+13|Không, hôm nay không có gió.
+14|Hôm nay có nắng không?
+15|Có, Anna. Trời nắng.
+16|Này, điện thoại ơi?
+17|Vâng, Anna.
+18|Hôm nay có tuyết không?
+19|Không, Anna. Không có tuyết.
+20|Cảm ơn điện thoại!
+21|Hôm nay trời ấm và nắng, đi chơi Washington, D.C. thì tuyệt.
+22|Điện thoại! Trời đâu có ấm và nắng!
+23|Trời lạnh, có gió và có tuyết!
+24|Anna, trời không lạnh, không gió, không tuyết.
+25|Trời ấm và nắng... ở thành phố Mexico, nước Mexico.
+26|À. Ra thế. Mexico.
+27|Thời tiết Washington hay thay đổi.
+28|Nhớ xem dự báo nhé, đúng nơi của mình ấy.
+29|Vâng, Anna. Lần sau nhớ xem dự...
+30|Rồi, cảm ơn. Tạm biệt điện thoại.
+31|Hẹn lần sau nhé!
+## v1-10
+0|Chào! Hôm nay bạn mình là Ashley sẽ sang chơi.
+1|Mình sẽ cho cô ấy xem căn hộ mới! Ồ!
+2|Ashley gọi đấy.
+3|Chào Ashley!
+4|Chào Anna! Mình đang đến nhà bạn.
+5|Căn hộ của bạn ở đâu?
+6|Căn hộ của mình gần ga tàu điện Columbia Heights.
+7|Gần ga tàu điện Columbia Heights à?
+8|Ừ. Ra khỏi ga rồi rẽ phải.
+9|Đến bến xe buýt thì rẽ trái.
+10|Rồi đi thẳng.
+11|Được. Ra khỏi ga, rẽ phải, rẽ trái, rồi đi thẳng?
+12|Ừ. Căn hộ của mình gần một quán cà phê.
+13|Được. Lát gặp nhé!
+14|Chào Ashley.
+15|Anna, quán cà phê nào?
+16|Có ba quán cà phê lận.
+17|À, căn hộ của mình đối diện một cửa hàng bách hóa lớn.
+18|Cửa hàng bách hóa lớn?
+19|À, mình thấy rồi!
+20|Được! Chào Ashley.
+21|Lát gặp nhé!
+22|Ừ. Lát gặp nhé.
+23|Ashley! Ashley! Ashley! Ở đây này! Anna! Anna! Chào!
+24|Mình thích có bạn đến chơi lắm. Vào đi!
+## v1-11
+0|Chào bạn! DC là thành phố để đi bộ.
+1|Ở khu mình, mình làm được hết các việc vặt.
+2|Marsha, trước khi đi ăn kem, mình phải trả ba quyển sách cho thư viện.
+3|Thư viện ở đâu nhỉ?
+4|Ở ngay phố này, chỗ góc đường.
+5|Tuyệt!
+6|Đi thôi!
+7|Marsha, mình trả sách được ở đây này.
+8|Anna, mấy cái trong sách là gì thế?
+9|Marsha, đấy là thư gửi gia đình và bạn bè ở quê... bốn lá thư!
+10|Gần đây có bưu điện không?
+11|À, không. Bưu điện ở xa đây lắm.
+12|Nhưng có hòm thư đối diện cửa hàng.
+13|Tuyệt! Đi thôi!
+14|Marsha, giờ mình cần mua tem.
+15|Bạn có tiền mặt không?
+16|Không. Gần đây có ngân hàng không?
+17|Có một ngân hàng ngay sau lưng bạn.
+18|Cảm ơn Marsha. Bạn rành khu mình thật đấy.
+19|Giờ mình có tiền mặt rồi.
+20|Mình mua tem được rồi.
+21|Cửa hàng kia có bán tem.
+22|Đợi mình ở đây nhé.
+23|Mình có tem rồi.
+24|Chà, bạn nhanh thật.
+25|Cảm ơn những lá thư đã mang lời của mình... tình cảm của mình... đến gia đình và bạn bè.
+26|Bạn còn tiền mặt không?
+27|Còn!
+28|Đi ăn kem!!
+29|Mình thích khu mới này quá!
+30|Cái gì cũng gần nhà!
+31|Cả tiệm làm tóc, và kem nữa!
+32|Hẹn lần sau nhé!
+## v1-12
+0|Chào bạn! Washington, D.C. có nhiều công viên đẹp.
+1|Thật ra công viên này làm mình nhớ nhà, xa lắm.
+2|Anna, cà phê của bạn đây.
+3|Cảm ơn Marsha.
+4|Có chuyện gì thế?
+5|Mình đang nghĩ về gia đình.
+6|Mình thấy nhớ nhà.
+7|Bạn có muốn kể không?
+8|Có chứ! Mình có mấy tấm ảnh.
+9|Ừ. Ừ, đúng là có thật!
+10|Xem ảnh đỡ nhớ nhà lắm.
+11|Đây là mẹ mình, còn đây là bố mình.
+12|Họ là chú hề ở hội cưỡi bò.
+13|Chú hề ở hội cưỡi bò làm gì?
+14|Họ pha trò cho mọi người xem.
+15|Nghe lạ thật đấy.
+16|Người phụ nữ trong ảnh là ai thế?
+17|Đấy là cô Lavender của mình.
+18|Cô ấy là chị em gái của mẹ mình.
+19|Cô ấy thích làm vườn và làm thìa.
+20|Cô ấy làm thìa á?
+21|Tất nhiên rồi.
+22|Cái đó cũng lạ thật.
+23|À! Đây là chú John của mình.
+24|Chú ấy là anh em trai của bố mình.
+25|Chú John làm nghề gì?
+26|Chú ấy nuôi gà.
+27|Và làm đàn ghi-ta.
+28|Chú ấy tuyệt lắm, còn mình là đứa cháu gái chú thích nhất.
+29|Họ là ai thế?
+30|Họ là anh chị em họ của mình.
+31|Họ là con gái và con trai của chú John.
+32|Họ làm gì?
+33|Họ nuôi cừu và đan áo len.
+34|Ừ, chuyện đó thì không bất ngờ.
+35|Cảm ơn bạn đã cho mình xem ảnh gia đình.
+36|Gia đình bạn đặc biệt thật.
+37|Mình thấy đỡ hơn rồi.
+38|Cảm ơn bạn đã nghe mình kể.
+39|Mình còn nhiều ảnh nữa lắm!
+40|Ừ. Ừ, đúng thật.
+41|Washington, DC là nhà mới của mình.
+42|Nhưng mình cũng thích nhớ về nhà cũ.
+43|Đây là cây gia phả.
+44|Anna kể cho Marsha nghe về bố mẹ mình.
+45|Mẹ và bố cô ấy là chú hề ở hội cưỡi bò.
+46|Bố mẹ của bố cô ấy là người Ý.
+47|Ông bà này nói tiếng Ý.
+48|Bố mẹ của mẹ Anna sống ở California.
+49|Ông bà này có trang trại và nuôi ngựa.
+50|Chị em gái của mẹ Anna là cô Lavender.
+51|Cô ấy thích làm vườn.
+52|Bố của Anna có một người anh em trai.
+53|Tên chú ấy là John.
+54|Chú John làm đàn ghi-ta.
+55|Chú John có một con gái và một con trai.
+56|Họ là anh chị em họ của Anna.
+57|Họ nuôi cừu.
+58|Anh trai của Anna có hai con.
+59|Chúng là cháu gái và cháu trai của Anna.
+## v1-13
+0|Chào bạn!
+1|Ở Washington D.C., chiều chủ nhật có nhiều thứ để làm.
+2|Mình thích tập thể dục.
+3|Mình thích đi mua sắm.
+4|Mình thích làm vườn.
+5|Nhưng hôm nay mình thấy chán.
+6|Khi chán, mình luôn tìm thứ gì đó khác thường để làm!
+7|Mình nghe thấy tiếng nhạc.
+8|Ra xem đi!
+9|Ở đây đang có gì thế?
+10|Tiệc sinh nhật lớn của nhà văn William Shakespeare đấy.
+11|Đây là tiệc mừng William Shakespeare à?
+12|Đúng rồi!
+13|Tuyệt!
+14|Tuyệt!
+15|Đây là một ban nhạc trống.
+16|Mình chẳng bao giờ nghe ban nhạc trống.
+17|Nhưng hôm nay mình đang nghe, vì là sinh nhật Shakespeare!
+18|Đây là múa rối.
+19|Mình chẳng bao giờ xem múa rối.
+20|Nhưng hôm nay mình đang xem, vì là sinh nhật Shakespeare!
+21|Quần áo của mình bình thường.
+22|Quần áo của anh ấy khác thường.
+23|Ở Washington, D.C., thấy chính trị gia hay cả Tổng thống cũng là chuyện thường.
+24|Thấy Nữ hoàng Anh thì rất khác thường! Tâu Nữ hoàng!
+25|Đây là đấu kiếm.
+26|Mình chẳng bao giờ đấu kiếm.
+27|Nhưng hôm nay mình đang đấu kiếm, vì là sinh nhật Shakespeare!
+28|Ở Washington, D.C. có nhiều thứ để làm, có thứ bình thường, có thứ khác thường.
+29|Hôm nay mình không chán, vì... là sinh nhật William Shakespeare!
+## v1-14
+0|Chào bạn! Ở Washington, D.C., buổi tối người ta làm nhiều thứ.
+1|Họ đi nghe nhạc.
+2|Họ đi ăn nhà hàng.
+3|Họ đi xem kịch.
+4|Tối nay mình đi xem kịch với bạn.
+5|Nhưng mình không biết mặc gì.
+6|Có khi quyển tạp chí này giúp được.
+7|Quần áo của cô ấy đẹp quá!
+8|Mình ước có một người bạn như cô ấy giúp mình.
+9|Bạn là ai?
+10|Ta là thần đèn!
+11|Cô muốn được giúp.
+12|Ta đến đây để giúp cô tìm đúng quần áo!
+13|Tuyệt! Quần bò với áo phông thì sao?
+14|Không! Quần bò áo phông thì xuề xòa quá.
+15|Mặc gì trang trọng hơn thì sao?
+16|Được!
+17|Thần đèn ơi, cái váy này đẹp quá.
+18|Nhưng không đúng cỡ.
+19|Nó chật quá.
+20|Ừ, chật quá thật.
+21|Nhưng cô hợp màu xanh lá lắm.
+22|Cảm ơn.
+23|Cởi váy xanh ra.
+24|Thử áo sơ mi xanh với chân váy xem.
+25|Ôi, thần đèn!
+26|Áo xanh này rộng quá, còn chân váy cam này thì cam quá.
+27|Ừ, cỡ vừa với cô là cỡ M.
+28|Thử lại nào.
+29|Ôi, mình không thích bộ này.
+30|Không. Bộ đó không hợp nhau.
+31|Không có gì.
+32|Bộ này thì trang trọng: áo vest, áo sơ mi và cà vạt!
+33|Trông đẹp quá!
+34|Bộ đó đẹp... cho đàn ông!
+35|Có gì đó sai sai.
+36|Để mình xem.
+37|Rồi. Thử lại đi.
+38|Ồ. Cảm ơn! Giờ thì cô mặc bộ này đẹp lắm!
+39|Đẹp thật! À, thần đèn, thêm cái thắt lưng vàng được không?
+40|Được chứ!
+41|Trông đẹp lắm.
+42|Thêm áo khoác được không?
+43|Sao lại không?
+44|Mình thích cái áo khoác này quá!
+45|Còn mũ thì sao?
+46|Sao lại không?
+47|Ừm, bỏ mũ ra đi.
+48|Thần đèn ơi, bộ này trông đẹp mà mặc cũng thích!
+49|Đi xem kịch thôi!
+50|Tiếc quá, Anna. Ta phải đi giúp mấy người bạn khác.
+51|Muốn ta giúp nữa thì mở quyển tạp chí ra.
+52|Cảm ơn thần đèn. Chắc chắn rồi. Tạm biệt!
+53|Tạm biệt!
+54|Ở DC có nhiều chỗ để đi chơi buổi tối thật vui!
+55|Và có một người bạn giúp mình trông đẹp nhất thì thật thích.
+56|Hẹn lần sau nhé! Tạm biệt!
+## v1-15
+0|Chào bạn! Người từ khắp thế giới đến Washington, D.C.
+1|Khi đi làm, mình thích ăn trưa ngoài trời.
+2|Mình thích ngắm người ta đi qua.
+3|Ai trông cũng rất khác nhau.
+4|Hôm nay bạn mình là Ashley ăn trưa cùng mình.
+5|Ashley, hôm nay trời đẹp nhỉ?
+6|Ừ, đẹp thật.
+7|Mình phải quay lại làm việc rồi!
+8|Chưa, còn thời gian mà!
+9|Ngắm người thêm chút nữa đi.
+10|Được.
+11|Ồ, mình biết cô ấy.
+12|Cô ấy làm cùng văn phòng với mình! Keyana, chào!
+13|Lại đây ngồi với bọn mình!
+14|Chào Anna, bạn khỏe không?
+15|Mình khỏe lắm!
+16|Keyana, đây là bạn mình, Ashley.
+17|Chào Ashley!
+18|Bọn mình phải quay lại làm việc.
+19|Nhưng trời đẹp, mà ngắm người thì vui!
+20|Mình cũng thích ngắm người lắm!
+21|Vậy ngồi xuống đi!
+22|Xem người ta khác nhau hay giống nhau thế nào cũng vui.
+23|Vui thật. Ví dụ, Anna này, bạn cao.
+24|Còn Ashley với mình thì thấp.
+25|Còn Keyana, bạn với Ashley mắt nâu; mình mắt xanh.
+26|Hai bạn da sáng, còn mình da tối màu.
+27|Ashley, bạn tóc thẳng.
+28|Keyana với mình tóc xoăn.
+29|Tóc bạn xoăn tít luôn, Anna.
+30|Mình phải quay lại làm việc rồi.
+31|Gặp sau nhé, Anna!
+32|Rất vui được gặp bạn, Ashley!
+33|Chào Keyana!
+34|Anna, mình cũng phải đi rồi.
+35|Bạn có quay lại làm việc không?
+36|Mình vẫn còn thời gian.
+37|Mà nắng này thích quá!
+38|Này Anna, sếp của bạn trông thế nào?
+39|Chị ấy thấp.
+40|Tóc chị ấy thẳng, màu sáng.
+41|Chị ấy có đeo kính không?
+42|Có. Có đeo.
+43|Hôm nay chị ấy có mặc áo len xanh không?
+44|Sao bạn biết?
+45|Chị ấy đang đi về phía này.
+46|Ôi không! Giấu mình đi!
+47|Thôi, chào Anna.
+48|Lát gọi mình nhé.
+49|Chào Ashley! Nói chuyện sau nhé!
+50|Anna? Em đấy à?
+51|Chị Weaver! Chào chị!
+52|Em làm gì sau cái ghế đó thế?
+53|Em đang tìm... cái que của em.
+54|Đây rồi.
+55|Em đang ngắm người.
+56|Đến giờ quay lại làm việc rồi!
+57|Không phải vội.
+58|Chị cũng thích ngắm người lắm! Ngồi đi!
+59|Hôm nay trời đẹp nhỉ?
+60|Vâng. Đẹp thật, chị Weaver.
+61|Ngắm người ở D.C. vui thật.
+62|Vui đến mức mình quên cả giờ giấc!
+63|Hẹn lần sau nhé!
+## v1-16
+0|Chào bạn! Washington, D.C. có nhiều khách du lịch!
+1|Người từ nhiều nước đến đây.
+2|Hôm nay việc của mình là phỏng vấn khách du lịch.
+3|Mình phải tìm hiểu vì sao họ đến đây.
+4|Hồi hộp quá! Xin lỗi.
+5|Tôi là Anna Matteo, phóng viên của The News.
+6|Bạn có thời gian trả lời phỏng vấn không?
+7|Được, tôi có thời gian.
+8|Bạn tên là gì?
+9|Tôi tên là Sabrina.
+10|Bạn đến từ nước nào?
+11|Tôi đến từ Bangladesh.
+12|Vậy bạn là người Bangladesh.
+13|Đúng rồi! Quốc tịch của tôi là Bangladesh.
+14|Bạn có thích Washington, D.C. không?
+15|Có! Thành phố rất đẹp!
+16|Bạn thích làm gì ở Washington D.C.?
+17|Tôi thích lịch sử.
+18|Nên tôi thích đi dạo và ngắm các tượng đài, đài tưởng niệm.
+19|Chúng làm lịch sử sống lại!
+20|Washington có nhiều tượng đài và đài tưởng niệm.
+21|Đài tưởng niệm Washington ở ngay sau lưng chúng ta!
+22|Bạn thích cái nào nhất?
+23|Tôi rất thích Đài tưởng niệm Lincoln.
+24|Nó rất đẹp.
+25|Và có cảm giác như Abraham Lincoln vẫn còn sống.
+26|Tuyệt. Cảm ơn bạn đã dành thời gian, Sabrina!
+27|Không có gì.
+28|Tìm một du khách khác nào.
+29|Ồ! Xin lỗi.
+30|Tôi là Anna Matteo của The News.
+31|Bạn có thời gian cho vài câu hỏi không?
+32|Được chứ!
+33|Bạn là người Washington, D.C. à?
+34|Không, không phải.
+35|Bạn tên gì và từ đâu đến?
+36|Tôi tên là Louis.
+37|Tôi đến từ Trung Quốc.
+38|Bạn nói những thứ tiếng nào?
+39|Tôi nói tiếng Trung và tiếng Anh.
+40|Bạn thích gì ở Washington DC?
+41|Tôi thích các bảo tàng.
+42|Tôi rất thích các bảo tàng nghệ thuật.
+43|Nhiều bảo tàng vào cửa miễn phí.
+44|Cái đó tôi cũng thích!
+45|Tuyệt! Cảm ơn bạn đã dành thời gian, Louis.
+46|Không có gì đâu.
+47|Giờ tìm một du khách khác nào!
+48|Xin chào! Tôi là Anna Matteo của The News.
+49|Bạn có thời gian trả lời vài câu hỏi không?
+50|Được chứ!
+51|Bạn tên gì và từ đâu đến?
+52|Tôi tên là Mehrnoush.
+53|Tôi đến từ Iran. Tôi là người Iran.
+54|Ở Iran người ta nói tiếng gì?
+55|Tiếng Ba Tư phải không?
+56|Họ nói tiếng Farsi.
+57|Bạn thích làm gì ở Washington DC?
+58|Tôi thích tìm hiểu về chính phủ và chính trị.
+59|Washington có nhiều chính trị gia lắm!
+60|Đúng thế! Tôi muốn xem Điện Capitol của Mỹ.
+61|Nhìn kìa, bạn đang ở rất gần rồi.
+62|Đúng thật!
+63|Chúc bạn vui!
+64|Cảm ơn!
+65|Vậy đấy.
+66|Du khách từ khắp thế giới đến Washington, D.C.
+67|Ai cũng thích làm và xem những thứ khác nhau trong thành phố.
+68|Đây là Anna Matteo, đưa tin cho The News.
+69|Hẹn lần sau nhé!
+70|Thế được chưa? Tuyệt!
+71|Giờ mình muốn làm việc mình thích nhất ở thành phố này... đi vòng quay ngựa gỗ!
+## v1-17
+0|Thành phố rất thú vị, mình rất thích công việc, và mình có mấy người bạn tốt!
+1|Nhắc đến bạn bè...
+2|Mình thấy một người đây! Marsha! Chào!
+3|Chào Anna. Có gì mới không?
+4|Không có gì nhiều. Còn bạn?
+5|Bận như mọi khi.
+6|Này, bạn muốn đi xem phim với mình không?
+7|Được chứ! Mình chẳng bao giờ có thời gian xem phim. Khi nào?
+8|Thứ năm này 6 giờ chiều bạn có bận không?
+9|Để xem nào... Mình bận.
+10|Tối thứ năm mình đi nhảy tap với bạn.
+11|Nhảy tap à? Nghe vui đấy!
+12|Mình vẫn đang học.
+13|Nhưng vui lắm!
+14|Tối thứ sáu bạn có bận không?
+15|Có. Tối thứ sáu là lúc mình về thăm bố mẹ.
+16|Bạn với gia đình thường làm gì cùng nhau?
+17|Nhà mình luôn ăn tối cùng nhau, thỉnh thoảng chơi cờ.
+18|Chơi cờ cũng vui!
+19|Trò ghép chữ Scrabble là trò mình thích nhất.
+20|Mình thích trò Connect Four!
+21|Tối thứ hai mình không bận. Còn bạn?
+22|Tối thứ hai mình bận.
+23|Mình đi chạy bộ ở công viên với bạn.
+24|Bạn có chạy bộ không?
+25|Ồ! Mình luôn chạy bộ.
+26|À, thỉnh thoảng mình chạy.
+27|Thôi được, mình chẳng bao giờ chạy.
+28|Nhưng mình sẽ thử, vì nó tốt cho sức khỏe.
+29|Chạy bộ xong mình luôn thấy khỏe khoắn.
+30|Tối thứ tư thì sao?
+31|Tối thứ tư mình không bận.
+32|Ồ không, khoan đã.
+33|Tối thứ tư này mình bận mất rồi.
+34|Bạn làm gì?
+35|Mình sẽ dạy trẻ con chơi đàn ukulele.
+36|Nào các con, chơi nốt Đô.
+37|Cô thích nốt "Đô" của con.
+38|Thế giới đúng là cần thêm người chơi ukulele.
+39|Marsha, có vẻ bọn mình chẳng bao giờ có thời gian xem phim.
+40|Khoan đã.
+41|Giờ bạn có bận không?
+42|Giờ là chiều thứ bảy.
+43|Lúc này mình luôn đi làm việc vặt.
+44|Ừ, nhưng phim Star Wars mới 30 phút nữa là chiếu rồi.
+45|Việc vặt để chủ nhật mình làm. Đi thôi!
+46|Hầu như ngày nào trong tuần người ta cũng rất bận.
+47|Nhưng dành thời gian cho bạn bè là điều quan trọng!
+48|Hẹn lần sau nhé!

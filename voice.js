@@ -35,7 +35,7 @@ async function say(text,o={}){
   hush(); if(ear.cur) ear.cur.cancel(); const n=sayN, rate=clamp((o.rate||1)*conf('rate'),.55,1.4), alive=()=>n===sayN; talking=true; nowSay={text,rate}; tell('talk'); let ok=null;
   const cl={pack:o.pack,rate:Math.max(.6,rate),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }};
   if(o.real) ok=await clips.say('~'+text,{...cl,only:'us'}); // bản nói như thật, nối âm và nuốt âm: chỉ thu giọng Mỹ
-  if(ok===null&&alive()&&conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,cl); // bản thu nói theo nhịp trò chuyện tự nhiên, nghe chậm thì trình duyệt hãm lại mà giữ nguyên cao độ
+  if(ok===null&&alive()&&(conf('voice')==='auto'||/^[vm]\d/.test(o.pack||''))&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,cl); // bản thu nói theo nhịp trò chuyện tự nhiên, nghe chậm thì trình duyệt hãm lại mà giữ nguyên cao độ
   if(ok===null&&alive()){ const sp=speaker(o); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); ok=false } else ok='claude' in sp?await sayClaude(text,rate,sp.claude,n):sp.az?await sayAzure(text,rate,sp.az,n):await sayWeb(text,rate,sp.web,n) }
   if(alive()){ talking=false; nowSay=null; lipStop(); tell('talk'); return !!ok } return false;
 }

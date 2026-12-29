@@ -19,14 +19,20 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 - **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
-## Bốn cách luyện tai
+## Bốn cách luyện tai, toàn người thật
 
-- **Luyện tai từng kỹ năng:** nối âm, từ nhỏ đọc lướt, âm cuối, âm gần giống nhau, con số, tên đánh vần, bắt ý. Mỗi buổi 8 câu, câu nào sai thì buổi sau gặp lại. Câu nối âm và đọc lướt có thêm bản thu nói liền như thật, để so với bản đọc rõ từng từ.
-- **Nghe ngược:** hiểu ý bằng tiếng Việt trước, rồi nghe và nhìn chữ tiếng Anh, cuối cùng chỉ còn tiếng. Câu nào không nghe ra thì bấm để xem.
-- **Nghe lặp cả tuần:** mỗi tuần một đoạn khoảng một phút, tự chạy lại và tự đếm lượt, mặc định 10 lượt mỗi ngày. Tắt màn hình vẫn nghe được.
-- **Đổi câu:** nghe ba câu cùng khung, rồi thay bằng chuyện của mình. Nối với Claude thì được chữa ngay.
+Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên người Mỹ. Phim nằm sẵn trong `video/`, chạy ngay trong trang, đã cắt bỏ mép dưới nơi in sẵn lời thoại nên không lộ chữ. Mỗi tập chia thành vài cảnh chừng nửa phút. Không phần nào dùng giọng máy.
 
-Luyện tai, nghe ngược và đổi câu có sẵn trong lịch học mỗi tuần. Nghe lặp nằm ở trang Hôm nay, nghe lúc nào cũng được.
+- **Chép chính tả:** xem cả cảnh một lần, rồi nghe từng câu và gõ lại. Gõ tới đâu chấm tới đó: đúng thì xanh, sai thì đỏ, sót từ thì hiện dấu hỏi. Có nút nghe chậm và gợi ý một từ.
+- **Luyện tai từng kỹ năng:** nối âm, từ nhỏ đọc lướt, âm cuối, âm gần giống nhau, con số, xếp lại câu, bắt ý. Mỗi buổi 8 câu lấy từ lời thoại trong phim, câu nào sai thì buổi sau gặp lại.
+- **Nghe ngược:** hiểu ý bằng tiếng Việt trước, rồi nghe và nhìn chữ tiếng Anh, cuối cùng chỉ còn hình và tiếng. Câu nào không nghe ra thì bấm để xem.
+- **Nghe lặp cả tuần:** mỗi tuần một hai cảnh, tự chạy lại và tự đếm lượt, mặc định 10 lượt mỗi ngày. Tắt màn hình vẫn nghe được.
+
+Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 giây, chậm lại, bật chữ Anh và chữ Việt.
+
+**Đổi câu** nằm ở trang Nói: nghe ba câu cùng khung, rồi thay bằng chuyện của mình. Nối với Claude thì được chữa ngay.
+
+Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp còn nằm ở trang Hôm nay, nghe lúc nào cũng được.
 
 ## Sổ từ vựng
 
@@ -62,11 +68,11 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/` và `audio/`. Một trang trên claude.ai chỉ nhận tối đa 512 file, nên giọng Anh được gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên đó. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và `video/`. Một trang trên claude.ai chỉ nhận tối đa 512 file, nên giọng Anh được gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên đó. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
-Mọi câu và từ có sẵn trong app được thu trước bằng giọng tự nhiên, giọng Mỹ và giọng Anh. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
+Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
 
 ```
 node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
@@ -74,6 +80,10 @@ python tools/voices.py ...                  # thu, nghe lại bằng máy, rồi
 ```
 
 Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lại thì chỉ thu những câu mới.
+
+## Cắt lại phim
+
+`tools/phim/` giữ các bước đã dùng để cắt phim VOA thành từng cảnh, từng câu, cùng nghĩa tiếng Việt của mọi câu. Thứ tự và cách chạy nằm trong `tools/phim/README.md`.
 
 ## File nào làm gì
 
@@ -89,17 +99,20 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
 | `sotu.js` | Sổ từ vựng: lưu từ, Claude ghi thêm, trang sổ từ, nối với phần ôn và trò chuyện |
 | `nghia.js` | Nghĩa tiếng Việt của khoảng 2.000 từ và 480 cụm, tìm từ gốc, tìm cụm trong một câu |
-| `skills.js` | Câu luyện nối âm, âm lướt, số và tên, câu để thay phần giữa, cụm từ theo tháng |
+| `phim.js`, `video/` | Phim người thật: lời, nghĩa và mốc giây từng câu; mỗi tập một file `.mp4` và một ảnh |
+| `canh.js` | Chạy phim tại chỗ theo từng câu, từng cảnh; phòng Chép chính tả |
+| `tai.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp |
+| `skills.js` | Câu để thay phần giữa, cụm từ theo tháng, nghĩa của bài đọc |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
-| `audio/` | Giọng thu sẵn: mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu |
+| `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
-| `rooms3.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp, đổi câu |
+| `rooms3.js` | Soi chỗ nối âm trong một câu, phòng đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `art.js`, `img/` | Khuôn mặt vẽ cho thầy và người trò chuyện, cảnh theo mùa, ảnh minh hoạ và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
-| `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc, gộp gói cho trang trên claude.ai |
+| `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc, gộp gói cho trang trên claude.ai, cắt phim |
 
 ## Thử sau khi sửa
 
@@ -109,10 +122,12 @@ Cần Playwright. Chạy trong thư mục `tests`, mỗi lệnh in `ok` hoặc `
 node smoke.js                                      # mở mọi trang, tìm lỗi và tràn khung
 node rooms.js firstday                             # học trọn buổi đầu tiên
 node rooms.js sound think write resume saybox denied
+node rooms.js tube tubes rap                       # video YouTube và phim VOA chạy ngay trong trang
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
-node rooms3.js soi tai typed y nguoc lap laptay doi doinoai loa giong   # luyện tai, nghe ngược, nghe lặp, đổi câu, giọng Claude
+node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
+node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
@@ -129,10 +144,10 @@ Khoá Claude API, khoá Azure và file sao lưu tiến độ (`mo-mieng-….json
 
 ## Nguồn
 
-- Hội thoại và video Let's Learn English: VOA Learning English, thuộc phạm vi công cộng.
+- Hội thoại, phim và tiếng trong phim Let's Learn English: VOA Learning English, [learningenglish.voanews.com](https://learningenglish.voanews.com), thuộc phạm vi công cộng. Phim đã cắt bỏ phần không có lời thoại và mép dưới của khung hình, rồi nén lại. Nghĩa tiếng Việt do app này dịch.
 - Phiên âm: CMU Pronouncing Dictionary (giấy phép ở đầu `ipa.js`). Danh sách từ thông dụng: wordfreq, CC BY-SA 4.0.
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
-- Giọng thu sẵn: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
+- Giọng thu sẵn cho câu mẫu và từ lẻ: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
 - Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
 - Khuôn mặt và cảnh theo mùa vẽ bằng mã trong `art.js`.
 - Nối với Claude: Anthropic SDK for TypeScript 1.21.0, giấy phép Apache 2.0. Giấy phép của các gói đi kèm nằm trong `vendor/anthropic-sdk-LICENSE.txt`. Bản trong `vendor/` được đóng gói bằng esbuild 0.28.2 từ mã gốc, không sửa gì: `esbuild --bundle --minify --format=iife --platform=browser`, gán vào `globalThis.AnthropicSDK`.

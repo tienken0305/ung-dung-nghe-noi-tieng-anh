@@ -1,0 +1,498 @@
+## v2-1
+0|Hừm. Ồ! Họp quan trọng.
+1|Mọi người phải đến.
+2|Thôi, làm việc tiếp!
+3|Sếp mình vừa gọi họp.
+4|Không biết họp về chuyện gì.
+5|Có khi cả bọn được tăng lương!
+6|Jonathan kia rồi!
+7|Có khi anh ấy biết.
+8|Jonathan, bạn nghĩ hôm nay họp về chuyện gì?
+9|Email nghe quan trọng lắm.
+10|Mình nghe mọi người trong tòa nhà nói về cắt giảm chi tiêu.
+11|Ồ! Cắt giảm chi tiêu á?
+12|Khoan, ai nói về cắt giảm chi tiêu?
+13|Mark bên Kế toán.
+14|Mark bên Kế toán á?
+15|Đấy là một người thôi.
+16|Đâu phải "mọi người".
+17|Mình biết, nhưng ở Xưởng phim này chuyện gì Mark cũng biết.
+18|Đúng thật.
+19|Nhưng khoan, nhìn bọn mình này.
+20|Mình không nên bàn tán.
+21|Tin đồn bắt đầu như thế đấy.
+22|Mình cứ đi họp rồi xem sao.
+23|Bạn nói đúng. Không nói chuyện cắt giảm nữa.
+24|Cắt giảm chi tiêu? Ôi không!
+25|Mình vừa nghe Anna và Jonathan nói về cắt giảm chi tiêu.
+26|Chắc cuộc họp là về chuyện đó.
+27|Khi cắt giảm chi tiêu, người ta mất việc.
+28|Không phải bạn đâu. Bạn là phóng viên giỏi.
+29|Cũng không phải bạn.
+30|Bạn quay phim rất tốt.
+31|Mình không thể quay lại làm thám tử được.
+32|Mình sợ tội phạm lắm!
+33|Còn mình không thể quay lại làm giáo viên!
+34|Học sinh cấp ba làm mình sợ!
+35|Penelope, bạn nghe tin chưa?
+36|Hôm nay họp về cắt giảm chi tiêu.
+37|Tệ quá! Mình nên làm gì?
+38|Sửa lại hồ sơ xin việc đi.
+39|Mình sửa của mình rồi.
+40|Gặp bạn ở cuộc họp nhé.
+41|Chào mọi người! Trật tự nào. Trật tự nào!
+42|Cuộc họp này không lâu đâu.
+43|Rồi mọi người về được hết.
+44|Mọi người sao thế?
+45|Nhìn mọi người cứ như sắp bị tôi đuổi việc.
+46|Nói thật đi, mọi người sao thế?
+47|Xin lỗi, chị Weaver?
+48|Mọi người đang lo là, chị biết đấy...
+49|Bọn em lo là chị sắp đuổi việc bọn em!
+50|Tôi không đuổi ai cả! Không!
+51|Tôi gọi họp để nói mọi người làm rất tốt và giao việc mới.
+52|Đúng là có cắt giảm chi tiêu.
+53|Nhưng chỉ có một người mất việc: Mark bên Kế toán?
+54|Giờ thì nói về các việc mới đó nhé.
+## v2-2
+0|Chị Weaver đang giao việc mới.
+1|Chị ấy giao gì mình cũng sẵn sàng nhận.
+2|À, trừ việc ngồi trực thăng đưa tin giao thông.
+3|Chúc mình may mắn đi.
+4|Như chị đã nói ở cuộc họp tuần trước,
+5|chị có việc mới cho mọi người ở Xưởng phim.
+6|Anna, em giỏi đặt câu hỏi.
+7|Nên chị muốn em quay lại dẫn chương trình và làm phóng viên.
+8|Nghe tuyệt quá ạ.
+9|Em cũng biết làm việc nhóm.
+10|=So, I want you to team up with someone...|Nên chị muốn em làm chung với một người...
+11|Nghe còn tuyệt hơn nữa!
+12|Một người rất "khác" em.
+13|Nghe... "khác" là sao ạ?
+14|Em rất vui vẻ, em hợp với mọi người.
+15|Chị muốn em làm chung với một người... không như thế.
+16|Chị Weaver, em sẽ tìm ra người đó.
+17|Xin lỗi. Bạn có dùng cái ghế này không?
+18|Có.
+19|Chào Pete! Cảm ơn bạn đã đến gặp mình.
+20|Ừ. Nhưng mình không có nhiều thời gian đâu, Anna.
+21|Mình đang bận tìm việc.
+22|Pete, bạn xé mấy tờ rao vặt này vứt đi được rồi!
+23|Mình có tin vui!
+24|Anna, mình đang giải ô chữ đấy.
+25|Ồ. Xin lỗi. Xin lỗi.
+26|Pete, quên ô chữ đi.
+27|Mình có một việc cho bạn!
+28|Mình đang nghe đây.
+29|Sếp mình muốn mình dẫn chương trình trò chuyện cùng một người.
+30|Nhưng người đó phải khác mình.
+31|Nên mình nghĩ đến bạn.
+32|Khác bạn á?
+33|Ý bạn là sao?
+34|Xin lỗi Pete, giờ mình không có thời gian.
+35|Đây là địa chỉ của sếp mình.
+36|10 giờ sáng mai bạn phỏng vấn.
+37|Nhưng "khác" là sao?
+38|Cứ là chính mình thôi, Pete.
+39|Cứ là chính mình.
+40|Cảm ơn bạn đã đến, Pete.
+41|Cảm ơn chị đã cho tôi cơ hội, chị Weaver.
+42|Tôi cần biết bạn có kỹ năng cho việc này không.
+43|Và tôi muốn bạn nói thật hoàn toàn.
+44|Được.
+45|Đầu tiên, nói về kỹ năng cá nhân của bạn nhé.
+46|Pete, bạn có hợp với mọi người không?
+47|À, có lúc tôi thấy người ta nói nhiều quá.
+48|Pete, bạn tự hào nhất về việc gì mình đã làm?
+49|Năm ngoái, tôi tự nhốt mình trong một căn nhà gỗ và viết một cuốn sách.
+50|Suốt thời gian đó tôi không nói chuyện với ai!
+51|Đấy là hai tháng tuyệt nhất đời tôi.
+52|Được rồi. Tôi nghĩ tôi nghe đủ rồi.
+53|Này! Này Pete, phỏng vấn với chị Weaver thế nào?
+54|Chị ấy bảo mình hay cáu và không khéo với mọi người.
+55|Rồi sao...?
+56|Và mình được nhận!
+57|Mình biết mà! Chúc mừng!
+58|Đi ăn mừng thôi.
+59|Được!
+## v2-4
+0|Xin chào, mình là Anna...
+1|Còn mình là Pete.
+2|Chào mừng đến với Anh Ấy Nói,
+3|Cô Ấy Nói!
+4|Vì chuyện nào cũng có hai mặt...
+5|chuyện nào cũng thế!
+6|Chương trình hôm nay nói về nghệ thuật xiếc!
+7|Xiếc á? Đấy đâu phải nghệ thuật.
+8|Có chứ.
+9|Không phải.
+10|Có chứ.
+11|Không phải.
+12|Không phải.
+13|Có chứ!
+14|Có chứ!
+15|Hôm nay, mình bỏ nhà theo gánh xiếc đi!
+16|Gần đây mình đi một lễ hội xiếc.
+17|Có một cái lều xiếc rất to.
+18|Và nhiều nghệ sĩ xiếc khác nhau.
+19|Đó là ngày hội của nghệ thuật xiếc!
+20|Trông vui đấy, Anna.
+21|Nhưng mình không nghĩ người diễn xiếc là nghệ sĩ.
+22|Mình nghĩ họ là vận động viên có tài lạ... và trang phục lạ.
+23|Hừm, một cách nhìn rất thú vị đấy, Pete.
+24|Và mình hoàn toàn không đồng ý.
+25|Anna, Michelangelo là nghệ sĩ.
+26|Rembrandt là nghệ sĩ.
+27|Người đu dây không phải nghệ sĩ.
+28|Mình biết đu xà rồi chụp lấy tay người khác không dễ.
+29|Phải rất khỏe mới làm được.
+30|Ý đó đúng đấy, Pete.
+31|Họ rất khỏe.
+32|Nhưng người ta gọi họ là nghệ sĩ đu bay. Đu bay... NGHỆ SĨ.
+33|Mình hiểu ý bạn, Anna. Thật mà.
+34|Nhưng nghệ thuật ở đâu?
+35|Nhìn mấy người này đi. Họ tung hứng.
+36|Đúng, họ giỏi nghệ thuật tung hứng.
+37|Họ có một kỹ năng đặc biệt.
+38|Nhưng họ có phải nghệ sĩ không?
+39|Không!
+40|Họ chỉ ném đồ qua lại thôi.
+41|Hơi giống bạn với mình đấy, Pete.
+42|Mình cứ nói qua nói lại chuyện này.
+43|Mình nghĩ chuyện này mình không bao giờ đồng ý với nhau đâu.
+44|Không, nhưng mình cùng đồng ý là mấy bạn trẻ này tuyệt vời.
+45|Được rồi. Chuyện đó thì mình đồng ý.
+46|Nhưng họ vẫn là dân thể thao, nhào lộn rồi tung nhau lên.
+47|Ừ, điểm đó mình đồng ý với bạn.
+48|Anna? Anna!!
+49|Xin lỗi! Xin lỗi! Nhưng anh ấy cũng là nghệ sĩ.
+50|Anh ấy kể chuyện bằng mấy cây gậy và trang phục của mình.
+51|Chuyện gì? Trang phục gì?
+52|Mình hiểu ý bạn, Pete.
+53|Thật mà.
+54|Nhưng người diễn xiếc không chỉ làm trò bằng sức. Nhìn kìa!
+55|Nhìn những người diễn tuyệt vời này đi!
+56|Mình thừa nhận là mình thích trang phục của họ.
+57|Bạn biết không, Pete.
+58|Để người diễn tự nói đi.
+59|Kate và Piper kể chuyện trong khi treo ngược trên một cái vòng!
+60|Phỏng vấn họ lúc treo ngược có khó không?
+61|Mình phỏng vấn lúc họ đứng bình thường mà, Pete.
+62|Kate nói diễn xiếc có thể cần sức, nhưng không phải thi đấu.
+63|Hầu hết môn thể thao là phải thi đấu.
+64|Đây là nghệ thuật, vì các môn thể thao khác là thi đấu.
+65|Còn cái này chỉ là biểu diễn và vui thôi.
+66|Được rồi, Kate nói rất đúng.
+67|Thể thao thì có nhiều thi đấu. Nhưng vẫn...
+68|Đây là Piper, Pete.
+69|Chú ý nghe nhé, Pete.
+70|Nhưng mà mình...
+71|Khi ở trên cao diễn xiếc thì bạn phải biểu diễn.
+72|Nên bọn mình học cách nhập vai, và di chuyển mềm mại, duyên dáng... theo kiểu nghệ thuật.
+73|Và đó... là lý do họ là nghệ sĩ!
+74|Bạn nói đúng, Anna.
+75|Ôi, bạn nói đúng.
+76|Đẹp quá.
+77|Mình biết. Mình biết mà, Pete.
+## v2-5
+0|Bạn có cần đi nghỉ không?
+1|Đấy là chuyến nghỉ tuyệt nhất đời mình... trong đầu mình.
+2|Bãi biển thích hơn ở đây nhiều.
+3|Mình cần đi nghỉ!
+4|KHÔNG! Anh không được hoàn tiền đâu.
+5|Tôi không quan tâm đấy là chuyến nghỉ tệ nhất đời anh!
+6|Xin chào! Mời ngồi!
+7|Chào mừng đến Công ty Du lịch Nghỉ Dưỡng Tốt Nhất Thế Giới!
+8|Cảm ơn, và chúc mừng anh!
+9|Vì chuyện gì?
+10|Vì là công ty du lịch tốt nhất thế giới.
+11|À... cảm ơn.
+12|Trudy, đừng nối máy cho tôi.
+13|Tôi sắp bán được chuyến nghỉ đắt nhất của mình.
+14|Chuyến Trốn Lên Núi hợp với chị.
+15|Hơi đắt một chút.
+16|Nhưng nghĩ mà xem: chị, trên đỉnh núi suốt bảy ngày!
+17|Tôi sợ độ cao.
+18|Tất nhiên là chị sợ rồi.
+19|Vì thế chuyến Khám Phá Biển Sâu hợp với chị hơn!
+20|Nó đắt hơn chuyến Trốn Lên Núi.
+21|Chỉ có chị và các loài vật dưới biển!
+22|Cá mập! Cá mập!
+23|Không, trong chuyến nghỉ mơ ước của chị không có cá mập!
+24|Chị cần chuyến Cắm Trại Xem Thú Hoang!
+25|Đó là chuyến đắt nhất của chúng tôi.
+26|Nhưng tôi nghĩ nó hợp với chị nhất.
+27|Ban ngày, chị sẽ thấy voi, hươu cao cổ và sư tử.
+28|Ban đêm, chị ngủ ngoài trời dưới các vì sao.
+29|Này, tôi nghĩ ý này không hay.
+30|Được, chị cứ về.
+31|Nhưng thế thì chị không được xem công nghệ nghỉ dưỡng mới nhất.
+32|"Công nghệ nghỉ dưỡng mới nhất"... chính xác là cái gì?
+33|Tôi rất vui vì chị hỏi.
+34|Đây là Travel Max 2000!
+35|Chà.
+36|Vậy chị thích đi du lịch kiểu nào?
+37|Tôi thích đi kiểu ấm cúng, lãng mạn mà vẫn thú vị.
+38|Tốt. Kể thêm đi.
+39|Tôi thích đi máy bay nhưng không thích trực thăng!
+40|Máy bay hơi đáng sợ, nhưng trực thăng còn đáng sợ hơn!
+41|Tôi thích nhất là đi tàu hỏa.
+42|Tàu thủy có khi đáng sợ nhất!
+43|Anh xem phim "Titanic" chưa?
+44|À, và không cưỡi ngựa.
+45|Cưỡi lạc đà thì được.
+46|Và không đi tour xe đạp.
+47|Đạp xe là cách đi chậm NHẤT và kém lãng mạn NHẤT.
+48|Xin lỗi, nhưng tôi nghĩ Travel Max 2000 đang cháy.
+49|Đúng, chúng ta đang bốc lửa!
+50|Chúng tôi rất muốn bán cho chị chuyến đắt..., à, chuyến nghỉ tuyệt nhất!
+51|Không, ý tôi là nó cháy thật đấy!
+52|Chị giết nó rồi.
+53|Chị giết Travel Max 2000 rồi!
+54|Tôi xin lỗi lắm!
+55|Tôi giúp anh sửa được không?
+56|Không, không!
+57|Đừng khóc. Tôi biết anh cần gì: một chuyến nghỉ!
+58|Chuyến Cắm Trại Xem Thú Hoang trông vui đấy.
+59|Nó đắt nhất.
+60|Nhưng tôi nghĩ anh xứng đáng.
+## v2-7
+0|Penelope, Đài tưởng niệm Lincoln sắp hiện ra bên trái bạn!
+1|Các chị sẽ thích Chuyện Vui về Đài tưởng niệm Lincoln của em lắm!
+2|Ồ, kể cho bọn chị đi!
+3|Trên một bức tường trong đài, chữ "FUTURE" bị khắc sai!
+4|Người ta khắc thành "EUTURE"!
+5|Ai mà chẳng có lúc sai.
+6|Vâng, nhưng lỗi này khắc vào đá luôn!
+7|Em nói đúng. Thế thì tệ thật.
+8|Thêm một đô cho em này!
+9|Kể thêm chuyện vui đi!
+10|Mình thích đi xe qua cầu lắm!
+11|Từ đây nhìn mặt nước đẹp quá!
+12|Penelope, tuyệt quá!
+13|Một phút trước mình còn đi dọc bờ sông, giờ mình đi trong sông luôn!
+14|Tuyệt.
+15|Này, mình đang đi ngang Lầu Năm Góc, bên phải kìa!
+16|Penelope, bạn thích đi trên cầu qua mặt nước.
+17|Còn mình thích ngồi thuyền chui dưới gầm cầu!
+18|Nhìn kìa! Máy bay bay ngay trên đầu mình!
+19|Chà! Chưa bao giờ mình ở gần một chiếc máy bay đang bay thế này.
+20|À, mình từng ngồi trong máy bay đang bay rồi.
+21|Nhưng chưa bao giờ ở ngoài mà nó bay ngay trên đầu!
+22|Và giờ mình chạy lên khỏi mặt nước.
+23|Mình vẫn không tin nổi cái này vừa chạy vừa bơi được!
+24|Mình biết. Hay thật.
+25|Đi hết đoạn đường ray này, các chị sẽ thấy chỗ em thích nhất!
+26|Bộ Tài chính Mỹ, nơi người ta in tiền!
+27|Nhìn kìa, sắp đến Điện Capitol rồi!
+28|Em có một Chuyện Vui hay lắm về Điện Capitol.
+29|Chuyện gì thế?
+30|Dưới Điện Capitol có đường hầm.
+31|Đường hầm nối Điện Capitol với tòa nhà làm việc của các nghị sĩ.
+32|Chắc ngày xưa người ta xây vì lý do bí mật!
+33|Không. Các nghị sĩ không muốn đi bộ ngoài trời lúc thời tiết xấu.
+34|Ồ.
+35|Mình về lại ga Union rồi!
+36|Các chị muốn nghe một Chuyện Vui rợn người về ga Union không?
+37|Càng rợn càng hay!
+38|Nhiều năm trước, trong ga Union có một nhà tang lễ!
+39|Nhà tang lễ á?!
+40|Ý em là cho người chết á?!
+41|Chị biết loại nhà tang lễ nào khác không?
+42|Không!
+43|Thôi, em phải đi đây!
+44|Cảm ơn em đã dẫn bọn chị đi chơi vui thế này!
+45|Thuyền trưởng, chuyến đi tuyệt quá!
+46|Và con trai anh dẫn đường giỏi lắm!
+47|Con trai nào?
+48|Cậu bé kia.
+49|Tôi chưa gặp thằng bé đó bao giờ!
+50|Chào các chị nhé!
+## v2-8
+0|Cảm ơn chị đã đến gặp em.
+1|Có gì đâu.
+2|Em muốn xin chị lời khuyên về việc em mới làm.
+3|Được chứ.
+4|Chị nghe nói em được cử đi đưa tin một lễ hội ẩm thực lớn có đủ loại thịt nướng.
+5|Mọi chuyện thế nào?
+6|Lúc đầu thì suôn sẻ lắm!
+7|Nhưng rồi, thôi, chị tự xem đi.
+8|=Today, a Barbecue Battle is being held in Washington, D.C.|Hôm nay, một Cuộc Chiến Thịt Nướng diễn ra ở Washington, D.C.
+9|=which is known as one of the biggest food festivals in the United States,|vốn nổi tiếng là một trong những lễ hội ẩm thực lớn nhất nước Mỹ,
+10|gom người mê thịt nướng từ khắp cả nước về!
+11|Barbecue là thịt nướng trên lửa hoặc trên vỉ.
+12|Gà, heo và bò là những loại thịt hay nướng nhất!
+13|Bạn thích nướng thịt gì thì nước xốt cũng rất quan trọng.
+14|Đầu bếp rất coi trọng nước xốt.
+15|Hầu hết nguyên liệu được giữ bí mật!
+16|Anh cho biết trong nước xốt của anh có gì được không?
+17|Không, tôi không nói được.
+18|Vậy nguyên liệu bí mật trong nước xốt của anh là gì?
+19|Nước xốt do chính các đầu bếp làm.
+20|Hầu hết nước xốt làm từ xốt cà chua, giấm và gia vị.
+21|Vài vùng ở Mỹ nổi tiếng vì thịt nướng ngon.
+22|Các bang Texas, Bắc và Nam Carolina, cùng thành phố Memphis và Kansas City được gọi là Vành đai Thịt nướng.
+23|Ai đã trung thành với thịt nướng thì rất trung thành với kiểu mình thích.
+24|Vì thế lễ hội này mới gọi là cuộc chiến!
+25|Hỏi vài người xem thịt nướng ở đâu ngon nhất nhé.
+26|Thịt nướng Carolina là ngon nhất.
+27|Kansas City!
+28|Kiểu Memphis!
+29|Kansas City!
+30|Texas!
+31|Kansas!
+32|Texas!
+33|Kansas!
+34|Texas!
+35|Chị Kelly, người ta mê thịt nướng ghê thật. Không tin nổi!
+36|Chị thấy việc em làm thế nào?
+37|Chị nghĩ thế này.
+38|Không đời nào thịt nướng Texas ngon nhất.
+39|Chị ở Kansas City, và thịt nướng ở chỗ chị ngon NHẤT cả nước.
+40|Bố mẹ chị từng có một quán thịt nướng rất nổi tiếng!
+41|Nên chị rành thịt nướng lắm!
+42|Anna, chị rành thịt nướng lắm!
+43|Chị rành thịt nướng lắm!
+44|Chị rành thịt nướng lắm!
+## v2-9
+0|Chào Ashley!
+1|Chào Anna! Cuối tuần của bạn thế nào?
+2|Tuyệt lắm!
+3|Mình đi Hội chợ Bang ở D.C.
+4|Mình cũng muốn đi mà bận quá.
+5|Có vui không?
+6|Tuyệt vời!
+7|Mình được giải nhất cuộc thi thú cưng!
+8|Nhưng bạn đâu có thú cưng, đúng không?
+9|Có mà cũng không.
+10|Bạn nói "thú cưng" là sao?
+11|Nhìn kìa, một bé thú cưng!
+12|Bé chó xinh này là ai thế?
+13|Ồ, đúng rồi. Bạn chưa gặp chó của mình nhỉ?
+14|Đây là Dublin.
+15|Chào Dublin! Rất vui được gặp em.
+16|Dễ thương quá!
+17|Cảm ơn! Kể mình nghe về hội chợ đi.
+18|Có mấy thứ quen thuộc: đồ ăn hội chợ, em bé dễ thương, âm nhạc.
+19|Nhưng chắc phải có cả chục cuộc thi khác nhau!
+20|Có mấy cuộc thi lạ lắm.
+21|Có cuộc thi xem ai nhổ hạt dưa hấu xa nhất.
+22|Bạn phải thấy bao nhiêu người muốn nhổ hạt dưa hấu cơ!
+23|Mà xem cũng vui lắm.
+24|Nhưng Ashley, thi thú cưng là hay nhất.
+25|Có diễu hành thú cưng.
+26|Nhiều người dắt chó đi.
+27|Nghe vui quá.
+28|Nhưng Anna, không có thú cưng thì làm sao bạn thắng?
+29|À, thứ gần giống nhất của mình là hòn đá cưng.
+30|Mình biết là ngớ ngẩn, nhưng mình có nó từ hồi bé.
+31|Nên mình mang nó đến hội chợ cho vui.
+32|Rồi người ta mời mình thi giải "Thú cưng độc nhất vô nhị".
+33|Và mình thắng!
+34|Anna, chỉ có bạn mới thắng thi thú cưng bằng một hòn đá.
+35|Đáng lẽ mình phải mang Dublin đi.
+36|Nó đi thi là thắng chắc!
+37|Thắng mấy giải này không dễ đâu.
+38|Nó có đồ hóa trang không?
+39|Có cả thi hóa trang nữa.
+40|Bạn phải thấy cô bé này cơ.
+41|Cô bé với con chó mặc đồ công chúa giống hệt nhau!
+42|Dublin không mặc đồ hóa trang.
+43|Nó biết làm trò gì không?
+44|Đi lối này.
+45|Giờ xem nhé.
+46|Em bắt được rồi, Dublin!
+47|Và em hạ nó rồi! Ngoan lắm!
+48|Ashley, đáng lẽ nó thắng giải Bắt Giỏi Nhất được đấy!
+49|Ngoan lắm!
+50|Ashley, nuôi thú cưng vui nhỉ?
+51|Ừ. Và chúng thành người nhà luôn.
+52|Ashley, mình nghĩ mình muốn nuôi chó. Không.
+53|Mình biết chắc là mình muốn nuôi chó!
+54|Trách nhiệm lớn lắm đấy.
+55|Bạn nên thử chơi với chó một thời gian đã.
+56|Ý hay quá.
+57|Nhưng mình tìm chó ở đâu?
+58|Anna này, mình phải đi mua ít đồ.
+59|Bạn trông Dublin vài tiếng được không?
+60|Được! Mình thích lắm!
+61|Mình sẽ chăm nó thật tốt!
+62|Mình biết mà.
+63|Dây dắt của nó đây.
+64|Cảm ơn bạn.
+65|Rồi, chị sẽ nhớ em lắm!
+66|Mình không muốn bạn cô đơn.
+67|Đây, Rocky ở lại với bạn.
+68|Anna, mình thật sự không cần... Thôi được. Cảm ơn Anna.
+69|Không có gì. Chào Ashley.
+70|Đi nào, Dublin! Chào Rocky!
+71|Chào!
+## v2-10
+0|Chào Anna!
+1|Chào Bruna! Có gì thế?
+2|Mình nghĩ hôm nay mình ăn trưa với nhau được.
+3|Mình cũng muốn lắm mà không được.
+4|Mình phải tìm hiểu về Peru để viết bài.
+5|Đến đâu rồi?
+6|Không ổn lắm.
+7|Mình đọc về Peru và nghe nhạc Peru suốt.
+8|Mình rất muốn hiểu Peru.
+9|Mong là đủ.
+10|Bạn nên đến Peru.
+11|Ước gì!
+12|Được mà!
+13|Bruna, mình không có tiền cũng không có thời gian đi Peru.
+14|Mai là hạn nộp bài rồi!
+15|Không, ý mình không phải đi sang đó thật.
+16|=The museum where I work is having a Peruvian festival today!... Anna?|Bảo tàng chỗ mình làm hôm nay có lễ hội Peru!... Anna?
+17|Anna, bạn còn đó không?
+18|Chào Anna!
+19|Chào Bruna! Cảm ơn bạn đã báo cho mình biết.
+20|Có gì đâu! Hay hơn ngồi dán mắt vào máy tính nhiều.
+21|Mong là nó giúp được bài của bạn.
+22|Chắc chắn rồi.
+23|Mình nên xem gì trước?
+24|Múa và nhạc rất quan trọng trong văn hóa Peru, nên mình xem múa đi.
+25|Tuyệt! Đi thôi!
+26|Có một điệu múa Peru rất đặc biệt tên là Marinera Norteña.
+27|Mình thích điệu Marinera Nortina...!
+28|Marinera Norteña.
+29|Marinera Norten...?
+30|Không. Marinera Norteña.
+31|Mình thích... điệu múa đám cưới!
+32|Bruna, mình đọc về điệu múa này rồi.
+33|Nhưng xem tận mắt lãng mạn hơn nhiều!
+34|Diễn xong, các vũ công dạy múa đấy.
+35|Bạn thử đi!
+36|Mình thích lắm.
+37|Nhưng mình chưa sẵn sàng kết hôn.
+38|Ý mình là, mong một ngày nào đó mình gặp đúng người.
+39|Bọn mình sẽ mua xe máy đôi, chạy về phía hoàng hôn, gió thổi bay tóc!
+40|Anna, điệu múa chỉ kể về tục tìm hiểu nhau thôi.
+41|Đâu có nghĩa là mình sẽ kết hôn.
+42|Đừng quên nhé. Lễ hội này còn có tranh tượng Peru nữa!
+43|Mong là mình có thời gian xem hết!
+44|Anna, ước gì mình đi cùng bạn được.
+45|Nhưng mình còn chút việc.
+46|Tất nhiên, tất nhiên.
+47|Bạn quay lại làm việc đi.
+48|Mình đi xem tranh tượng.
+49|Được, chắc khoảng một tiếng nữa mình xong.
+50|Lúc đó gặp nhé.
+51|Tuyệt. Hẹn gặp lúc đó!
+52|Ồ, chà! Mình tự làm được đồ mỹ thuật Peru này!
+53|Đến đâu rồi?
+54|Chào Bruna!
+55|Bạn biết đây là khu trẻ em chứ?
+56|Mình đang ở khu làm mỹ thuật mà.
+57|Mình thấy rồi.
+58|Tranh của bạn đẹp lắm.
+59|Ước gì mình vẽ được như thế.
+60|Ồ, cái này không phải của mình.
+61|Cái này mới là của mình.
+62|Chà! Thật à? Đẹp thật đấy!
+63|Cảm ơn! Và cảm ơn bạn đã cho mình biết lễ hội này.
+64|Mình học được bao nhiêu về Peru.
+65|Ồ, mình vẫn còn thời gian!
+66|Thời gian làm gì?
+67|Thời gian múa Marinera Norteña!

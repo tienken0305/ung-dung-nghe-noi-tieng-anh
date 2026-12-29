@@ -1,0 +1,70 @@
+## v1-1
+7|=I'm Pete. "Anna"? Is that A-N-A?
+## v1-7
+1|=Well, Anna, welcome. Thank you.|Chào mừng em, Anna. Cảm ơn chị.
+## v1-9
+29|=Yes, Anna. Next time remember to check the forecast.
+30|=Okay, thank you, Phone. Goodbye, Phone.
+## v1-12
+7|=You want to talk about it?
+15|=That... that's very different.
+## v1-17
+0|=The city is very interesting. I really like my job, and I have some good friends!
+21|=I'm not busy on Monday night. Are you?
+## v1-18
+27|=The duck's mother cannot find him.
+59|=They are taking money for the party from the children's library.
+## v1-19
+49|=What other things can I show them? Mount Everest!
+## v1-20
+27|=Sure, Anna. Maybe you can help me.
+27|@0,0.45
+## v1-22
+48|=One of the most popular summer vacations is... going to the beach!
+## v1-23
+38|=The dish cost $7.
+## v1-24
+10|=So, I walked and walked and walked... and walked.
+## v1-26
+32|=Yes, I found three and I won 120 points!
+## v1-28
+36|-
+## v1-29
+6|=Mm-hmm, it is.
+21|=Mm-hmm. What's that?
+25|=Mm-hmm, I can believe that.
+39|=You know, Marsha, childhood dreams are important.
+46|=We're going to see a show at Ford's Theatre just like Abraham Lincoln did when he died!|Bọn mình sẽ xem kịch ở Nhà hát Ford, giống Abraham Lincoln đúng hôm ông ấy mất!
+47|+
+## v1-31
+25|=Hi, Anna. Hi, Ashley. Where are you going?|Chào Anna. Chào Ashley. Các bạn đi đâu thế?
+57|=Does anybody have an extra ticket?
+## v1-32
+17|=Oh, hi! Just give me one minute...
+46|=Mindy, I am in an ocean!
+## v1-37
+60|=Well, if we say "hello," then they will say "hello" to other people...
+## v1-38
+8|=I was fine.
+## v1-41
+29|=Read it, please.|Đọc nó đi, làm ơn.
+29|@0,0.45
+## v1-43
+47|=Won't you give? Could you... Thank you very much,
+## v1-44
+61|=I am going to buy my healthy food and my junk food!
+## v1-45
+22|=You know, Marsha, our trip is like that famous American song.
+23|-
+24|-
+25|-
+29|=Marsha, we've just left D.C.!
+## v1-49
+35|=Um... have you ever cracked a code?
+41|=I cracked the code, Agent Peacock!
+44|=Um, Agent Flamingo, now answer this question: Do spies have to be in good shape?
+45|="Yep," Agent Peacock!
+## v1-50
+59|=Like I was saying, many people are saying that violence in the city is a big problem.
+## v1-51
+28|=What race is it?

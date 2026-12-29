@@ -1,0 +1,590 @@
+## v1-43
+0|Chào bạn! Tối nay mình đi dạy lớp đàn ukulele.
+1|Chỗ dạy ở xa lắm.
+2|Nên mình sẽ đi tàu điện ngầm.
+3|Mình mất ví rồi!
+4|Trong đó có thẻ tàu, thẻ tín dụng và tiền của mình! Ôi không!
+5|Những lúc thế này mình lại nhớ lời dặn quan trọng của bố.
+6|Bố bảo: Anna, đừng bao giờ...
+7|=Wait, "Always have emergency money."|Khoan: "Lúc nào cũng phải có tiền phòng thân."
+8|Đến lúc dùng Kế hoạch B.
+9|Không! Cái này cũng rỗng!
+10|Anna, đến lúc dùng Kế hoạch C.
+11|Chào Marsha!
+12|Mình kẹt ở trung tâm mà không có đồng nào.
+13|Bạn ra trung tâm được không? Làm ơn?
+14|Anna, mình không đi được.
+15|Mình bận quá.
+16|Một tiếng nữa mình có buổi thuyết trình lớn. Xin lỗi nhé!
+17|Không sao. Chúc bạn thuyết trình tốt!
+18|Cảm ơn!
+19|Đến lúc dùng Kế hoạch D.
+20|Chào Jonathan! Dạo này thế nào?
+21|Chào Anna. Tốt lắm. Có gì thế?
+22|À, mình đang nghĩ không biết bạn cho mình ít tiền được không.
+23|Gì cơ?
+24|Anna, ước gì mình giúp được.
+25|Mình đang ở sân bay với mẹ.
+26|Hai tiếng nữa mẹ mình bay.
+27|Không sao. Chúc mẹ bạn đi chơi vui nhé!
+28|Mình cũng muốn giúp lắm. Cảm ơn.
+29|Căng rồi đây. Đến lúc dùng... Kế hoạch E.
+30|A lô.
+31|Chào Ashley! Bạn đang làm gì thế?
+32|Ồ! Chào Anna!
+33|Ashley, mình đang nghĩ, ừm, bạn ra trung tâm được không?
+34|Và cho mình 20 đô được không?
+35|Anna, mình không đi được.
+36|Mình sẽ trả lại tiền. Mình hứa.
+37|Anna, mình không lo chuyện tiền. Mình đang trông trẻ.
+38|Thế là hư, rất hư!
+39|Mất ví thì tệ thật, nhưng đâu phải tận thế, Ashley.
+40|Mình đang nói với cháu gái mình, Anna.
+41|Dù sao cũng cảm ơn Ashley!
+42|Chúc bạn kiếm được tiền.
+43|Chúc bạn trông trẻ thuận lợi!
+44|Kế hoạch A, B, C, D và E đều không ăn thua.
+45|Nghĩ đi, Anna, nghĩ đi.
+46|Đến lúc dùng Kế hoạch F.
+47|Cho tôi xin, cho... Cảm ơn anh nhiều,
+48|thưa anh! ... cho tôi xin ít tiền,
+49|cho tôi xin... Cảm ơn nhiều! ... cho tôi xin,
+50|cho tôi xin ít tiền... hẹn lần sau nhé! ... cho tôi xin ít tiền?
+## v1-44
+0|Chào Ashley!
+1|Anna! Chào! Bạn đi đâu thế?
+2|Tiếng gì đấy?
+3|Mình đói. Khi đói, mình chỉ muốn ăn đồ ăn vặt!
+4|Nhưng mình biết mình nên ăn đồ lành mạnh.
+5|Nên mình cãi nhau với chính mình.
+6|Một bên bảo: "Bạn nên ăn đồ lành mạnh."
+7|Bên kia bảo: "Nhưng mình muốn ăn đồ ăn vặt!"
+8|Vậy thì Anna, đến siêu thị Giant đi.
+9|Ở đó có đủ loại đồ ăn, cho tất cả các bạn.
+10|Ý hay, Ashley.
+11|Gặp sau nhé!
+12|Chào Anna.
+13|Chà! Siêu thị này to thật!
+14|Nhìn bao nhiêu rau quả này!
+15|Mình nên ăn nhiều rau hơn.
+16|Ý hay đấy, Anna.
+17|Bạn phải ăn nhiều rau hơn... như cần tây!
+18|Cần tây?! Bạn có biết trên mạng nói gì về cần tây không?
+19|Không, nói gì?
+20|Cần tây có 95 phần trăm là nước, 100 phần trăm KHÔNG phải kem.
+21|Mình thích mạng quá!
+22|Anna, bạn không được ăn đồ ăn vặt.
+23|Đồ ăn vặt sẽ hại chết bạn.
+24|Bạn ngớ ngẩn thật.
+25|Không, bạn mới thế!
+26|Không, bạn mới thế.
+27|Hai bạn tử tế với nhau chút được không?
+28|Ăn đồ lành mạnh là quan trọng.
+29|Nhưng một chút đồ ăn vặt thì không chết được.
+30|Kem.
+31|Kem nghe cũng ngon thật.
+32|Đẩy xe sang quầy đồ đông lạnh đi!
+33|Không, khoan, quay lại! Quay lại!
+34|Quên trái cây rồi. Quay lại!!
+35|Được rồi, mình đang ở quầy đồ đông lạnh!
+36|Ôi, kem!
+37|Ôi, đậu Hà Lan đông lạnh!
+38|Chẳng ai nói: "Ôi, đậu Hà Lan đông lạnh."
+39|Người ta nói: "Ôi, kem!"
+40|Ôi, đậu Hà Lan đông lạnh!!
+41|Ôi, kem!!
+42|Mình không nhắc hai bạn lần nữa đâu! Đừng cãi nhau nữa!
+43|Mình ngửi thấy mùi bánh mì mới!
+44|Mình thích mùi tiệm bánh quá!
+45|Ồ Anna, mua một ổ bánh mì nguyên cám hữu cơ mới ra lò đi!
+46|Không cần mua bánh mì đâu.
+47|Mua bánh vòng đi, Anna!
+48|Không được mua bánh vòng.
+49|Nó chỉ toàn mỡ với đường.
+50|Đúng thế! Bạn chán thật đấy.
+51|Còn bạn chắc nghĩ mỡ máu cao là vui.
+52|Ai chẳng thích bánh vòng!
+53|Vì thế bạn mới không có bạn bè!
+54|Và vì thế mỡ máu của bạn mới cao thế!
+55|Mỡ máu của mình không phải việc của bạn!!
+56|Mà mình có nhiều bạn bè lắm!!
+57|Thôi đi! Thôi đi!
+58|Anna! Bạn làm gì thế?
+59|Bỏ mình xuống!
+60|Hai bạn cần hạ hỏa đi!
+61|Mình đi mua đồ lành mạnh và cả đồ ăn vặt đây!
+62|Hẹn lần sau nhé...
+## v1-45
+0|Bạn biết là mình thích Washington, D.C. mà.
+1|Nhưng mình muốn xem nhiều nơi hơn ở nước Mỹ.
+2|Bạn cùng nhà Marsha với mình sẽ nghỉ phép cùng lúc.
+3|Nên bọn mình sẽ lái xe đi chơi xa cùng nhau!
+4|Chào Marsha!
+5|Chào!
+6|Mình đã xếp đồ và sẵn sàng đi rồi!
+7|Bạn có lập danh sách những nơi muốn xem chưa?
+8|Rồi.
+9|Mình muốn xem New York và Tượng Nữ thần Tự do!
+10|Còn mình muốn xem núi Rushmore!
+11|Núi Rushmore.
+12|Và đừng quên Grand Canyon!
+13|Đừng quên rừng gỗ đỏ ở California!
+14|Có bao nhiêu là chỗ để xem!
+15|Mình sẽ lái xe lâu lắm đấy.
+16|Nên có thể sẽ chán.
+17|Chán á? Không đời nào!
+18|Mình nói chuyện được mà.
+19|Hoặc không nói.
+20|Mình chơi trò đố chữ được.
+21|Mình hát được!
+22|Bạn biết không, chuyến đi này giống bài hát Mỹ nổi tiếng đó.
+23|Đất này là của bạn, đất này là của tôi...
+24|Từ California đến đảo New York...
+25|Từ rừng gỗ đỏ đến dòng nước Gulf Stream... đất này dành cho bạn và tôi!
+26|Sắp dừng chưa?
+27|Chưa dừng đâu.
+28|Mình đói.
+29|Marsha, mình vừa rời D.C. mà!
+30|Khoảng 2 tiếng nữa mình ăn trưa.
+31|Bạn chờ được không?
+32|Chắc được.
+33|Đây, ăn táo đi. Táo hữu cơ đấy!
+34|Được rồi, sắp đến New York rồi!
+35|Mình nóng lòng muốn thấy "Quả Táo Lớn" quá! Marsha, nhìn kìa!
+36|Bà ấy kia rồi!
+37|Tượng Nữ thần Tự do!
+38|Đẹp quá!
+39|Marsha, đoán xem mười phút nữa mình sẽ thấy gì?
+40|Gì?
+41|Cái ghế bập bênh to nhất thế giới!
+42|Không, mình sẽ không xem cái đó.
+43|Nó ở trong danh sách kia của mình: Những thứ hay nhất ven đường.
+44|Ôi không! Mình xả rác mất rồi!
+45|Và danh sách của mình bay mất. Đừng lo.
+46|Mình có mang sách.
+47|Và vì thế mình mới sợ cừu thế này.
+48|Chà, mình thấy nhẹ người rồi.
+49|Marsha, bạn biết lắng nghe thật đấy.
+50|Mình đang ở đâu đây?
+51|Mình sắp vào Bắc Dakota rồi!
+52|Bắc Dakota! Mình đi nhầm hướng rồi!
+53|Mình muốn đến Nam Dakota cơ mà!
+54|Không sao. Mình chỉ cần ra khỏi đường cao tốc.
+55|Mình sẽ đi về phía nam... chờ một phút. Đó. Xong!
+56|Mình đang đi về phía nam!
+57|Được rồi, khoảng một tiếng nữa mình dừng đổ xăng và đi vệ sinh.
+58|Lúc đó là gần núi Rushmore lắm rồi!
+59|Hay quá! Đầu các tổng thống quá cố trên sườn núi!
+60|Mình làm được rồi, Marsha!
+61|Mình đến California rồi! Đẹp quá!
+62|Và mình đã xem hết mọi thứ trong danh sách!
+63|À, mình đã xem hết trang 1 của danh sách.
+64|"Trang 1" là sao?
+65|À. Đây là trang 2, 3 và 4!
+66|Mình sẽ bận rộn lắm trên đường lái về Washington, D.C.
+67|Hẹn lần sau nhé...!
+## v1-46
+0|Chúc bạn đi làm vui, Marsha!
+1|Bạn cũng thế, Anna. Ồ, khoan.
+2|Bạn có bút và giấy cho mình mượn không?
+3|Có chứ.
+4|Tối nay mình gặp nhau ở nhà hàng này.
+5|Tối nay có gì thế?
+6|Hôm nay là sinh nhật mình.
+7|7 giờ tối nay ăn mừng.
+8|Bạn quên à?
+9|Xin lỗi Marsha! Mình phải đi đây!
+10|Gặp sau nhé!
+11|Đừng quên đấy! Tối nay... 7 giờ!
+12|Mình quên sinh nhật Marsha rồi!
+13|Mà tuần sau mình mới có lương.
+14|Mình sẽ làm quà tặng cô ấy.
+15|Mình chỉ cần mượn vài thứ.
+16|Amelia, cho mình mượn dập ghim được không?
+17|Được. Mình cho bạn mượn dập ghim được, Anna.
+18|Nhưng nhớ trả nhé.
+19|Đấy là cái dập ghim mình thích nhất.
+20|Bạn cứ tin mình. Mình hiểu mà.
+21|Có lần mình cho nhầm người mượn dập ghim.
+22|Cảm ơn Amelia.
+23|Không có gì. Tạm biệt dập ghim!
+24|Jonathan! Cho mình mượn kéo được không?
+25|Ồ! Chào Anna!
+26|Bạn đang làm gì thế?
+27|Cho mình mượn kéo được không?
+28|Xin lỗi đã làm phiền.
+29|Được, mình cho mượn, nhưng bạn phải trả đấy.
+30|Cái kéo này sắc nhất văn phòng đấy.
+31|Chà, sắc thật.
+32|Mình sẽ cẩn thận lắm.
+33|Và mai mình trả.
+34|Cảm ơn bạn.
+35|Không có gì.
+36|Chúc mừng sinh nhật, Marsha!
+37|Cảm ơn Anna! Mình thích quà sinh nhật lắm!
+38|Anna, cái này... thú vị đấy.
+39|Cái gì thế?
+40|Mình biết bạn thích mũ.
+41|Mà bạn lại cần đồ văn phòng.
+42|Nên đây là chiếc mũ đồ văn phòng của riêng bạn!
+43|Chà! Nhiều đồ văn phòng thật!
+44|Nhiều người đã cho mình mượn hoặc chia đồ cho mình.
+45|Có người yêu đồ văn phòng của mình lắm.
+46|Có giấy, bút, băng dính, tẩy, dây chun, kẹp bướm, ghim giấy và một cái đèn!
+47|Quả bóng bay để làm gì?
+48|Quả bóng bay giúp bạn bè tìm thấy bạn.
+49|Thử xem!
+50|Bạn vào nhà hàng lấy chỗ đi, mình sẽ tìm ra bạn!
+51|Có lúc tất cả tiền trên đời cũng không mua được món quà hoàn hảo.
+52|Hẹn lần sau nhé!
+## v1-47
+0|Chào Pete. Bạn đang làm gì thế?
+1|Ồ! Chào Anna.
+2|Mình đang sửa xe.
+3|Sửa đến đâu rồi?
+4|Cũng... không ổn lắm.
+5|Mình giúp gì được?
+6|Mình định đi thăm mấy người bạn.
+7|Nhưng nếu bạn cần thì mình giúp được.
+8|Mình thích giúp người khác.
+9|Anna, mình tự sửa được. Nhưng cảm ơn nhé.
+10|Pete, mình nghĩ mình tìm ra lỗi rồi.
+11|Đây là bu-gi.
+12|Nó làm máy nổ.
+13|Mình biết mà, Anna.
+14|Nhưng trong đó có nhiều bu-gi quá.
+15|Nên mình tháo mấy cái thừa ra.
+16|Không có cái nào thừa đâu, Pete.
+17|Bạn cần tất cả.
+18|Pete, bạn tự sửa xe được không?
+19|À Anna,
+20|tối qua mình xem khóa học trên mạng "Bạn CÓ THỂ Tự Sửa Xe!"
+21|Đúng, bạn CÓ THỂ tự sửa xe!
+22|Và mình đã xem 10 bài đầu.
+23|Nên mình nghĩ mình biết mình đang làm gì.
+24|Có bao nhiêu bài?
+25|450! Lâu quá!
+26|Nếu mình sửa xe cho bạn, 10 đến 15 phút là xe chạy.
+27|Dụng cụ của bạn đâu?
+28|Mình có cái này..
+29|Tốt. Ừm, để mình đi lấy đồ của mình.
+30|Mình quay lại ngay!
+31|Nhưng Anna, mình không cần bạn...
+32|giúp.
+33|Pete, hồi mười mấy tuổi mình đã tự sửa xe rồi.
+34|Mình học từ một bậc thầy.
+35|Bạn cứ tin mình.
+36|Được.
+37|Tốt! Nhưng phải phối hợp.
+38|Bạn ngồi vào xe.
+39|Khi mình nói "nổ máy", bạn đề máy nhé.
+40|Được, nổ máy!
+41|Dừng!
+42|Được, nổ máy! Hừm.
+43|Nó không nổ!
+44|Nó không nổ!
+45|Sao thế?
+46|Cái xe này ngu... ngu, ngu quá!
+47|Pete, đá vào lốp thì chẳng ích gì.
+48|Bạn cũng có giúp được gì đâu, Anna.
+49|Bạn chẳng giúp được gì!!
+50|Pete, Pete! Bình tĩnh lại đi.
+51|Đưa chìa khóa cho mình.
+52|Mình phải tự tay vặn chìa khóa mới được.
+53|Xe bạn hết xăng rồi.
+54|Không thể hết xăng được.
+55|Hết xăng thật. Xin lỗi Anna.
+56|Để mình đi mua.
+57|Pete. Bạn cứ thư giãn đi.
+58|Rửa mặt đi.
+59|Bạn có thể xem nốt khóa học trên mạng.
+60|Để mình đi thì nhanh hơn... nhanh như chớp.
+61|Hẹn lần sau nhé...
+62|Bài 11.
+63|Luôn nhớ đổ đầy bình xăng!
+## v1-48
+0|Chào bạn! Mình sống ở Washington, D.C. lâu rồi.
+1|Và mình đã làm nhiều thứ.
+2|Mình thấy mình biết thành phố này khá rõ.
+3|Đi nhầm đường rồi.
+4|Nó ở đâu ấy nhỉ?
+5|Xin lỗi, mình giúp gì được bạn?
+6|Mình gặp nhau chưa nhỉ?
+7|Mình nghĩ là chưa.
+8|Mình vừa bay từ Boston đến.
+9|Mình tên là Jean.
+10|Chào Jean! Mình là Anna.
+11|Mình cứ thấy như đã gặp bạn rồi.
+12|Thôi, mình giúp gì được bạn?
+13|Mình muốn xem một bảo tàng thú vị mà không biết chọn cái nào.
+14|Cái đó mình giúp được.
+15|Mình sống ở Washington, D.C. lâu rồi.
+16|Mình nghĩ mình đã xem hết các bảo tàng.
+17|Chà, cảm ơn. Vậy bảo tàng nào hay?
+18|À, cái nào cũng hay.
+19|Nhưng mỗi cái một khác.
+20|Có bảo tàng khoa học, bảo tàng lịch sử, bảo tàng nghệ thuật và văn hóa.
+21|Mình muốn xem một bảo tàng khác lạ.
+22|Mình thích Vườn Điêu khắc.
+23|Bạn đã bao giờ xem tượng trong vườn chưa?
+24|Nghệ thuật lắm!
+25|Mình chưa bao giờ thấy vườn tượng!
+26|Mình sẽ ghi vào danh sách!
+27|Bạn đã đến Bảo tàng Người Mỹ Bản địa chưa?
+28|Mình đến bảo tàng đó nhiều lần rồi.
+29|Ở đó yên bình lắm.
+30|Mình luôn thích văn hóa của người Mỹ bản địa.
+31|Mình cho vào danh sách.
+32|Bạn còn gợi ý nào nữa không?
+33|Nếu bạn thích cây cối, bạn có thể đến Vườn Bách thảo Hoa Kỳ.
+34|Chỗ đó rất tự nhiên.
+35|Mình luôn thích cây cối.
+36|Mình cũng ghi vào danh sách luôn!
+37|Chà, bạn biết nhiều về bảo tàng ở D.C. thật.
+38|Mình sống ở đây hơn một năm rồi mà.
+39|Bạn may mắn thật, được sống ở thành phố đẹp thế này, nhiều bảo tàng và có cả sở thú!
+40|Gì cơ? D.C. có sở thú à?
+41|Có, và đẹp lắm.
+42|Bạn sống ở đây lâu thế mà chưa đến sở thú à?
+43|Mình chưa bao giờ đến sở thú ở D.C.
+44|Mình chưa bao giờ đến sở thú nào cả!
+45|Bạn chưa bao giờ thấy thú trong sở thú à?
+46|Mình lớn lên ở nông trại, Jean ạ.
+47|Cả đời mình quen với vật nuôi.
+48|Nhưng sở thú có sư tử, voi và ngựa vằn!
+49|Nếu chưa bao giờ thấy một con voi thật, bạn phải đi xem.
+50|Chúng oai lắm.
+51|Mình sẽ đi. Mình sẽ đi! Đó.
+52|Mình đã viết danh sách thú phải xem của riêng mình!
+53|Đi sở thú vui nhé, và cảm ơn Anna!
+54|Đi bảo tàng vui nhé, Jean!
+55|Và cảm ơn BẠN!
+56|Hôm nay tuyệt thật!
+57|Và mình đã xem hết mọi con vật trong danh sách!
+58|Jean, một du khách, đã giúp mình xem thêm thành phố của chính mình.
+59|Nhưng mình đã gặp cô ấy ở đâu rồi nhỉ?
+60|Thôi kệ. Hẹn lần sau nhé...
+## v1-49
+0|Chuyện Washington, D.C. có điệp viên chẳng phải bí mật gì.
+1|Đúng ra phải là bí mật chứ, vì làm điệp viên là bí mật mà.
+2|Nhưng nó không phải bí mật.
+3|Còn có cả bảo tàng điệp viên!
+4|Bảo tàng Điệp viên Quốc tế có một bộ sưu tập đồ điệp viên tuyệt vời!
+5|Và hôm nay mình sẽ xem chúng!
+6|Sếp mình, chị Weaver, cử mình đến đây... làm nhiệm vụ!
+7|Chị ấy gọi đấy. Vâng, điệp viên Công.
+8|Điệp viên Hồng Hạc xin báo cáo.
+9|Điệp viên gì cơ? Này Anna...
+10|À, điệp viên Hồng Hạc, chị muốn em tìm hiểu mọi thứ về nghề điệp viên.
+11|Ý chị là thu thập tin tình báo ạ?
+12|Ừ, cho chương trình mới của mình, "Bí Mật D.C."
+13|Rõ, điệp viên Công.
+14|Nhiệm vụ cứ yên tâm giao cho em.
+15|Ồ, được, tốt.
+16|Trưa nhớ về là được.
+17|Điệp viên Công, em đang ở chỗ ống thông gió!
+18|Ừ, điệp viên đôi khi lẻn qua ống thông gió.
+19|Em chưa bao giờ lẻn qua ống thông gió.
+20|Trong này tối và chật.
+21|Em sợ chỗ tối và chật.
+22|Em làm được mà, điệp viên Hồng Hạc.
+23|Điệp viên không sợ một chút bóng tối đâu.
+24|Vâng. Chỉ là ống thông gió thôi, một cái ống tối và chật.
+25|Em đang làm đây, điệp viên Công!
+26|Em đang lẻn qua một ống thông gió dài, tối và chật.
+27|Em hơi khó thở.
+28|Được rồi, em sẽ nghĩ đến cả đội.
+29|Em đang nghĩ đến cả đội, điệp viên Công!
+30|Em làm được rồi!
+31|Em làm được rồi!
+32|Em đã lẻn qua ống thông gió.
+33|Hơi khó chịu một chút.
+34|Nhiệm vụ tiếp theo là gì ạ?
+35|Ừm... em đã bao giờ giải mật mã chưa?
+36|Chưa ạ.
+37|Điệp viên dùng cái đầu.
+38|Em chưa bao giờ giải mật mã.
+39|Thử xem nào, điệp viên Hồng Hạc!
+40|Khó thật.
+41|Em giải được mật mã rồi, điệp viên Công!
+42|Đau đầu quá.
+43|Tốt.
+44|Ừm, điệp viên Hồng Hạc, trả lời câu này: Điệp viên có phải khỏe mạnh không?
+45|"Có", điệp viên Công!
+46|Điệp viên phải thật khỏe!
+47|Chị nghe thấy em không?
+48|Tiếng em bị ngắt quãng, Hồng Hạc.
+49|Bảo tàng Điệp viên Quốc tế tuyệt quá!
+50|Điệp viên Công, em đã hoàn thành nhiệm vụ!
+51|Tốt. Tốt. Giờ chị có một nhiệm vụ rất quan trọng nữa cho em.
+52|Rõ. Hẹn gặp chị ở tổng hành dinh!
+53|Ngon quá! Em mang bữa trưa cho chị rồi!
+54|Cảm ơn điệp viên Hồng Hạc!
+55|Đừng hỏi.
+## v1-50
+0|Xin chào, chào mừng đến Đại học Georgetown ở Washington, D.C.!
+1|Mình đi học lại đây!
+2|Georgetown là trường đại học Công giáo và dòng Tên lâu đời nhất nước Mỹ.
+3|Dòng Tên nổi tiếng khắp thế giới vì có nhiều trường cao đẳng và đại học.
+4|Sinh viên đã học ở đây từ năm 1792!
+5|Này, bạn viết xong báo cáo chưa?
+6|Gần xong. Mình viết đi viết lại từ tối qua!
+7|Đề tài này mình thấy rất thú vị.
+8|Mình cũng vậy! Mình tìm hiểu đề tài này lâu rồi.
+9|Mình có đến muộn không?
+10|Bạn hơi muộn một chút.
+11|Nhưng đừng lo.
+12|Giáo sư chưa đến.
+13|Cả lớp chờ bao lâu rồi?
+14|Bọn mình mới chờ khoảng 10 phút.
+15|Mình quên gọt bút chì rồi.
+16|Xin lỗi, bạn có gọt bút chì cho mình mượn không?
+17|Không, xin lỗi nhé.
+18|Ồ khoan. Mình tìm thấy cái dự phòng rồi!
+19|Phù, may quá.
+20|Bạn học ở Georgetown bao lâu rồi?
+21|Mình học ở đây từ năm 2015.
+22|Hay quá.
+23|Mình muốn đi học lại từ lâu lắm rồi.
+24|Nên giờ mình ở đây!
+25|Bạn chọn trường tốt đấy.
+26|Mình ở đây rất vui.
+27|Mình đi làm mấy năm nay rồi.
+28|Nên đi học lại làm mình hơi hồi hộp.
+29|Đừng hồi hộp.
+30|Cứ chú ý nghe và cố hết sức!
+31|Lời khuyên hay quá.
+32|Mình vẫn chú ý nghe đấy chứ.
+33|Nhưng có lúc mình vẫn thấy không hiểu.
+34|Như tuần trước...
+35|Cái gì thế?
+36|Đây là bản nháp của mình.
+37|Bản nháp nào?
+38|Giáo sư bảo mang bản nháp đến.
+39|Mình tưởng cô bảo "hươu cao cổ".
+40|Không. Cô không bảo thế.
+41|Giáo sư đến kìa.
+42|Chào cả lớp!
+43|Xin lỗi tôi đến muộn, bão tuyết làm đường đi khó quá.
+44|Tôi thấy các em chờ rất kiên nhẫn.
+45|Vậy ta bắt đầu nhé!
+46|Ai muốn trình bày trước?
+47|Ồ! Ồ! Làm ơn chọn em đi.
+48|Anna?
+49|Em ạ? Vâng. Em cảm ơn cô.
+50|Đây là báo cáo của em về "Đàn vi-ô-lông trong thành phố".
+51|Người ta vẫn tìm cách giải quyết vấn đề đàn vi-ô-lông trong thành phố.
+52|Em nói: thôi đi! Thôi đi!
+53|Đàn không phải là vấn đề!
+54|Thật ra đàn vi-ô-lông là một phần của giải pháp!
+55|Đàn tạo ra âm nhạc đẹp, làm cả thành phố tràn đầy hy vọng.
+56|Anna...
+57|Nếu mỗi đứa trẻ đều có một cây đàn vi-ô-lông trong tay...
+58|Anna! Đề tài là bạo lực trong thành phố. Bạo lực. Không phải đàn vi-ô-lông.
+59|Như em đang nói, nhiều người bảo bạo lực trong thành phố là một vấn đề.
+60|Một vấn đề rất lớn.
+## v1-51
+0|D.C. là thành phố hay tổ chức chạy marathon!
+1|Marathon là cuộc chạy đường dài.
+2|Nhiều giải marathon quyên tiền từ thiện, tức là làm việc tốt ấy.
+3|Marathon cũng là mục tiêu rèn sức khỏe tốt.
+4|Mình muốn thử sức chạy marathon, có khi còn được huy chương!
+5|Này, Ashley kìa. Ashley!
+6|Chờ mình với! Anna đây!
+7|-
+8|Bạn có sao không, Anna?
+9|Mình vừa chạy... từ đằng kia.
+10|Bạn muốn ngồi xuống không, Anna?
+11|Uống nước không?
+12|Bạn giữ luôn đi.
+13|Cảm ơn. Mình không biết bạn thích chạy đấy.
+14|Mình thích chạy lắm.
+15|Cuối tuần này mình chạy giải marathon đầu tiên đấy.
+16|Mình... cũng thế.
+17|Thật à? Bạn chạy marathon à?
+18|Ừ. Vài ngày nữa.
+19|Sao bạn hỏi... kiểu thế?
+20|Bạn biết gì về chạy marathon?
+21|Mình biết là phải chạy nhiều, và đôi khi được huy chương.
+22|Bạn tập bao lâu rồi?
+23|Mình bắt đầu hôm nay.
+24|Mình tập được một tiếng... không, một tiếng bảy phút!
+25|Anna, mỗi ngày tập một chút là thói quen tốt.
+26|Không phải tập dồn một lúc!
+27|Cảm ơn lời khuyên của bạn, Ashley.
+28|Nhưng mình chạy một giải đặc biệt.
+29|Giải nào thế?
+30|Mình không nhớ tên.
+31|Nhưng trang web bảo ai cũng có huy chương.
+32|Được, chúc may mắn nhé, Anna!
+33|Cảm ơn Ashley. Bạn cũng may mắn nhé.
+34|Cảm ơn bạn.
+35|Chào!
+36|Chào Anna!
+37|Mình đến đăng ký chạy!
+38|Nhưng thưa chị, chị không đăng ký được.
+39|Gì cơ? Thế làm sao tôi đạt được mục tiêu?
+40|Thưa chị, giải này dành cho trẻ em.
+41|Chị không chạy với trẻ em được.
+42|Trẻ em? Trẻ em. Hay quá.
+43|Có khi mình thắng!
+44|Không, thưa chị. Chị thật sự không chạy với trẻ em được.
+45|Tôi xin lỗi. Tất nhiên rồi.
+46|Tôi chỉ nghĩ đến mục tiêu của mình.
+47|Chị có thể giúp mục tiêu của chúng tôi: quyên tiền cho trẻ em bị bệnh.
+48|Chị có muốn giúp chúng tôi không?
+49|Mình vừa tìm được mục tiêu mới.
+50|Và mình được đeo huy chương.
+## v1-52
+0|Xin chào, Anna đây!
+1|Mình làm được rồi: Washington, D.C. là nhà của mình.
+2|Nhìn lại một năm qua, mình đã làm bao nhiêu điều tuyệt vời!
+3|Mình đã gặp người từ khắp thế giới.
+4|Mình có thêm nhiều bạn tốt.
+5|Và mình có công việc tuyệt vời!
+6|Mình cũng đã dám thử nhiều thứ.
+7|Và giờ mình có một tin rất lớn!
+8|Chờ nhé... và 3, 2, 1...
+9|Xin chào, chào mừng đến với Góc Phố Bên Kia Đường Xưởng Diễn Viên!
+10|Nhiều người mơ trở thành diễn viên.
+11|Nhưng rất thường khi, giấc mơ đó không thành.
+12|Hôm nay chúng ta sẽ gặp một phụ nữ có sự nghiệp diễn xuất đang cất cánh.
+13|Thật ra cô ấy đã diễn trong vở Khu Rừng Sống của tôi! Ồ.
+14|Cô ấy đã làm vai Cái Cây Số 15 trở nên sống động!
+15|Xin nồng nhiệt chào mừng Anna Matteo!
+16|Cảm ơn. Cảm ơn chị rất nhiều đã mời tôi đến đây.
+17|Mời, mời ngồi.
+18|Đây, đây, để tôi giúp chị.
+19|Cảm ơn. Cảm ơn. Rất vui được gặp lại đạo diễn Kelly!
+20|Tôi cũng rất vui được gặp chị, Anna.
+21|Tôi thấy chị vẫn mặc bộ đồ cái cây.
+22|Chuyện này có liên quan đến tin lớn của chị không?
+23|Có. Có chứ.
+24|Vậy Anna, hãy chia sẻ tin đó với chúng tôi.
+25|Kelly ạ, tôi sẽ đóng ba bộ phim.
+26|Tuyệt vời quá!
+27|Anna, kể thêm đi.
+28|Phim đầu tiên là phim khoa học viễn tưởng.
+29|Phim thứ hai là phim hài tình cảm.
+30|Còn phim thứ ba là phim hành động.
+31|Tuyệt thật!
+32|Để tôi đoán nhé: phim nào chị cũng đóng vai cái cây!
+33|Đúng! Chuyện là thế này.
+34|Để chuẩn bị cho vở kịch của chị,
+35|tôi phải tìm hiểu làm một cái cây trên đời thì thế nào.
+36|Tôi phải tìm hiểu ăn ở đâu, mua sắm ở đâu,
+37|gặp mọi người ở đâu và đi lại trong thành phố thế nào.
+38|Tuyệt vời. Tôi nghĩ sẽ có những điều lớn đến với chị, Anna.
+39|Vậy chị có chuyển đến Hollywood để đóng phim không?
+40|Không. Tôi đóng phim xong sẽ quay về.
+41|Washington, D.C. là nhà của tôi.
+42|Chắc gia đình chị tự hào lắm.
+43|Vâng, đúng thế.
+44|Kelly ạ, cách đây không lâu, tôi không thấy vui về cuộc sống của mình.
+45|Tôi phải thay đổi.
+46|Nên tôi đã dám thử.
+47|Có lúc tôi thành công.
+48|Có lúc tôi thất bại.
+49|Nhưng tôi sẽ không bao giờ ngừng cố gắng.
+50|Cảm ơn chị đã chia sẻ tin vui và nhiều điều khác nữa, Anna.
+51|Hẹn lần sau nhé...

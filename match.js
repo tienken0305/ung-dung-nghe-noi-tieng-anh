@@ -1,7 +1,7 @@
 // So câu bạn nói (hoặc gõ) với câu mẫu, từng từ một, rồi chỉ ra âm sai.
 const ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS='x x twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 function numWords(n){ n=+n; if(n<20) return ONES[n]; if(n<100) return TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:''); if(n<1000) return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+numWords(n%100):''); if(n<1e6) return numWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numWords(n%1000):''); return String(n) }
-const CON={"won't":'will not',"can't":'can not',cannot:'can not',gonna:'going to',wanna:'want to',gotta:'got to',"let's":'let us',ok:'okay',mr:'mister',mrs:'missus',dr:'doctor',"o'clock":'oclock',tv:'t v',"y'all":'you all',"'cause":'because',cuz:'because',yeah:'yes'};
+const CON={"won't":'will not',"can't":'can not',cannot:'can not',gonna:'going to',wanna:'want to',gotta:'got to',"let's":'let us',ok:'okay',mr:'mister',mrs:'missus',dr:'doctor',"o'clock":'oclock',tv:'t v',"y'all":'you all',"'cause":'because',cuz:'because',yeah:'yes',yep:'yes'};
 const UKUS={colour:'color',colours:'colors',favourite:'favorite',favourites:'favorites',neighbour:'neighbor',neighbours:'neighbors',centre:'center',theatre:'theater',grey:'gray',litre:'liter',metres:'meters',metre:'meter',kilometre:'kilometer',kilometres:'kilometers',programme:'program',travelling:'traveling',travelled:'traveled',cosy:'cozy',flavour:'flavor',behaviour:'behavior',humour:'humor',honour:'honor',practise:'practice',mum:'mom',alright:'all right',advertize:'advertise',realise:'realize',organise:'organize',apologise:'apologize',recognise:'recognize',jewellery:'jewelry',tyre:'tire',pyjamas:'pajamas'};
 const clean=w=>String(w).toLowerCase().replace(/[’‘`]/g,"'").replace(/\b([ap])\.m\.?/g,'$1m').replace(/[^a-z0-9':$%&]/g,'').replace(/^'+|'+$/g,m=>m&&0?m:'');
 // các cách viết tương đương của một từ
@@ -11,11 +11,11 @@ function forms(tok){
   const t=w.match(/^(\d{1,2}):(\d\d)$/), m=w.match(/^\$(\d+)$/), n=w.match(/^\d+$/), pc=w.match(/^(\d+)%$/), o=w.match(/^(\d+)(st|nd|rd|th)$/);
   if(t) v=[t[2]==='00'?numWords(t[1]):numWords(t[1])+' '+(t[2][0]==='0'?'oh '+ONES[+t[2][1]]:numWords(t[2])),numWords(t[1])+' oclock'];
   else if(m) v=[numWords(m[1])+' dollars',numWords(m[1])+' dollar',numWords(m[1])]; else if(pc) v=[numWords(pc[1])+' percent'];
-  else if(n){ v=[numWords(w)]; if(w.length===4&&w>'1000') v.push(numWords(w.slice(0,2))+' '+(w.slice(2)==='00'?'hundred':numWords(w.slice(2)))) }
+  else if(n){ v=[numWords(w),w]; if(w.length>4) v.push([...w].map(x=>ONES[x]).join(' ')); if(w.length===4&&w>'1000') v.push(numWords(w.slice(0,2))+' '+(w.slice(2)==='00'?'hundred':numWords(w.slice(2)))) }
   else if(o){ const b=numWords(o[1]); v=[b.replace(/one$/,'first').replace(/two$/,'second').replace(/three$/,'third').replace(/five$/,'fifth').replace(/eight$/,'eighth').replace(/nine$/,'ninth').replace(/twelve$/,'twelfth').replace(/y$/,'ieth')]; if(!/(st|nd|rd|th)$/.test(v[0])) v=[v[0]+'th'] }
   else if(w==='&') v=['and']; else if(Object.hasOwn(CON,w)) v=[CON[w]]; else if(Object.hasOwn(UKUS,w)) v=[UKUS[w]];
   else{ let x; if(x=w.match(/^(\w+)n't$/)) v=[x[1]+' not']; else if(x=w.match(/^(\w+)'(re|ve|ll|m)$/)) v=[x[1]+' '+{re:'are',ve:'have',ll:'will',m:'am'}[x[2]]]; else if(x=w.match(/^(\w+)'d$/)) v=[x[1]+' would',x[1]+' had']; else if(x=w.match(/^(\w+)'s$/)) v=[w.replace("'",''),x[1]+' is',x[1]+' has']; else v=[w.replace(/'/g,'')] }
-  VCACHE.set(w,v); return v;
+  if(/^one (hundred|thousand)/.test(v[0])) v.push(v[0].replace(/^one/,'a')); VCACHE.set(w,v); return v;
 }
 const joinForms=a=>a.reduce((acc,t)=>acc.flatMap(x=>forms(t).map(f=>x?x+' '+f:f)).slice(0,12),['']);
 const same=(a,b)=>{ const B=joinForms(b), bs=new Set(B), bj=new Set(B.map(x=>x.replace(/ /g,''))); return joinForms(a).some(x=>bs.has(x)||bj.has(x.replace(/ /g,''))) };
@@ -23,25 +23,30 @@ const sound=w=>ipaOf(clean(w)).replace(/[ˈˌ.]/g,'');
 const sameSound=(a,b)=>{ const x=sound(a), y=sound(b); return !!x&&x===y };
 function lev(a,b){ const d=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return d[b.length] }
 const wordsOf=t=>String(t||'').replace(/[—–]/g,' ').replace(/([a-z])-([a-z])/gi,'$1 $2').split(/\s+/).filter(w=>clean(w));
+// tiếng đệm: gõ thiếu, gõ thừa hay gõ khác kiểu đều không tính là sai
+const DEM=/^(u+h+m*|u+m+h*|h+m+|m+h*m*|huh|a+h+m*|o+h+|a+w+|e+r+m*)$/, laDem=w=>DEM.test(clean(w));
+// từ nhỏ hay bị nghe sót nhất
+const NHOCHEP = /^(a|an|the|to|of|in|on|at|is|are|was|were|and|for|it|he|she|his|her|you|do|did|can|have|has|i|we|they|that|so|as|with|been|be)$/;
 const isName=(w,i,arr)=>/^[A-Z]/.test(w)&&!ipaOf(clean(w).replace(/'s$/,''))&&clean(w).length>1;
 
 // kết quả: [{w chữ hiện, st: ok | bad | miss | near | skip, h: từ nghe được}], và các từ thừa
-function matchWords(ref,hyp,{typed=false}={}){
+// open: câu đang gõ dở, chỉ so tới chỗ đã gõ. Phần chưa gõ tới có st là todo, và seq xếp cả từ thừa vào đúng chỗ của nó
+function matchWords(ref,hyp,{typed=false,open=false}={}){
   const R=wordsOf(ref), H=wordsOf(hyp), n=R.length, m=H.length, INF=1e9;
-  const eq=(i,a,j,b)=>same(R.slice(i,i+a),H.slice(j,j+b))||(!typed&&a===1&&b===1&&sameSound(R[i],H[j]));
+  const dR=R.map(w=>typed&&laDem(w)), dH=H.map(w=>typed&&laDem(w)), bare=w=>clean(w).replace(/'/g,''), eq=(i,a,j,b)=>same(R.slice(i,i+a),H.slice(j,j+b))||(a===1&&b===1&&(typed?bare(R[i])===bare(H[j]):sameSound(R[i],H[j]))); // gõ thiếu dấu nháy (im, dont) vẫn tính đúng
   const sub=(a,b)=>{ const x=clean(a),y=clean(b),k=lev(x,y)/Math.max(x.length,y.length,1); return .55+.45*k };
   const D=Array.from({length:n+1},()=>new Float64Array(m+1).fill(INF)), T=Array.from({length:n+1},()=>[]); D[0][0]=0;
   for(let i=0;i<=n;i++) for(let j=0;j<=m;j++){
     const c=D[i][j]; if(c>=INF) continue; const go=(a,b,k,t)=>{ if(i+a<=n&&j+b<=m&&c+k<D[i+a][j+b]-1e-9){ D[i+a][j+b]=c+k; T[i+a][j+b]=[a,b,t] } };
     if(i<n&&j<m){ if(eq(i,1,j,1)) go(1,1,0,'ok'); else go(1,1,sub(R[i],H[j]),'bad') }
     if(i<n&&j+1<m&&eq(i,1,j,2)) go(1,2,0,'ok'); if(i+1<n&&j<m&&eq(i,2,j,1)) go(2,1,0,'ok'); if(i<n&&j+2<m&&eq(i,1,j,3)) go(1,3,0,'ok'); if(i+2<n&&j<m&&eq(i,3,j,1)) go(3,1,0,'ok'); if(i+1<n&&j+1<m&&eq(i,2,j,2)) go(2,2,.01,'ok');
-    go(1,0,.62,'miss'); go(0,1,.5,'extra');
+    go(1,0,dR[i]?.02:typed&&open?NHOCHEP.test(clean(R[i]))?.2:.45:.62,'miss'); go(0,1,dH[j]?.02:.5,'extra');
   }
-  const out=[], extra=[]; let i=n,j=m;
-  while(i>0||j>0){ const [a,b,t]=T[i][j]; i-=a; j-=b; if(t==='extra'){ extra.unshift(H[j]); continue } for(let k=a-1;k>=0;k--) out.unshift({w:R[i+k],st:t,h:t==='bad'?H[j]:''}) }
-  out.forEach((o,k)=>{ if(o.st==='ok') return; if(isName(o.w,k)){ if(!typed||(o.h&&lev(clean(o.w),clean(o.h))<=2)) o.st='skip' } else if(typed&&o.h){ const x=clean(o.w),y=clean(o.h); if(x.length>=4&&lev(x,y)<=1&&!ipaOf(y)) o.st='near' } });
+  const out=[], extra=[], seq=[]; let i=n,j=m; if(open){ for(let k=n-1;k>=0;k--) if(D[k][m]<=D[i][m]+1e-9) i=k; for(let k=i;k<n;k++) seq.push({w:R[k],st:'todo',i:k}) }
+  while(i>0||j>0){ const [a,b,t]=T[i][j]; i-=a; j-=b; if(t==='extra'){ if(typed&&laDem(H[j])) continue; extra.unshift(H[j]); seq.unshift({st:'extra',h:H[j]}); continue } for(let k=a-1;k>=0;k--){ const o={w:R[i+k],st:t,h:t==='bad'?H[j]:'',i:i+k}; out.unshift(o); seq.unshift(o) } }
+  out.forEach((o,k)=>{ if(o.st==='ok') return; if(typed&&laDem(o.w)){ o.st='skip'; return } if(isName(o.w,k)){ if(!typed||(o.h&&lev(clean(o.w),clean(o.h))<=2)) o.st='skip' } else if(typed&&o.h){ const x=clean(o.w),y=clean(o.h); if(x.length>=4&&lev(x,y)<=1&&!ipaOf(y)) o.st='near' } });
   const cnt=out.filter(o=>o.st!=='skip'), good=cnt.filter(o=>o.st==='ok').length+cnt.filter(o=>o.st==='near').length*.5;
-  return {words:out,extra,ok:out.filter(o=>o.st==='ok').length,n:cnt.length,pct:cnt.length?Math.round(good/cnt.length*100):0,said:H.length};
+  return {words:out,extra,seq,ok:out.filter(o=>o.st==='ok').length,n:cnt.length,pct:cnt.length?Math.round(good/cnt.length*100):0,said:H.length};
 }
 
 // so hai phiên âm để nói rõ âm nào sai

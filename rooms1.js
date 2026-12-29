@@ -6,7 +6,7 @@ const SKVI = {nghe:'Nghe',noi:'Nói',doc:'Đọc',viet:'Viết'};
 const clock = {sk:'',acc:0,act:Date.now()};
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,()=>clock.act=Date.now(),{passive:true}));
 const clockSave = ()=>{ if(clock.acc>=5&&clock.sk) addMin(clock.sk,clock.acc); clock.acc=0 };
-setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act<75000||talking||ear.cur||tape.cur||tube.on()) clock.acc++; if(clock.acc>=60) clockSave() },1000);
+setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act<75000||talking||ear.cur||tape.cur||tube.on()||canh.on()) clock.acc++; if(clock.acc>=60) clockSave() },1000);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) clockSave() });
 
 const voFace = (v,o)=>faceSVG(VFACE[v]||VFACE.w1,o); // mặt khớp với giọng đang đọc
@@ -31,6 +31,7 @@ const vs = (now,k,unit='%',low=false)=>{ const L=allPts(k); const p=L.length>1?L
 const LAPS = {
   base:[['Lần 1: hiểu chuyện','Tắt phụ đề. Không dừng, không tra từ. Chỉ cần bắt được: ai, ở đâu, chuyện gì.'],['Lần 2: phụ đề tiếng Anh','Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C). Gặp câu hay thì dừng lại, đọc to theo 2 lần.'],['Lần 3: tắt phụ đề, nhại theo','Nghe lại từ đầu, miệng nhại theo ngay sau người nói. Không cần đúng hết, cần mở miệng.']],
   film:[['Lần 1: xem để hiểu nội dung','Đọc tóm tắt ở trên trước. Có phụ đề tiếng Việt thì bật, không có thì nhìn hình mà đoán.'],['Lần 2: phụ đề tiếng Anh','Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C). Nối tiếng nghe được với chữ. Thích câu nào thì dừng, nói theo.'],['Lần 3: tắt phụ đề','Nhìn mặt nhân vật và nghe. Thử nói cùng lúc với họ, bắt chước cả giọng điệu.']],
+  voa:[['Lần 1: hiểu chuyện','Phim không có chữ. Cứ xem, bắt được ai, ở đâu, chuyện gì là đủ.'],['Lần 2: có chữ tiếng Anh','Chữ hiện ngay dưới phim. Gặp câu hay thì bấm dừng, đọc to theo 2 lần. Từ nào lạ thì bấm vào để xem nghĩa.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, miệng nói theo ngay sau người ta. Không cần đúng hết, cần mở miệng.']],
   one:[['Nghe lại, không phụ đề','Nghe trọn một lần, không dừng. Để ý câu nào lần trước chưa nghe ra mà giờ nghe ra.']]
 };
 const CCON = ['Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C).','Phụ đề tiếng Anh tự bật, chưa thấy chữ thì bấm nút CC trên video.'];
@@ -41,29 +42,29 @@ function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế
   lockPlan(); mut('days',TODAY,d=>{ d.plan=d.plan.map(s=>s.a===key?{...s,a:nk,id:s.k+'-'+nk}:s) }); return nk;
 }
 function watchRoom(mode){ return {open(root,key){
-  const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', L=mode==='on'?LAPS.one:film?LAPS.film:LAPS.base, long=v.sec>480;
+  const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', nha=rap.ok(v), R=nha?rap:tube, L=mode==='on'?LAPS.one:nha?LAPS.voa:film?LAPS.film:LAPS.base; if(nha) v.sec=Math.round(rap.len(key)); const long=v.sec>480;
   const s0=vst(key); let n=s0.lapDay&&ddiff(s0.lapDay,TODAY)<=3&&s0.lapMode===mode?Math.min(s0.lapN||0,L.length):0, tf=[], pct=null, ask=false;
   const el=frame(root,{title:film?v.t:v.t,sk:'nghe',lead:`${mode==='on'?'Nghe 1 lần, không phụ đề.':'Nghe đủ 3 lần, mỗi lần một việc.'}`});
   // tb: video chạy ngay trong trang. bad: chủ video chỉ cho xem trên YouTube, khi đó quay về cách mở đường dẫn
-  const tb=tube.ok(v); let bad=false, end=false; el.innerHTML=`${tb?'<div class="tube"></div>':''}<div class="vb"></div>`; const box=$('.tube',el), bd=$('.vb',el), inPage=()=>tb&&!bad;
-  const w=()=>{ const x=ls.get('watch'); return x&&x.key===key&&x.lap===n?x:null }, been=x=>!x?0:x.s!==undefined?x.s:inPage()&&tube.live()?0:(Date.now()-x.t0)/1000; // đã xem bao nhiêu giây: khung báo thì theo khung, không thì theo đồng hồ
+  const tb=nha||tube.ok(v); let bad=false, end=false; el.innerHTML=`${tb?`<div class="${nha?'rap':'tube'}"></div>`:''}<div class="vb"></div>`; const box=$('.tube,.rap',el), bd=$('.vb',el), inPage=()=>tb&&!bad;
+  const w=()=>{ const x=ls.get('watch'); return x&&x.key===key&&x.lap===n?x:null }, been=x=>!x?0:x.s!==undefined?x.s:inPage()&&R.live()?0:(Date.now()-x.t0)/1000; // đã xem bao nhiêu giây: khung báo thì theo khung, không thì theo đồng hồ
   const draw=()=>{
     const x=w(), away=been(x), need=v.sec*(long&&n>0?300/v.sec:1), enough=end||(x&&away>=need*.6&&(v.sec||!inPage()));
-    bd.innerHTML=`<div class="card vhead">${tb?'':`<span class="im">${vidPhoto(v)}<em>${esc(v.ch)}</em>${v.dur?`<i>${v.dur}</i>`:''}</span>`}<div class="in"><p class="meta">${vidMeta(v)}</p>${v.s?`<p>${esc(v.s)}</p>`:''}<p class="mini"><button type="button" class="lk" data-act="save" aria-pressed="${!!vst(key).save}">${ico('mark')}${vst(key).save?'Đã lưu':'Lưu video này'}</button>${v.kind==='topic'||film?`<button type="button" class="lk" data-act="swap">${ico('redo')}Đổi video khác</button>`:''}${inPage()?`<a class="lk" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('out')}Không hiện video? Mở YouTube</a>`:''}<a class="lk" href="${ytFind(film?v.film+' '+v.t.split(': ')[1]+' movie clip':v.t+' '+v.ch)}" target="_blank" rel="noopener">${ico('find')}${tb?'Video đã bị xoá? Tìm lại':'Không mở được? Tìm lại'}</a></p></div></div>${bad?'<p class="note">Chủ video này chỉ cho xem trên YouTube. Bấm Mở video ở dưới, nghe xong thì quay lại đây.</p>':''}
+    bd.innerHTML=`<div class="card vhead">${tb?'':`<span class="im">${vidPhoto(v)}<em>${esc(v.ch)}</em>${v.dur?`<i>${v.dur}</i>`:''}</span>`}<div class="in"><p class="meta">${vidMeta(v)}</p>${v.s?`<p>${esc(v.s)}</p>`:''}<p class="mini"><button type="button" class="lk" data-act="save" aria-pressed="${!!vst(key).save}">${ico('mark')}${vst(key).save?'Đã lưu':'Lưu video này'}</button>${v.kind==='topic'||film?`<button type="button" class="lk" data-act="swap">${ico('redo')}Đổi video khác</button>`:''}${nha?`<a class="lk" href="${esc(v.url)}" target="_blank" rel="noopener">${ico('out')}Xem bản đầy đủ trên YouTube</a>`:inPage()?`<a class="lk" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('out')}Không hiện video? Mở YouTube</a>`:''}${nha?'':`<a class="lk" href="${ytFind(film?v.film+' '+v.t.split(': ')[1]+' movie clip':v.t+' '+v.ch)}" target="_blank" rel="noopener">${ico('find')}${tb?'Video đã bị xoá? Tìm lại':'Không mở được? Tìm lại'}</a>`}</p></div></div>${bad?'<p class="note">Chủ video này chỉ cho xem trên YouTube. Bấm Mở video ở dưới, nghe xong thì quay lại đây.</p>':''}
     <ol class="laps">${L.map(([t,d],i)=>`<li class="${i<n?'done':i===n?'now':''}"><h2>${i<n?ico('check'):''}${t}</h2>${i===n?`<p>${inPage()?d.replace(CCON[0],CCON[1]):d}${long&&i>0?' Video dài, lần này chỉ cần 5 phút đầu.':''}</p><div class="btns">${inPage()?'':`<a class="btn big" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('play')}<span>${x?'Mở lại video':'Mở video'}</span></a>`}${x||inPage()?`<button type="button" class="btn ${enough?'big':'line'}" data-act="lap">${ico('check')}<span>Tôi đã nghe xong ${L.length>1?'lần '+(i+1):''}</span></button>`:''}</div>${ask?`<div class="note"><p>${inPage()?(away>=1?`Bạn mới xem ${mmss(away)}.`:'Video chưa chạy ở đây.'):`Bạn mới rời trang ${mmss(away)}.`} Bạn đã nghe hết trên máy khác chưa?</p><button type="button" class="btn soft" data-act="yes">Rồi, đã nghe hết</button></div>`:enough?`<p class="tip">${end?'Video đã chạy hết.':`Bạn đã xem khoảng ${mmss(v.sec?Math.min(away,need*1.5):away)}.`}</p>`:inPage()?`<p class="tip">${x?'Nghe xong thì bấm nút trên.':'Bấm vào video ở trên là chạy ngay tại đây.'}</p>`:x?'<p class="tip">Nghe xong thì quay lại đây bấm nút trên.</p>':''}`:''}</li>`).join('')}</ol>${n>=L.length?after():''}`;
   };
   const rate=[['Dưới 60%',50],['60 đến 80%',70],['80 đến 95%',88],['Gần hết',97]];
   const after=()=>`<div class="after">${mode==='on'?'':v.kind==='voa'?`<h2>Ba câu kiểm tra</h2><ul class="tf">${v.L.tf.map(([q,a],i)=>`<li class="${tf[i]===undefined?'':tf[i]===a?'right':'wrong'}"><p lang="en">${esc(q)}</p><div class="btns">${[[1,'Đúng'],[0,'Sai']].map(([b,t])=>`<button type="button" class="btn sm ${tf[i]===b?'':'soft'}" data-act="tf" data-i="${i}" data-b="${b}" ${tf[i]!==undefined?'disabled':''}>${t}</button>`).join('')}</div>${tf[i]!==undefined?`<small>${tf[i]===a?'Chính xác.':`Chưa đúng. Câu này ${a?'đúng':'sai'} với bài.`}</small>`:''}</li>`).join('')}</ul>`:`<h2>${film?'Ba câu thoại bạn nghe được':'Ba điều bạn nghe được'}</h2><p class="tip">${film?'Chép lại theo tai, sai chính tả cũng được. Rồi nói to mỗi câu 3 lần như nhân vật.':'Viết tiếng Anh, từ hay cụm từ cũng được.'}</p><div class="three">${[0,1,2].map(i=>`<input class="tx" lang="en" aria-label="Điều ${i+1}" value="${esc(vst(key).note?.[i]||'')}" autocomplete="off">`).join('')}</div>`}
     <h2>Bạn hiểu khoảng bao nhiêu?</h2><div class="btns rate">${rate.map(([t,p])=>`<button type="button" class="btn soft" data-act="rate" data-p="${p}">${t}</button>`).join('')}</div></div>`;
   // xem ngay trong trang thì đồng hồ học đã đếm rồi, chỉ cộng thêm khi bạn xem ở ngoài hoặc khung không báo giờ
-  const credit=(s,out=!inPage()||!tube.live())=>{ if(out) addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
-  const play=()=>{ end=false; tube.open(box,ytId(v),{title:v.t,cc:n===1&&L.length>1,auto:n<L.length,on:m=>{
+  const credit=(s,out=!inPage()||!R.live())=>{ if(out) addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
+  const play=()=>{ end=false; R.open(box,nha?key:ytId(v),{title:v.t,cc:n===1&&L.length>1,auto:n<L.length,on:m=>{
     if(m.err){ bad=true; ls.set('watch',null); box.remove(); return draw() }
     if(m.dur){ if(!v.sec) v.sec=Math.round(m.dur); if(v.kind==='my') mut('videos',key,x=>{ x.len=Math.round(m.dur); if(m.name&&x.t==='Video YouTube') x.t=m.name.slice(0,120) }); return }
     if(n>=L.length) return; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=v.sec*(long&&n>0?300/v.sec:1);
     if(m.end&&x.s>=need*.4) end=true; if(m.play||m.end||(was<need*.6&&x.s>=need*.6)){ ask=false; draw() } }}); const x=w(); if(x?.s) ls.set('watch',{...x,s0:x.s}) };
-  const next=()=>{ ask=false; n++; mut('videos',key,x=>{ x.lapDay=TODAY; x.lapMode=mode; x.lapN=n; x.laps=(x.laps||0)+1; x.last=TODAY }); if(inPage()){ if(n<L.length) play(); else tube.pause() } draw(); (n>=L.length?$('.after',el):inPage()?box:null)?.scrollIntoView({behavior:still?'auto':'smooth'}) };
-  acts(root,{ go:()=>{ silence(); tube.pause(); if(!w()) ls.set('watch',{key,lap:n,t0:Date.now()}); ask=false; setTimeout(draw,400) },
+  const next=()=>{ ask=false; n++; mut('videos',key,x=>{ x.lapDay=TODAY; x.lapMode=mode; x.lapN=n; x.laps=(x.laps||0)+1; x.last=TODAY }); if(inPage()){ if(n<L.length) play(); else R.pause() } draw(); (n>=L.length?$('.after',el):inPage()?box:null)?.scrollIntoView({behavior:still?'auto':'smooth'}) };
+  acts(root,{ go:()=>{ silence(); R.pause(); if(!w()) ls.set('watch',{key,lap:n,t0:Date.now()}); ask=false; setTimeout(draw,400) },
     lap:()=>{ const a=been(w()), need=v.sec?v.sec*(long&&n>0?300/v.sec:1):60; if(!end&&a<need*.4&&!ask){ ask=true; return draw() } credit(a); next() }, yes:()=>{ credit(v.sec||300,true); next() },
     save:()=>{ mut('videos',key,x=>{ x.save=x.save?0:TODAY }); draw() }, swap:()=>{ const k=swapVid(key); toast('Thầy đã đổi sang video khác.'); location.hash=(film?'#phim-':'#xem-')+k },
     tf:b=>{ tf[b.dataset.i]=+b.dataset.b; draw() },
@@ -72,38 +73,18 @@ function watchRoom(mode){ return {open(root,key){
       const say=pct<60?'Bài này còn khó, không sao cả. Thầy sẽ cho nghe lại cuối tuần.':pct<80?'Đúng tầm rồi. Nghe lại một lần nữa vào cuối tuần là chắc.':pct<96?'Vừa sức nhất để tai lên tay.':'Bạn nghe tốt bài này.';
       finish(el,{title:mode==='on'?'Nghe lại xong':'Xong ba lần nghe',line:esc(`${ok!==null?`Đúng ${ok}/3 câu. `:''}Hiểu ${b.textContent.toLowerCase()}. ${say}`),extra:v.kind==='voa'&&pct>=97&&(ok??3)===3&&mode!=='on'?'<p><button type="button" class="btn line" data-act="jump">Bài này dễ quá, nhảy thêm 3 bài</button></p>':''}) },
     jump:b=>{ mut('prog','voa',p=>{ p.i=Math.min(VOA.length-1,Math.max(p.i||0,VOA.findIndex(x=>x.id===key)+1)+3) }); b.disabled=true; b.textContent='Đã nhảy 3 bài' } });
-  const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); if(tb) play(); draw(); return ()=>{ tube.close(); document.removeEventListener('visibilitychange',vis) };
+  const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); if(tb) play(); draw(); return ()=>{ R.close(); document.removeEventListener('visibilitychange',vis) };
 }} }
 ROOMS.xem=watchRoom('xem'); ROOMS.on=watchRoom('on'); ROOMS.phim=watchRoom('phim');
 
 // ---- câu để chép và nhại ----
 function linesOf(key,n,min=4){
-  const v=vid(key), les=LESSONS.find(l=>l.id===key), all=v?.L?v.L.l.map(([w,t,vi])=>({who:w,t,vi})):les?les.lines.map(([w,t,vi])=>({who:w,t,vi})):THEMES.flatMap(t=>t.id===key?t.chunks.map(([vi,t])=>({who:'A',t,vi})):[]);
-  all.forEach((x,i)=>{ x.i=i; x.v=lineVoice(key,x.who); x.pack=v?.L||les?key:'t-'+key }); const len=x=>wordsOf(x.t).length, good=all.filter(x=>len(x)>=min&&len(x)<=14), rest=all.filter(x=>!good.includes(x));
+  const v=vid(key), les=LESSONS.find(l=>l.id===key), F=cauThat(key), all=F.length?F:v?.L?v.L.l.map(([w,t,vi])=>({who:w,t,vi})):les?les.lines.map(([w,t,vi])=>({who:w,t,vi})):THEMES.flatMap(t=>t.id===key?t.chunks.map(([vi,t])=>({who:'A',t,vi})):[]);
+  all.forEach((x,i)=>{ x.i=i; x.v=lineVoice(key,x.who); x.pack=F.length||v?.L||les?key:'t-'+key }); const len=x=>wordsOf(x.t).length, good=all.filter(x=>len(x)>=min&&len(x)<=14), rest=all.filter(x=>!good.includes(x));
   return [...good.slice(0,n),...rest.slice(0,Math.max(0,n-good.length))].sort((a,b)=>a.i-b.i);
 }
 const keyName = k=>vid(k)?.t||LESSONS.find(l=>l.id===k)?.title||themeBy(k).en;
 const namesIn = t=>[...new Set(wordsOf(t).filter((w,i)=>isName(w)||(i&&/^[A-Z][a-z]/.test(w)&&!/^(I|I'|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English|American|British|Vietnamese)/.test(w))).map(w=>w.replace(/[^\w']/g,'').replace(/'s$/,'')))];
-
-// ---- chép chính tả ----
-ROOMS.chep={open(root,key){
-  const n=cur.step?.n||6, L=linesOf(key,n), el=frame(root,{title:'Chép chính tả',sk:'nghe',lead:`${esc(dot(keyName(key)))} ${L.length} câu, mỗi câu nghe tối đa 3 lần rồi gõ lại cả câu.`}); if(!L.length) return lost(root);
-  const pv=ls.get('r-chep'), go=pv?.k===key&&pv.d===TODAY&&pv.i<L.length?pv:null; let i=go?.i||0, left=3, res=null, first=null, val=''; const score=go?.score||[], lost_=go?.lost||[];
-  const draw=focus=>{ const x=L[i], nm=namesIn(x.t);
-    el.innerHTML=`<p class="cnt">Câu ${i+1} trong ${L.length}</p><div class="lis" data-live>${voFace(x.v)}<div class="btns"><button type="button" class="btn big" data-act="hear" ${left||res?'':'disabled'}>${ico('play')}<span>${res?'Nghe lại':left===3?'Nghe câu này':`Nghe lại (còn ${left})`}</span></button><button type="button" class="btn soft" data-act="slow" ${left||res?'':'disabled'}>${ico('slow')}<span>Nghe chậm</span></button></div></div>
-    ${nm.length?`<p class="tip">Tên riêng trong câu: <b lang="en">${nm.map(esc).join(', ')}</b></p>`:''}
-    <form class="dict"><label class="vh" for="dic">Gõ câu bạn nghe được</label><textarea id="dic" class="tx" rows="2" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ câu bạn nghe được" ${res?'readonly':''}>${esc(val)}</textarea>${res?'':`<button class="btn big">${first?'Kiểm tra lại':'Kiểm tra'}</button>`}</form>
-    ${first&&!res?`<div class="note"><p>Đúng ${first.ok}/${first.n} từ. Chỗ gạch là chỗ bạn nghe sót. Nghe lại một lần nữa rồi sửa.</p><p class="en gap">${first.words.map(w=>w.st==='ok'||w.st==='skip'?esc(w.w):`<i>${'_'.repeat(Math.max(2,clean(w.w).length))}</i>`).join(' ')}</p></div>`:''}
-    ${res?`<div class="out"><p class="en">${wordsHTML(res)}</p><p class="vi">${esc(x.vi)}</p><p class="verdict"><b>${res.ok}/${res.n} từ đúng.</b> ${res.pct===100?'Tai rất tốt.':gapTip(res)}</p></div><div class="btns"><button type="button" class="btn big" data-act="next">${ico('next')}<span>${i+1<L.length?'Câu tiếp':'Xem kết quả'}</span></button></div>`:''}`;
-    faceNow(el); if(focus) $(res?'[data-act=next]':'#dic',el)?.focus({preventScroll:true}) };
-  const gapTip=r=>{ const m=r.words.filter(w=>w.st==='miss'||w.st==='bad'), sm=m.filter(w=>/^(a|an|the|to|of|in|on|at|is|are|was|were|and|for|it|he|she|his|her|you|do|did|can|have|has|i|we|they|that|so|as|with|been|be)$/.test(clean(w.w))); return sm.length>=m.length/2?'Bạn sót từ nhỏ. Người bản xứ lướt rất nhanh mấy từ này, nên nhớ cả cụm.':'Bấm vào từ đỏ để nghe riêng từ đó.' };
-  const play=r=>{ if(talking) return hush(); if(!res){ if(!left) return; left-- } val=$('#dic',el)?.value||val; const x=L[i]; draw(!isPhone); say(x.t,{rate:r,v:x.v,pack:x.pack}) };
-  el.onsubmit=e=>{ e.preventDefault(); if(cur.step) lockPlan(); val=$('#dic',el).value; if(!val.trim()) return toast('Gõ những từ bạn nghe được, sót cũng không sao.'); const r=matchWords(L[i].t,val,{typed:true}); hush();
-    if(r.pct<100&&!first){ first=r; left=Math.max(left,1); return draw(!isPhone) } res=r; const p=first?Math.round(first.pct*.7+r.pct*.3):r.pct; score.push(p); r.words.filter(w=>w.st==='miss'||w.st==='bad').forEach(w=>lost_.push(clean(w.w))); draw(true) };
-  acts(root,{hear:()=>play(1),slow:()=>play(.72),next:()=>{ i++; ls.set('r-chep',i<L.length?{k:key,d:TODAY,i,score,lost:lost_}:null); if(i<L.length){ left=3; res=first=null; val=''; draw(); return play(1) } const p=Math.round(avg(score)); addPt('dict',p); addMin('viet',60); if(lost_.length) mut('prog','heard',m=>{ m.miss??={}; lost_.forEach(w=>m.miss[w]=(m.miss[w]||0)+1); const k=Object.keys(m.miss); if(k.length>120) k.sort((a,b)=>m.miss[a]-m.miss[b]).slice(0,k.length-120).forEach(x=>delete m.miss[x]) });
-      finish(el,{title:`Nghe đúng ${p}% số từ`,line:esc((p>=90?'Tai bạn bắt được gần hết.':p>=70?'Đủ để hiểu bài. Phần sót chủ yếu là từ nhỏ.':'Còn sót nhiều, bình thường với bài mới.')+vs(p,'dict')),extra:lost_.length?`<p class="tip">Từ hay sót hôm nay: <b lang="en">${[...new Set(lost_)].slice(0,8).map(esc).join(', ')}</b></p>`:''}) }});
-  clips.ready(L[0].pack); draw(); if(i) toast(`Học tiếp từ câu ${i+1}.`);
-}};
 
 // ---- nói nhại (shadowing): bốn lượt một câu ----
 ROOMS.nhai={open(root,key){

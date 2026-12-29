@@ -1,0 +1,350 @@
+## v2-3
+0|Hôm nay, Pete với mình gặp một chuyên gia tư vấn, người sẽ giúp chương trình mới của bọn mình.
+1|+
+2|Hôm qua, Pete hứa gặp mình ở đây lúc 8 giờ sáng, nhưng anh ấy không đến đúng giờ.
+3|+
+4|Hai người đến muộn, muộn đúng 43 phút! Có chuyện gì thế?
+5|Anh ấy phải mua cà phê "đặc biệt" của anh ấy, cà phê ĐẶC BIỆT!
+6|Cô ấy phải cho chim ăn, chim CỦA CÔ ẤY!
+7|Tôi thấy ngay là hai người cần tôi giúp.
+8|Hai người không nói cùng lúc được.
+9|Phải lần lượt từng người.
+10|Được rồi, Anna, bạn nói trước.
+11|Vâng. Kelly ạ, Pete với tôi sống cùng tòa nhà.
+12|Nên chúng tôi hẹn gặp lúc 8 giờ sáng.
+13|8 giờ sáng để đi làm cùng nhau.
+14|Tôi chờ 15 phút rồi Pete mới đến!
+15|Pete mất thời gian chờ mua cà phê, nên chúng tôi muộn.
+16|Tôi có để lại lời nhắn cho chị mà.
+17|Tôi không nhận được lời nhắn đó.
+18|Ồ. Xin lỗi chị.
+19|Pete?
+20|Chúng tôi muộn đâu phải vì thế.
+21|Chúng tôi muộn là vì thế này.
+22|=I had arrived on time at 8:00 a.m. but didn't see Anna.|Tôi đến đúng 8 giờ sáng mà không thấy Anna đâu.
+23|+
+24|Cô ấy đứng sau một cái cây.
+25|Hình như cô ấy đang ôm cái cây.
+26|Tôi luôn đi bộ đi làm.
+27|Nhưng cô ấy bảo đi bộ lâu quá, đi xe trượt nhanh hơn nhiều.
+28|Kinh khủng.
+29|Tôi ghét nó.
+30|Mà đường đi làm còn lâu thêm bao nhiêu!
+31|Rồi Anna dừng ở một cái hồ để cho chim ăn.
+32|Cô ấy đặt tên chim theo nhân vật trong sách rồi gọi thật to...
+33|Romeo! Juliet! Sherlock!
+34|Cho hết đàn chim ăn xong thì chúng tôi muộn rồi.
+35|Tôi nghĩ thế này.
+36|Cùng một chuyện mà hai người nhìn rất khác nhau.
+37|Hai người có hay như thế không?
+38|Không.
+39|Được. Thế này hay đấy.
+40|Hay đấy!
+41|Nhìn mọi thứ khác nhau là tốt.
+42|Tôi có ý này: mình đặt tên chương trình là Anh Ấy Nói, Cô Ấy Nói.
+43|Chuyện nào hai người cũng kể theo cách nhìn riêng.
+44|Ý hay quá, Kelly!
+45|Pete, bọn mình khác nhau.
+46|Vì thế mình mới nghĩ đến bạn cho việc này!
+47|Tôi nghĩ hai người hiểu nhau hoàn toàn đấy.
+48|Bắt tay vào làm thôi!
+49|Cô ấy đặt tên cho chim á? Thật à?
+## v2-6
+0|Anna, cảm ơn bạn hôm nay đưa mình đi chơi một vòng D.C.
+1|Có gì đâu, Penelope.
+2|Bạn mới đến thành phố.
+3|Mà đi tour là cách tốt nhất để xem thành phố!
+4|Mình đi tour nào thế, tour chạy xe buýt qua thành phố à?
+5|Hay tour đi thuyền dọc sông?
+6|Cả hai!
+7|Gì cơ? Anna, đừng bảo đây lại là một chuyến kiểu đó nhé?
+8|Không. Đi theo mình.
+9|Penelope, xe của mình kia rồi!
+10|Cái gì thế?
+11|Đấy là DC Ducks nổi tiếng, con thuyền có bánh xe!
+12|Mình sẽ chạy trên đường rồi lướt trên sông!
+13|Ai nghĩ ra mấy thứ này thế nhỉ?
+14|Mình không biết.
+15|Nhưng may mà có người nghĩ ra!
+16|Lên thuyền thôi, thủy thủ!
+17|Này, bạn có biết chiếc xe... ừm,
+18|chiếc thuyền này ra đời trong Thế chiến thứ hai để chở người và hàng không?
+19|Chà.
+20|Đi tour mà có Chuyện Vui như thế thì hay hơn bao nhiêu.
+21|Mình đồng ý. Mình thích Chuyện Vui lắm!
+22|Em vừa nghe các chị bảo thích Chuyện Vui phải không?
+23|Ừ.
+24|Em có cả đống Chuyện Vui cho chuyến này!
+25|Tuyệt!
+26|Penelope, bố mẹ cậu bé đâu nhỉ?
+27|Có khi... có khi cậu bé là con thuyền trưởng, đi phụ bố dẫn khách!
+28|À đúng rồi!
+29|Cả ngày đi thuyền quanh thành phố với bố thì thích thật!
+30|Tuyệt quá, Anna.
+31|Dọc đường này có bao nhiêu tòa nhà đẹp!
+32|Này, Tháp Washington ở bên trái kìa!
+33|Penelope,
+34|giữa mình với Tổng thống chỉ còn con đường... một công viên... một cổng an ninh... và cảnh sát... có súng.
+35|Xin lỗi, các chị muốn nghe Chuyện Vui về Nhà Trắng không?
+36|Trong Nhà Trắng có một bể bơi, một rạp chiếu phim và 32 phòng tắm!
+37|=Thirty-two bathrooms! That's a lot of bathrooms!|Ba mươi hai phòng tắm! Nhiều phòng tắm thật!
+38|Em có hai cái là vui rồi.
+39|Nhà em có mẹ, bốn chị em gái, hai cô mà chỉ có một phòng tắm!
+40|Ôi trời! Anna này, mình nên cho cậu bé tiền boa!
+41|Tất nhiên! Boa cho người dẫn tour là lịch sự mà!
+42|May mà mình có nhiều tờ một đô!
+43|Chuyện Vui đó hay quá!
+44|Của em đây!
+45|Cảm ơn chị! Em kể Chuyện Vui cả ngày cũng được!
+## v2-11
+0|Chào Anna. Sao mình có nhiều đồ thời tiết thế này?
+1|Mình mê thời tiết.
+2|Mình cũng thế! Thời tiết quan trọng lắm.
+3|Đúng thế. Nó ảnh hưởng đến cuộc sống mọi người!
+4|Bạn đã bao giờ đưa tin về một đợt thời tiết lớn chưa?
+5|Rồi. Mình từng đưa tin về bão tuyết.
+6|=Do you mean the one last weekend?|Ý bạn là trận cuối tuần trước à?
+7|Đúng! Mình chờ trận bão tuyết đó bao nhiêu năm rồi.
+8|Khi nó đến, mình đã sẵn sàng.
+9|Cả đời mình muốn đưa tin về một đợt thời tiết lớn.
+10|Ai mà chẳng muốn? Cả cuối tuần bạn đưa tin... một mình à?
+11|Không, không. Mình "tình nguyện" hộ Pete để anh ấy giúp mình.
+12|Sao thứ Bảy mà mình lại ở đây?
+13|Sao bạn mang lắm đồ thế? Sao? Sao?
+14|Pete, đây là đồ dự trữ của mình: thức ăn, chăn, quần áo ấm.
+15|Đồ dự trữ của bạn đâu?
+16|Pete, Pete, Pete.
+17|Đây có thể là "bão tuyết của thế kỷ" đấy.
+18|Sẽ ổn thôi.
+19|Bạn còn chuẩn bị gì nữa?
+20|Mình vừa mua phần mềm dự báo thời tiết mới nhất.
+21|Nên mình mang nó theo!
+22|Ý bạn là The Weather Genie Pro à?
+23|Chính nó.
+24|Pete cũng thấy nó hay lắm.
+25|Trong đó có trò chơi nào không?
+26|Có! Mình có trò sống sót qua thời tiết hay nhất. Bùm!
+27|Nghe vui đấy.
+28|Vui chứ. Nhưng bây giờ, Pete, cái máy này là để làm việc.
+29|Nó cho mình biết nhiệt độ, sức gió,
+30|hướng gió và lượng tuyết rơi... ngay lúc đang diễn ra! Bùm, bùm!
+31|Mình nóng lòng lắm đây.
+32|Pete, phải đặt tên cho trận bão tuyết này.
+33|Trận bão lớn nào cũng có tên.
+34|Làm gì có.
+35|Mình biết rồi: "Trận Tuyết Lớn!"
+36|Mình không nói "Trận Tuyết Lớn" đâu.
+37|Chào mừng đến với "Trận Tuyết Lớn".
+38|Trận Tuyết Lớn phá đủ loại kỷ lục, phải không?
+39|Đúng thế.
+40|Và mỗi lần phá kỷ lục, bọn mình lại ăn mừng!
+41|=So far, in Washington, D.C.,|Đến giờ, ở Washington, D.C.,
+42|=29 inches of snow has fallen.|tuyết đã rơi 29 inch.
+43|Các bạn nghe đài thân mến, đó là kỷ lục!
+44|Vừa phá kỷ lục về sức gió!
+45|Tuyết đã rơi 30 tiếng liền!
+46|Lại thêm một kỷ lục nữa!
+47|Đến tối thứ Bảy, cửa hàng và nhà hàng đóng cửa hết.
+48|Bạn mang đủ đồ ăn không?
+49|Mình tưởng mình mang đủ rồi.
+50|Nhưng mình ăn hết mất.
+51|Này Pete, túi bắp rang của mình đâu?
+52|Chắc bạn ăn rồi.
+53|Không, mình chưa ăn.
+54|Mình có thấy đâu.
+55|Bọn mình đưa tin cùng nhau suốt 48 tiếng!
+56|Chà. Chắc bạn với Pete hiểu nhau hơn nhiều sau lần đó.
+57|=You could say that.|Cũng có thể nói thế.
+## v2-16
+0|Đi ăn trưa thôi!
+1|Ồ, mình biết một chỗ ngon lắm.
+2|Hồi mới vào làm, ngày nào mình cũng đến đó!
+3|Tuyệt. Ôi không.
+4|Sao thế?
+5|Mình mất chìa khóa rồi!
+6|Sáng nay mình còn cầm mà.
+7|Bạn thử đến phòng Đồ Thất Lạc xem.
+8|Ý hay. Phòng đó ở đâu?
+9|Trước đây nó ở đối diện căng tin.
+10|Giờ thì ở dưới tầng hầm, cạnh thang máy.
+11|Khó tìm lắm.
+12|Phòng Đồ Thất Lạc khó tìm thật.
+13|Mời vào! Tôi là Serenity.
+14|Chào Serenity. Tôi là Anna!
+15|Mời ngồi.
+16|Tôi giúp gì được bạn?
+17|Tôi làm mất một thứ rất quan trọng.
+18|Tôi biết rồi.
+19|Bạn cần giúp đỡ.
+20|Vâng. Tôi cần người giúp tìm chìa khóa...
+21|Bạn cần tìm chìa khóa, chiếc chìa khóa mang lại hạnh phúc cho bạn.
+22|Vâng. Tìm được chìa khóa này tôi sẽ vui lắm.
+23|Trước hết, Anna, để tôi kể một chút về tôi.
+24|Được.
+25|Trước đây tôi là người rất quan trọng, làm một việc rất quan trọng.
+26|Tôi kiếm được nhiều tiền, nhiều lắm ấy.
+27|Chà. Mừng cho chị!
+28|Không! Không, nó không tốt cho tôi.
+29|Tôi đánh mất thứ quan trọng nhất: chiếc chìa khóa!
+30|Bạn cũng mất nó rồi, phải không Anna? Phải không?
+31|Chắc thế. Vậy ở đây làm thế nào?
+32|Tôi có phải điền giấy tờ gì không?
+33|Không. Không giấy tờ gì.
+34|=Just answer this one question: As a child,|Chỉ cần trả lời một câu: hồi nhỏ,
+35|bạn hay làm gì để thấy vui?
+36|Hồi nhỏ, tôi hay hát với gia đình suốt.
+37|Hồi đó vui thật.
+38|Ca hát vui biết bao!
+39|Trước đây tôi hay hát.
+40|Nhưng từ khi mở công ty, tôi bận quá.
+41|Bận quá! Anna, sao bạn không hát lại đi?
+42|Tôi hát khắp nơi mà!
+43|Tôi hát ở văn phòng.
+44|Tôi hát trên tàu điện ngầm.
+45|Tôi hát trong thang máy.
+46|Tôi hát trên thang cuốn.
+47|Tôi hát trong nhà tắm. Serenity! Serenity!
+48|Tôi thật sự cần tìm chìa khóa. Đúng rồi!
+49|Đúng, chúng ta cần tìm chìa khóa... chìa khóa hạnh phúc.
+50|Không, không. Tôi chỉ cần tìm chìa khóa căn hộ thôi.
+51|Trước đây tôi biết.
+52|Nhưng giờ tôi không biết nữa!
+53|Bạn có biết không, Anna?
+54|Tôi không biết.
+55|Chắc tôi để quên trong nhà vệ sinh nữ.
+56|Đây không phải phòng Đồ Thất Lạc, đúng không?
+57|Có thể là phòng Đồ Thất Lạc đấy. Tôi lạc lối rồi!
+58|Trước đây tôi tìm niềm vui cho mọi người!
+59|Trước đây tôi tìm được niềm vui!
+60|Chắc lúc này không tiện cho chị.
+61|Để tôi tự tìm phòng Đồ Thất Lạc. Chào chị, cảm ơn chị.
+62|Trước đây tôi tìm được niềm vui.
+63|Trước đây tôi tìm được niềm vui!
+64|Trước đây tôi tìm được niềm vui!
+65|Tôi tìm thấy chìa khóa rồi!
+## v2-19
+0|Xin chào, cho tôi hỏi đến rạp chiếu phim của anh đi đường nào ạ?
+1|Ồ, dễ thôi.
+2|=Okay, thank you. Bye.|Được rồi, cảm ơn. Chào anh.
+3|Chào Pete! Cảm ơn bạn mời mình đi xem phim.
+4|Ừ, có gì đâu Anna.
+5|Mình thích phim lắm.
+6|Mình thích cốt truyện!
+7|Mình thích bối cảnh!
+8|=I love the costumes! I love...|Mình thích trang phục! Mình thích...
+9|Anna, mình xem phim rất nghiêm túc.
+10|Bạn không phải kiểu người hay nói chuyện trong lúc xem phim chứ?
+11|Không.
+12|Tốt.
+13|Mình thích mùi bắp rang.
+14|Mình thích ghế ngả được.
+15|Mình thích mọi người im lặng.
+16|Nhìn kìa, bắt đầu chiếu đoạn giới thiệu phim rồi.
+17|Mình thích xem sắp có phim gì.
+18|Xem giới thiệu phim cũng là một phần của việc xem phim.
+19|Nên bạn đừng nói nữa được không?
+20|Ồ, được.
+21|Không biết bạn sắp uống xong cái đó chưa?
+22|Chưa. Dưới đáy còn nhiều sữa lắc lắm.
+23|Anna, bạn uống nhỏ tiếng một chút được không?
+24|Để mình thử. Nhưng nó đặc lắm.
+25|Anna, bạn làm gì thế?!
+26|Có phải tôi làm ồn đâu.
+27|Giờ mình xong rồi.
+28|Anna, bạn mở cái đó nhẹ tay hơn một chút được không?
+29|Để mình thử.
+30|Đưa đây cho mình!
+31|Không phải của tôi.
+32|Tôi mở hộ cô ấy thôi.
+33|Đây!
+34|Giờ bạn im lặng hơn được không?
+35|Xin lỗi, bạn giảm đèn điện thoại xuống được không?
+36|Xin lỗi! Mình quên tắt điện thoại.
+37|Ôi không! Mình làm rơi rồi.
+38|Nó đâu rồi?
+39|=Anna, can you please turn off your phone?|Anna, bạn tắt điện thoại đi được không?
+40|Xin lỗi, cho tôi mượn đèn điện thoại của bạn một phút được không?
+41|Không! Để mình lấy!
+42|Này mọi người, tôi đâu phải người làm ồn ở đây!
+43|Mọi người phải suỵt cho đúng người chứ.
+44|Mà chuyện suỵt thì tôi rành lắm!
+45|Lúc nào tôi chẳng suỵt người khác!!
+46|Xin lỗi anh.
+47|Anh không được la hét trong rạp.
+48|Mời anh đi theo tôi được không?
+49|Anh đuổi tôi ra á? Tôi á?
+50|Nhưng xem phim lúc nào tôi cũng là người im lặng mà!
+51|Đáng lẽ Pete phải biết chứ.
+52|Trong rạp phải giữ im lặng.
+53|Suỵt, phim bắt đầu rồi!
+## v2-20
+0|Ý hay đấy.
+1|Rick, mình nghĩ nên dùng cảnh này để mở đầu.
+2|Anna, chị Weaver có dặn gì về việc quay triển lãm xe không?
+3|Có. Chị ấy bảo mình phải cho thấy thật nhiều xe.
+4|Chị ấy bảo mình phải phỏng vấn mọi người.
+5|=And she also said that we should have fun.|Và chị ấy còn bảo mình nên chơi cho vui.
+6|Chị ấy nói đúng y như thế à?
+7|=Yeah. She said, "Have fun, Anna!"|Ừ. Chị ấy nói: "Chơi vui nhé, Anna!"
+8|Mà chị ấy là sếp.
+9|Được rồi, Rick, bạn... bạn sẵn sàng chưa? Được.
+10|Xin chào, tôi là Anna Matteo.
+11|Chào mừng đến Triển lãm Xe hơi Washington!
+12|=People all over town are saying that|Khắp thành phố ai cũng nói
+13|=if you like cars,|nếu bạn thích xe hơi,
+14|thì phải đến đây!
+15|Nào, xem mọi người đang nói về cái gì.
+16|Thế nào? Được chưa?
+17|=Is that good?|Được không?
+18|Triển lãm này có nhiều kiểu xe.
+19|Có xe đa dụng, xe cổ, xe tải, xe thể thao và xe đi hằng ngày.
+20|Được rồi, mình nghĩ phỏng vấn thế là tốt rồi.
+21|Mình cũng thấy thế! Mỗi người một ý rất khác nhau.
+22|Nhưng ai cũng bảo mê xe hơi.
+23|Anna, nhìn kìa, một con robot!
+24|Robot!
+25|Robot!
+26|Rick, phải cho con robot vào chương trình!
+27|Tên bạn là gì?
+28|Anna! Anna!
+29|Anna, bạn biết không, cố gắng ghê.
+30|Cố gắng nhảy kiểu robot ghê thật.
+31|Cho Anna một tràng pháo tay nào!
+32|Tôi chưa thấy ai cố đến thế.
+33|Penelope, bạn nghe thấy không?
+34|Robot Hank bảo nó chưa thấy ai nhảy như mình.
+35|Mình nghĩ ở đây nhiều người cũng nói thế đấy, Anna.
+36|Vui thật.
+37|Bạn biết người ta bảo mình gì không?
+38|Ở triển lãm này được lái thử xe Jaguar đấy.
+39|Cái đó nghe vui đây.
+40|Đi thôi.
+41|Được.
+42|Đường này phẳng.
+43|Nên lái nhanh hơn được.
+44|Tiếc là anh ấy bảo... mình không được lái.
+45|Tuyệt quá.
+46|Thích quá.
+47|Mình sẵn sàng rồi.
+48|Đi nào!
+49|Tuyệt quá.
+50|Tuyệt quá đi!
+51|Mình chỉ muốn đi thêm một lần nữa. Mình hứa. Thế thôi.
+52|Chỉ một lần nữa thôi.
+53|Đường này xóc và gồ ghề.
+54|Người ta bảo mình được lái ở đường này.
+55|Nên mình lái đây.
+56|Được rồi, Rick, bạn quay chưa? Tuyệt.
+57|Đường này gồ ghề.
+58|Nhưng mình nghĩ xe sẽ chạy êm.
+59|Dốc này dốc thật.
+60|Ôi trời ơi.
+61|Vui không tả nổi.
+62|Penelope, vui quá đi mất!
+63|Mình nghĩ mình phải đi nữa.
+64|Ừm, Anna, mình nghĩ quay lái thử thế là đủ rồi.
+65|Chị Weaver bảo quay thật nhiều mà.
+66|Nên mình nghĩ mình nên đi nữa.
+67|Rick, mình đi nữa đây.
+68|Hẹn lần sau nhé!
+69|Nhưng mình muốn đi ăn trưa, Anna!

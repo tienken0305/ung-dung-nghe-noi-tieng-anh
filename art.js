@@ -6,9 +6,10 @@ const RDPIC = {daily:'phin',hobby:'paint',family:'phone',food:'noodles',work:'me
 const LSPIC = {daily:'sunup',hobby:'bike',family:'teacup',food:'rolls',work:'desk',shop:'jackets',travel:'signs',health:'clinic',story:'umbrella',media:'phones',plans:'mountain',opinion:'fields'};
 const VOAPIC = ['house','signs','cups','desk','train','library','meeting','balcony','bigben','latte','market','fountain','fields','clothes','garden','plane'], FILMPIC = ['cinema','popcorn','phones','fireworks'];
 const photo = (n,alt='')=>`<img src="${esc(pic(n))}" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="400">`;
-// Ảnh của video lấy thẳng từ YouTube khi mở ngoài claude.ai; không tải được thì dùng ảnh bìa của app.
+// Tập VOA có sẵn trong app thì dùng một khung hình của chính tập đó. Video khác lấy ảnh thẳng từ YouTube khi mở ngoài claude.ai. Không tải được thì dùng ảnh bìa của app.
 function vidPhoto(v){
   const own=v.kind==='voa'?VOAPIC[(v.L.n*5+v.L.lv)%VOAPIC.length]:v.kind==='film'?FILMPIC[+v.key.slice(2)%FILMPIC.length]:v.kind==='topic'?THPIC[v.th][+v.key.split('-')[2]%4]:'phones';
+  if(CANH[v.key]) return `<img src="${FILE1?WEB:''}video/${v.key}.jpg" data-own="${own}" alt="" loading="lazy" decoding="async" width="480" height="300">`;
   const id=v.yt||(v.url||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/)?.[1];
   return SOLO&&id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" data-own="${own}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:photo(own);
 }

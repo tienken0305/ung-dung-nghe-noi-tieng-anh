@@ -1,0 +1,482 @@
+## v2-12
+0|Chà. Bạn có biết ong đang chết dần không?
+1|Tin xấu đấy.
+2|Ong mà chết hết thì chẳng còn gì để ăn.
+3|Ong rất quan trọng.
+4|Đúng thế.
+5|Đang nói chuyện ong thì có một bạn nhỏ đến đây này.
+6|Anna này, bạn mà kệ nó thì nó tự bay đi.
+7|Nhưng nếu bạn đập nó, nó có thể đốt bạn.
+8|Mình sẽ kệ nó.
+9|Mình kệ được mà.
+10|Đấy, mình đang kệ nó đây.
+11|Anna, bạn sợ ong à?
+12|Sao bạn lại nghĩ thế?
+13|Anna, bạn nên gọi cho bạn mình, Caroline.
+14|Cô ấy nuôi ong và dạy mọi người về ong.
+15|Nói chuyện với cô ấy, chắc cô ấy sẽ giúp bạn hết sợ ong.
+16|Mình đâu có sợ ong.
+17|Danh thiếp của cô ấy đây.
+18|Chắc mình đến nhầm địa chỉ rồi.
+19|Chỗ này trông không giống chỗ nuôi ong.
+20|Ồ, xin lỗi đã làm phiền chị.
+21|Tôi tìm người nuôi ong tên Caroline.
+22|Tôi đến học lớp "Học Cách Yêu Ong!" của cô ấy.
+23|Bạn đến đúng chỗ rồi! Tôi là Caroline!
+24|Ồ, rất vui được gặp chị!
+25|Ừm, Caroline, tôi tưởng lớp này dùng ong thật, tổ ong thật.
+26|Đúng thế! Bạn nhìn ra sân sau là thấy ong của tôi!
+27|Tôi nuôi ong tại nhà!
+28|Gì cơ? Chị sống chung với ong á?
+29|Hay thật đấy!
+30|Mà cũng đáng sợ thật.
+31|Không đáng sợ đâu.
+32|Bạn đến đây, tôi cho xem.
+33|Caroline, trong tổ đó có bao nhiêu con ong?
+34|=About thirty thousand in each.|Mỗi tổ chừng ba mươi nghìn con.
+35|Gì cơ? Kinh thật!
+36|Nhưng chị không sợ chúng bay ra giết chị à?
+37|Không hề, Anna.
+38|Các con tôi còn phụ tôi nữa.
+39|Kể tôi nghe, sao bạn sợ ong?
+40|Tôi không biết.
+41|À, hồi nhỏ, có lần mẹ tôi hết mật ong.
+42|Mà tôi rất muốn ăn bánh kếp với mật ong.
+43|Thế là tôi trèo lên cây cao, lấy gậy đập tổ ong... mấy lần liền.
+44|Rồi tôi thò tay không vào trong để lấy mật.
+45|Lúc đó tôi bị đốt... nhiều lắm.
+46|Caroline, lấy gậy đập tổ ong rồi thò tay vào thì có thể bị đốt đấy.
+47|Không, Anna. Làm thế thì chắc chắn bị đốt.
+48|Vâng. Tôi bị đốt thật.
+49|Và bạn biết bị đốt là lỗi của bạn, đúng không?
+50|Vâng. Tôi biết.
+51|Ong biết cảm xúc của bạn.
+52|Bạn bình tĩnh thì ong cũng bình tĩnh.
+53|Bạn hồi hộp thì ong cũng hồi hộp.
+54|Mà ong hồi hộp thì nó có thể đốt.
+55|Nên bạn hãy bình tĩnh nhé.
+56|Tôi sẽ bình tĩnh.
+57|Tôi bình tĩnh đây.
+58|Được rồi, tôi sẵn sàng. Tôi sẵn sàng.
+59|Tốt. Mặc đồ bảo hộ vào nào.
+60|Khoan! Khoan! Tôi chưa sẵn sàng!
+61|Cho tôi một phút để bình tĩnh.
+## v2-13
+0|Tôi có cảm giác bạn sắp hết sợ ong rồi.
+1|Người nuôi ong có nhiều cách để tự bảo vệ mình.
+2|Ví dụ, chúng tôi mặc đồ bảo hộ.
+3|Đây là lưới che mặt, áo và găng tay của người nuôi ong.
+4|Còn nhiều cách khác nữa.
+5|Tôi dùng bình xịt khói thì ong sẽ bình tĩnh.
+6|Dùng khói đi... thật nhiều khói vào.
+7|Được rồi Anna, chừng đó khói đủ rồi.
+8|Một việc nữa là bạn phải giữ bình tĩnh. Được chưa.
+9|Khi tôi nhấc khung lên, bạn sẽ thấy ong.
+10|Tôi sẵn sàng rồi. Làm thôi!
+11|Được rồi, mặc đồ bảo hộ vào nhé.
+12|Tôi sẽ nhẹ nhàng lấy một khung ra.
+13|Đây là chỗ ong ở.
+14|Có ong thợ, ong đực và ong chúa.
+15|Mỗi loại ong làm một việc.
+16|Ong chúa đẻ trứng.
+17|Ong thợ lấy mật và phấn hoa rồi mang về tổ.
+18|Rồi chúng làm ra mật ong!
+19|Giờ bạn cầm khung này nhé.
+20|Ong đây này.
+21|Nhiều quá!
+22|Mà chúng bận rộn quá!
+23|Giờ tôi hiểu sao người ta nói "bận như ong"!
+24|Giỏi lắm, Anna.
+25|Caroline, ong đẹp và quan trọng thật.
+26|Nếu tôi muốn giúp loài ong thì làm gì?
+27|Câu hỏi hay. Bạn có thể trồng các loài hoa trong vùng mà ong thích.
+28|Quyển sách này cho bạn biết nên trồng cây gì.
+29|Sách đẹp quá.
+30|Nhìn này, nó chỉ ong nào thích hoa nào.
+31|Nó còn cho biết hoa làm vị mật ong khác đi thế nào.
+32|Hoa quan trọng với ong thật.
+33|Không ăn thì chúng không sống được.
+34|Mua mật ong ở địa phương cũng là giúp ong.
+35|Muốn giúp ong thì bạn làm hai việc đó.
+36|Caroline, cảm ơn chị về quyển sách, con ong bông và đã dạy tôi về ong.
+37|Nhìn này... tôi không sợ nữa.
+38|Giỏi lắm, Anna.
+39|Khi nào muốn xem ong nữa thì tôi ở đây!
+40|Bạn có danh thiếp của tôi rồi.
+41|Bạn tự đi ra nhé.
+42|Cảm ơn chị! Chào chị! Tôi sẽ trồng thật nhiều hoa!
+43|Có gì đâu, các bạn ong!
+44|À, xin lỗi vì hồi nhỏ mình đập cái tổ đó.
+45|Bọn mình yêu bạn, Anna.
+46|Giữ gìn nhé, các bạn ong!
+47|Đi tàu điện ngầm lối nào nhỉ?
+48|Cảm ơn!
+## v2-14
+0|Chào! Hai bạn đang xem gì thế?
+1|Mình cho Ashley xem ảnh bạn gái mình.
+2|Bọn mình giống nhau nhiều lắm, cả mấy chuyện nhỏ.
+3|Cô ấy không biết huýt sáo, mình cũng không.
+4|Còn đây là ảnh bạn trai mình.
+5|Nhà mình đông người, nhà anh ấy cũng thế.
+6|Mình không thích môn thể thao có bóng, anh ấy cũng không!
+7|Bọn mình sinh ra là để cho nhau...
+8|Bọn mình cũng thế.
+9|Hai bạn đều tìm được người hoàn hảo... và mình cũng vậy!
+10|Bạn quen ai rồi à, Anna? Tuyệt quá!
+11|Anh ấy tên gì?
+12|Tên anh ấy á? Tên anh ấy là, ờ... ter. ter.
+13|Bus...ter Car...ter?
+14|Chỉ là Buster Carter thôi, Ashley.
+15|Mình thích anh ấy và anh ấy thích mình.
+16|Bọn mình rất đẹp đôi.
+17|Này, tối nay mọi người đi ăn cùng nhau đi.
+18|Bạn đưa Buster đi cùng nhé.
+19|Ừ, mình muốn gặp anh ấy lắm rồi.
+20|Cảm ơn Ashley, nhưng tối nay anh ấy bận lắm, bận với, ờ, bộ sưu tập sóc.
+21|Chào nhé! Mình phải đi đây!
+22|Bộ sưu tập sóc á?
+23|Bạn biết mà, cô ấy bịa hết đấy.
+24|Buồn thật.
+25|Cô ấy cần gặp ai đó.
+26|=Hey, do you know anyone who she might...?|Này, bạn có biết ai mà cô ấy có thể...?
+27|Anna, Anna, mày nói dối! Mày nói dối!
+28|Giờ họ tưởng mày có bạn trai, lại còn sưu tập sóc. Sóc ơi, lại đây.
+29|Mày phải nói thật với họ.
+30|Mày làm gì có bạn trai.
+31|Xin lỗi, ghế này có ai ngồi chưa?
+32|Ashley, Pete, mình cần nói chuyện với hai bạn.
+33|Sáng nay mình nói dối.
+34|Để mình đoán.
+35|Không có Buster Carter nào cả.
+36|Bất ngờ ghê!
+37|Mình xin lỗi.
+38|Nhưng sau đó mình gặp một người thật, và bọn mình giống nhau nhiều lắm!
+39|Anh ấy thả diều giỏi, mình cũng thế.
+40|Anh ấy thích đọc truyện tranh, mình cũng thế.
+41|Mình biết chơi đàn ukulele, anh ấy cũng biết.
+42|Nghe hợp với bạn quá, Anna.
+43|Tối nay anh ấy đến được không?
+44|Đấy mới là chuyện buồn.
+45|Anh ấy vừa nhận việc làm điệp viên, tối nay lên đường làm nhiệm vụ.
+46|Tất nhiên rồi.
+47|Nhưng không sao, vì giờ mình biết ngoài kia có người sinh ra để cho mình.
+48|Ồ, muộn rồi!
+49|Mình phải ra ga tiễn anh ấy.
+50|Chào hai bạn!
+51|Chào Anna! Ôi trời, cô ấy còn nặng hơn bọn mình tưởng.
+52|Cô ấy lú lẫn rồi.
+53|Mình nên làm gì đây?
+54|Nói cho cô ấy biết đi!
+55|Đừng, Pete.
+56|Chàng trai trong mơ có thể không có thật, nhưng anh ấy làm cô ấy vui lắm.
+## v2-15
+0|Biết là cả hai mình đều mê đi bộ nhanh, nhưng đi chậm lại chút được không?
+1|Không đời nào! Đi với bạn nên mình đi nhanh hơn thì phải.
+2|Thôi nào, Penelope.
+3|Nghỉ một chút đi.
+4|Mình đi bộ nhanh từ 8 giờ sáng đến giờ rồi!
+5|Bạn hiếu thắng ghê!
+6|Bạn còn đeo cả huy chương nữa!
+7|Bạn thì mang cả cúp theo!
+8|Bạn yếu đi rồi.
+9|Hồi nhỏ, bọn mình đi bộ nhanh cả ngày được!
+10|Này, chờ mình với!
+11|Bạn biết luật đi bộ nhanh mà!
+12|Hai chân cùng rời đất là chạy rồi! Bạn chạy!
+13|Vui quá!
+14|Chà, Penelope, bạn vẫn nhanh thật!
+15|Từ khi ngồi văn phòng, mình đi chậm hơn nhiều.
+16|Bạn chậm hơn thật, Anna.
+17|Hay bạn thuê huấn luyện viên riêng đi.
+18|Thế thì tuyệt.
+19|Miễn là huấn luyện viên hiểu môn đi bộ nhanh.
+20|Thử công ty này xem.
+21|Bạn điền đơn trên mạng xong, họ sẽ tìm cho bạn huấn luyện viên hợp nhất.
+22|Về đến nhà là mình làm ngay! Cảm ơn bạn.
+23|Anh là huấn luyện viên của tôi à?
+24|Nếu cô là Anna thì tôi là huấn luyện viên của cô: Alaskan Albert.
+25|Tôi từ vùng hoang dã Alaska nên giỏi mọi hoạt động ngoài trời.
+26|Tuyệt đấy, nhưng còn đi bộ nhanh thì sao?
+27|Đi bộ nhanh á? Buồn cười thật!
+28|Từ khi sống ở thành phố, tôi ghép kiểu tập nơi hoang dã với kiểu tập thành phố.
+29|Tôi gọi nó là "Parkour Tiếng Gọi Hoang Dã!"
+30|Được rồi... nhưng nói nghiêm túc, bao giờ mình đi bộ nhanh?
+31|Trong đơn không thấy ghi là cô hài hước thế này!
+32|Không. Nhưng có ghi tôi là dân đi bộ nhanh!
+33|Anh có đọc không? Thôi bỏ đi.
+34|Mình phải hủy thôi.
+35|Sao thế?
+36|Hôm nay không tập được vì lạnh quá, gió to quá.
+37|Không đời nào! Có đau mới có tiến bộ!
+38|Tập lúc trời thật lạnh, cô sẽ thấy mình đang sống!
+39|Thật à? Vì giờ tôi chỉ thấy lạnh thôi.
+40|Cô hài hước quá.
+41|Nhưng nói thật, tập với tôi xong, thử thách nào cô cũng sẵn sàng.
+42|Bắt đầu nào!
+43|=I'm bad at Call of the Wild Parkour because I don't want to do Call of the Wild Parkour!|Tôi dở món Parkour Tiếng Gọi Hoang Dã vì tôi không muốn tập Parkour Tiếng Gọi Hoang Dã!
+44|+
+45|=Speed walking is part of who I am.|Đi bộ nhanh là một phần con người tôi.
+46|Sao cô không nói gì?
+47|Tôi nói rồi. Mấy lần liền!
+48|Anh tưởng tôi đùa.
+49|Giờ tôi hiểu rồi.
+50|=Anna, I can help you if you follow my advice.|Anna, tôi giúp cô được nếu cô nghe lời tôi.
+51|+
+52|Tôi sẽ giúp cô đi nhanh trở lại.
+53|Cố lên, Anna, cố lên!
+## v2-17
+0|Anna, Pete, chị có việc mới cho hai em: một chương trình về bố mẹ đơn thân!
+1|Một người mẹ hay người bố nuôi con một mình thì thế nào?
+2|Bọn em có thể phỏng vấn bố mẹ đơn thân.
+3|Họ tự kể chuyện của mình.
+4|Ừ, nhưng hai em phải tự trải qua cảnh làm bố mẹ.
+5|Bọn em á?
+6|Ừ, làm thế nào ạ?
+7|Bọn em có phải bố mẹ đâu.
+8|Chị cũng tự hỏi thế.
+9|Chị nghĩ: Caty, hai đứa nó làm thế nào đây?
+10|Rồi chị nảy ra một ý.
+11|Chị sẽ đưa em bé cho hai em!
+12|Em bé của hai em đây!
+13|Đấy là mấy túi bột mì mà.
+14|Không, Pete, trong sáu ngày tới, đây là con em.
+15|Hướng dẫn đây.
+16|Không được để em bé một mình.
+17|Em bé không tự lo cho mình được.
+18|Và hai em phải tự làm mọi việc.
+19|Thứ Sáu tuần sau mình gặp lại.
+20|À, ai tìm hiểu tốt nhất sẽ được thêm một ngày nghỉ.
+21|Mời hai em chọn em bé.
+22|Pete, nhìn này, con mình là bột hữu cơ, nguyên cám.
+23|Con bạn thì thường thôi.
+24|Quái vật! Ý này hay quá, chị Weaver!
+25|Ý này dở tệ.
+26|Bạn nghĩ thế thôi, Pete!
+27|Mình phải lao vào tìm hiểu thôi!
+28|Mình bắt đầu ngay đây!
+29|Này Anna, bạn quên con bạn này!
+30|Lại đây với mẹ!
+31|Ngoan lắm! Ngoan lắm!
+32|Khó quá!
+33|Mong là Pete cũng không làm tốt.
+34|Mình cần ngày nghỉ đó lắm!
+## v2-18
+0|Được rồi Pete, cho chị xem phần của em trước.
+1|Tập hồ sơ nặng thật.
+2|Em với em bé trông khỏe khoắn quá.
+3|Cảm ơn chị Weaver.
+4|Bọn em thấy rất khỏe!
+5|Anna. Anna, đến em. Anna?
+6|Anna, dậy đi!
+7|Mẹ đây, con ơi! Mẹ đây! Mẹ đây!
+8|Bình sữa của con đây.
+9|Anna, em với em bé trông tệ quá. Có chuyện gì thế?
+10|Em đi đâu cũng mang nó theo. Đi đâu cũng mang.
+11|Và cứ ba tiếng em cho nó ăn một lần.
+12|Nên em chưa ngủ từ... hôm nay thứ mấy ạ?
+13|Thứ Sáu. Chỗ kia bị sao thế?
+14|À, cái đó. À, cái đó.
+15|Em đang làm sa lát ăn thì lỡ tay với con dao một chút.
+16|Em để em bé bột mì trước mặt.
+17|Rồi em lỡ tay đâm vào nó.
+18|Nhưng em sơ cứu cho nó rồi!
+19|Kia là vết cháy à?
+20|Vâng. Đúng thế ạ.
+21|Lúc em nấu bữa tối, em để em bé bên cạnh.
+22|Em lỡ tay làm nó rơi vào bồn rửa.
+23|Nên em cho nó vào lò vi sóng để sấy khô.
+24|Thế là nó bốc cháy.
+25|Anna, Anna, em nên rất tự hào về mình.
+26|Tự hào? Cô ấy đâm rồi đốt con mình mà!!
+27|Mà cô ấy chỉ viết được một trang... lại dính đầy sữa.
+28|Đúng, Pete. Nhưng cô ấy làm theo hướng dẫn.
+29|=Hey, I did...|Này, em cũng...
+30|Thôi nào, Pete. Anna, chị thấy con em sụt cân rồi.
+31|Em còn gì muốn kể nữa không?
+32|Vâng. Em muốn mời mọi người... cái này!
+33|Sáng nay em tự làm đấy.
+34|Bạn đem con mình đi nướng á?
+35|Bạn phải thấy xấu hổ chứ!
+36|Mình nướng lúc hết thử nghiệm rồi mà, Pete.
+37|Lúc đó nó chỉ là một túi bột mì.
+38|Nó lúc nào chẳng là một túi bột mì!!
+39|Pete, em nghe em nói kìa?!
+40|Em nói nghe như người điên ấy.
+41|Em mà điên á!
+42|Cả cái thử nghiệm này mới điên!!
+43|=She was the one who carried it around and fed it and...|Chính cô ấy mới là người bế nó đi khắp nơi rồi cho nó ăn rồi...
+## v2-21
+0|Biết rồi. Pete, mình hứa.
+1|Mình không nói với ai đâu.
+2|Anh ấy lạ thật.
+3|Này, Anna!
+4|Chào Ashley!
+5|Bạn lại nói chuyện một mình đấy à?
+6|Không, lần này thì không.
+7|Mình nói chuyện với Pete.
+8|Anh ấy dạo này thế nào?
+9|Tốt. Sắp đến sinh nhật anh ấy rồi!
+10|Nhưng anh ấy bảo mình đừng nói với ai.
+11|Sao thế?
+12|Nghe cách anh ấy nói,
+13|mình nghĩ anh ấy không thích bánh, không thích quà, không thích vui.
+14|Đúng là Pete rồi.
+15|Mình mặc kệ.
+16|Mình sẽ mua quà cho anh ấy.
+17|Bạn biết chỗ nào bán đồ độc đáo không?
+18|Biết: Tanglewood Works.
+19|Ở đó chắc chắn bạn tìm được thứ độc đáo.
+20|Tuyệt. Cuối tuần này mình đi.
+21|Mà nói về sinh nhật Pete, mình nên làm gì nữa nhỉ? Biết rồi.
+22|Mình sẽ thuê cho anh ấy một chú hề!
+23|Ừ, rồi anh ấy không bao giờ nói chuyện với bạn nữa.
+24|Chào bạn. Chào mừng đến Tanglewood Works! Tôi là Sue.
+25|Hôm nay tôi giúp gì được bạn?
+26|Chào Sue, tôi là Anna.
+27|Một người bạn kể với tôi về cửa hàng của chị.
+28|Cô ấy bảo: "Anna, chỗ này độc đáo lắm!"
+29|Đúng thế!
+30|Ở Tanglewood Works, chúng tôi chuyên đồ làm tay, đồ tận dụng và đồ tái chế.
+31|Chà! Thế thì tốt cho môi trường quá.
+32|Cũng tốt cho bạn nữa.
+33|Nghệ sĩ trong vùng làm ra mấy món có một không hai này.
+34|Còn tôi sơn hầu hết đồ gỗ.
+35|Tôi xem quanh một vòng được không?
+36|Ồ, mời bạn.
+37|Anna, bạn có thích tự làm đồ không?
+38|Tôi á? Ồ, không.
+39|Lần nào tôi thử làm cái gì cũng hỏng.
+40|Ồ, xin lỗi. Xin lỗi.
+41|Không sao. Anna, ai cũng làm được một thứ gì đó.
+42|Sue, món này hay quá!
+43|Lúc tôi tìm thấy mấy món này, chúng bị vỡ và nằm trong thùng rác lớn.
+44|Nhưng chúng nói với tôi.
+45|Chúng nói: "Cứu tôi với, Sue! Cứu tôi với!"
+46|Chúng "nói" với chị nghĩa là sao?
+47|Khi thấy một món đặc biệt bị người ta vứt đi, tôi gần như nghe được nó nói.
+48|Nó có nói gì đâu!
+49|Anna, thấy được kho báu trong rác không dễ đâu.
+50|Hay nghe nó nói.
+51|Nhưng bạn học được mà.
+52|Thật ra tôi có dạy lớp riêng.
+53|Có một lớp tên là Biến Rác Thành Kho Báu.
+54|Tuần sau, bạn mang ít rác đến, mình sẽ biến nó thành kho báu.
+55|Nhớ nhé: chọn món rác nào "nói" với bạn ấy.
+56|Tôi nhớ rồi! Hẹn gặp chị tuần sau!
+## v2-22
+0|Chào mừng đến lớp, Anna.
+1|Tôi muốn xem rác của bạn lắm rồi!
+2|Ồ, được.
+3|Được rồi, đây là... một cái vợt có... ồ, nó có một lỗ thủng.
+4|Kể tôi nghe về nó đi.
+5|Cái vợt này nói với tôi: Anna, ngày xưa tôi hay bắt đồ.
+6|Giờ thì không nữa.
+7|Nên dùng tôi đi, Anna.
+8|Nó nói thế đấy.
+9|Nó nói: "Dùng tôi đi, Anna."
+10|Đây... là một cái mũ bảo hiểm nhựa.
+11|=This plastic helmet said, Anna...|Cái mũ nhựa này nói: Anna...
+12|Này Anna, tìm cho tôi một cái đầu.
+13|Ừm... và một món đồ chơi hỏng.
+14|Món đồ chơi hỏng này... nó nói với tôi: Anna, giúp tôi tìm niềm vui.
+15|"Giúp tôi với, Anna", nó nói thế.
+16|Anna, mấy thứ này chẳng nói gì với bạn, với tôi hay với ai cả.
+17|Trong nghề chúng tôi gọi nó là... rác rưởi.
+18|Nhưng chị bảo mang rác đến mà.
+19|Có khi rác là kho báu.
+20|Có khi nó chỉ là rác.
+21|Anna, đừng lo.
+22|Tuần sau tôi dạy bạn dán giấy trang trí.
+23|Decoupage. Decoupage. Từ này nói vui miệng ghê.
+24|Bạn chỉ cần mang một hộp giày sạch.
+25|Một cái hộp từng đựng giày.
+26|Tôi hiểu rồi.
+27|Tôi hiểu rồi!
+28|Hẹn gặp chị tuần sau!
+29|Anna, chào mừng đến lớp dán giấy trang trí.
+30|Decoupage chỉ là dán tranh đẹp lên đồ vật.
+31|Tôi phải ra nói chuyện với người này.
+32|Tôi quay lại ngay.
+33|Đừng bắt đầu khi chưa có tôi nhé.
+34|Tôi hiểu rồi.
+35|Được rồi. Mình sửa được mà.
+36|Anna, có chuyện gì thế?
+37|Tôi bảo bạn chờ tôi mà!
+38|Thật ra chị bảo đừng bắt đầu khi chưa có chị, và tôi có bắt đầu đâu.
+39|Keo của chị dính thật đấy.
+40|Tuần sau thử làm đèn nhé.
+41|=There's no glue.|Không dùng keo.
+42|Tờ giới thiệu đây.
+43|Cảm ơn chị. Hẹn gặp chị tuần sau.
+44|Anna, tuần này bạn làm tốt lắm.
+45|Tôi nghĩ làm đèn có khi hợp với bạn!
+46|Cảm ơn Sue. Tôi làm đúng mọi thứ chị bảo.
+47|Nhớ nhé: tôi bảo đọc hướng dẫn thật kỹ.
+48|Hướng dẫn đâu rồi?
+49|Cứ cắm điện vào thôi!
+50|Vậy tuần sau chị dạy lớp gì?
+## v2-23
+0|A lô?
+1|Anna, chị Weaver đây.
+2|Chị Weaver!
+3|Ngày mai em sẽ phỏng vấn nhạc sĩ Emma G.
+4|Emma G á?! Em sẽ được nói chuyện với Emma G á?!
+5|Anna? Anna, em còn đó không?
+6|Xin chào và chào mừng đến với The Music!
+7|Hôm nay, nhạc sĩ Emma G sẽ có mặt ở đây với chúng ta!
+8|Cô ấy viết nhạc rất hay và hát tuyệt vời.
+9|Và tôi mê cô ấy!
+10|Cùng chào đón nồng nhiệt Emma G!
+11|Rất vui được đến đây.
+12|Chúng tôi nóng lòng muốn nghe chị hát.
+13|Tôi nghe nhạc của chị nhiều lắm.
+14|Nên tôi thấy như mình quen chị rồi.
+15|Thế có lạ không?
+16|Anna, nghe nhạc có thể là chuyện rất riêng của mỗi người.
+17|Nên không, chẳng lạ đâu.
+18|Vì tôi làm cái này tặng chị: một cuốn album video về tình bạn của chúng ta.
+19|Tôi lấy ảnh của chị rồi ghép thêm mình vào.
+20|Tôi làm cả cuối tuần đấy.
+21|Thế có... có hợp pháp không?
+22|Nào Emma, nói về lịch của chị nhé. Kể tôi nghe...
+23|Ý tôi là, kể cho mọi người biết chính xác chị sẽ ở đâu, lúc nào. Chính xác nhé.
+24|Được chứ.
+25|Đầu tháng Sáu, tôi sẽ biểu diễn ở mấy nơi tại Austin, Texas.
+26|Đúng tuần tôi đi nghỉ.
+27|Tôi gặp chị ở đó được!
+28|Mình đi tham quan thành phố.
+29|Mình đi ăn trưa.
+30|=Yeah, maybe.|Ừ, có thể.
+31|Rồi giữa tháng Bảy, tôi sẽ dạy ở một trại hè âm nhạc tại Chicago.
+32|Lúc đó tôi đang sang thăm chị tôi.
+33|Chị ấy ở cách Chicago có sáu tiếng thôi!
+34|Tôi lái xe sang được.
+35|Mình đi chơi với nhau.
+36|=Yeah, uh, maybe.|Ừ, ờ, có thể.
+37|Có lẽ giờ là lúc nghe nhạc đấy.
+38|Ý hay quá.
+39|=Now, let's hear a song from Emma G!|Giờ mời mọi người nghe một bài của Emma G!
+40|Tôi viết bài này vài năm trước.
+41|Tên bài là "Wary."
+42|Hình như có gì đó không ổn.
+43|Tôi nghe thấy một giọng ở phía sau.
+44|Xin lỗi. Xin lỗi chị, Emma.
+45|=That was me.|Tôi đấy ạ.
+46|Tôi háo hức quá mà.
+47|Không sao. Bạn thích bài hát là tôi vui rồi.
+48|Chị hát tiếp đi.
+49|Chị hát tiếp đi.
+50|Được rồi.
+51|Bài này không có trống lục lạc đâu.
+52|Tôi xin lỗi lắm.
+53|Tôi xin lỗi lắm, Emma.
+54|Tôi lúc nào cũng muốn được hát cùng chị.
+55|Vậy thì lại đây, mình hát chung một bài trước nhé.
+56|Không, tôi không dám đâu.
+57|Lại đây. Vui mà.
+58|Được! Đây. Tôi mang theo bài tôi thích nhất.
+59|=Oh, uh, okay.|Ồ, ờ, được.
+60|Thật ra tôi cũng thích bài này.
+61|Ừm, bạn sẵn sàng chưa?
+62|Rồi! Rồi!
+63|Được.

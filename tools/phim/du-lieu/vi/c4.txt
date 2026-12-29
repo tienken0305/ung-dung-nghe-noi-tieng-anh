@@ -1,0 +1,520 @@
+## v2-24
+0|Chào! Mình thấy bạn thích siêu anh hùng. Mình cũng thế.
+1|Thật ra tối nay mình đi hội siêu anh hùng rất lớn.
+2|Bạn có đi không?
+3|Ừm, mình không biết.
+4|Bạn nên quyết sớm đi.
+5|Năm ngoái hết sạch vé đấy.
+6|=So, since we're talking about superheroes, would you rather become a superhero by accident, like Spiderman, or be born a superhero, like Wonder Woman?|Đang nói chuyện siêu anh hùng: bạn thích tình cờ thành siêu anh hùng như Người Nhện, hay sinh ra đã là siêu anh hùng như Wonder Woman?
+7|+
+8|+
+9|Cứ từ từ nghĩ.
+10|Câu hỏi lớn mà.
+11|Mình nghĩ mấy ngày liền đấy.
+12|Được rồi. Nếu phải chọn, mình thích sinh ra đã là siêu anh hùng.
+13|Mình thích thành siêu anh hùng nhờ một tai nạn bất ngờ!
+14|Tai nạn nào chẳng bất ngờ?
+15|Ừ thì đúng.
+16|Cái gì thế!?
+17|Bạn có sao không?
+18|Không những không sao mà còn khỏe hơn.
+19|Mình thấy siêu khỏe!
+20|Bạn nên đi khám đi.
+21|Mình chưa bao giờ khỏe thế này!
+22|Bạn vừa bị sét đánh đấy!!
+23|Mà tóc với quần áo bạn bị sao thế?
+24|Mình không biết.
+25|Khoan, mình biết rồi.
+26|Đây là bộ đồ siêu anh hùng của mình!
+27|Và đây là câu chuyện khởi đầu của mình.
+28|Bạn đang nói gì thế?
+29|Câu chuyện khởi đầu kể siêu anh hùng bắt đầu thế nào.
+30|Bạn phải biết chứ.
+31|Bạn nói chẳng ai hiểu gì cả.
+32|Cứ gọi mình là Cô Gái Tia Chớp!
+33|Vào bài nhạc riêng nghe sẽ hay lắm: Cô Gái Tia Chớp!
+34|Giờ mình phải đi tìm siêu năng lực của mình.
+35|=Um, I really think...|Ừm, mình thật sự nghĩ...
+36|Khoan. Đừng nói.
+37|Để mình đọc ý nghĩ của bạn.
+38|Bạn đang nghĩ là bạn muốn làm phụ tá siêu nhân của mình.
+39|Mình có nghĩ thế đâu.
+40|Rằng bạn muốn sống trong nhà trên cây.
+41|Không.
+42|Rằng bạn nên ăn nhiều rau hơn.
+43|Làm ơn đừng nói nữa.
+44|Bạn thật sự nên tìm người giúp đi.
+45|Đọc ý nghĩ không phải siêu năng lực của mình.
+46|Có khi mình tàng hình được.
+47|Mình... đang... tàng hình!
+48|Bạn không thấy mình đâu.
+49|Mình là ai nào?
+50|Mình không có ở đây.
+51|Bạn không thấy mình đâu.
+52|Mình thấy bạn, ai cũng thấy bạn cả.
+53|Không có năng lực tàng hình.
+54|Có khi mình tạo được lá chắn.
+55|Mình thấy nó đang có tác dụng.
+56|=Nothing can hurt...|Không gì làm đau được...
+57|Ối, thế là không tử tế đâu.
+58|Mình thấy mình còn nhiều việc phải làm lắm.
+59|Thôi, chào nhé, người không siêu phàm!
+60|Khoan. Mình nên đi cùng bạn.
+61|Bạn có thể còn tệ hơn... nếu còn tệ hơn được nữa.
+62|Bạn tốt bụng quá, người thường ạ.
+63|Nhưng mình thích đi một mình hơn.
+64|Đây là một cuộc truy tìm.
+65|Bạn càng nói mình càng rối.
+66|Chuyện siêu anh hùng nào cũng có một cuộc truy tìm.
+67|Bạn phải học thêm về siêu anh hùng đi.
+68|Giờ lùi lại nào.
+69|Mình chưa bay bao giờ.
+70|Giờ bạn cũng có bay đâu.
+71|Bay không phải siêu năng lực của mình.
+72|Tiếc thật.
+73|Đi đâu cũng gọi Uber thì tốn tiền lắm.
+74|Thôi, mình thích đi bộ hơn.
+75|Trời đẹp mà.
+76|Chào nhé, người không siêu phàm.
+77|Mình không nói chuyện với người lạ nữa đâu.
+78|Liệu Cô Gái Tia Chớp có tìm ra siêu năng lực của mình... không? Ối!
+79|Bức tường gạch đó có đau không?
+80|Liệu chàng trai này có bao giờ nói chuyện với người lạ nữa không?
+81|Đón xem tập sau của Let's Learn English nhé!
+## v2-25
+0|Lần trước chúng ta gặp Anna, cô ấy vừa có một người bạn mới.
+1|=And they had been talking about superheroes for a while when suddenly Anna became Lightning Bolt Lady!|Hai người đang nói chuyện siêu anh hùng một lúc thì bỗng Anna biến thành Cô Gái Tia Chớp!
+2|+
+3|Cô ấy thử tìm siêu năng lực của mình.
+4|Nhưng không ổn lắm.
+5|Cô ấy không biết bay, không tàng hình, không tạo được lá chắn.
+6|Và chắc chắn không đi xuyên tường được.
+7|Ối, Cô Gái Tia Chớp.
+8|=She had been walking into that wall for about 15 minutes when she had a great idea.|Cô ấy cứ đâm vào bức tường đó chừng 15 phút thì nảy ra một ý hay.
+9|+
+10|Mình vừa nghĩ ra một ý hay!
+11|Tôi nóng lòng muốn nghe đây!
+12|Mình quên gì nhỉ? À đúng rồi!
+13|Ý hay của Cô Gái Tia Chớp.
+14|Muốn biết siêu năng lực của mình thì mình phải tìm hiểu về sét!
+15|Thế là cô ấy đọc rất nhiều sách về sét.
+16|Chà. Một tia sét thường chưa đến một giây.
+17|Sét nhanh thật, mà mình thích đi bộ nhanh.
+18|Vậy có khi một siêu năng lực của mình là đi bộ siêu nhanh! Chào!
+19|Đúng rồi! Đi bộ siêu nhanh chắc chắn là một siêu năng lực của mình.
+20|Sét có hàng triệu vôn điện. Kinh thật!
+21|Chà! Có siêu năng lực này mình sạc được bao nhiêu là pin!
+22|Cô ấy tìm người để giúp suốt mấy tiếng thì cơ hội đến.
+23|A lô? A lô? Tôi xin lỗi.
+24|Để tôi gọi lại cho bạn sau.
+25|Điện thoại tôi sắp hết pin rồi.
+26|Xin lỗi, tôi sạc điện thoại cho bạn được.
+27|Tôi là Cô Gái Tia Chớp!
+28|Cô ấy luyện siêu năng lực cả ngày.
+29|Bỗng cô ấy nghe thấy một âm thanh khủng khiếp: tiếng trẻ con thất vọng.
+30|Mấy đứa trẻ này cố nhóm lửa hơn một tiếng rồi.
+31|Nhưng rồi chúng bỏ cuộc.
+32|Này các con, củi đó không cháy được đâu.
+33|Ướt quá.
+34|Các bạn nhỏ, có chuyện gì thế?
+35|Coi chừng người lạ!
+36|Ôi không. Là bạn à.
+37|Chúng ta lại gặp nhau.
+38|Mà đoán xem: tôi tìm thấy siêu năng lực của mình rồi.
+39|Bọn em cần lửa để nướng kẹo dẻo làm bánh s'mores.
+40|Tôi giúp được.
+41|Bọn này không cần người đi bộ siêu nhanh, nhưng cảm ơn nhé!
+42|Đi bộ siêu nhanh chỉ là một trong các siêu năng lực của tôi.
+43|Tôi còn làm được thế này nữa!
+44|Cô Gái Tia Chớp.
+45|Không có gì. Nhưng các bạn không đủ củi.
+46|Tôi sẽ dùng tài đi bộ siêu nhanh để lấy thêm.
+47|Cô Gái Tia Chớp, quay lại đi!
+48|Sắp có bão sét đấy!
+49|Không đời nào!
+50|Trời không có lấy một gợn mây...
+51|Cô Gái Tia Chớp, chị có sao không?
+52|Bộ đồ siêu anh hùng của chị đâu rồi?
+53|Tôi mất hết siêu năng lực rồi!
+54|Trời bắt đầu mưa rồi.
+55|Bạn muốn vào trong ăn bánh s'mores không?
+56|Bạn đọc được ý nghĩ của tôi rồi.
+57|Tôi cứ tưởng đọc ý nghĩ là một siêu năng lực của mình.
+58|Mà không phải.
+59|Năng lực đó hay thật.
+60|Nhưng em thích nói chuyện được với động vật hơn.
+## v2-26
+0|Bài báo này hay quá.
+1|Pete, nghe này: "Đâu đó trên đời có một người trông giống hệt bạn."
+2|Làm gì có ai đẹp trai thế này.
+3|Ôi Pete, răng bạn dính gì kìa.
+4|=Is it gone?|Hết chưa?
+5|Chưa. Chưa. Vẫn còn. Đấy.
+6|Được rồi.
+7|Nhưng nghĩ mà xem: trên đời có thể có hai mình!
+8|Hai Anna á?
+9|Thật ra, Anna này, có khi bài báo ngớ ngẩn của bạn đúng đấy.
+10|Hôm qua ở chỗ làm, mình gặp một cô trông giống hệt bạn.
+11|Thật à? Khoan, bạn trêu mình đấy à?
+12|Lần này thì không.
+13|Cô ấy cao, tóc xoăn.
+14|Mà cả khuôn mặt cũng giống bạn.
+15|Hình như cô ấy là chuyên gia tư vấn nghề nghiệp.
+16|Chắc cô ấy có nhiều lời khuyên hay lắm.
+17|Mình muốn gặp cô ấy quá.
+18|Bạn chờ được đấy.
+19|Mình gặp rồi, cô ấy khó chịu lắm.
+20|Pete, cô ấy mới đến thôi mà.
+21|Mình phải cho cô ấy cơ hội chứ.
+22|Cô ấy tên gì?
+23|Evelyna hay gì đó.
+24|Nhìn là nhận ra ngay.
+25|Cô ấy lúc nào cũng đội mũ.
+26|Anna, bạn gặp cô tư vấn mới chưa?
+27|Chưa. Nhưng mình nghe nói rồi.
+28|Bọn mình trông giống nhau, đúng không?
+29|Ừ, nhưng tính thì không giống.
+30|Bạn dễ thương hơn cô ấy nhiều.
+31|Có khi cô ấy hồi hộp vì chỗ làm mới.
+32|Hay có khi cô ấy nhút nhát.
+33|Đừng vội đánh giá, Penelope.
+34|Cô ấy không hồi hộp, cũng không nhút nhát. Cô ấy khó ưa.
+35|Mình nên tìm hiểu cô ấy thêm.
+36|Rủ cô ấy đi ăn trưa đi!
+37|Tiếc quá, hôm đó mình bận rồi.
+38|Ồ, tiếc thật.
+39|Này, mình đã chọn ngày đâu!
+40|Vui lắm đây.
+41|Mình muốn chơi trò này lắm rồi.
+42|Hai người còn lâu nữa không?
+43|Một phút nữa thôi...
+44|Chắc bạn là Evelana. Mình là Anna.
+45|Bọn mình giống hệt nhau này!
+46|Không, chẳng giống.
+47|Mà tên tôi đọc là "Evil-ana".
+48|Ồ. Sắp vui rồi đây.
+49|Hai người nhanh lên đi.
+50|Tôi cần phòng này để giảng bài.
+51|Bài tên là: Muốn Thắng Thì Người Khác Phải Thua.
+52|Mà mấy thứ này là gì thế?
+53|Đấy là một trò chơi.
+54|Bọn mình định chơi lúc ăn trưa.
+55|Trò trẻ con ngớ ngẩn!
+56|Trò này vui mà.
+57|Nhưng đúng, nó là trò cho trẻ con.
+58|Bạn có thể trẻ con, còn tôi thì không.
+59|Mà bạn đội cái đó trông ngớ ngẩn lắm.
+60|Còn bạn thì mặt trông nghiêm trọng lắm.
+61|Đi thôi, Pete.
+62|Mình ra chỗ khác chơi.
+63|Thật ra mình định ở lại nghe Evilana giảng.
+64|Được thôi. Bạn cứ học cách mới để thắng người khác đi.
+65|Anh ấy sẽ học được. Sẽ học được.
+66|Được rồi. Mình là đồ ăn à?
+67|Không.
+68|Này, còn chỗ cho một người nữa không?
+69|Còn chứ, Pete! Lại đây.
+70|Mắt bạn bị sao thế?
+71|Evilana "lỡ tay" đánh mình.
+72|Mà cô ấy còn không thèm xin lỗi.
+73|Cô ấy xấu tính quá!
+74|Mình bảo rồi mà.
+75|Đây Pete. Đeo cái băng đầu này vào.
+76|Bạn sẽ thấy đỡ hơn.
+77|Penelope, bạn nói đúng.
+78|Evilana tệ thật!
+79|Lại còn hay đánh người. Mà giờ mình phải làm chung với cô ấy!
+80|Bạn chưa nghe tin à? Cô ấy đi rồi!
+81|Cô ấy được giao việc khác.
+82|Việc gì?
+83|Hình như là việc gì đó ngoài trời.
+84|Thôi, chơi đi!
+85|=Pete, it's your turn.|Pete, đến lượt bạn.
+## v2-27
+0|Chào chị Weaver!
+1|Ồ, Anna. Thứ Bảy này chị mời mấy người đi ăn tối.
+2|Bọn chị đến nhà hàng hải sản mới, tên là Fish on a Dish.
+3|Em đi cùng nhé? Chị mời.
+4|Cảm ơn chị Weaver.
+5|Nhưng em có hẹn rồi ạ.
+6|Bạn em mời em đến chơi nhà thuyền.
+7|Nhà thuyền á? Độc đáo đấy.
+8|Vâng, đúng thế.
+9|Thật ra em đang nghĩ đến chuyện sống trên nhà thuyền.
+10|Em có cao quá và vụng quá để sống trên nhà thuyền không?
+11|Em đâu có cao quá!
+12|Anna, bạn đến được mình vui quá!
+13|Chào Fanny!
+14|Chào bạn, đây là con trai mình, Phoenix.
+15|Chào Phoenix.
+16|Con dẫn cô Anna đi xem quanh nhà nhé, mẹ làm bữa trưa.
+17|Rõ, thưa thuyền trưởng!
+18|Tuyệt!
+19|Cháu gọi mẹ là "thuyền trưởng" thật à?
+20|Cháu gần như phải gọi thế.
+21|Phoenix này, cô nghĩ cô muốn sống trên nhà thuyền.
+22|Cháu có thích sống ở đây không?
+23|Cháu thích lắm!
+24|Khác sống trong nhà nhiều lắm ạ.
+25|Chắc rồi.
+26|Chắc nhà cháu phải bỏ đi nhiều đồ lắm nhỉ?
+27|Nhà cháu chuyển từ nhà ba tầng xuống thuyền mà!
+28|Nên phải bớt đồ thật nhiều!
+29|Cô cũng phải bỏ đi nhiều đồ lắm.
+30|Cô có bộ sưu tập đá, có mấy hòn to lắm.
+31|Cháu cho thuyền ngừng lắc một phút được không?
+32|Không ạ. Mình đang nổi trên nước mà.
+33|Cháu không làm thế được.
+34|Sống trên nước thế này, cháu không sợ cá mập trắng à?
+35|Không ạ, cũng không sợ lắm.
+36|Vùng nước này không có cá mập trắng.
+37|Đấy là cháu nghĩ thế.
+38|Thế còn cá voi sát thủ?
+39|Không ạ.
+40|Lươn điện?
+41|Không ạ.
+42|Cá nhồng?
+43|Cá hổ?
+44|Anna này, bạn mà sợ các con vật dưới nước thì có lẽ không nên sống trên nhà thuyền.
+45|Bạn có kinh nghiệm đi thuyền không?
+46|Ồ, có chứ, Fanny.
+47|Mình từng vượt sóng lớn rồi: một lần trên thuyền thiên nga, một lần trên thuyền vịt... à, xe buýt vịt.
+48|Đấy là cái thuyền biến thành xe buýt.
+49|Ừ, mình nghĩ thế không tính đâu.
+50|Fanny, thuyền lắc thế này bạn có khó chịu không?
+51|Không, mình thích lắm.
+52|Nó lắc lên lắc xuống, lắc ngang lắc dọc, rồi lại lên xuống.
+53|Mình thích lắm!
+54|Anna, bạn thấy ổn không?
+55|Ừ, ừ. Mình chỉ cần chút không khí trong lành.
+56|Để mình mở cửa sổ cho bạn.
+57|Không, mình cần không khí trong lành trên đất liền.
+58|Ý mình là, mình cần hít thở trên đất liền.
+59|Ồ, đến giờ này rồi à?
+60|Mình phải về thật rồi.
+61|Cảm ơn bữa trưa của bạn, Fanny, và cảm ơn cho mình xem nhà thuyền.
+62|Mình có một ý rất hay rồi!
+63|Bạn định sống trên nhà thuyền à?
+64|Gần như thế. Cảm ơn bạn lần nữa!
+65|Chào! Bạn có muốn lên thuyền mình chơi không? Tuyệt!
+66|Hẹn gặp bạn lúc đó!
+67|Còn đây là lưới chắn cá mập của mình.
+68|Cảm ơn em đã mời chị, Anna.
+69|Có gì đâu ạ, chị uống thêm nước cam không?
+70|Xin chào các thủy thủ!
+## v2-28
+0|Ồ, Anna, bạn đây rồi!
+1|Mình vui vì bọn mình tham gia Ngày Đếm Chim Thành Phố! Bạn có vui không?
+2|Không. Hôm nay hỏng... thất bại... chán ghê!
+3|Mình thấy bạn hơi thất vọng.
+4|Hơi thôi á?
+5|Phiếu xem chim của mình sắp kín rồi!
+6|Mình chỉ thấy bồ câu... toàn bồ câu là bồ câu!
+7|Nhưng mình có ghi lại mấy thông tin quý khác.
+8|Bạn tìm thấy tổ chim à?!
+9|Không.
+10|Mình tìm thấy 10 xe kem quanh năm dãy phố này.
+11|Mình đi đâu cũng nghe nhạc của chúng.
+12|Bọn mình phải đếm chim chứ có đếm xe kem đâu.
+13|Đây là việc khoa học quan trọng đấy!
+14|Lúc nào bạn thèm kem thì số liệu của mình quan trọng lắm.
+15|Anna, chim ở khắp nơi mà!
+16|Chắc chắn bạn sẽ tìm được gì đó.
+17|Dùng trí tưởng tượng đi!
+18|Nhưng nhớ ghi vào phiếu nhé.
+19|Chẳng có chim. Ồ khoan, lại một xe kem nữa!
+20|Anna, tập trung vào chim đi.
+21|Nhưng xe kia có vị mình thích nhất... chuối!
+22|Anh kia đứng chắn mất rồi.
+23|Mình không thấy giá.
+24|Không biết anh ấy mua vị gì nhỉ.
+25|Dâu á? Trông anh ấy không giống người thích vị dâu.
+26|Thật ra trông anh ấy không giống người hay mua kem ở xe.
+27|Bộ vest đó trông đắt tiền.
+28|Có khi anh ta là điệp viên!
+29|Thế thì người lái xe kem cũng là điệp viên!
+30|Thiên tài! Vỏ bọc quá hoàn hảo.
+31|Gì cơ?!
+32|Anh mặc vest để quên cặp ở xe kem!
+33|Mình đoán đúng rồi!
+34|Anh ta là điệp viên!
+35|Và anh ta vừa để lại tài liệu tuyệt mật!
+36|Mình phải làm gì đó.
+37|Phải làm gì đó!
+38|Mình phải làm gì đó mới được.
+39|Mình làm được rồi!
+40|Mình lấy được cặp của điệp viên!
+41|Cái gì thế?! Xe kem đang đi theo mình!
+42|Nó muốn lấy lại cái cặp!
+43|Mình phải trốn.
+44|Đời mình giờ là thế này: chạy trốn, sợ hãi, một mình.
+45|Cái nhạc kinh khủng đó, đi đâu nó cũng theo mình!
+46|Này! Bạn tìm thấy cặp của tôi rồi.
+47|Anh bắt được tôi rồi!
+48|Ý tôi là, tôi bắt được anh rồi!
+49|Tôi chỉ muốn lấy lại cặp thôi.
+50|Thơ của tôi ở hết trong đó.
+51|Thơ á? Anh là nhà thơ à?
+52|À, tôi là luật sư.
+53|Nhưng tôi cũng làm thơ.
+54|Vậy anh không phải điệp viên?
+55|Trông bạn thất vọng nhỉ.
+56|Không, không sao.
+57|Đâu phải lỗi của anh.
+58|Thơ cũng hay mà. Chắc thế.
+59|Bạn muốn nghe tôi đọc bài mới nhất không?
+60|Sao lại không?
+61|Những ngày nắng dạo chơi, tay tôi với lấy que kem dâu.
+62|Thơ anh hay quá!
+63|Tôi mê kem.
+64|Tôi cũng thế.
+65|Bạn thích vị gì nhất?
+66|Chuối.
+67|Vị tôi thích nhất là...
+68|Dâu!
+69|Một chú chim nhỏ mách tôi đấy.
+## v2-29
+0|Này Anna. Bạn đang đọc gì thế?
+1|Mình đọc về an toàn cháy nổ.
+2|Chị Weaver giao mình phụ trách an toàn cháy nổ.
+3|Nhưng ở đây chỉ có báo cháy khi ai đó làm cháy miếng bánh mì.
+4|+
+5|Đúng thế.
+6|Nhưng an toàn cháy nổ là chuyện rất nghiêm túc, rất nghiêm túc.
+7|Có cháy thì mình phải giúp mọi người ra khỏi tòa nhà.
+8|Nếu mình là bạn, mình sẽ học càng nhiều càng tốt.
+9|Bạn nói đúng. Mà mình biết phải gọi cho ai rồi!
+10|Chào lính cứu hỏa Jones.
+11|Tôi khỏe, cảm ơn anh.
+12|Anh khỏe không?
+13|Chào lính cứu hỏa Hatcher.
+14|Chào Anna. Bạn khỏe không?
+15|Tôi khỏe, cảm ơn anh.
+16|Chào mừng đến trạm cứu hỏa của chúng tôi.
+17|Cảm ơn anh.
+18|Mời vào.
+19|Cảm ơn.
+20|Đây là chỗ lính cứu hỏa ăn.
+21|Đây là chỗ chúng tôi nghỉ.
+22|Đây là chỗ chúng tôi tập.
+23|Đây là chỗ đỗ và bảo dưỡng xe cứu hỏa.
+24|Chỗ này đẹp quá.
+25|Trạm cứu hỏa là ngôi nhà thứ hai của lính cứu hỏa mà.
+26|Hai anh cho tôi biết cách chuẩn bị khi có cháy được không?
+27|Có một việc rất quan trọng: lắp chuông báo cháy.
+28|Mỗi tháng thử một lần và nhớ giữ pin luôn đầy.
+29|Nói về lối thoát hiểm nhé.
+30|Ở nhà, ở chỗ làm, ở trường, phải biết lối thoát hiểm ở đâu.
+31|Còn bình chữa cháy thì sao?
+32|Ai cũng nên biết dùng bình chữa cháy.
+33|Để sẵn một bình trong tầm tay và tập dùng nó.
+34|Nếu phải thoát ra ngoài thì sao?
+35|Bạn nên có kế hoạch thoát hiểm.
+36|Và diễn tập chữa cháy để ra ngoài an toàn.
+37|Đang ở trong tòa nhà mà cháy thì có nên đi thang máy không?
+38|Không. Luôn đi thang bộ.
+39|Tôi còn nên biết gì nữa để giữ an toàn?
+40|Cúi thấp người. Khói bay lên cao.
+41|Sát mặt đất không khí trong hơn.
+42|Cúi thấp người. Còn gì nữa không?
+43|Chạm vào cửa mà thấy nóng thì đừng mở.
+44|Phía bên kia có thể đang cháy.
+45|Quần áo tôi bén lửa thì làm gì?
+46|Đừng chạy.
+47|Bạn mà chạy, lửa sẽ cháy nhanh hơn.
+48|Phải dừng lại, nằm xuống và lăn.
+49|Cảm ơn hai anh nhiều!
+50|Tôi học được nhiều quá.
+51|Và tôi muốn kể ngay cho mọi người biết.
+52|Cảm ơn bạn đã đến, Anna.
+53|Rất vui được gặp bạn.
+54|Anna, đi thăm trạm cứu hỏa thế nào?
+55|Mình học được nhiều lắm!
+56|Mà việc của lính cứu hỏa khó thật.
+57|Bạn có ngửi thấy mùi khói không?
+58|Không. Như mình đang nói, mình học được cách...
+59|Anna, mình ngửi thấy mùi khói.
+60|Ngửi thấy khói thì gọi cứu hỏa!
+61|Ngửi thấy khói thì ra khỏi tòa nhà.
+62|Mọi người ơi, có cháy!
+63|Để đồ lại, đi ra bình tĩnh và nhanh. Tốt lắm. Tốt lắm.
+64|Có cháy.
+65|Mình ra ngoài chưa đến 6 phút!
+66|Mọi người giỏi lắm! Khoan. Pete đâu?
+67|Mình biết anh ấy ở đâu.
+68|Để mình đi gọi anh ấy.
+69|Đừng! Không bao giờ quay lại tòa nhà đang cháy!
+70|Cứu hỏa sắp đến rồi.
+71|Bình tĩnh nhé, Pete.
+72|Sắp có người đến giúp!
+73|Sắp có người đến giúp!
+## v2-30
+0|Anna, bạn đi đâu mà vội thế?
+1|Chào Ashley. Mình đến phòng y tá.
+2|Hôm nay mình lấy kết quả thử máu.
+3|Chắc bạn khỏe thôi. Đừng lo.
+4|Ngày xưa mình từng mơ làm y tá.
+5|Nghề đó cao quý lắm.
+6|Bạn có mơ làm việc gì không?
+7|Có chứ! Mình thích làm người huấn luyện chó.
+8|Mình dạy chó của mình, Dublin, nhiều trò lắm!
+9|Chào Anna.
+10|Tôi đang xem kết quả của cô ấy đây, không tốt lắm.
+11|Tôi sợ là cô ấy không qua được.
+12|Gì cơ?! Mình không qua được á? Mình sắp chết á??
+13|Anna, vào đi.
+14|Bạn khỏe không?
+15|Chắc là... không khỏe lắm. Tôi sắp chết à!?
+16|Bạn nói gì thế?
+17|Tôi vừa nghe chị nói điện thoại.
+18|Nói thật với tôi đi: tôi còn sống được bao lâu?
+19|Tôi có nói về bạn đâu.
+20|Một học trò của tôi thi môn khoa học không tốt.
+21|Nên em ấy không qua được... để tốt nghiệp.
+22|May quá!
+23|Có một phút, cả cuộc đời lướt qua trước mắt tôi.
+24|Còn bao nhiêu việc tôi chưa làm.
+25|Đời ngắn mà.
+26|Mỗi ngày nên làm một việc mình yêu thích.
+27|Tôi hoàn toàn đồng ý.
+28|Giờ nói về kết quả thử máu của bạn nhé.
+29|Mỡ máu của bạn rất thấp.
+30|Tuyệt!
+31|Được rồi Anna, nói gì đi để mình thử âm thanh.
+32|Thử tiếng, một, hai, ba. Thử tiếng.
+33|Jonathan, mình cứ thắc mắc: việc bạn muốn làm nhất trong đời là gì?
+34|Dễ thôi. Mình muốn thắng cuộc thi Karaoke Thế giới.
+35|Lạ thật.
+36|Mình vừa thấy trên Twitter là cuối tuần này họ thi tuyển ở D.C.!
+37|Bạn nói thật à?
+38|Bạn tự đọc bài được không?
+39|Được chứ, tất nhiên.
+40|Bạn đi đi.
+41|Penelope, không biết bạn còn mơ làm vũ công không.
+42|Ngày nào mình chẳng mơ!
+43|Đoán xem: một vũ công nổi tiếng đang mở màn nhảy tập thể ngay góc phố!
+44|Hàng trăm người đang nhảy cùng nhau!
+45|Không thể nào!
+46|Thật đấy! Đi ngay bây giờ là kịp tham gia! Chào nhé!
+47|Pete, một giấc mơ của bạn là gì?
+48|Tối qua mình mơ mình ngồi trong tàu vũ trụ.
+49|Mình bay trong vũ trụ với hai cô xinh đẹp...
+50|Không phải kiểu mơ đó.
+51|Ý mình là điều bạn mong cho tương lai.
+52|Mình định bán cuốn sách của mình cho Hollywood rồi giàu có, nổi tiếng.
+53|Cái đó thì khó đấy.
+54|Người đại diện của mình gọi! A lô? Ừ. Được!
+55|Mai tôi có mặt ở Los Angeles được!
+56|Giỏi lắm, Anna!
+57|Việc của mình ở đây xong rồi... gần xong.
+58|Anna, có chuyện gì thế?
+59|Mọi người đâu hết rồi?
+60|Em không biết ạ.
+61|Chắc có cái gì đó, ờ, đang lây khắp văn phòng.
+62|Ý em là vi trùng à?
+63|Anna, em nên dùng nước rửa tay này đi.
+64|Em cũng đâu muốn bị ốm.
+65|Vâng. Được ạ, cảm ơn chị.
+66|Không phải vi trùng đâu, là ước mơ, chị Weaver ạ. Ước mơ.
+67|Em nói gì thế, Anna?
+68|Không có gì. Không có gì ạ.

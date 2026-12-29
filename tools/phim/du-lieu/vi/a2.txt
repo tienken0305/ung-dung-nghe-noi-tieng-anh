@@ -1,0 +1,919 @@
+## v1-18
+0|Xin chào từ Washington, D.C.!
+1|Hôm nay ở chỗ làm, mình đọc tin tức lần đầu tiên.
+2|Mình hồi hộp lắm.
+5|Nào Anna, nhớ nhé.
+6|Khi đọc tin, chúng ta luôn đọc sự thật.
+7|Không bao giờ để lộ cảm xúc.
+8|Vâng ạ, chị Weaver.
+9|Tốt. Em sẵn sàng chưa?
+10|Rồi ạ.
+11|Được, thử tin đầu tiên nào!
+12|Xin chào, đây là bản tin The News.
+13|Một quyển sách mới đang được trẻ em và các gia đình rất thích.
+14|Nó đây.
+15|Truyện kể về một chú vịt con đi lạc.
+16|Vịt mẹ không tìm thấy vịt con.
+17|Dừng!
+18|Anna, lúc nói "vịt" và "vịt con", trông em buồn lắm.
+19|Thế ạ?
+20|Ừ. Buồn là cảm xúc.
+21|Buồn không phải là sự thật. Em xin lỗi.
+22|Cho em thử lại.
+23|Được, cô ấy thử lại đây! Nào, bắt đầu.
+24|Xin chào, đây là bản tin The News.
+25|Một quyển sách mới đang được trẻ em và các gia đình rất thích.
+26|Nó đây.
+27|Truyện kể về một chú vịt con đi lạc.
+28|Vịt mẹ không tìm được vịt con.
+29|Nhưng có một gia đình cho nó mái nhà.
+30|Dừng! Anna, em lại thế rồi.
+31|Chuyện này buồn lắm ạ.
+32|Chị có ý này.
+33|Đọc tin thứ hai đi.
+34|Cô ấy đọc tin thứ hai đây. Nào... bắt đầu!
+35|Xin chào, đây là bản tin The News.
+36|Ở Indiana, một bà cụ là người phụ nữ 80 tuổi đầu tiên thắng giải đua xe Race Car 500.
+37|Tuyệt quá!
+38|Dừng! Dừng! Anna, làm ơn, không cảm xúc.
+39|Vâng. Nhưng một bà cụ 80 tuổi thắng đua xe thì tuyệt thật mà.
+40|Chỉ nói sự thật thôi, Anna.
+41|Vâng.
+42|Xin chào, đây là bản tin The News.
+43|Ở Indiana, một bà cụ là người phụ nữ 80 tuổi đầu tiên thắng giải đua xe Race Car 500.
+44|Bà ít khi nói chuyện với phóng viên.
+45|Nhưng khi nói, bà thường bảo: "Giờ không gì cản được tôi!"
+46|Em mừng cho bà quá!
+47|Dừng, dừng, dừng!!
+48|Anna, em không được nói là em vui.
+49|Nhưng em vui mà.
+50|Nhưng em không được nói ra.
+51|Sao thế ạ?
+52|Đây là bản tin.
+53|Vui và buồn là cảm xúc.
+54|Trong bản tin không được có mấy thứ đó.
+55|Vâng. Em hiểu rồi.
+56|Được. Thử tin thứ ba nào.
+57|Cô ấy đọc tin thứ ba đây!
+58|Xin chào, đây là bản tin The News.
+59|Mấy chính trị gia ở Big Town đang lấy tiền thành phố mở tiệc lớn trên du thuyền.
+60|Họ lấy tiền mở tiệc từ thư viện thiếu nhi.
+61|Cái gì?! Chuyện này làm em rất tức.
+62|Không, không, không!
+63|Anna, em không được nói là em tức!
+64|Đây là bản tin!!!
+65|Em biết làm sao đây, chị Weaver?
+66|Lấy cảm xúc ra rồi để lên bàn đọc tin này à?
+67|Ừ. Ừ. Đúng rồi!
+68|Giờ thì em hiểu rồi đấy!
+69|Đọc lại tin đầu tiên nào.
+70|Hôm nay sẽ là một ngày rất dài.
+71|Hẹn lần sau nhé!
+## v1-19
+0|Chào bạn! Mùa hè ở Washington, D.C. nóng và nắng.
+1|Mình luôn đi tàu điện ngầm đi làm.
+2|Đi tàu điện vừa mát vừa nhanh.
+3|Nhưng hôm nay tàu nghỉ.
+4|Nên mình đang đi bộ đi làm.
+5|Chị Weaver, sáng nay em đến muộn.
+6|Tàu điện ngầm nghỉ rồi ạ.
+7|Nên em đang đi bộ đến.
+8|Tiếc nhỉ.
+9|Hôm nay nóng thật.
+10|Vâng, nóng thật.
+11|Đến nơi thì vào phòng chị nhé.
+12|Chị có tin quan trọng muốn nói với em.
+13|Vâng ạ. Chào chị.
+14|Sếp có tin cho mình.
+15|Câu hỏi là: tin tốt hay tin xấu?
+16|Chào chị Weaver.
+17|Anna, chị có tin tốt và tin xấu.
+18|Em muốn nghe tin nào trước?
+19|Tin tốt.
+20|Không... thôi, tin xấu.
+21|Tin xấu là em đọc tin không giỏi.
+22|Ôi. Nghe vậy em buồn quá.
+23|Nên từ tháng sau em sẽ không đọc tin nữa.
+24|Tháng sau là tháng bảy.
+25|Tháng bảy chị đuổi việc em.
+26|Không.
+27|Chị không đuổi em trong tháng bảy... tháng tám hay tháng chín đâu.
+28|Đấy là tin tốt.
+29|Vâng. Chị không đuổi em.
+30|Em không đọc tin nữa.
+31|Vậy em sẽ làm gì ạ?
+32|À, em giỏi đặt câu hỏi.
+33|Em giỏi nói chuyện với mọi người.
+34|Em giỏi thể hiện cảm xúc.
+35|Và em pha trò thì tuyệt vời.
+36|Em cảm ơn chị Weaver.
+37|Nhưng thế nghĩa là sao ạ?
+38|Chị có việc mới cho em!
+39|Kỹ năng của em hợp nhất với một chương trình mới... chương trình thiếu nhi.
+40|Chương trình thiếu nhi...
+41|Tuyệt quá!
+42|Khi nào em bắt đầu ạ?
+43|Tháng sau em bắt đầu.
+44|Nghĩ ý tưởng cho chương trình dần đi.
+45|Em có cả đống ý tưởng!
+46|Em có thể cho trẻ em thấy ngoài vũ trụ thế nào...
+47|Hoặc dưới đáy biển sâu, tối om...
+48|Ý hay đấy, Anna.
+49|Em đi nghĩ thêm đi... ở bàn của em ấy.
+50|Mình còn cho các em xem gì được nữa nhỉ? Đỉnh Everest!
+51|Mỗi người có kỹ năng khác nhau.
+52|Bạn có kỹ năng của bạn.
+53|Mình có kỹ năng của mình.
+54|Quan trọng là biết mình giỏi cái gì.
+55|Hẹn lần sau nhé!
+## v1-20
+0|Chào bạn! Washington, D.C. là nơi làm việc rất tốt.
+1|Nhiều người ở đây làm trong chính phủ và chính trị.
+2|Nhưng còn nhiều nghề khác.
+3|Bạn có thể làm ở bệnh viện, ở trường đại học.
+4|Bạn có thể làm ở quán cà phê.
+5|Khoan đã, hình như mình thấy một người bạn.
+6|Bạn đấy à?
+7|Chào Anna.
+8|Trông bạn khác quá.
+9|Râu của bạn... rậm thật đấy.
+10|Bạn không thích, đúng không?
+11|Không, không. Chỉ là trông bạn... khác.
+12|Có chuyện gì thế?
+13|Trông bạn buồn.
+14|Mình không có việc làm.
+15|Xin lỗi, mình không nghe rõ.
+16|Mình không có việc làm!
+17|Ôi. Mình rất tiếc, Pete.
+18|Mình chẳng có kỹ năng gì.
+19|Ai cũng có một kỹ năng.
+20|Bạn cần tìm ra kỹ năng của mình.
+21|Mình không biết nữa, Anna.
+22|Pete, mình giỏi đặt câu hỏi.
+23|Để mình hỏi bạn vài câu.
+24|Thật à, Anna? Bạn giúp mình được không?
+25|Được chứ.
+26|Để mình giúp.
+27|Ừ, Anna. Có khi bạn giúp được.
+28|Bạn viết code được không?
+29|Được, c-o-l-d. Cái này giúp gì được?
+30|Không, không phải "cold".
+31|Code ấy, để làm ứng dụng điện thoại hay trang web.
+32|Viết code kiếm được cả đống tiền.
+33|Cả đống tiền?
+34|Nhưng mình không biết viết code.
+35|Câu tiếp. Bạn biết lái xe không?
+36|Ý bạn là lái xe đua à?
+37|Làm tay đua khó lắm.
+38|Trước hết phải có xe đua...
+39|Không, ý mình là lái taxi hay lái xe buýt.
+40|Không, cứ lái xe là mình ngủ gật.
+41|Bạn dạy học được không?
+42|Bạn có thể làm giáo viên ở trường.
+43|Không, mình không dạy được.
+44|Bạn nấu ăn được không?
+45|Bạn có thể làm đầu bếp nhà hàng.
+46|Không, mình không biết viết code!
+47|Mình không dạy được!
+48|Mình không nấu được!
+49|Anna, mình chẳng làm được gì cả.
+50|Buồn thật.
+51|Mình sẽ viết cảm xúc của mình lên blog.
+52|Bạn viết blog à?
+53|Ừ, mình viết blog.
+54|Bạn có bao nhiêu người theo dõi?
+55|Mình không biết... 59.538.
+56|Pete, thế là nhiều người theo dõi lắm!
+57|Bạn kiếm tiền bằng viết lách được đấy!
+58|Viết thì dễ mà.
+59|Ai chẳng viết được.
+60|Không phải ai cũng viết hay.
+61|Bạn làm nhà văn được đấy!
+62|Mình làm nhà văn được.
+63|Mình làm nhà văn được!
+64|Mình làm nhà văn được! Cảm ơn Anna.
+65|Chào Pete. Chào Anna.
+66|Chào Marsha. Xin lỗi, mình phải đi đây.
+67|Bạn đi đâu thế?
+68|Mình sẽ làm nhà văn!
+69|Chúc may mắn, Pete!
+70|Anh ấy có biết làm nhà văn không dễ không nhỉ?
+71|Ở Washington, D.C. bạn có thể làm nhiều nghề khác nhau.
+72|Pete muốn làm nhà văn.
+73|Mình chúc bạn ấy may mắn.
+74|Thật nhiều may mắn.
+75|Hẹn lần sau nhé!
+## v1-21
+0|Chào bạn! Washington, D.C. có mấy quán cà phê rất tuyệt.
+1|Mình thích nhất quán này, Busboys & Poets.
+2|Thật ra đây không chỉ là quán cà phê.
+3|Đây còn là hiệu sách, nhà hàng và nhà hát!
+4|Marsha với mình thích đến đây lắm.
+5|Này Anna, thứ bảy bạn mình mở tiệc.
+6|Bạn đi với mình được không?
+7|Tiếc quá, mình không đi với bạn được.
+8|Mình phải đi thi bằng lái xe.
+9|Bạn bận cả ngày à?
+10|Mình không biết.
+11|Đầu tiên mình phải thi trên máy tính.
+12|Rồi mình phải thi trên xe.
+13|Nhưng bạn thi ban ngày mà, đúng không?
+14|Ừ.
+15|Tiệc vào buổi tối.
+16|À. Vậy tối thứ bảy mình đi dự tiệc với bạn được.
+17|Tuyệt! Mình phải giúp bạn mình chuẩn bị tiệc.
+18|Bạn giúp mình được không?
+19|Được. Nghe vui đấy.
+20|Ai cũng phải mang gì đó hoặc làm gì đó.
+21|Bạn có thể mang đồ ăn, hoặc biểu diễn.
+22|Thật à, mình biểu diễn được à?
+23|Được chứ! Bạn biết biểu diễn không?
+24|Có! Mình biết đọc thơ.
+25|Một bài thơ.
+26|Sáng tối.
+27|Sáng tối.
+28|Bóng tối.
+29|Tối.
+30|Ở nước này chẳng ai đọc thơ ở tiệc cả.
+31|Ừm... bạn làm được gì khác không?
+32|Ừm, có. Mình biết làm ảo thuật bài.
+33|Lá của bạn là 10 rô! Không à?
+34|Chọn một lá đi. Lá nào cũng được.
+35|Tuyệt!
+36|Anna, hay là bạn mang đồ ăn thôi.
+37|Không, mình không biết nấu.
+38|Mà mình rất muốn biểu diễn.
+39|Này, có một thứ mình làm được.
+40|Lòng đầy muộn phiền.
+41|Rồi một ngày nắng sẽ chiếu vào cửa sau nhà tôi.
+42|Đúng rồi! Bạn hát ở tiệc được đấy.
+43|Giờ mình phải đi mua đồ ăn.
+44|Mình giúp được không?
+45|Giờ mình không bận.
+46|Được chứ, đi thôi!
+47|Bọn mình phải đi đây.
+48|Mình phải giúp Marsha mua đồ.
+49|Và mình phải tập bài hát!
+50|Lòng đầy muộn phiền. Tôi buồn...
+51|Hẹn lần sau nhé!
+## v1-22
+0|Washington, D.C. có bốn mùa: đông, xuân, hạ, thu.
+1|Mình thích nhất mùa hè vì được nghỉ hè!
+2|Này, đấy sẽ là đề tài hay cho việc mới của mình: chương trình thiếu nhi.
+3|Mình có thể dạy các em về việc các gia đình ở Mỹ làm gì khi nghỉ hè.
+4|Hôm nay mình lên kế hoạch chương trình với Amelia.
+5|Đây là lần đầu bọn mình làm việc cùng nhau.
+6|Mong là làm việc hợp nhau. Chào Amelia!
+7|Chào Anna!
+8|Vậy số đầu tiên mình nói về cái gì?
+9|Mình muốn nói về kỳ nghỉ hè.
+10|Vui đấy!
+11|Hè này bạn có đi nghỉ không?
+12|Không. Hè này mình bận quá.
+13|Tiếc nhỉ.
+14|Không sao. Hè sau mình đi cũng được.
+15|Chương trình này cũng sẽ vui lắm!
+16|Anna này, kế hoạch cho chương trình là gì?
+17|Đầu tiên mình giới thiệu đề tài.
+18|Rồi mình cho xem ảnh và video.
+19|Mình cho xem được cả đống video!
+20|Đúng! Mình còn phỏng vấn trẻ em và mời khách nữa.
+21|Các em có thể đặt câu hỏi cho mình.
+22|Ý hay!
+23|Cuối cùng, mình đọc câu hỏi và chỉ cho các em chỗ tìm hiểu thêm.
+24|Được, thử xem!
+25|Làm thôi!
+26|Chào các bạn! Chào mừng đến với...
+27|Amelia, chương trình chưa có tên.
+28|Tên thì nghĩ sau.
+29|Tạm thời cứ gọi là "Chương trình".
+30|Tuyệt. Chào các bạn!
+31|Chào mừng đến với "Chương trình".
+32|Hôm nay chúng tôi sẽ đưa bạn đi nghỉ hè!
+33|Bạn sẽ thấy những thứ người ta hay làm khi đi nghỉ!
+34|Một là cắm trại.
+35|Khi đi cắm trại, bạn nấu ăn, ngủ và chơi ngoài trời!
+36|Khi đi cắm trại, Anna ạ, mình thích leo núi và câu cá.
+37|Mình cũng vậy. Mấy thứ đó làm khi cắm trại thì vui lắm!
+38|Những người này đang đi bộ đường dài.
+39|Được, nói về kỳ nghỉ tiếp theo nào.
+40|Một kiểu nghỉ hè hay gặp nữa là đi công viên giải trí.
+41|Ở công viên giải trí, bạn chơi các trò và ăn nhiều món vui!
+42|Mình thích kẹo bông...!
+43|và tàu lượn!
+44|Chương trình này sẽ vui lắm đây.
+45|Mình biết mà!
+46|Đây là đi tàu lượn này!
+47|Kỳ nghỉ cuối cùng là gì?
+48|Một trong những kỳ nghỉ được thích nhất là... đi biển!
+49|Mình thích biển!
+50|Khi nhìn thấy biển xanh kia,
+53|Có khi hè sang năm.
+54|Còn bây giờ thì phải làm việc!
+55|Đúng rồi. Hẹn lần sau nhé...
+## v1-23
+0|Washington, D.C. có đồ ăn ngon từ khắp thế giới.
+3|Nhưng chị ấy biết mình chỉ có một tiếng ăn trưa! Chị ấy vui tính thật.
+4|Chào Anna!
+7|Ừ.
+8|Mấy giờ rồi?
+9|11 giờ 50.
+10|11 giờ 50!
+11|Phải đi thôi!
+12|Vậy nhà hàng món ăn thế giới ở đâu ạ?
+13|Mình không ăn ở nhà hàng.
+14|Thế mình ăn ở đâu ạ?
+15|Mình ăn ở... xe bán đồ ăn!
+16|Xe bán đồ ăn... tuyệt!
+17|Xe bán đồ ăn là gì ạ?
+18|Đây là xe bán đồ ăn!
+19|Chà!
+20|Được rồi, Jonathan, em mua món đầu tiên.
+21|Đây 10 đô. Làm bọn chị bất ngờ đi!
+22|Vâng, 15 phút nữa em quay lại.
+23|Mình muốn đến nước nào nhỉ?
+24|Anna, em chọn nước thứ hai.
+25|Đây là 10 đô.
+26|Em muốn ăn gà.
+27|Cái xe đằng kia có món gà ngon lắm.
+28|Tuyệt!
+29|Mua đồ ăn xong thì gặp chị ở đây.
+30|Xin lỗi, cho tôi món tôm.
+31|Ồ, hết tôm rồi à.
+32|Vậy cho tôi món bò.
+33|Tôi muốn món gà.
+34|Hết gà rồi.
+35|Hết gà rồi à.
+36|Tôi thử xe khác vậy. Cảm ơn!
+37|Đây ạ, tiền thừa của chị.
+38|Món này 7 đô.
+39|Nên từ 10 đô, em trả lại chị 1, 2, 3 đô.
+40|Tốt.
+41|Cô ấy đang nhảy cạnh cái xe kia à?
+42|Ừ. Ừ, đúng thế.
+43|Chị Weaver, tiền thừa của chị đây.
+44|Món này giá 5 đô.
+45|Nên trả lại 5 đô.
+46|Cảm ơn Anna. Nhưng đồ ăn đâu?
+47|Em đang ăn đây.
+48|Gà kiểu Peru ngon lắm! Chị thử đi!
+49|Mình vẫn còn 8 đô!
+50|Giờ em muốn ăn gì?
+51|Mua món tráng miệng được đấy!
+52|Để chị mua tráng miệng.
+53|Ở Washington, D.C., bạn có thể đi vòng quanh thế giới... bằng xe bán đồ ăn!
+54|Mà không tốn nhiều tiền đâu.
+55|Hẹn lần sau nhé!
+## v1-24
+0|Hôm qua là một ngày tuyệt vời nhất.
+1|Mình muốn kể cho bạn ở quê nghe.
+2|Nên mình đang viết thư cho cô ấy!
+3|Penelope thân mến,
+4|Cuộc sống ở Washington, D.C. thú vị lắm.
+5|Ngày nào mình cũng thấy thứ gì đó mới, như hôm qua chẳng hạn.
+6|Hôm qua bắt đầu như một ngày đi làm bình thường.
+7|Mình nói: "Hôm qua bắt đầu như một ngày đi làm bình thường."
+8|Mình đang ở chỗ làm.
+9|Và mình muốn nghỉ một chút.
+10|Nên mình đi bộ, đi mãi... đi mãi.
+11|Rồi mình thấy một thứ!
+12|Đó là lễ hội, một lễ hội lớn!
+13|Đấy là Lễ hội Dân gian Smithsonian.
+14|Đúng. Đấy là Lễ hội Dân gian Smithsonian.
+15|Năm nào lễ hội cũng giới thiệu các nền văn hóa khác nhau.
+16|Năm nay một trong số đó là văn hóa Basque.
+17|Có nhảy múa, đồ ăn và trò chơi!
+18|Mình đang nhảy một điệu truyền thống của người Basque.
+19|Ở lễ hội, mình đã nhảy một điệu truyền thống của người Basque!
+20|Họ đang nấu món truyền thống của người Basque.
+21|Họ đã nấu nhiều món truyền thống của người Basque.
+22|Họ đang chơi một trò.
+23|Nó giống như bóng ném tay.
+24|Họ gọi nó là gì?
+25|Họ gọi là pilota!
+26|Họ chơi bằng tay với một quả bóng nhỏ.
+27|Nó giống như bóng ném tay.
+28|Nhưng trò này gọi là pilota.
+29|Cái này đẹp quá!
+30|Đây là nghệ thuật truyền thống của người Basque.
+31|Họ đang đóng một con tàu truyền thống của người Basque.
+32|Lễ hội này vui quá!
+33|Cả ngày hôm đó vui lắm!
+34|Mình muốn viết thư kể cho bạn bè về ngày hôm nay!
+35|Nên mình muốn kể cho bạn nghe về ngày của mình!
+36|Bạn ơi, sớm đến thăm Washington, D.C. nhé.
+37|Có nhiều thứ để làm lắm!
+38|Hẹn lần sau nhé... Anna.
+## v1-25
+0|Xin chào từ Washington, DC!
+1|Thành phố này có nhiều tượng đài và đài tưởng niệm.
+4|Mình muốn biết thêm về họ.
+5|Này! Coi chừng!
+6|Xin lỗi! Mình không thấy bạn.
+7|Bạn không chịu nhìn.
+8|Bạn nên cẩn thận hơn.
+9|Mình biết mình nên cẩn thận hơn.
+10|Nhưng trò này vui lắm.
+11|Trò gì thế?
+12|Bạn phải tìm những thứ không thật sự ở đó.
+13|Làm sao tìm được thứ không thật sự ở đó?
+14|Chúng ở trong điện thoại. Thấy không?
+15|À, hiểu rồi. Giống trò đi tìm đồ.
+16|Đúng rồi!
+17|Mình không có thời gian chơi trò chơi.
+18|Mình muốn tìm hiểu về các tổng thống Mỹ.
+19|Vậy thì bạn nên chơi trò này!
+22|Mình có thời gian cho trò này!
+23|Đây là những biểu tượng mình bắt được.
+24|Tượng Nữ thần Tự do được 20 điểm,
+25|Chú Sam 40 điểm và lá cờ Mỹ 60 điểm.
+26|Giờ bạn đang tìm biểu tượng nào?
+27|Mình đang tìm con đại bàng đầu trắng.
+28|Con đó 100 điểm!
+29|Chắc nó ở gần Đài tưởng niệm Washington.
+30|Trò này hay thật.
+31|Bạn nên mua ứng dụng ngay đi.
+32|Tên nó là "Catch Americana".
+33|Có rồi. Catch Americana.
+34|Cảm ơn! Chúc may mắn!
+35|Bạn cũng may mắn nhé!
+36|Đây là Đài tưởng niệm Jefferson.
+37|Mình biết Thomas Jefferson đã ký Tuyên ngôn Độc lập!
+38|Giờ thì biểu tượng ở đâu nhỉ?
+39|Đây rồi!
+40|Cái đầu tiên của mình.
+41|Là lá cờ Mỹ!
+42|Mình được 60 điểm!
+43|Cờ Mỹ hợp với Thomas Jefferson quá.
+44|Ngày Quốc khánh mình thấy nhiều cờ Mỹ lắm!
+45|Chuyện vui về Jefferson của mình đâu?
+46|Trong đời mình, Thomas Jefferson đã viết khoảng 19.000 lá thư!
+47|Mình không biết chuyện đó.
+48|Biểu tượng tiếp theo ở đâu nhỉ?
+## v1-26
+0|Đây là Đài tưởng niệm Roosevelt.
+1|Biểu tượng ở đâu nhỉ?
+2|Anna nhớ Dan đã nói: Bạn phải tìm những thứ không thật sự ở đó....
+5|Hay quá! Mình tìm thấy Chú Sam và được 40 điểm!
+6|Chuyện vui là gì nào?
+7|Franklin Roosevelt là tổng thống đầu tiên đi máy bay khi đang tại chức!
+8|Mình không biết chuyện đó.
+9|Đài tưởng niệm này đẹp thật.
+10|Đây là Đài tưởng niệm Lincoln!
+11|Biểu tượng ở đâu nhỉ?
+12|Tìm thấy rồi!
+13|Tượng Nữ thần Tự do!
+14|Cho mình chuyện vui đi.
+15|Abraham Lincoln đấu vật rất giỏi!
+16|Mình không biết chuyện đó.
+17|Lincoln muốn mọi người đều được tự do.
+18|Nên Tượng Nữ thần Tự do rất hợp.
+19|Và mình được 20 điểm!
+20|Đến lúc tìm biểu tượng tiếp theo.
+21|Này! Coi chừng!
+22|Xin lỗi. Ơ, là bạn!
+23|Giờ thì mình nên cẩn thận hơn.
+24|Không sao.
+25|Trò này vui thật.
+26|Bạn tên gì?
+27|Dan. Còn bạn?
+28|Anna.
+29|Giống chữ Americana!
+30|Ừ, chắc vậy.
+31|Bạn có tìm được biểu tượng nào không?
+32|Có, mình tìm được ba cái và được 120 điểm!
+33|Mình cũng vậy. Nhưng bạn có tìm thấy đại bàng đầu trắng không?
+34|Không. Còn bạn?
+35|Không.
+36|Ai tìm thấy trước thì thắng nhé?
+37|Anna, coi chừng cái cây!
+38|Nhờ trò này mình biết thêm nhiều về các tổng thống.
+39|Nhưng mình nên cẩn thận hơn.
+40|Hẹn lần sau nhé...!
+## v1-27
+0|Chào bạn! Mình chắc là hôm nay,
+1|ở Washington, D.C., có nhiều thứ hay để làm.
+2|Nhưng mình chẳng làm cái nào cả.
+3|Giờ mình đang ốm.
+4|Mình sẽ gọi cho sếp báo là không đi làm được.
+5|A lô?
+6|Chị Weaver, chào chị.
+7|Hôm nay em không đi làm được ạ.
+8|Sao thế? Có chuyện gì à?
+9|Hôm qua em vẫn khỏe.
+10|Buổi sáng em sơn nhà mấy tiếng liền.
+11|Buổi chiều em chặt củi.
+12|Rồi em nhóm lửa.
+13|Anna, ý em là sao?
+14|Sao hôm nay em không đi làm được?
+15|Em thấy không khỏe.
+16|Em nghĩ em ốm rồi.
+17|Nghe vậy chị tiếc quá.
+18|Tuần trước chị cũng ốm.
+19|Chị bị cúm.
+20|Chị đã làm gì ạ?
+21|Chị ngủ nhiều và uống nhiều nước.
+22|Em có bác sĩ riêng không?
+23|Có ạ.
+24|Em nên gọi bác sĩ đi.
+25|Và nghỉ ngơi nhiều vào!
+26|Cảm ơn chị Weaver.
+27|Em gọi ngay đây.
+28|Mình đang gọi bác sĩ.
+29|Cái này đặt ở đâu nhỉ?
+30|A lô. Bác sĩ Bennett đây.
+31|Tôi giúp gì được cô?
+32|Chào bác sĩ Bennett.
+33|Anna đây ạ.
+34|À, chào Anna.
+35|Tôi giúp gì được cô?
+36|Tôi nghĩ tôi ốm rồi.
+37|Để tôi hỏi cô vài câu.
+38|Cô có đau họng không?
+39|Có. Tôi đau họng.
+40|Cô có ho không?
+41|Có. Tôi có ho.
+42|Cô thấy mệt từ lúc nào?
+43|Sáng nay. Hôm qua tôi vẫn khỏe lắm.
+44|Buổi sáng tôi sơn nhà mấy tiếng, buổi chiều tôi chặt củi.
+45|Nhưng tôi không cần biết hết mấy chuyện đó.
+46|Cô có sốt không?
+47|Nhiệt kế của tôi chỉ 125 độ?! Cái gì??
+48|Ừ, thế thì không đúng rồi.
+49|Ồ. Khoan. Nhiệt kế ở trong cốc cà phê nóng của tôi.
+50|Cô đo lại đi, Anna.
+51|Được rồi, nhiệt kế chỉ 100,5 độ.
+52|100,5 độ F thì không cao lắm.
+53|Tôi muốn cô uống nhiều nước.
+54|Nằm nghỉ và ngủ nhiều vào.
+57|Đừng đi làm trong vài ngày.
+58|Vâng! Ý tôi là, tôi không muốn lây bệnh cho đồng nghiệp.
+59|Đúng rồi. Vài ngày nữa gọi lại cho tôi.
+60|Vâng, bác sĩ Bennett. Cảm ơn bác sĩ.
+61|Bạn nghe bác sĩ nói rồi đấy, nghỉ làm vài ngày.
+62|Mình cần nước, giấc ngủ và thật nhiều phim!
+63|À, bác sĩ đâu có nói gì về phim.
+64|Nhưng xem cũng chẳng hại gì!
+65|Hẹn lần sau nhé!
+## v1-28
+0|Chào bạn! Đoán xem đây là gì?
+1|Đây là bằng lái xe của mình!
+2|Mình thi đỗ bằng lái rồi!
+3|Hôm nay mình thuê xe để lái quanh Washington, D.C.
+4|Đi thế này xem được nhiều chỗ hơn. Marsha!
+5|Anna, bạn lấy được bằng lái rồi à?
+6|Rồi! Nhưng không dễ đâu.
+7|Sao thế? Có chuyện gì à?
+8|Bạn biết đấy, mình lái máy nông trại rất giỏi.
+9|Nhưng lái giữa đường phố Washington, D.C. thì mình run lắm!
+10|Bạn thi lần đầu đỗ luôn à?
+11|À... không. Nhưng lần hai thì đỗ.
+12|Lần thi đầu có chuyện gì?
+13|Lúc đầu thì ổn.
+14|Được rồi... Anna. Cô thắt dây an toàn chưa?
+15|Rồi, thưa anh!
+16|Tốt. Mời cô nổ máy.
+17|Được rồi, Anna, nổ máy đi.
+18|Nổ máy rồi.
+19|Giỏi lắm, Anna.
+20|Sao cô lại nói một mình thế?
+21|Tôi hơi run.
+22|Khi run, tôi hay nói một mình.
+23|Cô không cần phải run.
+24|Nghe tiếng máy kìa!
+25|Làm ơn đừng đạp ga nữa!
+26|Xin lỗi.
+27|Được rồi, khi nào sẵn sàng thì rẽ.
+28|Tuyệt!
+29|Không phải lúc này! Cô suýt đâm vào xe kia!
+30|Anh bảo "rẽ!" mà.
+31|Nhìn trước đã! Trên đường có xe mà.
+32|Làm ơn đừng quát tôi!
+33|Tôi xin lỗi! Tôi sợ quá.
+34|Anh đã quát tôi.
+35|Coi chừng xe kia! Phanh! Phanh!!
+36|Aaaa!
+37|Sao ai cũng bấm còi mình thế?
+38|Cô lái chậm quá!
+39|Anna, đi trên đường thôi!
+40|Tay để lên vô lăng, Anna.
+41|Tiếng gì thế?
+42|Đấy, Anna, là cảnh sát.
+43|Nghe kinh khủng thật.
+44|Ừ, không suôn sẻ chút nào.
+45|Nhưng mình luyện tập và lần hai đã đỗ!
+46|Bạn biết chuyến lái đầu tiên ở Washington, D.C. sẽ đi đâu chưa?
+47|Rồi! Đi thôi!
+48|Kia rồi... Nhà Trắng!
+49|Anna, bạn biết là không được lái xe đến tận Nhà Trắng chứ?
+50|Có. Không. Mình không biết.
+51|Chắc phải đi bộ từ đây!
+52|Có lúc đi xe thì xem được nhiều Washington, D.C. hơn.
+53|Còn muốn xem Nhà Trắng thì phải đi bộ.
+54|Hẹn lần sau nhé...!
+## v1-29
+0|Chào bạn! Ở Washington, D.C. có nhiều nơi làm lịch sử sống lại.
+1|Nhưng người sống ở đây thường không có thời gian đi xem.
+2|Họ bận việc quá, như mình đây.
+3|Chào Anna! Ngồi đi.
+4|Cảm ơn. Ý này hay đấy.
+5|Làm việc ngoài trời thích thật.
+6|Ừ, thích thật.
+7|Mình mệt.
+8|Hôm nay ở chỗ làm bận cả ngày.
+9|Mà mình vẫn còn việc phải làm!
+10|Ừm, tiếc nhỉ.
+11|Dạo này bạn thế nào?
+12|Mình cũng bận lắm, Anna.
+13|Bắt tay vào việc thôi.
+14|Marsha, nhìn kìa! Xe buýt kia có ảnh Abraham Lincoln!
+15|Đấy là quảng cáo của Nhà hát Ford.
+16|Họ có vở mới.
+17|Họ diễn ở nơi Abraham Lincoln mất à?
+18|Ừ, đấy vừa là nhà hát vừa là bảo tàng.
+19|Mình thích Lincoln lắm.
+20|Marsha này, quảng cáo đó làm mình nhớ ra một chuyện.
+21|Ừ. Chuyện gì thế?
+22|Hồi mình còn bé...
+23|Hồi mình còn bé...
+24|Mình không giống những đứa trẻ khác.
+25|Ừ, chuyện đó thì mình tin.
+26|Mình là đứa trẻ cao và nghiêm nghị.
+27|Ở sân chơi, bọn trẻ khác chơi mấy trò ngớ ngẩn.
+28|Bọn nó chơi súng bắn phi tiêu.
+29|Bọn nó chơi xích đu, cầu trượt và bập bênh.
+30|Bọn nó còn chơi bóng nữa. Còn mình thì không.
+31|Mình thích đọc sách nghiêm túc về các tổng thống Mỹ.
+32|Thật ra mình muốn làm... đừng cười nhé...
+33|Tổng thống Mỹ.
+34|Mình xin lỗi. Không ngớ ngẩn đâu.
+35|Đoán xem mình muốn làm gì?
+36|Gì?
+37|Hồi bé mình học về sao và các hành tinh.
+38|Mình muốn bay vào vũ trụ!
+39|Marsha này, ước mơ hồi bé quan trọng lắm.
+40|Đúng thế. Và nhớ lại chúng thì thật vui.
+41|Này! Mình có ý này. Đi thôi.
+42|Đi đâu?
+43|Đi biến ước mơ hồi bé thành thật.
+44|Mình đi Bảo tàng Hàng không Vũ trụ! Hay quá!
+45|Không.
+46|Mình đi xem kịch ở Nhà hát Ford, giống Abraham Lincoln
+47|lúc ông ấy mất!
+48|Chỗ đó không xa đây đâu.
+49|Đấy là ước mơ hồi bé của bạn mà.
+50|Ừ nhỉ. Được, tuần sau mình đến đây làm phi hành gia.
+51|Thật nhé?
+52|Thật.
+53|Tối nay bọn mình xem kịch ở Nhà hát Ford, về Tổng thống Abraham Lincoln.
+54|Đây là lịch sử sống lại... và ước mơ hồi bé thành thật!
+55|Hẹn lần sau nhé...
+## v1-30
+0|Chào bạn! Washington, D.C. nằm bên sông Potomac.
+1|Con sông này quan trọng với lịch sử và văn hóa của thành phố.
+2|Hôm nay mình ở chợ hải sản ngoài trời gần sông Potomac.
+3|Có người nói đây là chợ hải sản ngoài trời lâu đời nhất nước Mỹ!
+4|Mình đến đây mua hải sản.
+5|Xem họ có gì nào!
+6|Xin lỗi. Anh giúp tôi được không?
+7|Được chứ! Bạn cần gì?
+8|Pete!
+9|Anna!
+10|Bạn làm gì ở đây?
+11|Mình làm việc ở đây.
+12|Bạn biết đấy, làm nhà văn không dễ.
+13|Ừ, mình có nghe. Tiếc nhỉ.
+14|Nhưng việc này tốt lắm.
+15|Mình làm ngoài trời, cạnh sông.
+16|Và được ăn hải sản miễn phí thoải mái!
+17|Tuyệt thật, Pete.
+18|Thật ra mình đến mua hải sản cho bữa tiệc tối.
+19|Bạn đến đúng chỗ rồi.
+20|Họ có hải sản tươi nhất thành phố.
+21|Bạn tiêu được bao nhiêu tiền?
+22|Mình chỉ tiêu được 50 đô.
+23|Được. Bạn muốn gì?
+24|Đầu tiên mình muốn mua tôm.
+25|Có ngay. Theo mình.
+26|Bạn muốn bao nhiêu tôm?
+27|Năm người thì cần bao nhiêu?
+28|Cho cô ấy một cân Anh tôm!
+29|Được, giờ mình muốn mua cua.
+30|Cua ở đây ngon lắm!
+31|Ngon nhất vì bắt từ vịnh Chesapeake gần đây!
+32|Đi lối này.
+33|Bạn muốn mấy con cua?
+34|Mình muốn một tá cua.
+35|Bạn nên lấy cua to hơn.
+36|Chúng nhiều thịt nhất.
+37|Vậy cho mình một tá cua to nhé!
+38|Bạn cần gì nữa không?
+39|Để xem... Mình có tôm và cua.
+40|Còn một bạn mang sa lát và nhiều bắp ngô.
+41|Bạn cần từng đấy hải sản thôi à?
+42|Ừ.
+43|Hết 49 đô 95 xu.
+44|Tiền mặt hay thẻ?
+45|Thẻ nhé.
+46|Anna, bạn thích ăn hải sản thật.
+47|Bạn lớn lên gần sông nước à?
+48|Không, không phải.
+49|Nhưng mình thích sông nước.
+50|Và mình thích được ở trên mặt nước.
+51|Bạn biết lái thuyền buồm à?
+52|À... chiều nay mình đi thuyền.
+53|Bạn đúng là nhiều bất ngờ.
+54|Thuyền loại gì?
+55|Thuyền máy hay thuyền buồm?
+56|Đấy là một con thuyền đặc biệt, Pete ạ.
+57|Cảm ơn bạn đã giúp.
+58|Gặp sau nhé!
+59|Gặp sau, Anna!
+60|Chà, Anna là thủy thủ! Ai mà ngờ?
+61|Đúng, sông ngòi quan trọng với lịch sử và văn hóa Washington, D.C.
+62|Và giờ mình là một phần của văn hóa sông nước thú vị ở thành phố này.
+63|Hẹn lần sau nhé!
+## v1-31
+0|Chào các bạn mê thể thao!
+1|Bóng chày là môn thể thao của nước Mỹ.
+2|Hôm nay mình đến sân Nationals Park.
+3|Đây là sân nhà của đội bóng chày Washington, D.C., đội Washington Nationals!
+4|Chào Jonathan!
+5|Chào Anna! Bạn đi đâu thế?
+6|Mình đi xe buýt đến xem đội Nationals đấu!
+7|Đừng đi xe buýt.
+8|Taxi nhanh hơn xe buýt.
+9|Ồ, ý hay.
+10|Bạn biết mình mê bóng chày mà.
+11|Hay đấy. Chúc vui nhé.
+12|Thật ra mình từng muốn làm cầu thủ bóng chày.
+13|Lại là một kỷ niệm của bạn à?
+14|Mình bận lắm.
+15|Không lâu đâu.
+16|Giờ mình như thấy lại...
+17|Mình đang đứng ở gôn nhà.
+18|Mình chờ cú ném.
+19|Bóng bay tới. Mình vung gậy.
+20|Trúng rồi!
+21|Mình chạy đến gôn một, gôn hai, gôn ba, rồi về gôn nhà.
+22|Bạn mê bóng chày thật đấy.
+23|Xem vui nhé, Anna.
+24|Cảm ơn Jonathan. Taxi!
+25|Chào Anna. Bạn đi đâu thế?
+26|Mình đi xem đội Nationals đấu bóng chày!
+27|Mấy giờ đấu?
+28|7 giờ.
+29|Bạn có vé chưa?
+30|Chưa, chưa có.
+31|Anna, bạn nên đi sớm hơn 7 giờ nhiều.
+32|Thế nên mình mới bắt taxi!
+33|Anna, Anna, ý đó không hay đâu.
+34|Xe đạp nhanh hơn taxi.
+35|Ôi, Ashley. Ashley, Ashley, Ashley.
+36|Ô tô nhanh hơn xe đạp của bạn.
+37|Giao thông ở D.C. thì có lúc xe đạp nhanh hơn ô tô.
+38|Mà giờ này đang đông xe lắm.
+39|Ừ nhỉ. Nhưng mình không có xe đạp.
+40|Được rồi, Anna, bạn dùng xe đạp của mình đi.
+41|Cảm ơn! Mình rất muốn học đi xe đạp.
+42|Học đi xe đạp là sao? Ôi, Anna!
+43|Anna này, tàu điện ngầm nhanh hơn cả taxi và xe đạp.
+44|Bạn nên đi tàu điện ngầm.
+45|Đi lối kia.
+46|Ý hay.
+47|Được.
+48|Chào Anna!
+49|Chào!
+50|Tàu điện ngầm nhanh hơn xe buýt, taxi hay xe đạp nhiều.
+51|Và giờ mình đã ở sân Nationals Park!
+52|Nhìn bao nhiêu người hâm mộ này!
+53|Nhiều người thích xem bóng chày thật.
+54|Quầy bán vé kia rồi.
+55|Hết vé rồi á?
+56|Nhưng mình rất muốn xem bóng chày.
+57|Có ai thừa vé không ạ?
+58|Lần sau bạn nên mua vé trên mạng.
+59|Cảm ơn. Cảm ơn nhiều.
+60|Lời khuyên hay đấy.
+61|Đến sớm vẫn hơn đến muộn.
+62|Hẹn lần sau nhé...
+## v1-32
+0|Chào bạn! Hôm nay là ngày trọng đại.
+1|Chương trình thiếu nhi đầu tiên của mình lên sóng! Hú hú!
+2|Mình vừa háo hức vừa run.
+3|Chào Anna.
+4|Chào chị Weaver!
+5|Có mấy người sẽ xem chương trình thiếu nhi của em.
+6|Xem xong họ sẽ nói cho chị biết họ thích gì và không thích gì.
+7|Ôi trời.
+8|Họ đang ở trong phòng họp.
+9|Chào mọi người. Mình là Anna, cảm ơn mọi người đã đến!
+10|Hôm nay mọi người sẽ xem chương trình mới của mình.
+11|Mong là mọi người thích.
+12|Chương trình nói về cái gì?
+13|Đây là chương trình thiếu nhi.
+14|Nhưng bọn mình đâu phải trẻ con!
+15|Chương trình thiếu nhi này khác. Mong là vậy.
+16|Mình không thích chương trình thiếu nhi lắm.
+17|Làm ơn đi. Chương trình bắt đầu rồi!
+18|Ồ, chào các bạn! Chờ mình một phút... ối!
+19|Cái đó sửa sau cũng được.
+20|Xin chào, mình là Anna!
+21|Chào mừng đến với Nhà Cây Du Hành Thời Gian!
+22|Đây không phải nhà cây bình thường.
+23|Nó du hành thời gian được!
+24|Vì thế nó mới tên là "Nhà Cây Du Hành Thời Gian".
+25|Anna, đừng quên tôi.
+26|Tất nhiên là không!
+27|Đây là bạn đồng hành của mình, MINDY!
+28|Tên tôi nghĩa là Thiết Bị Dẫn Đường Thông Tin Khổng Lồ, cho bạn!
+29|Nghĩa là chúng mình đi được nhiều nơi và học được nhiều thứ.
+30|Trẻ em khắp thế giới gửi câu hỏi cho chúng mình.
+31|Chúng mình tìm câu trả lời!
+32|Hú hú! Đúng thế, Anna.
+33|MINDY, câu hỏi đầu tiên là gì?
+34|Layla hỏi chúng ta câu này.
+35|Chào Anna! Chào MINDY!
+36|Em muốn biết bóng chày chơi thế nào ạ?
+37|Câu hỏi hay quá!
+38|MINDY, mình phải tìm câu trả lời cho em ấy!
+39|Tôi biết là mình tìm được, Anna!
+40|Giờ mình đang ở đâu đây?
+41|MINDY, giờ mình ở trên núi tuyết!
+42|Chỗ đó học trượt tuyết thì tốt.
+43|Ừ, MINDY, nhưng nó không dạy được bóng chày!
+44|Mà mình không biết trượt tuyết!
+45|Xin lỗi Anna. Thử lại nhé.
+46|Giờ mình đang ở đâu!?
+47|MINDY, mình đang ở giữa biển!
+48|Biển không dạy được bóng chày!
+49|Xin đừng quát, Anna.
+50|Biển dạy được lướt sóng.
+51|Ừ, MINDY, dạy được lướt sóng... và cá mập!
+52|Xin chờ một chút.
+53|Tôi phải sửa thiết bị dẫn đường.
+54|Sửa nhanh lên.
+55|Và đưa mình ra khỏi đây... ngay!
+56|Ôi! Anna có bị lạc mãi mãi không?
+57|Tuần sau, mời bạn xem phần hai của "Nhà Cây Du Hành Thời Gian"!
+58|Ôi trời! Con cá mập có ăn cô ấy không?
+59|Anna có tìm được câu trả lời không?
+60|Kể cho mình đoạn kết đi!
+61|Vậy là mọi người thích à?
+62|Thích!
+63|Vậy tuần sau xem đoạn kết nhé!
+64|Đừng quên xem tuần sau nhé!
+## v1-33
+0|Đến giờ xem phần hai chương trình thiếu nhi rồi!
+1|Đến giờ rồi! Đến giờ rồi!
+2|Mình nóng lòng quá!
+3|Mình không nghe thấy gì!
+4|Lần trước trong "Nhà Cây Du Hành Thời Gian", Anna bị lạc, lạc thật.
+5|Cô ấy muốn tìm hiểu về bóng chày.
+6|Nhưng máy tính của cô, MINDY, đưa cô đến nhiều chỗ sai.
+7|MINDY! Cứu mình!
+8|Mình đang ở giữa biển với một con cá mập!
+9|Tôi sẽ thử thêm một lần nữa, Anna.
+10|Cố thêm chút nữa đi, MINDY!
+11|Giờ mình đang ở đâu đây?
+12|Mình ở sân chơi có sân bóng chày! Hay quá!
+13|Ở đây mình dạy các em về bóng chày được!
+14|MINDY, MINDY, bạn mất nhiều thời gian quá.
+15|Nhưng bạn làm được rồi!
+16|Cảm ơn Anna. Tìm được câu trả lời thì gọi tôi nhé.
+17|Được. Đi với mình nào.
+18|Cùng học chơi bóng chày nhé!
+19|Đây là sân bóng chày.
+20|Đây là ụ ném bóng.
+21|Đây là gôn một!
+22|Đây là gôn hai!
+23|Đây là gôn ba!
+24|Đây là gôn nhà!
+25|Để chơi bóng chày, bạn chỉ cần một cây gậy, một quả bóng và một cái găng.
+26|Mỗi đội có nhiều cầu thủ.
+27|Người ném thì ném bóng.
+28|Người bắt thì bắt bóng.
+29|Người đánh thì đánh bóng.
+30|Người chạy thì chạy qua các gôn.
+31|Người chặn thì chặn bóng.
+32|Đầu tiên, người ném ném bóng cho người đánh.
+33|Người đánh đánh bóng.
+34|Rồi người chạy chạy đến gôn một.
+35|Mỗi lần có người đánh, người chạy chạy vòng qua các gôn.
+36|Mỗi lần có người chạy về đến gôn nhà, họ ghi một điểm!
+37|Một trận có chín hiệp.
+38|Đội nào nhiều điểm nhất sau chín hiệp là thắng!
+39|MINDY, MINDY, mình tìm được câu trả lời rồi!
+40|Đến lúc quay về nhà cây.
+41|Nhanh thật.
+42|Giỏi lắm Anna.
+43|Bạn biết không, mình vẫn không thích chương trình thiếu nhi, nhưng thích chương trình này.
+44|Mình thích đoạn du hành thời gian.
+45|Nhưng du hành thời gian đâu có thật.
+46|Bạn ngố quá, Anna.
+47|Ừ, du hành thời gian ngố thật. Cảm ơn, tạm biệt.
+48|Tạm biệt, cảm ơn.
+49|A lô, MINDY? Bạn có đó không?
+50|Chào Anna.
+51|MINDY, mình muốn đi Trung Quốc!
+52|Hẹn lần sau nhé...

@@ -1,0 +1,593 @@
+## v1-2
+8|Mình ở căn hộ B4.
+## v1-3
+8|Xin lỗi.
+## v1-7
+48|Caty thôi.
+## v1-9
+30|Rồi, cảm ơn điện thoại. Tạm biệt điện thoại.
+## v1-15
+53|Em đang tìm... cái que của em.
+## v1-17
+0|Thành phố này rất thú vị, mình rất thích công việc, và mình có mấy người bạn tốt!
+44|Ừ, nhưng phim Star Wars mới 30 phút nữa là chiếu rồi.
+## v1-18
+3|Nhưng sếp mình, chị Weaver, ở đây để giúp mình.
+27|Vịt mẹ không tìm được vịt con.
+59|Họ lấy tiền mở tiệc từ thư viện thiếu nhi.
+## v1-19
+49|=What other things can I show them? Mt. Everest!|Mình còn cho các em xem gì được nữa nhỉ? Đỉnh Everest!
+## v1-20
+41|Thế thì không ổn.
+## v1-21
+40|Rồi một ngày nắng sẽ chiếu vào cửa sau nhà tôi.
+## v1-22
+16|Anna này, kế hoạch cho chương trình này là gì?
+51|mình muốn rời Washington, D.C. ngay lập tức để ra biển!
+## v1-23
+1|Hôm nay mình ăn trưa với sếp.
+2|Chị Weaver bảo sẽ đi một chuyến vòng quanh thế giới.
+5|Chào Jonathan!
+6|Này, mình hẹn ăn trưa với chị Weaver lúc 12 giờ, đúng không?
+15|Mình ăn ở... xe bán đồ ăn!
+21|Đây 10 đô. Làm bọn chị bất ngờ đi!
+37|Đây ạ, tiền thừa của chị.
+43|Chị Weaver, tiền thừa của chị đây.
+54|Mà không tốn nhiều tiền đâu.
+## v1-24
+6|Hôm qua bắt đầu như một ngày đi làm bình thường.
+7|Mình nói: "Hôm qua bắt đầu như một ngày đi làm bình thường."
+## v1-25
+2|Hôm nay mình đi thăm những nơi xây để tưởng nhớ các Tổng thống: Washington, Jefferson, Lincoln và Roosevelt.
+19|Khi tìm được một biểu tượng nước Mỹ,
+20|bạn được điểm và một Chuyện Vui về một Tổng thống Mỹ.
+24|Chú Sam 40 điểm và lá cờ Mỹ 60 điểm.
+## v1-26
+3|Khi tìm được một biểu tượng nước Mỹ,
+4|bạn được điểm và một Chuyện Vui về một Tổng thống Mỹ.
+5|Hay quá! Mình tìm thấy Chú Sam và được 40 điểm!
+39|Nhưng mình nên cẩn thận hơn.
+## v1-27
+0|Chào bạn! Mình chắc là hôm nay,
+1|=in Washington, D.C., there are a lot of great things to do.|ở Washington, D.C., có nhiều thứ hay để làm.
+3|Mình ốm rồi. Bây giờ
+4|mình sẽ gọi cho sếp báo là không đi làm được.
+28|Đang gọi bác sĩ.
+54|Sếp tôi cũng bảo làm thế.
+55|Bác sĩ Bennett ơi, khi nào tôi đi làm được?
+61|Mình cần nước, giấc ngủ và ừm... thật nhiều phim!
+## v1-29
+39|Marsha này, ước mơ hồi bé quan trọng lắm đấy.
+49|Đấy là ước mơ hồi bé của bạn mà.
+53|=Tonight we are seeing a show at Ford's Theatre, where a man shot President Abraham Lincoln.|Tối nay bọn mình xem kịch ở Nhà hát Ford, nơi có người đã bắn Tổng thống Abraham Lincoln.
+## v1-31
+42|Anna, Anna!
+## v1-32
+9|Chào mọi người. Mình là Anna, cảm ơn mọi người đã đến!
+23|Vì thế nó mới tên là "Nhà Cây Du Hành Thời Gian".
+45|=Where am I now!?|Giờ mình đang ở đâu!?
+46|MINDY, mình đang ở giữa biển!
+57|Kể cho bọn mình đoạn kết đi!
+## v1-33
+12|Mình ở sân chơi có sân bóng chày! Hay quá!
+## v1-34
+0|Chào bạn! Ở Mỹ, Halloween rất được yêu thích.
+1|Trẻ em đi xin kẹo. Các em đến gõ cửa từng nhà.
+2|Trẻ em và người lớn mặc đồ hóa trang rồi đi dự tiệc!
+3|Đúng ra tối nay có một bữa tiệc Halloween.
+4|Mình cần bạn mình, thần đèn. Thần đèn!
+5|Chào Anna! Cô cần gì?
+6|Tối nay có tiệc Halloween.
+7|Ta thích Halloween lắm!
+8|Cô có đi không?
+9|Có thể mình đi.
+10|Có thể mình không đi.
+11|Mình không có đồ hóa trang.
+12|Giúp mình được không?
+13|Hóa trang thành thần đèn đi!
+14|Ý hay! Mình sẽ làm trò của thần đèn, như đọc suy nghĩ!
+15|Anna, cẩn thận đấy.
+16|Có thể sẽ có chuyện.
+17|Có chuyện gì được chứ?
+18|Được thôi.
+19|Này, nhìn này! Mình là thần đèn!
+20|Vui đây!
+21|Nhớ nhé, Anna. Cẩn thận!
+22|Đừng lo, thần đèn! Mình sẽ cẩn thận!
+23|Xin lỗi, bạn đọc được suy nghĩ thật à?
+24|Có thể.
+25|Được, nói xem mình đang nghĩ gì.
+26|Được! Trước hết, bạn làm gì?
+27|Mình đi học. Mình là sinh viên năm ba.
+28|Bạn học ngành gì?
+29|Mình học báo chí.
+30|Được. Chờ chút.
+31|Bạn đang nghĩ... khoảng một năm nữa bạn sẽ tốt nghiệp.
+32|Ừ thì. Kế hoạch là thế.
+33|Mình bảo rồi mà, mình học năm ba.
+34|Đúng rồi, ừm, khoan. Còn nữa.
+35|Bạn đang nghĩ... có thể bạn sẽ được nhận vào viết tin tức.
+36|CÓ THỂ mình được nhận vào viết tin tức? CÓ THỂ á!
+37|Thế nghĩa là có thể không được.
+38|Mà mình đang học rất chăm.
+39|Không, không, không, không.
+40|À không, bạn sẽ được!
+41|Bạn SẼ được nhận vào viết tin tức.
+42|Thật à?
+43|Thật.
+44|Mình sẽ được. Chắc vậy.
+45|Tạm biệt. Rất vui vì giúp được bạn!
+46|Bạn đọc được suy nghĩ thật à?
+47|Có thể.
+48|Hôm nay mình sẽ cầu hôn bạn gái.
+49|Mình đang nghĩ gì?
+50|Khoan. Khoan, bạn đang nghĩ... có thể sắp có đám cưới!
+51|Có thể? CÓ THỂ á? Cô ấy sẽ không từ chối đâu, đúng không?
+52|Không, không! Cô ấy SẼ đồng ý!
+53|Mình sẽ có đám cưới, đúng không?
+54|Sẽ có. Sẽ có!
+55|Cảm ơn. Chắc vậy.
+56|Chúc may mắn!
+57|Khó quá. Thần đèn! Thần đèn!
+58|Có chuyện gì thế?
+59|Halloween mình không muốn làm thần đèn nữa.
+60|Có thể mình không đi tiệc nữa.
+61|Tất nhiên là cô sẽ đi.
+62|Ta có bộ đồ khác cho cô!
+63|Mình là ngôi sao nhạc rock!
+64|Bạn đọc được suy nghĩ của mình!
+65|Không. Cô bảo ta là cô thích nhạc rock mà.
+66|À, đúng rồi. Mình thích bộ này lắm!
+67|Chơi vui nhé, Anna!
+68|Cảm ơn thần đèn!!
+69|Mình sẵn sàng đi tiệc Halloween rồi!
+70|Nhưng mình sẽ không đọc suy nghĩ nữa.
+71|Có thể mình sẽ chơi nhạc rock!
+72|Hoặc có thể không.
+73|Hẹn lần sau nhé...
+## v1-35
+0|Chào bạn! Washington, D.C. có nhiều chỗ ăn uống vui.
+1|Nhưng có lúc tự nấu còn vui hơn.
+2|Đúng ra tối nay Marsha với mình nấu ăn đãi bạn bè.
+3|À, cô ấy nấu.
+4|Còn mình đi mua đồ.
+5|Marsha gọi. Chào Marsha.
+6|Chào Anna. Bạn có danh sách mua đồ chưa?
+7|Có, mình bảo rồi mà: mình có danh sách rồi.
+8|Bạn nghe thấy không?
+9|Ừ, tốt. Mình nghe thấy tờ giấy rồi.
+10|Anna, mua hết nguyên liệu trong danh sách nhé.
+11|Ừ, Marsha, mình sẽ mua.
+12|Và đừng đi mua đồ lâu quá.
+13|Không đâu Marsha.
+14|Lát gặp nhé.
+15|Có lúc Marsha lo quá.
+16|Mình thích đi mua sắm!
+17|Mà mình đâu có tiêu nhiều tiền. Ôi không!
+18|Nhưng mình đi lâu quá rồi!
+19|Mình phải về nhà ngay!
+20|Anna, sao bạn đi lâu thế?
+21|Khách sắp đến rồi!
+22|Đừng lo, Marsha.
+23|Mình mua đủ mọi thứ trong danh sách rồi.
+24|Để mình xem.
+25|Anna, sai hết rồi!
+26|Sai là sao?
+27|Mình mua một lọ bơ lạc và một ổ bánh mì... không,
+28|khoan... hai ổ bánh mì.
+29|Anna, mua nhầm nguyên liệu rồi!
+30|Mấy thứ này đều có trong danh sách mà!
+31|Mình lấy danh sách này trên mặt bếp.
+32|Anna, đây là danh sách mua đồ cho bữa sáng.
+33|Mình bảo lấy danh sách trên tủ lạnh, cho bữa tối cơ mà!
+34|Marsha, trên tủ lạnh làm gì có danh sách cho bữa tối!
+35|Ôi không! Nó rơi xuống sàn!!
+36|Làm sao bây giờ?
+37|Khi nào khách đến?
+38|30 phút nữa họ đến!
+39|Mình lo được.
+40|Bạn có tin mình không?
+41|Có phải tin không?
+42|Có.
+## v1-36
+0|Lần trước, Marsha với mình mời bạn bè đến ăn tối,
+1|nhưng mình đi mua đồ theo nhầm danh sách.
+2|Khách sắp đến rồi.
+3|Marsha lo lắm, nhưng mình có kế hoạch.
+4|Xem kế hoạch là gì nhé.
+5|Mình chỉ cần vài nguyên liệu.
+6|Marsha, đưa mình bột mì với.
+7|Anna, bột mì ở đâu?
+8|Trong tủ bếp không có.
+9|Mình để bột mì trong tủ lạnh.
+10|Sao thế?
+11|Trong tủ lạnh lạnh và khô.
+12|Thấy không, trên này ghi: Để nơi khô, lạnh.
+13|Được rồi Marsha, giờ đưa mình trứng với.
+14|Anna, trứng ở đâu?
+15|Trứng ở trong tủ dưới bồn rửa.
+16|Sao trứng lại ở đây?
+17|Ở nông trại, nhà mình luôn để trứng ở đó.
+18|Không thì làm sao bọn gà nhìn thấy trứng?
+19|Bạn dọn phòng khách đi.
+20|Mình làm bữa tối.
+21|Với mấy nguyên liệu này thì bạn định làm món gì?
+22|Mình có kế hoạch rồi.
+23|Được rồi, nhà sạch rồi.
+24|Bếp thì chưa.
+25|Bạn đang nấu gì thế?
+26|Mình làm món tủ: bánh kếp chuối bơ lạc!
+27|Bạn làm bữa sáng à.
+28|Đúng! Mình gọi là bữa tối kiểu ăn-sáng-vào-buổi-tối!
+29|Bạn xoay xở được rồi!
+30|Khách đến rồi!
+31|Để mình ra mở cửa.
+32|Mình làm nốt ở đây.
+33|Như mình nói rồi, có lúc Marsha lo quá.
+34|Khi kế hoạch hỏng, cứ đổi kế hoạch thôi!
+35|Hẹn lần sau nhé!
+## v1-37
+0|Bạn biết đấy, mình ở quê ra, và đôi khi mình nhớ quê.
+1|Nhưng mình rất thích cuộc sống thành phố!
+2|Mình thích thành phố. Ồ, nhìn kìa.
+3|Ai đó đánh rơi túi.
+4|Có khi là của họ.
+5|Túi này của bạn à?
+6|Không. Không phải của tôi.
+7|Có thể là của cô ấy.
+8|Xin lỗi. Túi này của bạn à?
+9|Không. Không phải của tôi.
+10|Có thể là của anh ấy.
+11|Cảm ơn.
+12|Túi này của anh à?
+13|Đúng, của tôi đấy.
+14|Toàn bộ đồ đi đường của tôi ở trong này.
+15|Cảm ơn, cảm ơn!
+16|Anh có sao không?
+17|Trông anh... lo lắng.
+18|À, đây là lần đầu tôi đến Washington, D.C.
+19|Tôi ở một thị trấn nhỏ dưới quê.
+20|Tôi thấy hơi lạc lõng.
+21|Tôi cũng ở quê ra!
+22|Nên tôi hiểu mà.
+23|Hồi mới đến đây, tôi thấy lạc lõng... suốt.
+24|Vậy chị thích sống ở quê hay ở thành phố?
+25|Tôi thích sống ở thành phố.
+26|Vì sao?
+27|Thành phố sôi động!
+28|Ở đây nhiều văn hóa hơn ở quê.
+29|Có nhiều bảo tàng và nhà hàng.
+30|Tối nào cũng có kịch và ca nhạc.
+31|Và có nhiều việc làm hơn.
+32|Vì thế tôi mới ở đây.
+33|Tôi đồng ý.
+34|Thành phố có nhiều văn hóa hơn, và có thể nhiều việc hơn.
+35|Nhưng ở quê có nhiều thiên nhiên hơn!
+36|Ở quê yên bình và đẹp.
+37|Có nhiều cây và núi hơn.
+38|Không khí trong lành.
+39|Có thể đi leo núi và cắm trại.
+40|Thành phố không đẹp.
+41|Vừa ồn vừa bẩn.
+42|Tôi không đồng ý. Tôi thấy các tòa nhà khác nhau rất đẹp.
+43|Và tôi thích ngắm đủ kiểu người.
+44|Đấy cũng là một điểm khác.
+45|Người ở quê thân thiện.
+46|Họ luôn chào nhau!
+47|Ở đây chẳng ai chào ai.
+48|Tôi thấy người thành phố bất lịch sự.
+49|Tôi đồng ý.
+50|Người ở quê thân thiện.
+51|Nhưng tôi không nghĩ người thành phố bất lịch sự.
+52|Tôi nghĩ họ chỉ bận thôi.
+53|Chị nói cũng đúng.
+54|Nhìn tôi này.
+55|Tôi sống ở thành phố và tôi đã chào anh.
+56|Nhưng chị ở quê ra mà.
+57|Tôi có ý này.
+58|Mình chào mọi người đi, thật nhiều người!
+59|Gì cơ? Sao thế?
+60|Nếu mình chào họ, có khi họ sẽ chào người khác...
+61|Xin chào!
+62|Và họ sẽ chào thêm nhiều người nữa!
+63|Ý hay quá!
+64|May mà chị nhặt được túi của tôi.
+65|Đi nào. Mình đi chào mọi người.
+66|Mình không cần phải đồng ý với người khác.
+67|Họ có ý kiến của họ.
+68|Mình có ý kiến của mình.
+69|Và như người ta hay nói, bất đồng thì cứ vui vẻ mà bất đồng!
+70|Hẹn lần sau nhé...! Xin chào!
+## v1-38
+0|Chào bạn! Mình có tin vui.
+1|Bạn thân nhất của mình ở quê sắp đến đây, đến Washington, D.C.!
+2|Mình nóng lòng được trò chuyện với bạn ấy quá! Ồ!
+3|Mình phải đi đây.
+4|10 phút nữa tàu của bạn ấy đến!
+5|Penelope!
+6|Gặp bạn mình vui quá!
+7|Mình cũng vậy! Chuyến đi thế nào?
+8|Ổn lắm.
+9|Để mình xách túi giúp bạn.
+10|Được đến Washington, D.C. mình thích quá!
+11|Mình nóng lòng muốn nghe kể... mọi chuyện!
+12|Mình có nhiều chuyện để kể lắm.
+13|Về nhà mình đi.
+14|Mình vừa uống trà nóng vừa nói chuyện.
+15|Mình thích tòa nhà của bạn, Anna.
+16|Tiền thuê nhà có đắt không?
+17|À, mình có bạn cùng nhà.
+18|Nên bọn mình chia đôi tiền thuê.
+19|À, đúng rồi.
+20|Bạn cùng nhà của bạn có tốt không?
+21|Marsha là người tốt nhất mình biết ở thành phố này.
+22|Đôi khi cô ấy lo quá.
+23|Và cô ấy bảo mình là người nấu ăn bừa bộn nhất cô ấy biết.
+24|Nhưng bọn mình ở với nhau rất hợp.
+25|Anna này, ở D.C. kết bạn có khó không?
+26|Lúc đầu thì khó.
+27|Nhưng giờ Marsha là bạn tốt của mình.
+28|Và còn Pete nữa.
+29|Trong tất cả những người mình biết ở D.C.,
+30|Pete nghiêm túc nhất mà cũng ngố nhất.
+31|Nghe... thú vị đấy.
+32|Jonathan và Ashley là hai người bạn tốt khác của mình.
+33|Ở thành phố này, họ thân thiện nhất.
+34|Lúc nào mình cần, họ cũng giúp.
+35|Bạn của bạn tuyệt thật!
+36|Kể mình nghe về công việc đi.
+37|Mình thích công việc của mình lắm!
+38|Mình làm một chương trình thiếu nhi tên là "Nhà Cây Du Hành Thời Gian".
+39|Anna, công việc đó hợp với bạn nhất!
+40|Bạn có nhớ hồi bọn mình còn bé không?
+41|Bọn mình chơi hàng giờ trong cái nhà cây cũ sau nhà mình!
+42|Mình quên mất chuyện đó!
+43|Bọn mình tưởng nó du hành thời gian thật!
+44|Nói chuyện với bạn thích thật.
+45|Bạn mới thì tốt.
+46|Nhưng bạn cũ là nhất.
+47|Mình biết. Quê mình giờ không còn như trước.
+48|Vì không có bạn ở đó.
+49|Không khóc. Không khóc.
+50|Penelope, hay là bạn chuyển đến đây ở với mình và Marsha đi?
+51|Anna, mình không rời quê được.
+52|Bạn quên rồi, mình cũng yêu công việc của mình.
+53|Mình không quên.
+54|Bạn là người nuôi gà tây nổi tiếng nhất mình biết!
+55|Cảm ơn Anna.
+56|Đi nào. Đi ăn tối ở một trong những nhà hàng nổi tiếng nhất D.C.
+57|Tuyệt!
+58|Mình có căn hộ rất thích.
+59|Mình yêu công việc.
+60|Và mình có những người bạn tuyệt vời.
+61|Mình là người phụ nữ may mắn nhất Washington, D.C.
+62|Hẹn lần sau nhé?
+## v1-39
+0|Mùa đông ở Washington, D.C. có lúc gió rất to.
+1|Mà gió làm rối tóc mình.
+2|Hôm nay gió to thật.
+3|Nhìn tóc mình này.
+4|Cuối tuần này có gió không nhỉ?
+5|Để mình nghe tin tức.
+6|Mình chán mái tóc rối này lắm rồi.
+7|Bạn chán mái tóc rối của mình rồi phải không?
+8|Đúng. Đúng thế.
+9|Mà nó... khó chịu nữa.
+10|Nó có... khó chịu không?
+11|Có. Có chứ!
+12|Ơ, kia có phải... Pete không?
+13|Xin chào. Tôi là Pete.
+14|Vậy hãy lên mạng đặt mua Hair Be Good ngay hôm nay!
+15|Hair Be Good nghe tuyệt quá!
+16|Mà mình tin được Pete!
+17|Mình mua ngay bây giờ đây.
+18|Được, mình đặt một lon Hair Be Good giá 10 đô.
+19|Mình trả bằng thẻ.
+20|2 ngày nữa hàng đến. Tuyệt!
+21|Hàng đến rồi! Mình dùng trước khi đi làm.
+22|Nào Hair Be Good, làm tóc rối của mình gọn gàng đi!
+23|Không, phải... lộng lẫy luôn!
+24|Chào Anna.
+25|Chào Amelia!
+26|Anna, trông bạn... khác quá.
+27|Cảm ơn! Mình dùng một sản phẩm mới tên là Hair Be Good.
+28|Nhưng mà không phải.
+29|Không phải cái gì?
+30|Không đẹp. Tóc bạn trông không đẹp.
+31|Ôi không! Thế này thì không ổn.
+32|Hay là bạn về nhà xử lý... cái này đi.
+33|Ý hay.
+34|Chào Anna!
+35|Chào Pete.
+36|Có chuyện gì à?
+37|Chuyện này này!
+38|Bạn làm gì tóc thế?
+39|Hair Be Good làm tóc mình ra thế này.
+40|Bạn mua nó à!
+41|Đúng, mình mua nó.
+42|Trong quảng cáo bạn bảo nó là sản phẩm hoàn hảo.
+43|Cái này đâu có hoàn hảo.
+44|Cái này dở tệ!
+45|Không tin nổi!
+46|Mình đã tin quảng cáo của bạn, Pete.
+47|Nó không thật thà!
+48|Anna, bạn đâu có tin mọi thứ trong quảng cáo, đúng không?
+49|Không, Pete. Chỉ tin cái nào có bạn mình thôi.
+50|Tóc bạn sẽ ổn thôi.
+51|Cứ gội... vài lần.
+52|Cảm ơn. Cảm ơn nhiều nhé, Pete!
+53|Đây, sản phẩm của bạn đây!
+54|Bạn nên gọi nó là Tóc Rất, Rất Tệ!
+55|Hẹn lần sau nhé, Pete!
+56|Hẹn lần sau.
+## v1-40
+0|Chúc mừng năm mới!
+1|Đầu năm mới, có người
+2|đặt quyết tâm, tức là hứa với mình sẽ tốt hơn.
+3|Mình đã nghĩ kỹ về quyết tâm của mình.
+4|Mình muốn làm diễn viên sân khấu!
+5|Hôm nay mình đi thử vai cho vở Khu Rừng Sống!
+6|Chúc mình may mắn đi!
+7|Bạn tên gì?
+8|Tôi tên là Anna Matteo.
+9|Bạn sẵn sàng thử vai chưa?
+10|Rồi ạ.
+11|Tốt. Bắt đầu từ trang 1.
+12|Chuyện là thế này.
+13|Bạn bị lạc trong rừng.
+14|Bạn đang tuyệt vọng tìm đường ra.
+15|Bỗng nhiên bạn nghe thấy tiếng gì đó.
+16|Giờ đọc lời thoại của bạn đi.
+17|"Cái gì thế? Xin chào.
+18|Có ai ở đó không?"
+19|Anna, bạn nói nhỏ quá.
+20|Bạn nói to hơn, và nghiêm túc hơn một chút được không?
+21|"Cái gì thế? Xin chào.
+22|Có ai ở đó không?"
+23|Thế đủ to chưa ạ?
+24|Rồi, đủ to rồi.
+25|Lật sang trang 25.
+26|Cảnh này, bạn đi thật chậm và thật khẽ trong rừng.
+27|Đi chậm và khẽ thôi.
+28|Tôi đang đi chậm và khẽ.
+29|Tôi đang đi...
+30|Anna. Anna. Không cần nói "chậm và khẽ" đâu.
+31|Được rồi, thử cảnh cuối.
+32|Lật sang trang 48.
+33|Tôi đọc lời của tôi trước, rồi đến lời của bạn.
+34|"Có, tôi sẽ ra được."
+35|Được rồi, Anna, bạn nói câu đó... muộn quá.
+36|Bạn phải nói sớm hơn.
+37|Xin lỗi. Xin lỗi. Cho tôi thử lại.
+38|"Ngươi sẽ không bao giờ...
+39|sống sót ra khỏi khu rừng này."
+40|Tôi nói sớm quá đúng không?
+41|Đúng. Đúng thế.
+42|Đạo diễn ơi, tôi diễn thế nào ạ?
+43|Anna này,
+44|Tôi nghĩ tôi có vai hợp với bạn nhất.
+45|Trang phục ở phía sau.
+46|Bạn ra mặc thử đi.
+47|Tuyệt!
+48|Ồ Anna, bạn mặc vừa như in!
+49|Mình là cái cây.
+50|Khu Rừng Sống! Hay quá!
+51|Năm mới của mình bắt đầu tuyệt thật!
+52|Xin lỗi, đạo diễn ơi!
+53|Tôi có ý này hay lắm cho cái cây của tôi. Ồ, khoan!
+54|Hẹn lần sau nhé!
+## v1-41
+0|Chào bạn. Mình đang đi bộ đi làm.
+1|Hôm nay sếp sẽ nói chị ấy nghĩ gì về công việc của mình.
+2|Tốt không nhỉ?
+3|Hay là tệ?
+4|Được rồi, đến giờ làm rồi.
+5|Mình vào ngay đây.
+6|Rồi, rồi, mình vào đây!
+7|Chào Anna.
+8|Chào chị.
+9|Ngồi đi em.
+10|Như em biết, đầu năm mới chúng ta có buổi đánh giá công việc.
+11|Vâng. Đến lượt em.
+12|Ừ. Anna, biểu đồ này cho thấy lượng khán giả của Nhà Cây Du Hành Thời Gian.
+13|Nhìn vào đây, em sẽ thấy một điều không tốt.
+14|Khán giả của em đang giảm, giảm, GIẢM!
+15|Chị Weaver, em nghĩ biểu đồ bị ngược rồi ạ.
+16|Đây, xoay lại nào.
+17|Giờ thì đúng chiều rồi.
+18|Nhìn biểu đồ này, em sẽ thấy một điều tốt.
+19|Khán giả của em đông.
+20|Tốt quá!
+21|Nhưng chưa đủ đông.
+22|Không tốt.
+23|Chị muốn thấy những con số này tăng, tăng, TĂNG!
+24|Bằng cách nào ạ?
+25|Chị có cái này: áp phích ý tưởng!
+26|Áp phích ý tưởng.
+27|Em nên suy nghĩ nghiêm túc về mấy tấm này.
+28|Chị thích tấm này.
+29|Đọc đi.
+30|Nếu lần đầu bạn THÀNH CÔNG, bạn sẽ là người thành công.
+31|Ừm, con mèo dễ thương.
+32|Đây là một tấm khác.
+33|Chị thích tấm này.
+34|LÀM VIỆC CHĂM CHỈ trông vất vả vì nó vất vả thật. Em hiểu.
+35|Lại một con mèo dễ thương.
+36|Tấm này chị thích nhất.
+37|LÀM VIỆC NHÓM hiệu quả nhất khi có một nhóm.
+38|Một nhóm mèo.
+39|Nhìn bao nhiêu là mèo kìa!
+40|Vậy Anna, em hiểu chị muốn gì chưa?
+41|Vâng, chị Weaver. Em hiểu rồi.
+42|Nào cả nhóm. Nhà Cây có chuyện rồi.
+43|Chuyện gì? Có chuyện gì thế?
+44|Khán giả của mình đông.
+45|Nhưng thế là tốt mà.
+46|Không, chưa đủ đông.
+47|Đừng lo.
+48|Mình biết chị Weaver muốn gì.
+49|Kế hoạch thế này.
+50|Chị ấy muốn thế à?
+51|Bạn có chắc không?
+52|Chắc. Bắt tay vào làm thôi!
+53|Chào mừng đến với Nhà Cây Du Hành Thời Gian!
+54|Hôm nay các em sẽ học về một loài thú cưng rất được yêu thích... mèo!
+55|Anna. Tôi đưa đủ mèo chưa?
+56|Mình không biết, MINDY.
+57|Mình nghĩ cần thêm mèo nữa!
+## v1-42
+0|Xin chào. Tôi là Guy Newsman của Kênh Tin XYZ.
+1|Tôi đang ở Washington, D.C., tại hiện trường một vụ án.
+2|Chúng tôi đang nói chuyện với người phụ nữ này.
+3|Cô ấy nhìn thấy vụ cướp trong giờ nghỉ trưa.
+4|Có vẻ cô ấy bị thương khi cố ngăn vụ cướp.
+5|Xin cho biết tên cô.
+6|Chào Guy. Tôi là Anna.
+7|Anna, cô đã thấy gì và tay cô bị sao thế?
+8|Guy ạ, lúc đó tôi đang lo việc của mình.
+9|Tôi làm việc ở đằng kia.
+10|Tôi ra ngoài mua đồ ăn trưa.
+11|Rồi bỗng nhiên tôi nghe thấy một phụ nữ hét lên.
+12|Cô ấy hét thế này... "Cứu với! Cứu với!"
+13|Cô ấy lấy ô đánh bọn chúng.
+14|Cô bị thương ở tay lúc đó à?
+15|Không. Lúc đó tôi chưa đánh nhau với bọn cướp.
+16|Tôi ở xa quá, mà tôi lại không có ô.
+17|Vậy chuyện gì xảy ra tiếp theo?
+18|Bọn chúng giật túi của cô ấy rồi chạy!
+19|Nên tôi chộp lấy ô của cô ấy và đuổi theo bọn cướp.
+20|Vậy cô bị thương ở tay lúc đó?
+21|Không. Tôi hét: Đứng lại, bọn cướp! Đứng lại!
+22|Còn cô ấy hét: "Này, trả ô cho tôi!"
+23|Cô có sợ không?
+24|Tôi làm gì có thời gian mà sợ, Guy.
+25|À, có thời gian lúc tôi ngồi nghỉ trên ghế đá.
+26|Tôi có nhiều thời gian lắm.
+27|Rồi chuyện gì xảy ra?
+28|Bọn cướp lên xe buýt.
+29|Nên tôi chạy theo xe buýt.
+30|=While I was running, I tripped and fell.|Đang chạy thì tôi vấp ngã.
+31|Và cô bị thương ở tay lúc đó?
+32|Không. Lúc tôi nằm dưới đất, có người giẫm lên tay tôi!
+33|Ái. Tội cô quá.
+34|Ừ. Mà họ còn không xin lỗi.
+35|Rồi bọn cướp bị đuổi khỏi xe buýt.
+36|Vì sao?
+37|Vì chúng không trả tiền.
+38|Lên xe buýt thì phải trả tiền chứ.
+39|Cảnh sát đến bắt chúng đi.
+40|Và cô bị thương ở tay lúc đó!
+41|Không.
+42|Thế cô bị thương lúc nào?
+43|À Guy, lúc đó tôi đói quá rồi.
+44|Nên tôi vào văn phòng lấy đồ ăn vặt.
+45|Anna, mình gọi người đến cứu ngay đây.
+46|A lô? Vâng, đến ngay giúp tôi với.
+47|Đồng nghiệp của tôi bị kẹt trong máy bán hàng.
+48|Cô bị thương ở tay vì mua gói khoai tây chiên trong máy bán hàng à?
+49|Tôi đói quá mà gói khoai bị kẹt.
+50|Tôi đành phải làm thế.
+51|Bản tin Kênh XYZ xin dừng ở đây.
+52|Tôi là Guy Newsman, xin tạm biệt.
+53|Được rồi, các cậu, mình phải tìm chuyện khác thôi.
+54|Hẹn lần sau nhé! Chào mẹ!
