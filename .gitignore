@@ -11,3 +11,4 @@ mo-mieng-*.json
 node_modules/
 /tests/out/
 /tests/fonts/
+tools/__pycache__/

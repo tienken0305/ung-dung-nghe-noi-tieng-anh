@@ -85,14 +85,14 @@ const MOVIES = [['A2','Bluey','tập 7 phút, chuyện gia đình, hội thoại
 const SCENES = [
  ['smalltalk','Làm quen người mới','You are Sam, a friendly person meeting the learner for the first time at a small party.'],
  ['hobby','Tán chuyện sở thích','You are Mia, a new friend who is curious about the learner\'s hobbies and weekends.'],
- ['cafe','Gọi đồ ở quán cà phê','You are a barista. The learner is a customer. Something small goes wrong (for example, no oat milk).'],
+ ['cafe','Gọi đồ ở quán cà phê','You are Ella, a friendly barista. The learner is a customer. Something small goes wrong (for example, no oat milk).'],
  ['work','Đồng nghiệp mới','You are Alex, a new foreign coworker having lunch with the learner on your first day.'],
- ['interview','Phỏng vấn xin việc nhẹ','You are a kind interviewer giving a simple first job interview.'],
- ['hotel','Nhận phòng khách sạn','You are a hotel receptionist. The learner has a booking, but there is a small problem.'],
- ['doctor','Đi khám bệnh','You are a calm doctor. The learner does not feel well.'],
- ['directions','Hỏi đường','You are a local on the street. The learner is lost and asks for directions.'],
- ['movie','Bàn về một bộ phim','You are Leo, a friend who loves movies and asks what the learner has watched.'],
- ['free','Nói gì cũng được','You are Sam, a warm friend having a relaxed chat about anything the learner brings up.'],
+ ['interview','Phỏng vấn xin việc nhẹ','You are Ms. Carter, a kind interviewer giving a simple first job interview.'],
+ ['hotel','Nhận phòng khách sạn','You are Daniel, a hotel receptionist. The learner has a booking, but there is a small problem.'],
+ ['doctor','Đi khám bệnh','You are Dr. Lee, a calm doctor. The learner does not feel well.'],
+ ['directions','Hỏi đường','You are Grace, a local on the street. The learner is lost and asks for directions.'],
+ ['movie','Bàn về một bộ phim','You are Ben, a friend who loves movies and asks what the learner has watched.'],
+ ['free','Nói gì cũng được','You are Claude, the learner\'s own English teacher, having a relaxed, warm conversation about anything the learner brings up.'],
 ];
 
 const JOURNAL = ['Hôm nay bạn đã làm gì? Kể 3 việc.','Một món bạn ăn hôm nay và nó thế nào?','Bạn đã nói chuyện với ai hôm nay? Về chuyện gì?','Điều gì làm bạn vui hôm nay?','Cuối tuần này bạn định làm gì?','Kể về một video bạn vừa xem.','Tuần này bạn học được điều gì?','Tả căn phòng bạn đang ngồi.','Kể về một người bạn quý.','Một việc khó ở chỗ làm, và bạn đã xử lý thế nào?','Nếu ngày mai được nghỉ, bạn sẽ làm gì?','Một thói quen bạn muốn bỏ. Vì sao?'];

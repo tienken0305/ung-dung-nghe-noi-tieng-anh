@@ -5,41 +5,50 @@ const SR = window.SpeechRecognition||window.webkitSpeechRecognition, hasTape = !
 const cap = {}; // công cụ của Claude trên trang này: sample, tts, dict, dl
 
 // ---- giọng đọc ----
-let talking=false, sayN=0, player=null, ttsRun=false, ttsOff=!!ls.get('ttsoff',0), nowSay=null, webVoices=[];
+let talking=false, sayN=0, ttsRun=false, ttsOff=!!ls.get('ttsoff',0), nowSay=null, webVoices=[];
 const loadVoices = ()=>{ try{ webVoices=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)) }catch{} };
 if(window.speechSynthesis){ loadVoices(); speechSynthesis.addEventListener?.('voiceschanged',()=>{ loadVoices(); tell('voices') }) }
 const ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Junior|Kathy|Ralph|Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
 const rankVoice = v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?6:0)+(/google/i.test(v.name)?4:0)+(/samantha|ava|allison|daniel|serena|kate|aria|jenny|guy|sonia|ryan|libby/i.test(v.name)?3:0)+(v.default?1:0);
 const goodVoices = acc=>webVoices.filter(v=>(acc==='uk'?/en[-_]GB/i:/en[-_]US/i).test(v.lang)&&!ODD.test(v.name)).sort((a,b)=>rankVoice(b)-rankVoice(a));
-const CLAUDEV = ['airy','buttery','glassy','rounded'];
-function speaker(who){
-  const c=conf('voice'), acc=conf('accent'), cl=cap.tts&&!ttsOff;
-  if(who===undefined){ if(c.startsWith('b:')){ const v=webVoices.find(x=>x.voiceURI===c.slice(2)); if(v) return {web:v} } if(c.startsWith('c:')&&cl) return {claude:c.slice(2)} }
-  if(cl&&(acc==='us'||c.startsWith('c:'))&&!c.startsWith('b:')) return {claude:who===undefined?'':CLAUDEV[who%4]};
-  const g=goodVoices(acc); if(g.length) return {web:g[(who||0)%Math.min(g.length,2)]};
-  if(cl) return {claude:who===undefined?'':CLAUDEV[who%4]}; return window.speechSynthesis?{web:null}:null;
+const CLAUDEV = ['airy','buttery','glassy','rounded'], AZV = {us:{w:['en-US-AvaNeural','en-US-EmmaNeural'],m:['en-US-AndrewNeural','en-US-BrianNeural']},uk:{w:['en-GB-SoniaNeural','en-GB-LibbyNeural'],m:['en-GB-RyanNeural','en-GB-ThomasNeural']}};
+const FEMV = /female|google us english|samantha|\bava\b|allison|susan|zoe|nicky|joelle|noelle|karen|moira|tessa|serena|\bkate\b|martha|stephanie|fiona|\baria\b|jenny|michelle|\bemma\b|sonia|libby|maisie|\bana\b|zira|hazel/i, MALV = /\bmale\b|daniel|aaron|\bevan\b|nathan|\btom\b|\balex\b|arthur|oliver|\bguy\b|davis|andrew|brian|\bryan\b|thomas|christopher|\beric\b|roger|steffan|david|mark|george/i;
+const sexOf = v=>FEMV.test(v.name)?'w':MALV.test(v.name)?'m':'';
+const azVoice = ()=>SOLO&&azure.on();
+// đang trò chuyện thật thì cả cuộc dùng một giọng, không xen bản thu sẵn
+const liveVoice = pid=>(cap.tts&&!ttsOff)||azVoice()||!!ls.get('pv',{})[pid];
+// Chọn giọng cho câu không có bản thu sẵn. o.v: vai (w… nữ, m… nam), o.pid: người trò chuyện, nhớ giọng bạn đã đổi cho người đó.
+function speaker(o={}){
+  const c=conf('voice'), acc=conf('accent'), cl=cap.tts&&!ttsOff, g=(o.v||'')[0], mine=o.pid?ls.get('pv',{})[o.pid]||'':'';
+  for(const id of [mine,o.v?'':c]){ if(id.startsWith('b:')){ const v=webVoices.find(x=>x.voiceURI===id.slice(2)); if(v) return {web:v} } if(id.startsWith('c:')&&cl) return {claude:id.slice(2)}; if(id.startsWith('a:')&&azVoice()) return {az:id.slice(2)} }
+  if(cl&&!c.startsWith('b:')) return {claude:!o.v||o.pid==='free'?'':g==='m'?'rounded':'airy'}; // Claude nói bằng chính giọng bạn đang dùng trong Claude
+  if(azVoice()&&!c.startsWith('b:')) return {az:AZV[acc][g==='m'?'m':'w'][0]};
+  const L=goodVoices(acc); return L.length?{web:(g&&L.find(v=>sexOf(v)===g))||L[0]}:window.speechSynthesis?{web:null}:null;
 }
-function hush(){ sayN++; const was=talking; talking=false; nowSay=null; try{ window.speechSynthesis?.cancel() }catch{} if(ttsRun){ ttsRun=false; try{ cap.tts.stop() }catch{} } if(player){ try{ player.pause() }catch{} player=null } lipStop(); if(was) tell('talk') }
-// đọc một câu; trả về true nếu đọc hết
+function hush(){ sayN++; const was=talking; talking=false; nowSay=null; clips.stop(); try{ window.speechSynthesis?.cancel() }catch{} if(ttsRun){ ttsRun=false; try{ cap.tts.stop() }catch{} } lipStop(); if(was) tell('talk') }
+// Đọc một câu, ưu tiên giọng thu sẵn. o: {rate, v vai, pack gói của bài, pid người trò chuyện}. Trả về true nếu đọc hết.
 async function say(text,o={}){
-  hush(); const n=sayN, sp=speaker(o.who), rate=clamp((o.rate||1)*conf('rate'),.55,1.4); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); return false }
-  if(ear.cur) ear.cur.cancel(); talking=true; nowSay={text,rate}; tell('talk'); let ok=false;
-  ok = 'claude' in sp ? await sayClaude(text,rate,sp.claude,n) : await sayWeb(text,rate,sp.web,n);
-  if(n===sayN){ talking=false; nowSay=null; lipStop(); tell('talk'); return ok } return false;
+  hush(); if(ear.cur) ear.cur.cancel(); const n=sayN, rate=clamp((o.rate||1)*conf('rate'),.55,1.4), alive=()=>n===sayN; talking=true; nowSay={text,rate}; tell('talk'); let ok=null;
+  if(conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,{pack:o.pack,rate:Math.max(.66,1-(1-rate)*.8),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }}); // bản thu đã nói chậm sẵn nên chỉ hãm thêm một phần
+  if(ok===null&&alive()){ const sp=speaker(o); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); ok=false } else ok='claude' in sp?await sayClaude(text,rate,sp.claude,n):sp.az?await sayAzure(text,rate,sp.az,n):await sayWeb(text,rate,sp.web,n) }
+  if(alive()){ talking=false; nowSay=null; lipStop(); tell('talk'); return !!ok } return false;
 }
+const webFor = o=>{ const L=goodVoices(conf('accent')); return L.find(v=>o&&sexOf(v)===o)||L[0]||null };
 async function sayClaude(text,rate,voice,n){
   try{ ttsRun=true; await cap.tts.speak(text.slice(0,1990),{rate:clamp(rate,.7,1.5),language:'en',...(voice?{voice}:{})}); ttsRun=false; return true }
   catch(e){ if(n!==sayN) return false; ttsRun=false;
     if(e?.code==='not_granted'){ ttsOff=true; ls.set('ttsoff',1); tell('voices'); toast('Giọng Claude đang tắt cho trang này. Chọn giọng khác trong Cài đặt.'); return false }
-    return sayWeb(text,rate,goodVoices(conf('accent'))[0]||null,n) }
+    return sayWeb(text,rate,webFor(''),n) }
+}
+async function sayAzure(text,rate,name,n){
+  try{ const u=await azureVoice(text,name,rate); if(n!==sayN) return false; const r=await clips.run(u,1,ms=>{ if(n===sayN) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }); URL.revokeObjectURL(u); if(r!==null) return r }catch{} if(n!==sayN) return false; return sayWeb(text,rate,webFor(/Andrew|Brian|Ryan|Thomas/.test(name)?'m':'w'),n);
 }
 function sayWeb(text,rate,v,n){ return new Promise(ok=>{
   const S=window.speechSynthesis; if(!S) return ok(false); const parts=(text.match(/[^.!?…]+[.!?…]*["”’']?\s*/g)||[text]).map(x=>x.trim()).filter(Boolean); let i=0, guard=0;
   const next=()=>{ clearTimeout(guard); if(n!==sayN) return ok(false); if(i>=parts.length) return ok(true); const p=parts[i++], u=new SpeechSynthesisUtterance(p); u.lang=v?.lang||(conf('accent')==='uk'?'en-GB':'en-US'); if(v) u.voice=v; u.rate=rate; let went=false; const go=()=>{ if(!went){ went=true; next() } }; u.onstart=()=>{ if(n===sayN) lipSync(p,rate) }; u.onend=go; u.onerror=go; S.speak(u); try{ S.resume() }catch{} guard=setTimeout(go,3500+p.length*140/rate) };
   S.speaking||S.pending?(S.cancel(),setTimeout(next,70)):next();
 }) }
-async function sayAll(lines,o={}){ for(const [i,l] of lines.entries()){ o.onLine?.(i); const r=await say(l.t,{...o,who:l.who}); if(!r) return false; await wait(o.gap??260) } return true }
-function playUrl(url){ hush(); const n=sayN; return new Promise(ok=>{ const a=player=new Audio(url); talking=true; tell('talk'); const end=r=>{ if(n===sayN){ talking=false; player=null; tell('talk') } ok(r) }; a.onended=()=>end(true); a.onerror=()=>end(false); a.play().catch(()=>end(false)) }) }
+async function playUrl(url){ hush(); const n=sayN; talking=true; tell('talk'); const r=await clips.run(url); if(n===sayN){ talking=false; tell('talk') } return !!r }
 
 // ---- micro: đổi lời nói thành chữ ----
 const ear = {cur:null}, earBad = {web:ls.get('webbad',0)>=3,claude:false}; let dictHook=null;
@@ -132,11 +141,11 @@ function sayBox(el,text,o={}){
   const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob };
   async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
   el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
-    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate})) await playUrl(st.url); return }
+    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate,v:o.v,pack:o.pack}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate,v:o.v,pack:o.pack})) await playUrl(st.url); return }
     if('mic' in b.dataset) return mic(); if('tape' in b.dataset) return rec(); if('show' in b.dataset){ o.hide=false; return draw() }
     if(b.dataset.w){ const x=st.res.words[b.dataset.w]; return wordSheet(x.w,x.h,x.st) } if(b.dataset.pw!==undefined) return wordSheet(b.dataset.pw,b.dataset.h||'') };
   el.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); const v=$('textarea',el).value; if(v.trim()){ st.typed=false; st.msg=''; done(matchWords(text,v)) } };
-  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate})};
+  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate,v:o.v,pack:o.pack})};
 }
 
 // ---- tờ giấy của một từ: phiên âm, khẩu hình từng âm, nghe chậm, nói thử ----

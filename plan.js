@@ -49,10 +49,10 @@ const FRAME = [['Trả lời','I usually… / I think… / Yes, I do.'],['Lý do
 
 // Thêm vai cho phòng trò chuyện
 SCENES.push(
- ['shop','Đổi chiếc áo khoác','You are a shop assistant. The learner wants to return or change a jacket. You need one detail before you can help.'],
+ ['shop','Đổi chiếc áo khoác','You are Lucy, a shop assistant. The learner wants to return or change a jacket. You need one detail before you can help.'],
  ['weekend','Bạn hỏi chuyện cuối tuần','You are Sam, a friend calling on Monday to hear about the learner\'s weekend. You love details and small stories.'],
  ['neighbor','Hàng xóm mới','You are Nora, a new neighbor who has just moved in and has practical questions about the area.'],
- ['debate','Tranh luận vui','You are Leo. You enjoy a friendly debate about everyday topics such as city or countryside, books or films. You kindly disagree sometimes.'],
+ ['debate','Tranh luận vui','You are Ben. You enjoy a friendly debate about everyday topics such as city or countryside, books or films. You kindly disagree sometimes.'],
  ['plan','Hẹn nhau đi chơi','You are Mia. You and the learner are trying to plan a day out together, but you are busy on some days.'],
 );
 const SCENE_OF = {daily:['smalltalk','neighbor'],hobby:['hobby','plan'],family:['smalltalk','weekend'],food:['cafe','plan'],work:['work','interview'],shop:['shop','cafe'],travel:['hotel','directions'],health:['doctor','weekend'],story:['weekend','free'],media:['movie','free'],plans:['plan','interview'],opinion:['debate','free']};

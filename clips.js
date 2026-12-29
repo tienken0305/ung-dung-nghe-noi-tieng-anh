@@ -1,0 +1,35 @@
+// Giọng thu sẵn: mọi câu và từ trong bài được thu một lần bằng giọng tự nhiên, gói theo từng bài thành file mp3 trong thư mục audio/.
+// audio/us.json và audio/uk.json: tên gói -> "mã câu:độ dài mã câu:độ dài …". Câu nằm ở đâu trong file = tổng độ dài các câu đứng trước.
+const clips = (()=>{
+  const BASE=(FILE1?'https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/':'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
+  let end=null, guard=0, woke=false;
+  const index=acc=>idx[acc]??=fetch(BASE+acc+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() }).then(j=>{ const at=new Map(), by={}; for(const p in j){ const m=by[p]=new Map(); let o=0; for(const x of j[p].split(' ')){ const [h,l]=x.split(':'), c={p,o,n:parseInt(l,36)}; if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
+  // tìm cả câu; một từ thì bỏ dấu câu rồi tìm; nhiều câu thì ghép từng câu lại
+  function find(I,text,pack){
+    const get=t=>{ const h=hid(t); return I.by[pack]?.get(h)||I.at.get(h) }, t=text.trim(), a=get(t); if(a) return [a]; if(!/\s/.test(t)){ const w=get(t.toLowerCase().replace(/’/g,"'").replace(/[^a-z']/g,'')); return w?[w]:null }
+    const L=(t.match(/[^.!?]+[.!?]+["”]?/g)||[]).map(s=>s.trim()); if(L.length<2||L.join(' ').length<t.length-2) return null; const out=L.map(get); return out.every(Boolean)?out:null;
+  }
+  const full=(acc,p)=>{ const k=acc+'/'+p; let x=packs.get(k); if(!x){ x=fetch(BASE+k+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer() }); x.catch(()=>packs.delete(k)); packs.set(k,x); if(packs.size>16) packs.delete(packs.keys().next().value) } return x };
+  // chưa tải cả gói thì chỉ xin đúng đoạn cần; máy chủ không cho xin từng đoạn thì lấy cả gói
+  async function part(acc,c){
+    const k=acc+'/'+c.p, cut=b=>b.slice(c.o,c.o+c.n); if(packs.has(k)) return cut(await full(acc,c.p));
+    try{ const r=await fetch(BASE+k+'.mp3',{headers:{Range:`bytes=${c.o}-${c.o+c.n-1}`}}); if(r.ok){ const b=await r.arrayBuffer(); if(r.status===206&&b.byteLength===c.n) return b; if(r.status===200&&b.byteLength>=c.o+c.n){ packs.set(k,Promise.resolve(b)); return cut(b) } } }catch{}
+    return cut(await full(acc,c.p));
+  }
+  // phát trên một máy phát dùng chung. true: phát hết, false: bị ngắt, null: không phát được
+  function run(src,rate=1,onGo){ stop(); return new Promise(ok=>{
+    const fin=r=>{ if(end!==fin&&r!==false) return; clearTimeout(guard); A.onended=A.onerror=A.onplaying=null; end=null; ok(r) }; end=fin;
+    A.onended=()=>fin(true); A.onerror=()=>fin(null); A.onplaying=()=>{ const ms=(isFinite(A.duration)&&A.duration>0?A.duration:8)*1000/rate; onGo?.(ms); clearTimeout(guard); guard=setTimeout(()=>fin(true),ms+2500) };
+    A.src=src; A.defaultPlaybackRate=A.playbackRate=rate; guard=setTimeout(()=>fin(null),9000); A.play()?.catch(e=>{ if(e?.name!=='AbortError') fin(null) }) }) }
+  function stop(){ const f=end; if(f){ try{ A.pause() }catch{} f(false) } }
+  async function say(text,{pack='',rate=1,alive=()=>true,onGo}={}){
+    let acc=conf('accent'), I=await index(acc), c=I&&find(I,text,pack); if(!c&&acc==='uk'&&!goodVoices('uk').length){ I=await index(acc='us'); c=I&&find(I,text,pack) } if(!c) return null; if(!alive()) return false;
+    try{ const b=await Promise.race([Promise.all(c.map(x=>part(acc,x))),wait(9000)]); if(!alive()) return false; if(!b) return null; const u=URL.createObjectURL(new Blob(b,{type:'audio/mpeg'})), r=await run(u,rate,onGo); URL.revokeObjectURL(u); return r }catch{ return alive()?null:false }
+  }
+  // vào một bài thì tải sẵn cả gói để bấm là nghe
+  const ready=pack=>{ if(conf('voice')!=='auto'||navigator.connection?.saveData) return; const acc=conf('accent'); index(acc).then(I=>I?.by[pack]&&full(acc,pack)).catch(()=>{}) };
+  // iPhone chỉ cho phát tiếng sau một cú bấm: cú bấm đầu tiên trong trang mở khoá máy phát này
+  const QUIET='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133);
+  addEventListener('click',()=>{ if(woke||end) return; woke=true; A.src=QUIET; A.play()?.catch(e=>{ if(e?.name==='NotAllowedError') woke=false }); if(isIOS) try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch{} },true);
+  return {say,run,stop,ready,index};
+})();

@@ -4,10 +4,10 @@ const REST = {o:0,w:.1,r:0,t:0,g:0,u:0,s:.45,v:0};
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TW = [.62,.72,.86,1,1.16,1.16,1,.86,.72,.62], TWS = TW.reduce((a,b)=>a+b,0);
 
-function mouthPaths(p){
+function mouthPaths(p,fat=1){ // fat: độ dày của môi, miệng trên khuôn mặt vẽ mỏng hơn
   const q = {...REST,s:0,...p}, cx=200, cy=138, H=Math.max(q.o*124, q.t*38, q.g*34, q.v*14);
   const W=148+24*q.w+10*q.s-76*q.r, iw=Math.max(26,W-32-6*q.r), hu=3+H*.38, hl=3+H*.62;
-  const tu=33+8*q.r-4*q.w, tl=45+9*q.r-6*q.w, yc=cy+4-20*q.s+H*.06, f=n=>n.toFixed(1);
+  const tu=(33+8*q.r-4*q.w)*fat, tl=(45+9*q.r-6*q.w)*fat, yc=cy+4-20*q.s+H*.06, f=n=>n.toFixed(1);
   const X=k=>[f(cx-k),f(cx+k)], up=k=>f(cy-hu-tu*k), lo=k=>f(cy+hl+tl*k);
   const [a1,a2]=X(W),[b1,b2]=X(W*.72),[c1,c2]=X(W*.44),[d1,d2]=X(W*.2),[e1,e2]=X(W*.08);
   const top=`M${a1} ${f(yc)}C${b1} ${up(.42)} ${c1} ${up(1.06)} ${d1} ${up(1)}Q${e1} ${up(.98)} ${cx} ${up(.72)}Q${e2} ${up(.98)} ${d2} ${up(1)}C${c2} ${up(1.06)} ${b2} ${up(.42)} ${a2} ${f(yc)}`;
@@ -35,7 +35,7 @@ function mouthSVG(cls='',p={},gold=[]){
   return s;
 }
 function mouthPut(el,p){
-  const m=mouthPaths(p), set=(c,d)=>el.querySelectorAll('.'+c).forEach(n=>n.setAttribute('d',d));
+  const m=mouthPaths(p,el.localName==='g'?.66:1), set=(c,d)=>el.querySelectorAll('.'+c).forEach(n=>n.setAttribute('d',d));
   set('lip',m.out); set('inn',m.inn); set('ul',m.ul); set('tg',m.tg); set('tp',m.tp); set('tm',m.tm); set('gl',m.gl); el.querySelector('.gl.b').setAttribute('d',m.bow);
   el.querySelector('.tg').classList.toggle('ra',m.q.g>.05);
   const put=(c,y,h)=>{let x=m.cx-m.iw*.98; el.querySelectorAll('.'+c).forEach((n,i)=>{const w=m.iw*1.96*TW[i]/TWS; n.setAttribute('x',(x+.8).toFixed(1)); n.setAttribute('width',(w-1.6).toFixed(1)); n.setAttribute('y',y.toFixed(1)); n.setAttribute('height',h); x+=w})};
@@ -76,10 +76,11 @@ function shapesOf(text){
   const out=[]; for(const w of String(text).split(/\s+/)){ const p=phones(ipaOf(w)); if(p.length) out.push(...p); else for(const c of w.toLowerCase()) if(/[aeiou]/.test(c)) out.push('k',{a:'æ',e:'e',i:'ɪ',o:'oʊ',u:'ʌ'}[c]); out.push(' ') } return out;
 }
 let lipT=0;
-function lipStop(p){ clearTimeout(lipT); lipT=0; document.querySelectorAll('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,p||{...REST})) }
-function lipSync(text,rate=1){
+function lipStop(p){ clearTimeout(lipT); lipT=0; document.querySelectorAll('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,p||(e.closest('.fc')?{...REST,...LIPS}:{...REST}))) }
+const lipMs = text=>shapesOf(text).reduce((a,p)=>a+(p===' '?46:VOW.has(p)?108:70),0); // thời gian miệng cần để nhép hết câu ở tốc độ thường
+function lipSync(text,rate=1,once=false){
   clearTimeout(lipT); const seq=shapesOf(text); let i=0; const els=()=>document.querySelectorAll('[data-live] .mouth,.mouth[data-live]');
   if(still){ els().forEach(e=>mouthTo(e,{o:.5})); return }
-  const step=()=>{ if(i>=seq.length){ i=0; if(!talking) return lipStop() } const p=seq[i++], sh=SHAPE[p]||{o:.12}; els().forEach(e=>mouthTo(e,sh,.42)); lipT=setTimeout(step,(p===' '?46:VOW.has(p)?108:70)/rate) };
+  const step=()=>{ if(i>=seq.length){ i=0; if(once||!talking) return lipStop() } const p=seq[i++], sh=SHAPE[p]||{o:.12}; els().forEach(e=>mouthTo(e,sh,.42)); lipT=setTimeout(step,(p===' '?46:VOW.has(p)?108:70)/rate) };
   step();
 }

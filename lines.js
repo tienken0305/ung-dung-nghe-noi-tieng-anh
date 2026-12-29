@@ -1,0 +1,137 @@
+// Người trò chuyện, kịch bản có sẵn và những câu thầy hay nói.
+// PEOPLE[cảnh]: tên, vai, giọng (w1–w5 nữ, m1–m3 nam), nét mặt. Giọng thu sẵn theo đúng tên giọng ở đây.
+const PEOPLE = {
+ free:{n:'Claude',r:'Thầy của bạn',v:'m1',f:{skin:1,hair:'short',hc:0,top:0,glasses:1}},
+ smalltalk:{n:'Sam',r:'Bạn mới quen',v:'m1',f:{skin:0,hair:'wavy',hc:2,top:1}},
+ hobby:{n:'Mia',r:'Bạn cùng sở thích',v:'w2',f:{skin:2,hair:'bun',hc:0,top:2}},
+ cafe:{n:'Ella',r:'Nhân viên quán cà phê',v:'w4',f:{skin:0,hair:'bob',hc:3,top:3,apron:1}},
+ work:{n:'Alex',r:'Đồng nghiệp mới',v:'m2',f:{skin:3,hair:'curly',hc:0,top:4}},
+ interview:{n:'Ms. Carter',r:'Người phỏng vấn',v:'w3',f:{skin:3,hair:'bob',hc:0,top:0,glasses:1}},
+ hotel:{n:'Daniel',r:'Lễ tân khách sạn',v:'m3',f:{skin:1,hair:'side',hc:1,top:5}},
+ doctor:{n:'Dr. Lee',r:'Bác sĩ',v:'w5',f:{skin:1,hair:'long',hc:0,top:6}},
+ directions:{n:'Grace',r:'Người qua đường',v:'w5',f:{skin:2,hair:'long',hc:1,top:3}},
+ movie:{n:'Ben',r:'Bạn mê phim',v:'m3',f:{skin:0,hair:'beard',hc:1,top:4}},
+ shop:{n:'Lucy',r:'Nhân viên cửa hàng',v:'w4',f:{skin:1,hair:'bun',hc:3,top:1}},
+ weekend:{n:'Sam',r:'Bạn thân',v:'m1',f:{skin:0,hair:'wavy',hc:2,top:1}},
+ neighbor:{n:'Nora',r:'Hàng xóm mới',v:'w3',f:{skin:0,hair:'long',hc:3,top:2}},
+ debate:{n:'Ben',r:'Bạn thích tranh luận',v:'m3',f:{skin:0,hair:'beard',hc:1,top:4}},
+ plan:{n:'Mia',r:'Bạn rủ đi chơi',v:'w2',f:{skin:2,hair:'bun',hc:0,top:2}}
+};
+// PLAYS[cảnh]: [câu của họ, nghĩa, câu bạn có thể trả lời, nghĩa]. Câu đầu cũng là lời chào khi nói chuyện với Claude.
+const PLAYS = {
+ free:[["Hi! It's good to hear from you. How's your day going?",'Chào bạn! Rất vui được nói chuyện. Hôm nay của bạn thế nào?',"It's going well, thanks. I'm a little tired.",'Ổn ạ, cảm ơn thầy. Tôi hơi mệt một chút.'],
+  ['What did you do this morning?','Sáng nay bạn đã làm gì?','I got up at six and went to work.','Tôi dậy lúc sáu giờ rồi đi làm.'],
+  ['What did you have for lunch?','Trưa nay bạn ăn gì?','I had rice and chicken.','Tôi ăn cơm với gà.'],
+  ['Was anything difficult today?','Hôm nay có gì khó không?',"Work was busy, but I'm okay.",'Công việc bận, nhưng tôi ổn.'],
+  ['What are you going to do tonight?','Tối nay bạn định làm gì?',"I'm going to study English and relax.",'Tôi sẽ học tiếng Anh rồi nghỉ ngơi.'],
+  ['And what about tomorrow?','Thế còn ngày mai?',"I'm going to meet a friend.",'Tôi sẽ gặp một người bạn.'],
+  ['Sounds good. I enjoyed talking with you. See you tomorrow!','Nghe hay đấy. Nói chuyện với bạn vui lắm. Mai gặp lại nhé!','See you tomorrow!','Hẹn gặp ngày mai!']],
+ smalltalk:[["Hi! I don't think we've met. I'm Sam. What's your name?",'Chào bạn! Hình như mình chưa gặp nhau. Mình là Sam. Bạn tên gì?',"Hi, Sam. I'm An. Nice to meet you.",'Chào Sam. Mình là An. Rất vui được gặp bạn.'],
+  ['Nice to meet you! Where are you from?','Rất vui được gặp bạn! Bạn đến từ đâu?',"I'm from Vietnam. I live in Hanoi.",'Mình đến từ Việt Nam. Mình sống ở Hà Nội.'],
+  ['Oh, cool. And what do you do?','Hay quá. Thế bạn làm nghề gì?','I work in an office. How about you?','Mình làm văn phòng. Còn bạn?'],
+  ["I'm a teacher. Do you like your job?",'Mình là giáo viên. Bạn có thích việc của mình không?','Yes, I do. My coworkers are very kind.','Có chứ. Đồng nghiệp của mình rất tốt.'],
+  ["That's great. What do you like to do on weekends?",'Tuyệt quá. Cuối tuần bạn thích làm gì?','I like to meet my friends and drink coffee.','Mình thích gặp bạn bè và uống cà phê.'],
+  ['Same here! We should get coffee sometime.','Mình cũng vậy! Hôm nào mình đi cà phê nhé.','That sounds great. See you soon!','Nghe hay đấy. Hẹn sớm gặp lại!']],
+ hobby:[["Hey! I'm so happy it's the weekend. What do you like to do in your free time?",'Chào bạn! Cuối tuần rồi, vui quá. Lúc rảnh bạn thích làm gì?','I like listening to music and running.','Mình thích nghe nhạc và chạy bộ.'],
+  ['Oh, nice! How did you start doing that?','Ồ, hay đấy! Bạn bắt đầu từ khi nào, thế nào?','My friend showed me last year.','Bạn mình chỉ cho mình năm ngoái.'],
+  ['How often do you do it?','Bạn làm việc đó thường xuyên không?','About twice a week, usually in the evening.','Khoảng hai lần một tuần, thường vào buổi tối.'],
+  ["I'm really into cooking these days. Can you cook?",'Dạo này mình mê nấu ăn. Bạn biết nấu không?','A little. I can make noodles and fried rice.','Một chút. Mình nấu được mì và cơm rang.'],
+  ['That sounds delicious. What new hobby do you want to try this year?','Nghe ngon quá. Năm nay bạn muốn thử sở thích mới nào?','I want to learn to swim.','Mình muốn học bơi.'],
+  ['You should do it! Tell me how it goes, okay?','Làm luôn đi! Rồi kể mình nghe nhé?','Okay, I will. Have a nice weekend!','Được, mình sẽ kể. Cuối tuần vui nhé!']],
+ cafe:[['Hi there! Welcome in. What can I get for you today?','Chào bạn! Mời bạn vào. Hôm nay bạn dùng gì ạ?','Could I have an iced coffee, please?','Cho mình một cà phê đá nhé.'],
+  ['Sure! What size would you like, small, medium or large?','Có ngay! Bạn dùng cỡ nào, nhỏ, vừa hay lớn?','Medium, please.','Cỡ vừa nhé.'],
+  ["Okay. Oh, I'm sorry, we're out of oat milk today. Is regular milk all right?",'Vâng. À, xin lỗi bạn, hôm nay hết sữa yến mạch rồi. Sữa thường được không ạ?',"That's fine, thank you.",'Được, cảm ơn bạn.'],
+  ['Great. Would you like anything to eat with that?','Tuyệt. Bạn có muốn ăn kèm gì không?','What do you recommend?','Bạn gợi ý món nào?'],
+  ['The banana bread is really good. Is that for here or to go?','Bánh chuối ngon lắm. Bạn dùng ở đây hay mang đi?',"I'll take one. To go, please.",'Cho mình một cái. Mang đi nhé.'],
+  ["Perfect. That's six fifty. Are you paying by card or cash?",'Được rồi. Của bạn sáu đô rưỡi. Bạn trả thẻ hay tiền mặt?','By card, please.','Mình trả thẻ.'],
+  ["Thank you! It'll be ready in two minutes. Have a great day!",'Cảm ơn bạn! Hai phút nữa là xong. Chúc bạn một ngày vui!','Thanks. You too!','Cảm ơn. Bạn cũng vậy nhé!']],
+ work:[["Hi, I'm Alex. It's my first day here. Can I sit with you?",'Chào bạn, mình là Alex. Hôm nay là ngày đầu mình làm ở đây. Mình ngồi cùng được không?',"Of course. Please sit down. I'm An.",'Được chứ. Bạn ngồi đi. Mình là An.'],
+  ['Thanks! How long have you worked here?','Cảm ơn! Bạn làm ở đây bao lâu rồi?','For about two years.','Khoảng hai năm rồi.'],
+  ['What do you do here, exactly?','Cụ thể bạn làm gì ở đây?','I work in sales. I talk to customers every day.','Mình làm bán hàng. Ngày nào mình cũng nói chuyện với khách.'],
+  ['That sounds busy. What do you like most about this place?','Nghe có vẻ bận nhỉ. Bạn thích nhất điều gì ở chỗ này?','I like the people. Everyone is friendly.','Mình thích mọi người ở đây. Ai cũng thân thiện.'],
+  ['Good to know. Where do people usually go for lunch?','Biết vậy mình yên tâm. Mọi người thường đi ăn trưa ở đâu?',"There's a good noodle shop near here.",'Gần đây có một quán mì ngon.'],
+  ['Do you want to go there together tomorrow?','Mai mình đi cùng nhau nhé?',"Sure. Let's meet at twelve.",'Được. Mười hai giờ gặp nhé.']],
+ interview:[['Good morning! Thanks for coming in. Can you tell me a little about yourself?','Chào bạn! Cảm ơn bạn đã đến. Bạn giới thiệu đôi chút về mình được không?','Good morning. My name is An, and I work in sales.','Chào chị. Tôi tên là An, tôi làm bán hàng.'],
+  ['Thank you. What are you good at?','Cảm ơn bạn. Điểm mạnh của bạn là gì?',"I'm good at working with people.",'Tôi làm việc với mọi người khá tốt.'],
+  ['Can you give me an example?','Bạn cho tôi một ví dụ được không?','Last month, I helped a new coworker every day.','Tháng trước, ngày nào tôi cũng giúp một đồng nghiệp mới.'],
+  ['I see. Why do you want this job?','Tôi hiểu. Vì sao bạn muốn công việc này?','I want to learn new things and use my English.','Tôi muốn học điều mới và dùng tiếng Anh.'],
+  ['What do you do when you have a problem at work?','Khi gặp vấn đề trong công việc, bạn làm gì?','I stay calm and ask for help.','Tôi giữ bình tĩnh và nhờ giúp đỡ.'],
+  ['Good answer. Do you have any questions for me?','Câu trả lời hay đấy. Bạn có câu hỏi nào cho tôi không?','Yes. When can I start?','Có ạ. Khi nào tôi có thể bắt đầu?'],
+  ["We'll call you this week. It was nice talking to you.",'Tuần này chúng tôi sẽ gọi cho bạn. Rất vui được nói chuyện với bạn.','Thank you for your time.','Cảm ơn chị đã dành thời gian.']],
+ hotel:[['Good evening, and welcome! Do you have a booking with us?','Chào buổi tối, mời bạn vào! Bạn đã đặt phòng chưa ạ?','Yes, I have a reservation. My name is An.','Rồi, tôi có đặt phòng. Tôi tên là An.'],
+  ['Let me check. How many nights are you staying?','Để tôi xem nhé. Bạn ở mấy đêm ạ?','Two nights.','Hai đêm.'],
+  ["I'm sorry, the room isn't ready yet. Could you wait about twenty minutes?",'Xin lỗi bạn, phòng chưa dọn xong. Bạn chờ khoảng hai mươi phút được không?',"That's okay. Can I leave my bag here?",'Không sao. Tôi gửi túi ở đây được không?'],
+  ['Of course. Would you like a view of the sea or the city?','Dạ được. Bạn thích phòng nhìn ra biển hay ra phố?','The sea, please. Is it more expensive?','Nhìn ra biển nhé. Có đắt hơn không?'],
+  ["No, it's the same price. Breakfast is from six thirty to ten.",'Không ạ, cùng giá. Bữa sáng từ sáu rưỡi đến mười giờ.',"Great. What's the Wi-Fi password?",'Tuyệt. Mật khẩu Wi-Fi là gì vậy?'],
+  ["It's on this card. Here's your key. Enjoy your stay!",'Có ghi trên thẻ này. Chìa khoá của bạn đây. Chúc bạn nghỉ vui!','Thank you very much. Good night.','Cảm ơn nhiều. Chúc ngủ ngon.']],
+ doctor:[['Hello, please sit down. What seems to be the problem today?','Chào bạn, mời bạn ngồi. Hôm nay bạn thấy thế nào?','I have a headache and I feel tired.','Tôi bị đau đầu và thấy mệt.'],
+  ["I'm sorry to hear that. When did it start?",'Nghe vậy tôi rất tiếc. Bạn bị từ khi nào?','It started two days ago.','Từ hai hôm trước.'],
+  ['Do you have a fever or a cough?','Bạn có sốt hay ho không?','I have a little cough, but no fever.','Tôi hơi ho, nhưng không sốt.'],
+  ['Are you sleeping well these days?','Dạo này bạn ngủ có ngon không?','Not really. I go to bed very late.','Không hẳn. Tôi đi ngủ rất muộn.'],
+  ['I think you need more rest. Are you allergic to any medicine?','Tôi nghĩ bạn cần nghỉ nhiều hơn. Bạn có dị ứng thuốc nào không?',"No, I'm not.",'Không ạ.'],
+  ['Okay. Take this after meals, and drink lots of water.','Được rồi. Uống thuốc này sau bữa ăn, và uống nhiều nước nhé.','How many times a day?','Ngày mấy lần ạ?'],
+  ["Twice a day. Come back if you don't feel better in three days.",'Ngày hai lần. Ba ngày không đỡ thì quay lại nhé.','Thank you, doctor.','Cảm ơn bác sĩ.']],
+ directions:[['Hi, you look a little lost. Can I help you?','Chào bạn, trông bạn như đang lạc đường. Tôi giúp gì được không?','Yes, please. Where is the train station?','Có ạ. Ga tàu ở đâu vậy?'],
+  ["It's not far. Are you walking?",'Không xa đâu. Bạn đi bộ à?','Yes. How long does it take?','Vâng. Đi mất bao lâu?'],
+  ['About ten minutes. Go straight, then turn left at the bank.','Khoảng mười phút. Đi thẳng, rồi rẽ trái ở chỗ ngân hàng.','Go straight, then turn left at the bank?','Đi thẳng, rồi rẽ trái ở ngân hàng ạ?'],
+  ["That's right. You'll see a big park. The station is across the street.",'Đúng rồi. Bạn sẽ thấy một công viên lớn. Nhà ga ở bên kia đường.','Is there a bus, too?','Có xe buýt không ạ?'],
+  ['Yes, number nine stops right over there. Is this your first time here?','Có, xe số chín dừng ngay đằng kia. Bạn đến đây lần đầu à?','Yes, it is. The city is beautiful.','Vâng. Thành phố đẹp quá.'],
+  ['It is! Enjoy your trip, and be careful when you cross the road.','Đúng vậy! Chúc bạn đi chơi vui, qua đường cẩn thận nhé.','Thank you so much for your help.','Cảm ơn bạn nhiều vì đã giúp.']],
+ movie:[['Hey! I watched a great movie last night. Do you watch a lot of movies?','Chào bạn! Tối qua mình xem một phim hay lắm. Bạn có hay xem phim không?','Yes, usually on weekends.','Có, thường vào cuối tuần.'],
+  ['What kind of movies do you like?','Bạn thích thể loại phim nào?','I like funny movies.','Mình thích phim hài.'],
+  ["What's the last movie you watched?",'Phim gần nhất bạn xem là phim gì?','I watched Finding Nemo.','Mình xem Đi tìm Nemo.'],
+  ['Oh, nice! What is it about?','Ồ, hay đấy! Phim nói về gì?',"It's about a father who looks for his son.",'Phim kể về một người bố đi tìm con.'],
+  ['Who was your favorite character?','Bạn thích nhân vật nào nhất?','I like Dory because she is funny.','Mình thích Dory vì cô ấy vui tính.'],
+  ['Do you watch with subtitles or without?','Bạn xem có phụ đề hay không?','First with subtitles, then without.','Lần đầu có phụ đề, sau đó thì không.'],
+  ["Smart! Let's watch something together sometime.",'Thông minh đấy! Hôm nào mình xem chung đi.','Good idea. How about Saturday?','Ý hay đấy. Thứ Bảy nhé?']],
+ shop:[['Hello! Can I help you find something?','Chào bạn! Bạn cần tìm gì ạ?',"Hi. I bought this jacket yesterday, but it's too small.",'Chào bạn. Hôm qua mình mua áo khoác này, nhưng nó chật quá.'],
+  ["I'm sorry about that. Do you want to return it or change it?",'Rất tiếc ạ. Bạn muốn trả lại hay đổi?',"I'd like to change it, please.",'Mình muốn đổi.'],
+  ['No problem. Do you have the receipt?','Không sao ạ. Bạn có hoá đơn không?','Yes, here you are.','Có, đây ạ.'],
+  ['Thank you. What size do you need?','Cảm ơn bạn. Bạn cần cỡ nào?','One size bigger, please.','Lớn hơn một cỡ nhé.'],
+  ['We have it in black and in blue. Which one do you like?','Có màu đen và màu xanh. Bạn thích cái nào?','I like the blue one. Can I try it on?','Mình thích cái màu xanh. Mình thử được không?'],
+  ['Sure, the fitting room is over there. How does it fit?','Được ạ, phòng thử ở đằng kia. Bạn mặc vừa không?',"It fits very well. I'll take it.",'Vừa lắm. Mình lấy cái này.'],
+  ['Great choice! Have a nice day.','Bạn chọn đẹp lắm! Chúc một ngày vui.','Thank you. Bye!','Cảm ơn. Chào bạn!']],
+ weekend:[['Hey, happy Monday! So, what did you do this weekend?','Chào thứ Hai! Cuối tuần rồi bạn làm gì?','I went to the beach with my family.','Mình đi biển với gia đình.'],
+  ['That sounds fun! Who did you go with?','Nghe vui đấy! Bạn đi với những ai?','I went with my brother and his kids.','Mình đi với anh trai và mấy đứa cháu.'],
+  ['How was the weather?','Thời tiết thế nào?','It was sunny and hot.','Trời nắng và nóng.'],
+  ['What was the best part?','Phần nào vui nhất?','We ate fresh seafood near the sea.','Bọn mình ăn hải sản tươi cạnh biển.'],
+  ['I stayed home and slept all day. Was anything funny or surprising?','Mình thì ở nhà ngủ cả ngày. Có gì buồn cười hay bất ngờ không?','Yes! It started to rain and we ran back.','Có! Trời đổ mưa và bọn mình chạy về.'],
+  ['I can see it! What are you doing next weekend?','Mình hình dung ra rồi! Cuối tuần tới bạn làm gì?',"Maybe I'll stay home and rest.",'Chắc mình ở nhà nghỉ.']],
+ neighbor:[["Hi! I'm Nora. I just moved in next door. Have you lived here long?",'Chào bạn! Mình là Nora. Mình vừa chuyển đến nhà bên. Bạn sống ở đây lâu chưa?','Hi, Nora. Yes, for five years.','Chào Nora. Rồi, năm năm rồi.'],
+  ['Nice! Is it quiet around here at night?','Thích nhỉ! Ban đêm ở đây có yên tĩnh không?',"Yes, it's very quiet.",'Có, rất yên tĩnh.'],
+  ['Good. Where can I buy fresh food?','Tốt quá. Mua đồ ăn tươi ở đâu được nhỉ?',"There's a market at the end of the street.",'Có một cái chợ ở cuối phố.'],
+  ['Thanks. What day do they pick up the trash?','Cảm ơn nhé. Hôm nào họ thu rác?','Every evening at about six.','Tối nào cũng thu, khoảng sáu giờ.'],
+  ["That's helpful. Do you have any pets?",'Biết vậy tốt quá. Bạn có nuôi con gì không?','Yes, I have a small cat.','Có, mình nuôi một con mèo nhỏ.'],
+  ['I love cats! Would you like to come over for tea this weekend?','Mình mê mèo! Cuối tuần này sang nhà mình uống trà nhé?',"I'd love to. What time?",'Mình rất muốn. Mấy giờ?']],
+ debate:[['Okay, quick question. Is it better to live in a big city or in the countryside?','Hỏi nhanh nhé. Sống ở thành phố lớn hay ở quê thì tốt hơn?','I think the city is better because there are more jobs.','Mình nghĩ thành phố tốt hơn vì có nhiều việc làm hơn.'],
+  ["I'm not sure I agree. What about the noise and the traffic?",'Mình chưa chắc đồng ý. Thế còn tiếng ồn với kẹt xe?',"That's true, but the city is more fun.",'Đúng vậy, nhưng thành phố vui hơn.'],
+  ['Good point. Where is better for children, do you think?','Có lý. Theo bạn, ở đâu tốt hơn cho trẻ con?','Maybe the countryside. The air is clean.','Có lẽ là ở quê. Không khí trong lành.'],
+  ['So you agree with me a little! What about old people?','Vậy là bạn đồng ý với mình một chút rồi! Thế còn người già?','I think they need a hospital near their home.','Mình nghĩ họ cần có bệnh viện gần nhà.'],
+  ["That's a good reason. Would you ever move to the countryside?",'Lý do hay đấy. Có bao giờ bạn muốn chuyển về quê không?',"Maybe when I'm older.",'Có lẽ khi mình lớn tuổi hơn.'],
+  ["Okay, nobody wins today. Good talk!",'Thôi, hôm nay hoà nhé. Nói chuyện hay lắm!','Thanks. That was fun!','Cảm ơn. Vui thật!']],
+ plan:[['Hey! We should do something fun this week. Which day is good for you?','Chào bạn! Tuần này mình làm gì vui đi. Bạn rảnh hôm nào?','How about Saturday?','Thứ Bảy được không?'],
+  ["I'm busy on Saturday morning. Is the afternoon okay?",'Sáng thứ Bảy mình bận. Buổi chiều được không?','Yes, the afternoon is fine.','Được, buổi chiều ổn.'],
+  ['Great. Do you want to go out or stay in?','Tuyệt. Bạn muốn ra ngoài hay ở nhà?',"Let's go out. We can go to the park.",'Ra ngoài đi. Mình đi công viên nhé.'],
+  ['I like that. Should we bring some food?','Được đấy. Mình có nên mang đồ ăn không?','Yes. I can make sandwiches.','Có. Mình làm bánh mì kẹp được.'],
+  ["Perfect. I'll bring drinks. Where should we meet?",'Tuyệt vời. Mình mang đồ uống. Gặp nhau ở đâu?',"Let's meet at the gate at three.",'Ba giờ gặp ở cổng nhé.'],
+  ['And if it rains?','Nếu trời mưa thì sao?','Then we can go to a café.','Thì mình đi quán cà phê.'],
+  ["Good plan. I can't wait!",'Kế hoạch hay đấy. Mong quá!','Me too. See you on Saturday!','Mình cũng vậy. Hẹn thứ Bảy!']]
+};
+// câu để mở chuyện với Claude, theo chủ đề tháng
+const STARTERS = {daily:["Can we talk about my daily routine?",'Mình nói về một ngày của tôi nhé?'],hobby:["Can you ask me about my hobbies?",'Thầy hỏi tôi về sở thích nhé?'],family:["I want to talk about my family.",'Tôi muốn nói về gia đình tôi.'],food:["Let's talk about food.",'Mình nói về món ăn đi.'],work:["Can we talk about my job?",'Mình nói về công việc của tôi nhé?'],shop:["Let's talk about shopping.",'Mình nói về chuyện mua sắm đi.'],travel:["I want to talk about a trip.",'Tôi muốn kể về một chuyến đi.'],health:["Can we talk about healthy habits?",'Mình nói về thói quen lành mạnh nhé?'],story:["Can I tell you a story?",'Tôi kể một câu chuyện nhé?'],media:["Let's talk about movies and music.",'Mình nói về phim và nhạc đi.'],plans:["Can we talk about my plans?",'Mình nói về dự định của tôi nhé?'],opinion:["Ask me what I think about something.",'Thầy hỏi tôi nghĩ gì về một chuyện đi.'],
+ any:[["Can you ask me easy questions?",'Thầy hỏi tôi mấy câu dễ nhé?'],["Can you speak more slowly, please?",'Thầy nói chậm hơn được không?']]};
+// những câu cố định khác mà app đọc to
+const SAME = 'I want to speak English every day this year. My voice will be better next month.';
+const TRYLINE = 'Hi! I usually get up at six thirty, and then I make some coffee.';
+const QUOTE = [['Little by little, a little becomes a lot.','Từng chút một, ít sẽ thành nhiều.'],["You don't have to be perfect to be understood.",'Không cần hoàn hảo để người ta hiểu mình.'],['Open your mouth. The words will follow.','Mở miệng ra, chữ sẽ theo.'],['Slow is fine. Stopping is the only problem.','Chậm cũng được, chỉ đừng dừng.'],['Today you spoke. That is the whole secret.','Hôm nay bạn đã nói. Bí quyết chỉ có vậy.'],['Every mistake is a word you will not miss again.','Mỗi lỗi là một từ lần sau bạn không sai nữa.'],['Your voice is getting stronger.','Giọng của bạn đang khoẻ lên.']];
+const SPOKEN = [SAME,TRYLINE,...Object.entries(STARTERS).flatMap(([k,x])=>k==='any'?x.map(y=>y[0]):[x[0]]),...QUOTE.map(q=>q[0]),'Hello, I am ready.','Hello, how are you?',"Let me think.","That's a good question."];
+
+// Ai đọc câu nào: máy thu giọng (tools/voice-text.js) và khuôn mặt hiện trong bài dùng chung cách chọn này.
+const MEN = /^(Pete|Jonathan|Dan|Young Man|Man|John|Kaveh|Guy|Boy|Phil|Alaskan Albert|Junky|Randall|Captain|Kurt|Robot|Director|Ff H|Person \d|Coworker 2)$/;
+const CASTV = {Anna:'w1',Pete:'m1',Marsha:'w2',Jonathan:'m2',Dan:'m3','Ms. Weaver':'w3',Ashley:'w4',Penelope:'w5',Caty:'w4',Kelly:'w3',Caroline:'w5',Sue:'w4',Amelia:'w3'};
+let voaCast = null;
+function castVoa(){ if(voaCast) return voaCast; voaCast={}; let odd=0; const pick=n=>CASTV[n]||(MEN.test(n)?['m2','m3'][odd++%2]:['w3','w4','w5'][odd++%3]); VOA.forEach(v=>{ const by=voaCast[v.id]={}; v.l.forEach(([w])=>by[w]||=pick(w)) }); return voaCast }
+// giọng của một nhân vật trong bài nghe; giọng hỏi một câu trong danh sách câu hỏi theo chủ đề
+function lineVoice(key,who){ const v=castVoa()[key]; if(v) return v[who]||'w1'; const i=LESSONS.findIndex(l=>l.id===key); return i<0?'w1':new Set(LESSONS[i].lines.map(l=>l[0])).size===1?(i%2?'w1':'m1'):who==='A'?'w1':'m1' }
+const askVoice = q=>{ for(const t of THEMES){ const i=t.q.indexOf(q); if(i>=0) return i%2?'m1':'w1' } return 'w1' };
+const VFACE = {w1:{skin:0,hair:'long',hc:1,top:1},w2:PEOPLE.hobby.f,w3:PEOPLE.interview.f,w4:PEOPLE.shop.f,w5:PEOPLE.directions.f,m1:PEOPLE.smalltalk.f,m2:PEOPLE.work.f,m3:PEOPLE.movie.f};

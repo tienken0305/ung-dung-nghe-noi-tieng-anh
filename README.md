@@ -1,16 +1,22 @@
 # Mở miệng 2027
 
-Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết.
+Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết. Muốn nói chuyện thì bấm nút tròn vàng ở giữa thanh dưới để trò chuyện với Claude.
 
 ## Ba nơi chạy, cùng một mã nguồn
 
 | Nơi chạy | Có gì | Tiến độ lưu ở đâu |
 |---|---|---|
-| Trang riêng trên claude.ai | Claude chữa bài, gọi điện đóng vai người nước ngoài | Tài khoản Claude |
-| GitHub Pages (`index.html`) | Ghim được ra màn hình chính, chấm từng âm bằng Azure Speech nếu có khoá, không có Claude chữa bài | Trình duyệt của máy đang dùng |
-| Một file `mo-mieng.html` | Như GitHub Pages, mở được khi không có trang web, không ghim được | Trình duyệt của máy đang dùng |
+| Trang riêng trên claude.ai | Trò chuyện với Claude và được chữa bài ngay, không cần khoá, Claude nói bằng giọng tự nhiên | Tài khoản Claude |
+| GitHub Pages (`index.html`) | Ghim được ra màn hình chính. Dán khoá Claude API thì trò chuyện và chữa bài được, dán khoá Azure Speech thì chấm được từng âm. Không có khoá vẫn học được, kể cả 15 cuộc trò chuyện theo kịch bản | Trình duyệt của máy đang dùng |
+| Một file `mo-mieng.html` | Như GitHub Pages, mở thẳng từ máy, không ghim được. Giọng thu sẵn lấy từ trang GitHub Pages nên cần mạng | Trình duyệt của máy đang dùng |
 
 Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xuất dữ liệu (.json)** ở nơi cũ rồi **Khôi phục dữ liệu (.json)** ở nơi mới.
+
+## Trò chuyện với Claude
+
+- **Trên claude.ai:** bấm Nói chuyện ngay, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có.
+- **Trên GitHub Pages:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
+- **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
 ## Bật GitHub Pages
 
@@ -39,7 +45,18 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html`, `solo.json` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/` và `solo.json`.
+Lệnh này tạo `mo-mieng.html`, `solo.json` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và `solo.json`.
+
+## Thu lại giọng đọc sau khi sửa câu
+
+Mọi câu và từ có sẵn trong app được thu trước bằng giọng tự nhiên, giọng Mỹ và giọng Anh. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
+
+```
+node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
+python tools/voices.py ...                  # thu, nghe lại bằng máy, rồi gói vào audio/
+```
+
+Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lại thì chỉ thu những câu mới.
 
 ## File nào làm gì
 
@@ -51,12 +68,16 @@ Lệnh này tạo `mo-mieng.html`, `solo.json` và các file trong `lich/`. Tran
 | `calendar.js`, `lich/` | Lịch nhắc học: cách tạo file `.ics`, và file tạo sẵn cho từng giờ |
 | `manifest.json`, `icons/`, `.nojekyll` | Để ghim ra màn hình chính và để GitHub Pages mở thẳng ứng dụng |
 | `coach.js` | Xếp buổi học mỗi ngày, tính điểm tiến bộ |
-| `teacher.js` | Nhờ Claude chữa bài, đóng vai, nhận xét |
-| `voice.js`, `match.js`, `azure.js` | Micro, giọng đọc, so khớp từng từ, chấm từng âm |
+| `talk.js`, `lines.js` | Trang và phòng Trò chuyện, gọi điện, kịch bản của 15 tình huống |
+| `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
+| `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
+| `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
+| `audio/` | Giọng thu sẵn: mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
-| `vendor/` | Bộ chấm phát âm của Microsoft, kèm giấy phép |
-| `tools/icons.js` | Vẽ lại biểu tượng từ cái miệng của app |
+| `art.js`, `img/` | Khuôn mặt vẽ cho thầy và người trò chuyện, cảnh theo mùa, ảnh minh hoạ và tên người chụp |
+| `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
+| `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc |
 
 ## Thử sau khi sửa
 
@@ -65,23 +86,30 @@ Cần Playwright. Chạy trong thư mục `tests`, mỗi lệnh in `ok` hoặc `
 ```
 node smoke.js                                      # mở mọi trang, tìm lỗi và tràn khung
 node rooms.js firstday                             # học trọn buổi đầu tiên
-node rooms.js call sound think write resume saybox denied
+node rooms.js sound think write resume saybox denied
+node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
+node chat.js key stream voice norange              # khoá Claude API (máy chủ giả), giọng thu sẵn
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node solo-button.js                                # nút tải bản chạy riêng
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm
+node contrast.js 390 0 '#hom-nay' '#tro-chuyen'    # độ rõ của chữ trên nền
 node year.js                                       # cả năm 2027, chạy lâu
 ```
 
 ## Không đưa lên đây
 
-Khoá Azure và file sao lưu tiến độ (`mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
+Khoá Claude API, khoá Azure và file sao lưu tiến độ (`mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
 
 ## Nguồn
 
 - Hội thoại và video Let's Learn English: VOA Learning English, thuộc phạm vi công cộng.
 - Phiên âm: CMU Pronouncing Dictionary (giấy phép ở đầu `ipa.js`). Danh sách từ thông dụng: wordfreq, CC BY-SA 4.0.
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
+- Giọng thu sẵn: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
+- Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
+- Khuôn mặt và cảnh theo mùa vẽ bằng mã trong `art.js`.
+- Nối với Claude: Anthropic SDK for TypeScript 1.21.0, giấy phép Apache 2.0. Giấy phép của các gói đi kèm nằm trong `vendor/anthropic-sdk-LICENSE.txt`. Bản trong `vendor/` được đóng gói bằng esbuild 0.28.2 từ mã gốc, không sửa gì: `esbuild --bundle --minify --format=iife --platform=browser`, gán vào `globalThis.AnthropicSDK`.
 - Các video khác chỉ là đường dẫn tới YouTube và thuộc về kênh gốc.

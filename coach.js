@@ -62,7 +62,7 @@ function stepText(s){
     case 'nhai': return f(`Nói nhại ${s.n||5} câu`,'Mỗi câu 4 lần: nghe, nói cùng thầy, nói sau thầy, rồi nói không nhìn chữ.','noi','mic','#nhai-'+s.a);
     case 'ke':{ const m=s.a.match(/^tp-([a-z]+)-(\d)$/); return m?f(`Nói về: ${themeBy(m[1]).weeks[m[2]]}`,'Nói 3 lượt liền: 60 giây, 45 giây, 30 giây. Cùng một ý, mỗi lượt nhanh và gọn hơn.','noi','talk','#ke-'+s.a):f(v?.kind==='film'?'Kể lại cảnh phim':'Kể lại bài vừa nghe','3 lượt: 60 giây, 45 giây, 30 giây. Sai cứ nói tiếp, thầy chữa sau.','noi','talk','#ke-'+s.a) }
     case 'phan': return f(`Phản xạ: ${th.vi.toLowerCase()}`,'8 câu hỏi. Nghe xong là mở miệng ngay, thầy bấm giờ.','noi','bolt','#phan-xa-'+s.a);
-    case 'goi': return f(`Gọi điện: ${scene(s.a).vi.toLowerCase()}`,`Nói chuyện khoảng ${s.min||8} phút, không nhìn chữ. Cuối cuộc gọi thầy đưa danh sách lỗi.`,'noi','phone','#goi-'+s.a);
+    case 'goi': return f(`Trò chuyện: ${scene(s.a).vi.toLowerCase()}`,`Nói chuyện với ${person(s.a).n} khoảng ${s.min||8} phút, không nhìn chữ. Cuối buổi thầy đưa danh sách lỗi.`,'noi','phone','#goi-'+s.a);
     case 'am':{ const x=SOUNDS.find(q=>q.id===s.a)||SOUNDS[0]; return f(`Mở khẩu hình: ${x.n}`,'Xem khẩu hình, nghe phân biệt 8 lần, rồi đọc 6 từ và 3 câu cho máy chấm.','noi','mic','#am-'+x.id) }
     case 'nghi': return f('Nghĩ bằng tiếng Anh','Tả một vật cho thầy đoán, rồi tự nói một mình 60 giây. Không dịch trong đầu.','noi','brain','#nghi');
     case 'doc': return f(`Đọc: ${READS[s.a]?.t||''}`,'Đọc thầm có bấm giờ, trả lời 3 câu, rồi đọc to một đoạn.','doc','book','#doc-'+s.a);
@@ -89,6 +89,6 @@ const MILES = [['d1',()=>streakOf(DB.days).n>=1,'Ngày đầu tiên','Bạn đã
  ['f5',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=5,'Năm cảnh phim','Năm cảnh xem không cần phụ đề.'],['f20',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=20,'Hai mươi cảnh phim','Bạn xem phim bằng tai rồi.'],['m20',()=>docs('mist').filter(m=>m.fixed).length>=20,'Hai mươi lỗi đã sửa','Hai mươi câu bạn không còn nói sai.']];
 const milesToday = ()=>{ const g=doc('prog','miles')||{}; return MILES.filter(m=>g[m[0]]===TODAY) };
 function newMiles(){ const g=doc('prog','miles')||{}, L=MILES.filter(m=>!g[m[0]]&&m[1]()); if(L.length) mut('prog','miles',x=>{ L.forEach(m=>x[m[0]]=TODAY) }); return L }
-// răng vàng: mỗi tuần có từ 5 ngày học
+// sao vàng: mỗi tuần có từ 5 ngày học được một ngôi
 const goldWeeks = ()=>{ const w={}; for(const [k,d] of Object.entries(DB.days)) if(okDay(d)){ const m=monday(k); w[m]=(w[m]||0)+1 } return Object.entries(w).filter(([,n])=>n>=5).map(x=>x[0]).sort() };
-const goldTeeth = ()=>{ const n=goldWeeks().length, o=[4,5,3,6,2,7,1,8,0,9]; return TW.map((_,i)=>o.indexOf(i)<n) };
+const starRow = ()=>{ const n=goldWeeks().length, k=Math.min(10,Math.max(5,Math.ceil(n/5)*5)); return `<p class="stars" role="img" aria-label="${n} sao vàng">${n>10?`${ico('star')}<b>${n} sao vàng</b>`:Array.from({length:k},(_,i)=>ico('star',i<n?'':'off')).join('')}</p>` };

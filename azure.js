@@ -21,6 +21,12 @@ async function azureRun(pcm,ref){
   return new Promise((ok,no)=>{ const t=setTimeout(()=>{ try{ rec.close() }catch{} no(Error('Azure trả lời quá lâu. Thử lại.')) },30000), stop=()=>{ clearTimeout(t); try{ rec.close() }catch{} };
     rec.recognizeOnceAsync(r=>{ stop(); if(r.reason===K.ResultReason.Canceled){ const d=K.CancellationDetails.fromResult(r); return d.reason===K.CancellationReason.EndOfStream&&!d.errorDetails?ok(null):no(Error(azErr(d.errorDetails||'bị ngắt'))) } if(r.reason===K.ResultReason.NoMatch) return ok(null); try{ ok(JSON.parse(r.properties.getProperty(K.PropertyId.SpeechServiceResponse_JsonResult))) }catch{ no(Error('Azure trả về kết quả lạ. Thử lại.')) } },e=>{ stop(); no(Error(azErr(String(e)))) }) });
 }
+// đọc một câu bằng giọng tự nhiên của Azure, dùng cho lời Claude trả lời khi không có bản thu sẵn
+async function azureVoice(text,name,rate=1){
+  const a=azure.get(), K=await azSDK(), cfg=K.SpeechConfig.fromSubscription(a.key.trim(),a.region.trim().toLowerCase().replace(/[\s_-]+/g,'')); cfg.speechSynthesisOutputFormat=K.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
+  const syn=new K.SpeechSynthesizer(cfg,null), xml=`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${name.slice(0,5)}"><voice name="${name}"><prosody rate="${Math.round((rate*.92-1)*100)}%">${esc(text)}</prosody></voice></speak>`;
+  return new Promise((ok,no)=>{ const t=setTimeout(()=>{ try{ syn.close() }catch{} no(Error('chậm')) },12000), stop=()=>{ clearTimeout(t); try{ syn.close() }catch{} }; syn.speakSsmlAsync(xml,r=>{ stop(); r.reason===K.ResultReason.SynthesizingAudioCompleted&&r.audioData?.byteLength?ok(URL.createObjectURL(new Blob([r.audioData],{type:'audio/mpeg'}))):no(Error(r.errorDetails||'')) },e=>{ stop(); no(Error(String(e))) }) });
+}
 const azureCheck = ()=>azureRun(new Int16Array(16000).buffer,'Hello.');
 // Azure có hai kiểu trả điểm (lồng trong PronunciationAssessment hoặc nằm thẳng), đọc được cả hai
 const azg = (o,k)=>o?.PronunciationAssessment?.[k]??o?.[k];
