@@ -59,7 +59,8 @@ function watchRoom(mode){ return {open(root,key){
     <h2>Bạn hiểu khoảng bao nhiêu?</h2><div class="btns rate">${rate.map(([t,p])=>`<button type="button" class="btn soft" data-act="rate" data-p="${p}">${t}</button>`).join('')}</div></div>`;
   // xem ngay trong trang thì đồng hồ học đã đếm rồi, chỉ cộng thêm khi bạn xem ở ngoài hoặc khung không báo giờ
   const credit=(s,out=!inPage()||!R.live())=>{ if(out) addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
-  const play=()=>{ end=false; R.open(box,nha?key:ytId(v),{title:v.t,cc:L.length>1&&CHU3[n]||'',auto:n<L.length,on:m=>{
+  const play=()=>{ end=false; R.open(box,nha?key:ytId(v),{title:v.t,cc:L.length>1&&(n?CHU3[n]:ls.get('chu1','vi'))||'',auto:n<L.length,on:m=>{
+    if(m.chu!==undefined){ if(!n&&L.length>1&&/vi|hai/.test(m.chu)) ls.set('chu1',m.chu); return } // lần xem đầu: bạn thích một hay hai thứ chữ thì video sau cũng vậy
     if(m.err){ bad=true; L=mode==='on'?LAPS.one:LAPS.base; ls.set('watch',null); R.close(); box.remove(); root.classList.remove('coi'); return draw() }
     if(m.dur){ if(!v.sec) v.sec=Math.round(m.dur); if(v.kind==='my') mut('videos',key,x=>{ x.len=Math.round(m.dur); if(m.name&&x.t==='Video YouTube') x.t=m.name.slice(0,120) }); return }
     if(n>=L.length) return; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=v.sec*(long&&n>0?300/v.sec:1);
