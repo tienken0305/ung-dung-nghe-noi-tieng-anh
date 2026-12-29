@@ -44,12 +44,14 @@ function planFor(day,min,did=[]){
   else if(d===5){ const f=keep1(/^f-/,nextFilm); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),S('nghi','',7,3),S('cum','',5,4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
   else L=[...lastDone('voa',1).map(k=>S('on',k,len(k,1),4)),...(testDue(day)?[S('do','',12,1)]:[]),S('loi','',6,2),S('cum','',5,3),S('tuan','',5,1.5)], more=[goi(1),choi,nghi,phan];
   // chọn theo ưu tiên cho vừa số phút, giữ thứ tự làm; video quá dài so với buổi học thì để hôm khác, và chưa xem thì chưa kể lại
-  const did1=s=>did.some(x=>x.id===s.id||(x.k===s.k&&!/^(on|ke|goi)$/.test(s.k))); L=L.filter(s=>!did1(s)); more=more.filter(s=>!did.some(x=>x.k===s.k));
+  const kho1=s=>s.k==='cum'&&did.some(x=>x.k==='kho'), did1=s=>kho1(s)||did.some(x=>x.id===s.id||(x.k===s.k&&!/^(on|ke|goi)$/.test(s.k))); L=L.filter(s=>!did1(s)); more=more.filter(s=>!kho1(s)&&!did.some(x=>x.k===s.k));
   let left=min+4; const keep=new Set(), long=new Set(L.filter(s=>s.min>left&&L.some(x=>x.min<=left)).map(s=>s.a));
   for(const s of [...L].sort((a,b)=>a.p-b.p)){ if(long.has(s.a)&&/^(xem|phim|ke|on)$/.test(s.k)) continue; if(keep.size&&s.min>left) continue; keep.add(s.id); left-=s.min; if(left<4) break }
   // còn dư giờ thì thêm việc nói, nghe cho đủ buổi
   for(const s of more) if(s.min<=left-2&&!L.some(x=>x.k===s.k&&keep.has(x.id))){ L=L.filter(x=>x.id!==s.id); const t=L.findIndex(x=>x.k==='tuan'); L.splice(t<0?L.length:t,0,s); keep.add(s.id); left-=s.min }
-  return L.filter(s=>keep.has(s.id)).map(({p,...s})=>({...s,...(s.k==='nhai'||s.k==='chep'?{n:s.k==='nhai'?Math.max(3,n-1):n}:{})}));
+  // ít thẻ đến hạn thì bước ôn thành bước học cụm mới trong kho, đầu buổi vẫn ôn thẻ cũ; nhiều thẻ thì hôm đó chỉ ôn
+  const hocKho=dueCards().length<8&&khoMoi(1).length>0;
+  return L.filter(s=>keep.has(s.id)).map(({p,...s})=>({...s,...(s.k==='cum'&&hocKho?{id:'kho',k:'kho'}:{}),...(s.k==='nhai'||s.k==='chep'?{n:s.k==='nhai'?Math.max(3,n-1):n}:{})}));
 }
 // lời giao bài, viết đủ: làm gì, mấy lần, làm thế nào
 function stepText(s){
@@ -70,6 +72,7 @@ function stepText(s){
     case 'nghi': return f('Nghĩ bằng tiếng Anh','Tả một vật cho thầy đoán, rồi tự nói một mình 60 giây. Không dịch trong đầu.','noi','brain','#nghi');
     case 'doc': return f(`Đọc: ${READS[s.a]?.t||''}`,'Đọc thầm có bấm giờ, trả lời 3 câu, rồi đọc to một đoạn.','doc','book','#doc-'+s.a);
     case 'nhat': return f('Viết nhật ký 5 câu','Viết 5 câu về ngày hôm nay, thầy chữa, rồi đọc to bản đã sửa.','viet','pen','#nhat-ky');
+    case 'kho': return f('Học cụm từ mới',`Ôn thẻ cũ, rồi gặp ${KHO_MOI} cụm mới nằm sẵn trong câu: nghe, chọn từ đi với nhau, nói cả câu.`,'noi','cards','#kho-hoc');
     case 'cum': return f('Ôn từ và cụm từ','Nhìn nghĩa tiếng Việt, nói to cả câu tiếng Anh, rồi mới lật xem.','noi','cards','#cum-tu');
     case 'loi': return f('Sửa lỗi cũ','Nói lại cho đúng những câu bạn từng sai.','viet','redo','#so-loi');
     case 'tuan': return f('Thầy nhận xét tuần này','Xem mình tiến bộ gì, lỗi nào còn lặp, tuần sau tập trung vào đâu.','doc','chart','#tuan');
@@ -89,7 +92,7 @@ const MILES = [['d1',()=>streakOf(DB.days).n>=1,'Ngày đầu tiên','Bạn đã
  ['w1k',()=>total(d=>d.w||0)>=1000,'Một nghìn từ nói ra miệng','Một nghìn từ máy nghe rõ.'],['w10k',()=>total(d=>d.w||0)>=10000,'Mười nghìn từ','Miệng bạn đã quen việc.'],['w50k',()=>total(d=>d.w||0)>=50000,'Năm mươi nghìn từ','Dài bằng một cuốn tiểu thuyết ngắn.'],
  ['r3',()=>{ const r=allPts('react').slice(-8); return r.length>=8&&avg(r)<3 },'Phản xạ dưới 3 giây','Tám câu gần nhất, trung bình chưa tới 3 giây.'],['c90',()=>{ const r=allPts('dict').slice(-3); return r.length>=3&&avg(r)>=90 },'Tai thính','Ba lần chép gần nhất đều trên 90%.'],
  ['v10',()=>docs('videos').filter(v=>v.done&&/^v\d/.test(v.id)).length>=10,'Mười bài VOA','Bạn đã theo Anna qua 10 tập.'],['v26',()=>docs('videos').filter(v=>v.done&&/^v\d/.test(v.id)).length>=26,'Nửa cấp một VOA','26 tập, tai đã quen giọng Mỹ.'],['v52',()=>docs('videos').filter(v=>v.done&&/^v\d/.test(v.id)).length>=52,'Xong cấp một VOA','52 tập. Lên cấp hai.'],
- ['f5',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=5,'Năm cảnh phim','Năm cảnh xem không cần phụ đề.'],['f20',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=20,'Hai mươi cảnh phim','Bạn xem phim bằng tai rồi.'],['m20',()=>docs('mist').filter(m=>m.fixed).length>=20,'Hai mươi lỗi đã sửa','Hai mươi câu bạn không còn nói sai.']];
+ ['f5',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=5,'Năm cảnh phim','Năm cảnh xem không cần phụ đề.'],['f20',()=>docs('videos').filter(v=>v.done&&/^f-/.test(v.id)).length>=20,'Hai mươi cảnh phim','Bạn xem phim bằng tai rồi.'],['m20',()=>docs('mist').filter(m=>m.fixed).length>=20,'Hai mươi lỗi đã sửa','Hai mươi câu bạn không còn nói sai.'],['k50',()=>docs('cards').filter(wordDone).length>=50,'Năm mươi cụm nhớ chắc','Năm mươi cụm bật ra được mà không phải ghép từng từ.'],['k150',()=>docs('cards').filter(wordDone).length>=150,'Một trăm rưỡi cụm nhớ chắc','Đủ để nói chuyện hằng ngày bằng cả cụm.']];
 const milesToday = ()=>{ const g=doc('prog','miles')||{}; return MILES.filter(m=>g[m[0]]===TODAY) };
 function newMiles(){ const g=doc('prog','miles')||{}, L=MILES.filter(m=>!g[m[0]]&&m[1]()); if(L.length) mut('prog','miles',x=>{ L.forEach(m=>x[m[0]]=TODAY) }); return L }
 // sao vàng: mỗi tuần có từ 5 ngày học được một ngôi

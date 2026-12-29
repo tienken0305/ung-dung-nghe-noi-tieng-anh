@@ -54,7 +54,7 @@ function chiaTu(t){ const out=[]; String(t).split(/\s+/).forEach((raw,i)=>{ cons
   if(/n't$/.test(w)){ add(goc(w.slice(0,-3))); return add('not') } add(goc(w),w,...(/^(my|your|his|her|our|their|its)$/.test(w)?["one's"]:[])) }); return out }
 const CHEN = new Set('really very so just always also not never still usually often too pretty quite all only'.split(' ')); // trạng từ hay chen vào giữa cụm
 const NGUYEN = /^(better|best|had|left|lost|used|people)$/; // mấy chữ trong cụm phải giữ nguyên dạng, không đưa về gốc
-const cumTu = k=>String(k).replace(/\s*(?:…|\.\.+)\s*/g,' .. ').trim().split(/\s+/).map(w=>w==='..'?w:/^(my|your|his|her|our|their|its|one's)$/i.test(w)?"one's":NGUYEN.test(lowW(w))?lowW(w):goc(w)).filter(Boolean);
+const cumTu = k=>String(k).replace(/\s*(?:…|\.\.+)\s*/g,' .. ').trim().split(/\s+/).flatMap(w=>{ const m=lowW(w).match(/^(i|you|we|they|he|she|it|that|this|what|who|here|there)'(s|re|m)$/); return m?[m[1],'be']:w }).map(w=>w==='..'?w:/^(my|your|his|her|our|their|its|one's)$/i.test(w)?"one's":NGUYEN.test(lowW(w))?lowW(w):goc(w)).filter(Boolean);
 // cụm p có trong câu W không: trả về thứ tự các từ khớp, hoặc null
 function khop(W,p){
   for(let s=0;s<W.length;s++){ let j=s, gap=0, ok=true; const at=[];

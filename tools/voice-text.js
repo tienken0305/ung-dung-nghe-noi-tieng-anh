@@ -2,8 +2,8 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','nghia.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,CUM,slot})';
-const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,CUM,slot}=vm.runInNewContext(src);
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','nghia.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot})';
+const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot}=vm.runInNewContext(src);
 const packs=[], P=(id,L)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
 THEMES.forEach(t=>P('t-'+t.id,[...t.chunks.map(c=>[c[1],'w1']),...t.q.map(q=>[q,askVoice(q)])]));
@@ -20,4 +20,6 @@ Object.keys(CUM).map(docw).forEach((k,i,L)=>{ if(i%62===0) P('cum-'+i/62,L.slice
 // từ có trong bài thì thu cả giọng Mỹ và giọng Anh; từ thông dụng khác chỉ thu giọng Mỹ (dấu 1 ở cuối)
 const used=new Set(packs.flatMap(p=>p.items.flatMap(x=>x[0].toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])));
 const hid=s=>{ let h=5381; for(const c of s) h=((h*33)^c.codePointAt(0))>>>0; return h }, W={}; Object.keys(IPA).filter(w=>w!=='mm'&&!/^[a-z]'s$/.test(w)&&!/^(fuck|shit|bitch|ass|dick|cock|pussy|damn|crap|sex|porn|bastard|piss|cunt|slut|whore|nigg)/.test(w)).forEach(w=>{ (W[hid(w)%48]??=[]).push(used.has(w)?[w,'w1','word']:[w,'w1','word',1]) }); for(let i=0;i<48;i++) P('w-'+i,W[i]||[]);
+// kho cụm từ (cum.js): mỗi nhóm một gói k-…, chỉ gom những câu và cụm chưa nằm ở gói nào khác
+const co=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))); KHO.forEach(g=>P('k-'+g.id,g.L.flatMap(([w,,en])=>[[w.replace(/\s*…\s*/g,' '),'w1'],[en,'w1']]).filter(x=>!co.has(x[0]))));
 process.stdout.write(JSON.stringify(packs));

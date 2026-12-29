@@ -49,6 +49,15 @@ Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp c
 - **Ôn:** thẻ nào nhớ thì thưa dần, thẻ nào quên thì mai gặp lại. Mặt trước là nghĩa và câu có chỗ trống, nói to cả câu rồi mới lật.
 - **Trò chuyện:** Claude biết các từ đang học và gợi để người học dùng lại. Dùng được từ nào thì từ đó được ghi nhận ngay.
 
+## Kho cụm từ
+
+Mở từ trang Nói hoặc từ Sổ từ vựng. Có 184 cụm người bản xứ dùng hằng ngày, xếp theo 13 nhóm việc (ở nhà, quán xá, công việc, đón khách, giấy tờ, từ nối…), cộng 96 mẫu câu theo tháng, thành 280 câu. Cụm nào cũng nằm sẵn trong một câu nói được ngay, không học từ lẻ.
+
+- **Mỗi buổi 4 cụm mới:** gặp cụm trong câu và đoán nghĩa, chọn từ đi với nhau, nói cả câu, rồi nói một câu thật của mình. Có thẻ đến hạn thì ôn trước. Chỗ nào người Việt hay dịch từng chữ thì có nhắc, ví dụ đừng nói “open the light”.
+- **Người thật nói:** 46 cụm có sẵn trong phim VOA thì xem được đúng đoạn diễn viên nói cụm đó.
+- **Vào thẳng Sổ từ vựng:** học xong thì cụm thành thẻ trong sổ, tự quay lại lúc sắp quên, và Claude gợi để dùng lại khi trò chuyện.
+- **Trong lịch học:** ngày nào có ít hơn 8 thẻ đến hạn thì bước ôn cụm từ thành bước học cụm mới; nhiều thẻ thì hôm đó chỉ ôn.
+
 ## Bật GitHub Pages
 
 1. Trong kho này, vào **Settings**, chọn **Pages**.
@@ -80,7 +89,7 @@ Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claud
 
 ## Thu lại giọng đọc sau khi sửa câu
 
-Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
+Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy; các câu trong Kho cụm từ (`cum.js`) hiện chưa thu. Sửa câu trong các file nội dung xong thì thu thêm:
 
 ```
 node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
@@ -110,6 +119,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `phim.js`, `video/` | Phim người thật: lời, nghĩa và mốc giây từng câu; mỗi tập một file `.mp4` và một ảnh |
 | `canh.js` | Chạy phim tại chỗ theo từng câu, từng cảnh; phòng Chép chính tả |
 | `tai.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp |
+| `cum.js`, `kho.js` | Kho cụm từ: nội dung, và trang kho cùng buổi học cụm mới |
 | `skills.js` | Câu để thay phần giữa, cụm từ theo tháng, nghĩa của bài đọc |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
@@ -136,6 +146,7 @@ node rooms.js tube tubes rap                       # video YouTube và phim VOA 
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
+node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
