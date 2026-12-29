@@ -31,7 +31,7 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 
 Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên người Mỹ. Phim nằm sẵn trong `video/`, chạy ngay trong trang, đã cắt bỏ mép dưới nơi in sẵn lời thoại nên không lộ chữ. Mỗi tập chia thành vài cảnh chừng nửa phút. Không phần nào dùng giọng máy.
 
-- **Chép chính tả:** xem cả cảnh một lần, rồi nghe từng câu và gõ lại. Gõ tới đâu chấm tới đó: đúng thì xanh, sai thì đỏ, sót từ thì hiện dấu hỏi. Có nút nghe chậm và gợi ý một từ.
+- **Chép chính tả:** xem cả cảnh một lần, rồi nghe từng câu trọn vẹn và gõ lại. Câu cắt khít theo tiếng nói; các câu cụt như "Yes!" hay "Hi there!" được gom vào một lượt. Gõ tới đâu chấm tới đó: đúng thì xanh, sai thì đỏ, sót từ thì hiện dấu hỏi. Có nút nghe chậm và gợi ý một từ.
 - **Luyện tai từng kỹ năng:** nối âm, từ nhỏ đọc lướt, âm cuối, âm gần giống nhau, con số, xếp lại câu, bắt ý. Mỗi buổi 8 câu lấy từ lời thoại trong phim, câu nào sai thì buổi sau gặp lại.
 - **Nghe ngược:** hiểu ý bằng tiếng Việt trước, rồi nghe và nhìn chữ tiếng Anh, cuối cùng chỉ còn hình và tiếng. Câu nào không nghe ra thì bấm để xem.
 - **Nghe lặp cả tuần:** mỗi tuần một hai cảnh, tự chạy lại và tự đếm lượt, mặc định 10 lượt mỗi ngày. Tắt màn hình vẫn nghe được.
@@ -116,7 +116,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
 | `sotu.js` | Sổ từ vựng: lưu từ, Claude ghi thêm, trang sổ từ, nối với phần ôn và trò chuyện |
 | `nghia.js` | Nghĩa tiếng Việt của khoảng 2.000 từ và 480 cụm, tìm từ gốc, tìm cụm trong một câu |
-| `phim.js`, `video/` | Phim người thật: lời, nghĩa và mốc giây từng câu; mỗi tập một file `.mp4` và một ảnh |
+| `phim.js`, `video/` | Phim người thật: lời, nghĩa, mốc giây từng câu và lượt chép chính tả; mỗi tập một file `.mp4` và một ảnh |
 | `canh.js` | Chạy phim tại chỗ theo từng câu, từng cảnh; phòng Chép chính tả |
 | `tai.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp |
 | `cum.js`, `kho.js` | Kho cụm từ: nội dung, và trang kho cùng buổi học cụm mới |

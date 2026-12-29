@@ -80,7 +80,7 @@ const KHO = [
  ['give me a ride','cho tôi đi nhờ','Can you give me a ride home?','Cho tôi đi nhờ về nhà được không?','ride',['drive','car']],
  ['on time','đúng giờ','The flight left on time.','Chuyến bay cất cánh đúng giờ.','on',['right','at'],{p:'v2-3.20'}],
  ['go sightseeing','đi tham quan','We went sightseeing on Sunday.','Chủ nhật bọn tôi đi tham quan.','went',['did','made']],
- ['far from','xa chỗ nào','Is it far from here?','Chỗ đó có xa đây không?','from',['with','to'],{p:'v1-29.47'}],
+ ['far from','xa chỗ nào','Is it far from here?','Chỗ đó có xa đây không?','from',['with','to'],{p:'v1-29.45'}],
  ['pack my bags','xếp hành lý','I need to pack my bags tonight.','Tối nay tôi phải xếp hành lý.','pack',['arrange','close'],{p:'v1-45.6'}]]},
 {id:'khoe',n:'Sức khoẻ, cảm xúc',ic:'plus',L:[
  ['catch a cold','bị cảm',"Wear a coat, or you'll catch a cold.",'Mặc áo khoác vào, không là bị cảm đấy.','catch',['take','meet']],

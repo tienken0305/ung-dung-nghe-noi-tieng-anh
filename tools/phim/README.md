@@ -19,3 +19,23 @@ Cần `ffmpeg`, Python có `numpy`, `soundfile`, `sherpa_onnx` (nghe lại bằn
 | 10 | `goi-phim.py <kho> <voa>` | Chép phim, ảnh, tiếng vào kho và ghi `phim.js` |
 
 Trong `vi/` mỗi dòng là `số câu|nghĩa`. Có thể thêm `=câu tiếng Anh|nghĩa` để sửa chữ, `+` để nhập vào câu trước, `-` để bỏ câu. File bắt đầu bằng `a` đánh số theo `moc-cu/`, các file khác theo `moc/`. Trong `sua/` cách viết giống vậy, đánh số theo `moc-xong/` lúc chưa sửa, thêm `@đầu,cuối` để nới hai mép câu.
+
+## Cắt lại mép câu và gom lượt chép chính tả
+
+Thư mục `mep/` làm việc trên `phim.js` đang có, không cần phim gốc. Mỗi câu bắt đầu ngay trước tiếng nói đầu tiên và hết ngay sau tiếng cuối, câu bị bẻ đôi được nối lại, rồi các câu ngắn được gom thành lượt để chép (`n` trong `phim.js`). File tiếng cũ giữ nguyên, chỉ ghi lại mục lục `audio/us.json`; đoạn nào file cũ không có thì nằm ở `audio/us/<tập>-them.mp3`. Sau khi `goi-phim.py` ghi lại `phim.js` thì phải chạy lại phần này.
+
+Tạo một thư mục trống rồi đứng trong đó mà chạy. Đặt `MO_HINH` là thư mục mô hình parakeet, `VAD` là file `silero_vad.onnx`. `<4>` là chạy bốn phần `0/4` tới `3/4` cùng lúc.
+
+| Bước | Lệnh | Việc |
+|---|---|---|
+| 1 | `lay.py <kho>` | Lấy câu ra `canh.json`, tách tiếng ra `wav/` |
+| 2 | `sua_cau.py canh.json a.json` | Nối các câu bị bẻ đôi theo danh sách `SUA` (đã làm một lần rồi thì để danh sách trống) |
+| 3 | `vad.py`, `nghe-phim.py <4>` | Tìm chỗ có tiếng người; nghe cả tập để lấy giờ từng từ |
+| 4 | `mep.py a.json b.json` | Đặt lại hai mép của từng câu |
+| 5 | `nghi.py b.json b.txt`, `nghe-cau.py b.json n.json b.txt <4>`, `so.py b.json n.json` | Chọn câu đáng ngờ, nghe riêng từng câu, so với lời |
+| 6 | `thu-mep.py b.json n.json c.json`, `mep-cu.py c.json d.json` | Câu còn thừa thiếu thì thử mép khác, giữ mép nghe ra đúng nhất. Kết quả của lệnh sau nằm ở `d.json.va` để xem rồi sửa vào `c.json` |
+| 7 | `git -C <kho> show aa11e69:phim.js > goc.js`, `git -C <kho> show aa11e69:audio/us.json > us-goc.json`, `lay.py <kho> goc.js goc.json` | Lấy bản đầu tiên, lúc các file `audio/us/v*.mp3` được cắt ra. Mọi lần sửa đều tính chỗ trong file từ bản này |
+| 7b | `goi.py <kho> goc.json c.json us-goc.json` | Gom lượt chép, ghi `phim.js`, `audio/us.json` và các gói bù |
+| 8 | `soat-tieng.py <kho>` | So hình sóng: tiếng của từng câu có đúng là câu đó trong phim không |
+
+`cum.js` trỏ tới câu phim bằng số thứ tự (`p:'v1-20.40'`), nên nối hay bỏ câu thì phải đổi số theo. `node tests/kho.js phim` bắt được chỗ trỏ sai.

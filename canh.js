@@ -31,6 +31,11 @@ const mocTu = w=>w?(w.match(/../g)||[]).map(x=>parseInt(x,36)/50):null;
 const cauThat = k=>(CANH[k]?.l||[]).map(([who,t,vi,a,b,w],i)=>({who,t,vi,a,b,w:mocTu(w),i,key:k,pack:k,v:'w1'}));
 // các cảnh của một tập, mỗi cảnh chừng nửa phút. s: câu đầu của từng cảnh
 const canhCua = k=>{ const L=cauThat(k), s=CANH[k]?.s||[0]; return L.length?s.map((x,i)=>L.slice(x,s[i+1]??L.length)):[] };
+// Chép chính tả thì chép theo lượt nói trọn vẹn, không theo từng mẩu. n (phim.js): câu đầu của từng lượt.
+// Câu ngắn của cùng một người được gom lại; người kia chỉ đáp một hai chữ thì vào chung lượt, cách nhau bằng gạch ngang. Lượt chỉ có tiếng đệm (Oh, Um) thì bỏ.
+const luotCanh = (k,c)=>{ const L=canhCua(k)[c]||[], n=new Set(CANH[k]?.n||L.map(x=>x.i)), O=[];
+  for(const x of L){ const o=O.at(-1); if(!o||n.has(x.i)){ O.push({...x,nguoi:1}); continue } const hai=o.who!==x.who, g=hai?' – ':' '; o.t+=g+x.t; o.vi+=g+x.vi; o.w=o.w&&x.w?[...o.w,...(hai?[x.a-o.a]:[]),...x.w.map(v=>v+x.a-o.a)]:null; o.b=x.b; o.who=x.who; if(hai) o.nguoi++ }
+  const Q=O.filter(o=>wordsOf(o.t).some(w=>!laDem(w))); return Q.length?Q:O };
 // một cảnh có tên là bài.số, ví dụ v1-7.3
 const catKhoa = key=>{ const [k,so]=String(key||'').split('.'); return [k,Math.max(0,(+so||1)-1),!!so] };
 const motCanh = key=>{ const [k,c]=catKhoa(key); return canhCua(k)[c]||[] };
@@ -82,18 +87,18 @@ const canhToi = k=>{ const c=chepOf(k).c||{}, n=canhCua(k).length; for(let j=0;j
 const choTu = (t,n)=>{ let k=0, i=0; for(const w of t.split(/\s+/)){ k+=wordsOf(w).length; if(n<k) return i; i++ } return i };
 ROOMS.chep={open(root,arg){
   const [key,so,co]=catKhoa(arg); if(!key) return chepList(root); const C=canhCua(key); if(!C.length) return lost(root);
-  const c=Math.min(C.length-1,co?so:canhToi(key)), L=C[c], pr=chepOf(key).c||{};
-  const el=frame(root,{title:tenTap(key),sk:'nghe',lead:`Chép chính tả với người thật. ${C.length>1?`Cảnh ${c+1} trong ${C.length}: `:''}${daiCanh(L)} giây, ${L.length} câu.`,back:cur.step?null:['#chep','Chép chính tả']});
+  const c=Math.min(C.length-1,co?so:canhToi(key)), ca=C[c], L=luotCanh(key,c), pr=chepOf(key).c||{};
+  const el=frame(root,{title:tenTap(key),sk:'nghe',lead:`Chép chính tả với người thật. ${C.length>1?`Cảnh ${c+1} trong ${C.length}: `:''}${daiCanh(ca)} giây, ${L.length} câu.`,back:cur.step?null:['#chep','Chép chính tả']});
   // i: -1 xem cả cảnh, 0… từng câu. sai: các từ nghe sót hoặc nghe nhầm lúc đầu
   let i=-1, val='', xem=false, goi='', mo=false, lan=0; const kq=[]; let sai=new Set();
   const x=()=>L[i], xanh=S=>S.every(w=>w.st==='ok'||w.st==='skip'||w.st==='near');
-  el.innerHTML=phimBox(key,'dinh')+'<div class="duoi"></div>'; const box=$('.phim',el), d=$('.duoi',el); canh.open(box,key,hinhCho(L));
-  const phat=async(rate=1,a,b)=>{ if(canh.on()) return canh.stop(); const at=i, r=await canh.play(a??(i<0?L[0].a:x().a),b??(i<0?L.at(-1).b:x().b),{rate}); if(!el.isConnected||at!==i) return; if(r===null) return toast('Chưa tải được đoạn phim. Xem lại mạng rồi bấm lần nữa.'); if(r&&i<0&&!xem){ xem=true; draw() } if(i>=0&&r) lan++ };
+  el.innerHTML=phimBox(key,'dinh')+'<div class="duoi"></div>'; const box=$('.phim',el), d=$('.duoi',el); canh.open(box,key,hinhCho(ca));
+  const phat=async(rate=1,a,b)=>{ if(canh.on()) return canh.stop(); const at=i, r=await canh.play(a??(i<0?ca[0].a:x().a),b??(i<0?ca.at(-1).b:x().b),{rate}); if(!el.isConnected||at!==i) return; if(r===null) return toast('Chưa tải được đoạn phim. Xem lại mạng rồi bấm lần nữa.'); if(r&&i<0&&!xem){ xem=true; draw() } if(i>=0&&r) lan++ };
   const loi=q=>{ const W=wordsOf(q.t).filter((_,k)=>sai.has(k)); return W.filter(w=>NHOCHEP.test(clean(w))).length>=W.length/2?'Bạn sót từ nhỏ. Người bản xứ lướt mấy từ này rất nhanh.':'Từ đỏ là từ bạn chưa nghe ra. Bấm vào để xem nghĩa.' };
   const draw=()=>{
     if(i<0){ d.innerHTML=`<p class="lead2">Xem cả cảnh một lần cho hiểu chuyện, rồi chép từng câu. Phim không có chữ, để bạn nghe thật.</p><div class="btns"><button type="button" class="btn ${xem?'soft':'big'}" data-act="nghe">${ico('play')}<span>${xem?'Xem lại cảnh':'Xem cả cảnh'}</span></button><button type="button" class="btn ${xem?'big':'line'}" data-act="batdau">${ico('pen')}<span>Chép từng câu</span></button></div>${C.length>1?`<p class="tip">Các cảnh của tập này:</p><div class="chips">${C.map((y,j)=>`<a class="chip" href="#chep-${key}.${j+1}" ${j===c?'aria-current="true"':''}>Cảnh ${j+1}${pr[j]!==undefined?`: ${pr[j]}%`:''}</a>`).join('')}</div>`:''}`; return }
     const q=x();
-    d.innerHTML=`<div class="btns nho2"><button type="button" class="btn soft sm" data-act="nghe">${ico('redo')}<span>Nghe lại</span></button><button type="button" class="btn soft sm" data-act="cham">${ico('slow')}<span>Nghe chậm</span></button><span class="cnt">Câu ${i+1}/${L.length}</span></div><p class="en chamgo" lang="en" aria-live="polite"></p>${mo?`<div class="out">${q.vi?`<p class="vi">${esc(q.vi)}</p>`:''}<p class="verdict">${kq[i]===100?'<b>Đúng hết ngay lần đầu.</b>':`<b>Nghe đúng ${kq[i]}% số từ.</b> ${loi(q)}`}</p></div><div class="btns"><button type="button" class="btn big" data-act="next">${ico('next')}<span>${i+1<L.length?'Câu tiếp':'Xem kết quả'}</span></button></div>`:`<form class="dict"><label class="vh" for="dic">Gõ câu bạn nghe được</label><input id="dic" class="tx" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ câu bạn nghe được (${wordsOf(q.t).length} từ)"></form><p class="tip goi">${goi}</p><div class="btns"><button type="button" class="btn line sm" data-act="goiy">Gợi ý một từ</button><button type="button" class="btn line sm" data-act="dapan">Hiện đáp án</button></div>`}`;
+    d.innerHTML=`<div class="btns nho2"><button type="button" class="btn soft sm" data-act="nghe">${ico('redo')}<span>Nghe lại</span></button><button type="button" class="btn soft sm" data-act="cham">${ico('slow')}<span>Nghe chậm</span></button><span class="cnt">Câu ${i+1}/${L.length}</span></div><p class="en chamgo" lang="en" aria-live="polite"></p>${mo?`<div class="out">${q.vi?`<p class="vi">${esc(q.vi)}</p>`:''}<p class="verdict">${kq[i]===100?'<b>Đúng hết ngay lần đầu.</b>':`<b>Nghe đúng ${kq[i]}% số từ.</b> ${loi(q)}`}</p></div><div class="btns"><button type="button" class="btn big" data-act="next">${ico('next')}<span>${i+1<L.length?'Câu tiếp':'Xem kết quả'}</span></button></div>`:`<form class="dict"><label class="vh" for="dic">Gõ câu bạn nghe được</label><input id="dic" class="tx" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Gõ câu bạn nghe được (${wordsOf(q.t).length} từ${q.nguoi>1?', hai người nói':''})"></form><p class="tip goi">${goi}</p><div class="btns"><button type="button" class="btn line sm" data-act="goiy">Gợi ý một từ</button><button type="button" class="btn line sm" data-act="dapan">Hiện đáp án</button></div>`}`;
     const f=$('#dic',d); if(f){ f.value=val; if(!isPhone||lan||i) f.focus({preventScroll:true}) } to();
   };
   // tô màu dòng đang gõ. Xong câu thì hiện cả câu, từ nào lúc đầu nghe chưa ra thì đỏ
@@ -103,7 +108,7 @@ ROOMS.chep={open(root,arg){
   const end=()=>{ const p=Math.round(avg(kq)); addPt('dict',p); addMin('viet',60); mut('prog','chep',m=>{ const t=m[key]??={}; (t.c??={})[c]=p; t.d=TODAY }); canh.close();
     finish(el,{title:`Nghe đúng ${p}% số từ`,line:esc((p>=90?'Tai bạn bắt được gần hết.':p>=70?'Đủ để hiểu chuyện. Phần sót chủ yếu là từ nhỏ.':'Còn sót nhiều, bình thường với cảnh mới. Mai chép lại cảnh này là khác ngay.')+vs(p,'dict')),
       extra:`<h3>Xem lại cả cảnh, lần này có chữ</h3>${phimBox(key)}<p class="phude"></p><ul class="phr">${L.map((y,k)=>`<li><span><b lang="en">${esc(y.t)}</b>${y.vi?`<small>${esc(y.vi)}</small>`:''}</span><span class="mn ${kq[k]>=90?'tot':''}">${kq[k]}%</span></li>`).join('')}</ul><div class="btns">${c+1<C.length?`<a class="btn line" href="#chep-${key}.${c+2}">Cảnh tiếp theo</a>`:''}<a class="btn line" href="#chep">Chọn tập khác</a></div>`});
-    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),L); canh.open(b,key,hinhCho(L)); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(L[0].a,L.at(-1).b,{tick:chu}) }}) };
+    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),ca); canh.open(b,key,hinhCho(ca)); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(ca[0].a,ca.at(-1).b,{tick:chu}) }}) };
   el.addEventListener('input',e=>{ if(e.target.id!=='dic'||mo) return; val=e.target.value; if(cur.step) lockPlan(); to() });
   el.onsubmit=e=>{ e.preventDefault(); if(!val.trim()) return toast('Gõ những từ bạn nghe được, sót cũng không sao.'); to(true); if(!mo){ loLen('ua'); toast('Còn chỗ chưa đúng. Nghe lại rồi sửa chỗ đỏ nhé.') } };
   // bấm nút nghe lại mà vẫn giữ bàn phím đang mở

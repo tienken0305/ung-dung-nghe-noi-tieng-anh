@@ -1,7 +1,7 @@
 // Giọng thu sẵn: mọi câu và từ trong bài được thu một lần bằng giọng tự nhiên, gói theo từng bài thành file mp3 trong thư mục audio/.
 // audio/us.json và audio/uk.json: tên gói -> "mã câu:độ dài mã câu:độ dài …". Câu nằm ở đâu trong file = tổng độ dài các câu đứng trước.
 // Gói v… và m… là tiếng thật của diễn viên trong phim, cắt đúng từng câu theo thứ tự trong phim.js; chỉ có một bản, để trong audio/us.
-// Dòng mở đầu bằng ">file:chỗ" là gói nằm chung file với gói khác (tools/gop.js làm cho trang trên claude.ai, nơi chỉ nhận 512 file).
+// Mục ">file:chỗ" nghĩa là các câu sau đó nằm ở file này, bắt đầu từ byte này: dùng khi giữa hai câu có khúc bỏ qua, khi câu nằm ở gói bù v0-them, và khi nhiều gói nằm chung một file (tools/gop.js).
 const clips = (()=>{
   const BASE=(FILE1?WEB:'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
   const that=p=>/^[vm]\d/.test(p||''), giong=p=>that(p)?'us':conf('accent'); let end=null, guard=0, woke=false;
@@ -29,17 +29,19 @@ const clips = (()=>{
     try{ const b=await Promise.race([Promise.all(c.map(x=>part(acc,x))),wait(9000)]); if(!alive()) return false; if(!b) return null; const u=URL.createObjectURL(new Blob(b,{type:'audio/mpeg'})), r=await run(u,rate,onGo); URL.revokeObjectURL(u); return r }catch{ return alive()?null:false }
   }
   // Ghép nhiều câu thành một file liền, giữa hai câu có khoảng lặng: nghe lặp được cả khi tắt màn hình. L: [{t câu, pack, i số thứ tự trong phim}]
-  // Hai câu liền nhau trong phim thì để sát nhau, vì chỗ nghỉ thật của người nói đã nằm sẵn trong bản cắt.
+  // Hai câu liền nhau trong phim thì lấy luôn khúc tiếng thật nằm giữa, để chỗ nghỉ nghe y như trong phim.
   // Mọi câu thu ở 48 kbps, 24 kHz: 6 byte là một phần nghìn giây. Khung lặng là 4 byte đầu khung rồi toàn số 0.
   async function tape(L,gap=.7){
     let acc=giong(L[0]?.pack), I=await index(acc), get=()=>I&&L.map(x=>that(x.pack)&&I.by[x.pack]?.L[x.i]?[I.by[x.pack].L[x.i]]:find(I,x.t,x.pack)), C=get(); if(!C?.every(Boolean)&&acc==='uk'){ I=await index(acc='us'); C=get() } if(!C?.every(Boolean)) return null;
     const out=[], at=[]; let ms=0, head=null; const lull=s=>{ const n=Math.round(s/.024), b=new Uint8Array(n*144); for(let i=0;i<n;i++) b.set(head,i*144); out.push(b); ms+=n*24 };
     await Promise.all([...new Set(C.flat().map(c=>c.p))].map(p=>full(acc,p)));
-    for(let i=0;i<C.length;i++){ at.push(ms/1000); for(const c of C[i]){ const b=new Uint8Array(await part(acc,c)); head??=b.slice(0,4); out.push(b); ms+=b.length/6 } const lien=L[i+1]&&that(L[i].pack)&&L[i+1].pack===L[i].pack&&L[i+1].i===L[i].i+1; if(!lien||L[i+1].a-L[i].b>.03) lull(lien?Math.min(gap,L[i+1].a-L[i].b):i<C.length-1?gap:gap*2) }
+    for(let i=0;i<C.length;i++){ at.push(ms/1000); for(const c of C[i]){ const b=new Uint8Array(await part(acc,c)); head??=b.slice(0,4); out.push(b); ms+=b.length/6 } const n=L[i+1], lien=n&&that(L[i].pack)&&n.pack===L[i].pack&&n.i===L[i].i+1; let nghi=lien?Math.min(1.2,n.a-L[i].b):n?gap:gap*2;
+      if(lien){ const c=C[i][0], m=C[i+1][0], co=m.p===c.p?Math.min(m.o-c.o-c.n,Math.round(nghi/.024)*144):0; if(co>0){ out.push(new Uint8Array(await part(acc,{p:c.p,o:c.o+c.n,n:co}))); ms+=co/6; nghi-=co/6000 } }
+      if(nghi>.03) lull(nghi) }
     return {url:URL.createObjectURL(new Blob(out,{type:'audio/mpeg'})),at,dur:ms/1000};
   }
   // vào một bài thì tải sẵn cả gói để bấm là nghe
-  const ready=(pack,only)=>{ if((!only&&!that(pack)&&conf('voice')!=='auto')||navigator.connection?.saveData) return; const acc=only||giong(pack); index(acc).then(I=>{ const c=I?.by[pack]?.values().next().value; return c&&full(acc,c.p) }).catch(()=>{}) };
+  const ready=(pack,only)=>{ if((!only&&!that(pack)&&conf('voice')!=='auto')||navigator.connection?.saveData) return; const acc=only||giong(pack); index(acc).then(I=>{ const c=I?.by[pack]?.values().next().value; return c&&full(acc,that(pack)?pack:c.p) }).catch(()=>{}) };
   // iPhone chỉ cho phát tiếng sau một cú bấm: cú bấm đầu tiên trong trang mở khoá máy phát này
   const QUIET='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133);
   addEventListener('click',()=>{ if(woke||end) return; woke=true; A.src=QUIET; A.play()?.catch(e=>{ if(e?.name==='NotAllowedError') woke=false }); if(isIOS) try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch{} },true);
