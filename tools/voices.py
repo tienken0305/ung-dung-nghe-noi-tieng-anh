@@ -162,7 +162,6 @@ def jobs(texts):
         for p in texts:
             for it in p['items']:
                 t, v = it[0], it[1]; k = it[2] if len(it) > 2 else ''
-                if len(it) > 3 and acc != 'us': continue
                 out[(acc, t, v, k)] = 1
     return sorted(out, key=lambda j: (j[3] == 'word') + ((j[1], j[3]) in extra)) # câu trước, từ trong bài, rồi từ thêm
 
@@ -232,7 +231,6 @@ if __name__ == '__main__':
             for p in texts:
                 buf = b''; L = []
                 for it in p['items']:
-                    if len(it) > 3 and acc != 'us': continue
                     f = path((acc, it[0], it[1], it[2] if len(it) > 2 else ''))
                     if len(it) > 3 and not os.path.exists(f): miss += 1; continue
                     b = open(f, 'rb').read(); L.append(np.base_repr(h32(it[0]), 36).lower()+':'+np.base_repr(len(b), 36).lower()); buf += b

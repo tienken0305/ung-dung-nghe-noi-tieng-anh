@@ -17,7 +17,7 @@ const docw=k=>k.replace(/\s*\.\.+\s*/g,' ').replace(/\bone's\b/g,'my').trim();
 THEMES.forEach(t=>P('x-'+t.id,[...SWAP[t.id].flatMap(([s,alt])=>[slot(s),...alt.map(a=>slot(s,a))].map(x=>[x,'w1'])),...COLLO[t.id].flatMap(([p,,en])=>[[docw(p),'w1'],[en,'w1']])]));
 Object.keys(CUM).map(docw).forEach((k,i,L)=>{ if(i%62===0) P('cum-'+i/62,L.slice(i,i+62).map(x=>[x,'w1'])) });
 // từ lẻ: mọi từ có phiên âm sẵn, chia vào 48 gói nhỏ để bấm từ nào cũng tải nhanh
-// từ có trong bài thì thu cả giọng Mỹ và giọng Anh; từ thông dụng khác chỉ thu giọng Mỹ (dấu 1 ở cuối)
+// từ nào cũng thu cả giọng Mỹ và giọng Anh; từ không có trong bài nào thì có dấu 1 ở cuối, thu và gói sau cùng
 const used=new Set(packs.flatMap(p=>p.items.flatMap(x=>x[0].toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])));
 const hid=s=>{ let h=5381; for(const c of s) h=((h*33)^c.codePointAt(0))>>>0; return h }, W={}; Object.keys(IPA).filter(w=>w!=='mm'&&!/^[a-z]'s$/.test(w)&&!/^(fuck|shit|bitch|ass|dick|cock|pussy|damn|crap|sex|porn|bastard|piss|cunt|slut|whore|nigg)/.test(w)).forEach(w=>{ (W[hid(w)%48]??=[]).push(used.has(w)?[w,'w1','word']:[w,'w1','word',1]) }); for(let i=0;i<48;i++) P('w-'+i,W[i]||[]);
 // kho cụm từ (cum.js): mỗi nhóm một gói k-…, chỉ gom những câu và cụm chưa nằm ở gói nào khác

@@ -1,6 +1,7 @@
 // Giọng đọc, micro, máy ghi âm và khung "nói theo câu mẫu".
 const UA = navigator.userAgent, isIOS = /iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), isAndroid = /Android/i.test(UA), isPhone = isIOS||isAndroid;
 const inApp = (UA.match(/Zalo|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Line\//i)||[''])[0];
+const CLAPP = !SOLO&&(isIOS?!/Safari\//.test(UA):/; wv\)/.test(UA)); // trong ứng dụng Claude trên điện thoại: trang không được dùng micro
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition, hasTape = !!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
 const cap = {}; // công cụ của Claude trên trang này: sample, tts, dict, dl
 
@@ -62,26 +63,28 @@ async function playUrl(url){ hush(); const n=sayN; talking=true; tell('talk'); c
 const ear = {cur:null}, earBad = {web:ls.get('webbad',0)>=3,claude:false}; let dictHook=null;
 function earKind(){ const c=conf('ear'), w=!!SR&&!earBad.web, k=!!cap.dict&&!earBad.claude; if(c==='type') return 'type'; if(c==='claude'&&k) return 'claude'; if(c==='web'&&w) return 'web'; return w?'web':k?'claude':'type' }
 const EARMSG = {
-  denied:()=>inApp?`Bạn đang mở trang trong ứng dụng khác (${inApp}). Bấm dấu ba chấm, chọn mở bằng ${isIOS?'Safari':'Chrome'} để dùng micro.`:isIOS&&PINNED?'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Vẫn không được thì iPhone này chưa cho app ghim nhận giọng nói: hãy cập nhật iOS, hoặc mở trang bằng Safari để chấm từng từ. Ghi âm rồi nghe lại vẫn dùng được ở đây.':isIOS?'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Safari, rồi vào Cài đặt iPhone, Cài đặt chung, Bàn phím, bật Đọc chính tả.':'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Chrome, bấm biểu tượng bên trái thanh địa chỉ và cho phép Micro.',
+  denied:()=>CLAPP?'Trong ứng dụng Claude, trang này không được dùng micro. Bạn vẫn nói được bằng micro của bàn phím, hoặc mở trang bằng trình duyệt.':inApp?`Bạn đang mở trang trong ứng dụng khác (${inApp}). Bấm dấu ba chấm, chọn mở bằng ${isIOS?'Safari':'Chrome'} để dùng micro.`:isIOS&&PINNED?'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Vẫn không được thì iPhone này chưa cho app ghim nhận giọng nói: hãy cập nhật iOS, hoặc mở trang bằng Safari để chấm từng từ. Ghi âm rồi nghe lại vẫn dùng được ở đây.':isIOS?'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Safari, rồi vào Cài đặt iPhone, Cài đặt chung, Bàn phím, bật Đọc chính tả.':'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Chrome, bấm biểu tượng bên trái thanh địa chỉ và cho phép Micro.',
   nomic:()=>'Không tìm thấy micro. Cắm tai nghe có mic hoặc kiểm tra máy có đang gọi điện không.', network:()=>'Nhận giọng nói cần mạng. Kiểm tra mạng rồi bấm lại.', 'no-speech':()=>'Thầy chưa nghe thấy gì. Đưa máy gần miệng hơn, nói to hơn một chút.', lang:()=>'Trình duyệt này không nhận tiếng Anh. Hãy dùng Chrome hoặc Safari.', dismissed:()=>'Bấm micro lần nữa khi bạn sẵn sàng.', fail:()=>'Micro bị ngắt giữa chừng. Bấm lại lần nữa.' };
 const glue = (a,b)=>{ a=a.trim(); b=b.trim(); if(!a) return b; if(!b) return a; const A=a.toLowerCase(), B=b.toLowerCase(); if(B.startsWith(A)) return b; if(A.endsWith(B)&&B.split(' ').length>2) return a; return a+' '+b };
-// Phải gọi ngay trong cú bấm (Safari đòi như vậy). o: {ref, line, wait, quiet, max, onText, onStart}
+// Phải gọi ngay trong cú bấm (Safari đòi như vậy). o: {ref, line, wait, quiet, max, onText, onStart, lang nghe tiếng khác, auto máy tự bật chứ không phải bạn bấm}
 function hear(o={}){
-  ear.cur?.cancel(); hush(); const kind=earKind(), t0=performance.now(); let text='', first=0, awake=false, over=false, tq=0, tm=0, stopping=false, fin; const S={kind,on:true,done:new Promise(r=>fin=r)};
+  ear.cur?.cancel(); hush(); const kind=o.lang&&SR&&!earBad.web?'web':earKind(), t0=performance.now(); let text='', first=0, awake=false, over=false, tq=0, tm=0, stopping=false, fin; const S={kind,on:true,done:new Promise(r=>fin=r)};
   const end=code=>{ if(over) return; over=true; if(kind==='web'&&isIOS&&PINNED&&!awake&&(code==='fail'||code==='no-speech')) code='denied'; // iOS cũ: bộ nhận giọng trong app ghim không chạy mà cũng không báo lỗi
     clearTimeout(tq); clearTimeout(tm); if(ear.cur===S) ear.cur=null; S.on=false; lipStop(); const t=text.trim(); if(t&&kind==='web') ls.set('webbad',null); fin({text:code==='cancel'?'':t,code:code==='cancel'?'cancel':t?'ok':code||'no-speech',first,ms:performance.now()-t0,kind}); tell('ear') };
   const still0=ms=>{ clearTimeout(tq); tq=setTimeout(()=>text.trim()?S.stop():end('no-speech'),ms) };
   const begin=()=>{ if(!first){ first=performance.now()-t0; o.onStart?.(first) } };
   const got=t=>{ if(over||t===text) return; const add=t.toLowerCase().startsWith(text.toLowerCase())?t.slice(text.length):t.split(' ').slice(-2).join(' '); text=t; if(t.trim()) begin(); lipSync(add,1.3); o.onText?.(t); still0(o.quiet||2600); if(o.line&&o.ref&&matchWords(o.ref,t).pct===100) still0(650) };
   S.cancel=()=>{ end('cancel'); S.kill?.() }; ear.cur=S; tell('ear'); if(kind==='type'){ end('type'); return S }
-  still0(o.wait||9000); tm=setTimeout(()=>S.stop(),o.max||90000); const lang=conf('accent')==='uk'?'en-GB':'en-US';
+  // trên claude.ai lần đầu còn hỏi xin phép: chờ lâu hơn, micro mở rồi mới tính giờ im lặng
+  const cho=kind==='web'&&!SOLO&&!o.auto&&!ls.get('srok',0), mo=()=>{ if(awake) return; awake=true; if(cho&&!over&&!first){ ls.set('srok',1); still0(o.wait||9000) } };
+  still0(cho?70000:o.wait||9000); tm=setTimeout(()=>S.stop(),(o.max||90000)+(cho?60000:0)); const lang=o.lang||(conf('accent')==='uk'?'en-GB':'en-US');
   if(kind==='web'){
     let r, kept='', live='', err='', begun=0, quick=0;
     const spin=()=>{ err=''; r=new SR(); r.lang=lang; r.interimResults=true; r.continuous=!isPhone; r.maxAlternatives=1; begun=performance.now();
-      r.onaudiostart=()=>{ awake=true };
-      r.onspeechstart=()=>{ awake=true; if(!over) begin() };
-      r.onresult=e=>{ awake=true; let f='',t=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i], w=x[0]?.transcript||''; if(x.isFinal) f=glue(f,w); else t=glue(t,w) } live=t?glue(f,t):f; got(glue(kept,live)) };
-      r.onerror=e=>{ err=e.error; if(err==='not-allowed'||err==='service-not-allowed'){ earBad.web=!!cap.dict; ls.set('webbad',ls.get('webbad',0)+1); end('denied') } else if(err==='audio-capture') end('nomic'); else if(err==='network') end('network'); else if(err==='language-not-supported') end('lang') };
+      r.onaudiostart=mo;
+      r.onspeechstart=()=>{ mo(); if(!over) begin() };
+      r.onresult=e=>{ mo(); let f='',t=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i], w=x[0]?.transcript||''; if(x.isFinal) f=glue(f,w); else t=glue(t,w) } live=t?glue(f,t):f; got(glue(kept,live)) };
+      r.onerror=e=>{ err=e.error; if(o.auto&&(err==='not-allowed'||err==='service-not-allowed'||err==='aborted'&&!awake)) return end('auto'); if(err==='not-allowed'||err==='service-not-allowed'){ earBad.web=!!cap.dict; ls.set('webbad',ls.get('webbad',0)+1); end('denied') } else if(err==='audio-capture') end('nomic'); else if(err==='network') end('network'); else if(err==='language-not-supported') end('lang') };
       r.onend=()=>{ if(over) return; kept=glue(kept,live); live=''; if(stopping) return end('no-speech');
         const q=performance.now()-begun<600; if(q&&++quick>4) return end('fail');
         if(o.line&&kept&&(!o.ref||wordsOf(kept).length>=wordsOf(o.ref).length*.7)) return end();

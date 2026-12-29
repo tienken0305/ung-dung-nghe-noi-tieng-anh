@@ -22,8 +22,19 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 
 ## Trò chuyện với Claude
 
-- **Trên claude.ai:** bấm Nói chuyện ngay, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có.
-- **Trên GitHub Pages, cách nhanh:** vào Trò chuyện, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm **Nói chuyện ngay** là mở, không cần khoá. Đường dẫn chỉ lưu trên máy đó.
+Bấm hình Bara ở giữa thanh dưới là vào nói luôn.
+
+- **Claude mở lời trước** theo bài của ngày. Hôm sau thì hỏi tiếp đúng chuyện bạn kể hôm trước. Bấm **Đổi** để chọn một trong 36 chủ đề của năm, nói gì cũng được, hoặc đóng vai một tình huống.
+- **Bí thì nói tiếng Việt:** bấm **Bí? Nói tiếng Việt**, nói câu muốn nói, Claude đưa ngay câu tiếng Anh để nói theo.
+- **Sửa ngay dưới câu vừa nói**, nghe lại và nói lại cho quen được. Máy nghe nhầm thì bấm nói lại, câu cũ được thay.
+- **Bấm Xong:** Claude chữa lỗi, đưa câu hay hơn, viết sẵn câu hỏi cho lần sau và ghi vài điều đáng nhớ về bạn. Những điều đó hiện ở cuối trang Trò chuyện, chỗ nào sai thì bỏ đi.
+- **Lỡ thoát ra** hoặc trang tự tải lại sau khi cho phép micro: vào lại trong khoảng 20 phút là nói tiếp cuộc đang dở.
+- **Gọi điện** là nói mà không nhìn chữ. Nghe xong máy tự bật micro, trên iPhone thì sau khi bạn bấm micro lần đầu.
+
+Claude lấy từ đâu:
+
+- **Trên claude.ai:** có sẵn, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có. Trong ứng dụng Claude trên điện thoại, trang không được dùng micro nên app hướng dẫn nói bằng micro của bàn phím; mở trang bằng Safari hoặc Chrome thì có micro.
+- **Trên GitHub Pages, cách nhanh:** vào Trò chuyện, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm hình Bara là mở thẳng phòng nói chuyện bên đó, không cần khoá. Đường dẫn chỉ lưu trên máy đó. App ghim trên iPhone có bộ nhớ riêng, nên muốn khỏi dán lại thì mở `…/?claude=<mã trang>` bằng Safari rồi mới ghim; mã trang là phần cuối của đường dẫn claude.ai.
 - **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
@@ -89,7 +100,7 @@ Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claud
 
 ## Thu lại giọng đọc sau khi sửa câu
 
-Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy; các câu trong Kho cụm từ (`cum.js`) hiện chưa thu. Sửa câu trong các file nội dung xong thì thu thêm:
+Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
 
 ```
 node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
@@ -113,6 +124,8 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `manifest.json`, `icons/`, `.nojekyll` | Để ghim ra màn hình chính và để GitHub Pages mở thẳng ứng dụng |
 | `coach.js` | Xếp buổi học mỗi ngày, tính điểm tiến bộ |
 | `talk.js`, `lines.js` | Trang và phòng Trò chuyện, gọi điện, kịch bản của 15 tình huống |
+| `chuyen.js` | Claude mở lời bằng chuyện gì, nhớ gì về bạn, tờ chọn chủ đề |
+| `chude.js`, `bai.js` | 36 chủ đề của năm và bài của từng ngày: 5 câu hỏi kèm câu trả lời mẫu, 6 từ mới, lời mở đầu. Hiện có tuần khởi động và tháng 1 |
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
 | `sotu.js` | Sổ từ vựng: lưu từ, Claude ghi thêm, trang sổ từ, nối với phần ôn và trò chuyện |
 | `nghia.js` | Nghĩa tiếng Việt của khoảng 2.000 từ và 480 cụm, tìm từ gốc, tìm cụm trong một câu |
@@ -144,7 +157,8 @@ node rooms.js firstday                             # học trọn buổi đầu 
 node rooms.js sound think write resume saybox denied
 node rooms.js tube tubes rap                       # video YouTube và phim VOA chạy ngay trong trang
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
-node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
+node chat.js mo viet giu app                       # lời mở đầu, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
+node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai

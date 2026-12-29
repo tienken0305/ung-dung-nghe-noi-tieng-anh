@@ -53,29 +53,40 @@ function selfCheck(prompt){ return `<div class="fix"><p class="tip">${SOLO?'Máy
 // ---- trò chuyện ----
 const scene = id=>{ const s=SCENES.find(x=>x[0]===id)||SCENES.find(x=>x[0]==='free'), l=PLAYS[s[0]][0]; return {id:s[0],vi:s[1],who:s[2],name:person(s[0]).n,open:l[0],openvi:l[1]} };
 // Claude trả lời kèm luôn nghĩa tiếng Việt, câu sửa và hai câu gợi ý, nên bấm Dịch hay Gợi ý là có ngay, không phải hỏi thêm lần nữa
-const rolePrompt = (s,bare)=>`${s.id==='free'?'':'Role-play for English speaking practice. '}${s.who}
+const mucNoi = ()=>/^B/.test(lastTest()?.lv||'')?['A2 to B1','one to three short sentences','Under 45 words']:['A2','one or two short sentences','Under 35 words'];
+const rolePrompt = (s,bare)=>{ const thay=s.id==='free', [lv,cau,dai]=mucNoi(); return `${thay?'':'Role-play for English speaking practice. '}${s.who}
 ${pupil()}${s.before?'\n'+s.before:''}
-${wordsPrompt(s)}How to talk: ${s.id==='free'?'be yourself: warm, curious, a little playful, honest about being an AI if asked.':'stay in character.'} Use short, natural spoken English at level A2: one or two sentences, then one easy question. Under 35 words. React to what the learner really said before asking. If a sentence has a mistake, do not lecture; use the right form naturally in your answer. If the meaning is unclear, ask kindly in simple words. The learner's lines are usually speech-to-text, so guess past odd words. If the learner writes Vietnamese or asks how to say something, first give the simple English for it, then invite them to say it. No emoji, no stage directions, no lists, no quotation marks, plain text only.
+${thay?nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
+How to talk
+- ${thay?'Be yourself: warm, curious, a little playful. You are an AI: say so if asked, and never claim a body, a family or a past of your own.':'Stay in character.'}
+- Natural spoken English at level ${lv}: ${cau}, then at most one easy question. ${dai}.
+- First show that you understood: react to what the learner really said. Then go one step deeper into that same thing: why, how, with whom, what happened next, how it felt, what if. Never jump to an unrelated question. After about four turns on one thing, move to something close to it.
+- The learner should speak more than you. When an answer is under five words, help it grow: offer two choices, or start a sentence for the learner to finish.
+- About every fifth turn, ask nothing: say one short thing and invite the learner to ask you something.
+- If a sentence has a mistake, do not lecture: use the right form naturally in your answer. The learner's lines are usually speech-to-text, so guess past odd words. If a line makes no sense at all, say what you think you heard and ask kindly.
+- If a message is in Vietnamese, or asks how to say something, the learner is stuck: give the simple English sentence for it, just as the learner would say it, then invite the learner to say it.
+- Plain text only: no emoji, no stage directions, no lists, no quotation marks.
 ${bare?`After each reply, add one short line in Vietnamese that corrects my most important mistake, if there is one. I am the learner. Start now with one easy question.`:`Your first line was: "${s.open}"
 
 After your spoken reply, always add these three lines, exactly in this format:
 ###VI your reply in natural Vietnamese with full diacritics
-###FIX the learner's last message rewritten as correct, natural, simple English || the reason in Vietnamese, at most 14 words. Write only OK here when the message has no real grammar or word-choice mistake. Ignore punctuation, capital letters and speech-to-text slips.
-###TRY a short answer the learner could say next = nghĩa tiếng Việt | a different short answer = nghĩa tiếng Việt`}`;
+###FIX the learner's last message rewritten as correct, natural, simple English || the reason in Vietnamese, at most 14 words. Write only OK here when the message has no real grammar or word-choice mistake. Ignore punctuation, capital letters and speech-to-text slips. When the message is in Vietnamese, write the English sentence the learner can say || một lời nhắc ngắn bằng tiếng Việt.
+###TRY a short answer the learner could really give to your last line, first person, 4 to 10 words = nghĩa tiếng Việt | a different one = nghĩa tiếng Việt. When the learner was stuck, the first one is the English sentence you just gave.`}` };
 function readReply(full){
   const [en,...rest]=String(full).split(/\n?\s*###\s*/), bare=t=>t.replace(/[*_#`]/g,'').replace(/\s+/g,' ').trim(), r={t:bare(en).slice(0,900),vi:'',fix:null,ok:false,tips:[]};
   for(const x of rest){ const m=x.match(/^(VI|FIX|TRY)\b[:\s]*([\s\S]*)$/i); if(!m) continue; const v=bare(m[2]), k=m[1].toUpperCase();
     if(k==='VI') r.vi=v.slice(0,900); else if(k==='FIX'){ const [b,w='']=v.split('||').map(y=>y.trim().replace(/^["“]|["”]$/g,'')); /^ok\b\W*$/i.test(b)||!b?r.ok=!!b:r.fix={b:b.slice(0,400),w:w.slice(0,240)} } else r.tips=v.split('|').map(y=>{ const [e,...n]=y.split('='); return {en:e.trim().replace(/^["“\-\d. ]+|["”]$/g,''),vi:n.join('=').trim()} }).filter(y=>y.en).slice(0,2) } return r;
 }
 function roleTurns(s,log){ const L=log.slice(-24); while(L.length&&!L[0].me) L.shift(); const t=[]; for(const x of L){ const role=x.me?'user':'assistant'; if(t.length&&t.at(-1).role===role) t.at(-1).content+='\n'+x.t; else t.push({role,content:x.t}) } if(t.length){ t[0].content=rolePrompt(s)+'\n\nThe learner now says: '+t[0].content; if(t.length>1) t.at(-1).content+='\n\n(Answer as before: your short spoken reply, then the ###VI, ###FIX and ###TRY lines.)' } return t }
-const reportPrompt = (s,log)=>`You are a one-to-one English teacher. The learner just finished a conversation practice: ${s.vi}. Lines marked LEARNER are speech-to-text, so ignore punctuation, capital letters and clear transcription slips.
+// cuối cuộc: chữa lỗi, và nếu là cuộc nói với thầy thì viết sẵn lời mở đầu lần sau cùng những điều đáng nhớ về bạn
+const reportPrompt = (s,log)=>`You are a one-to-one English teacher. The learner just finished a conversation practice: ${s.vi}. Lines marked LEARNER are speech-to-text, so ignore punctuation, capital letters and clear transcription slips. A LEARNER line in Vietnamese means the learner was stuck and asked for help; never list it as a mistake.
 ${pupil()}
 ${VI}
 ${log.map(x=>(x.me?'LEARNER: ':'PARTNER: ')+x.t).join('\n').slice(0,9000)}
 
 Return only JSON:
-{"praise":"one specific thing the learner did well in this conversation, in Vietnamese","fixes":[{"from":"exact learner words","to":"corrected words","why":"short reason in Vietnamese, at most 18 words","type":"one of: ${FIXTYPE.join(', ')}"}],"better":"the learner's best longer answer from this conversation, rewritten in natural A2 spoken English","phrases":[{"en":"a phrase that would have helped in this conversation","vi":"nghĩa"}],"next":"one small thing to try in the next conversation, in Vietnamese"}
-At most 5 fixes, most important first; never invent mistakes. At most 4 phrases. No emoji.`;
+{"praise":"one specific thing the learner did well in this conversation, in Vietnamese","fixes":[{"from":"exact learner words","to":"corrected words","why":"short reason in Vietnamese, at most 18 words","type":"one of: ${FIXTYPE.join(', ')}"}],"better":"the learner's best longer answer from this conversation, rewritten in natural A2 spoken English","phrases":[{"en":"a phrase that would have helped in this conversation","vi":"nghĩa"}],"next":"one small thing to try in the next conversation, in Vietnamese"${s.id==='free'?`,"hello":{"en":"your first line next time: a short warm greeting, then one easy question about something the learner told you today, level A2, under 24 words","vi":"nghĩa, xưng thầy, gọi bạn","a":[{"en":"a short answer the learner could give","vi":"nghĩa"},{"en":"a different short answer","vi":"nghĩa"}]},"facts":[{"en":"one lasting fact about the learner that was said today, starting with The learner","vi":"nghĩa, bắt đầu bằng Bạn"}]`:''}}
+At most 5 fixes, most important first; never invent mistakes. At most 4 phrases. No emoji.${s.id==='free'?` At most 3 facts, such as name, family, job, home, plans, likes: only what the learner clearly said, nothing about health, money, religion or politics, and nothing already known; [] if there is none.${nhoL().length?` Already known: ${nhoL().map(x=>x.en).join(' ')}`:''}`:''}`;
 
 const askPrompt = ()=>`Bạn là thầy giáo tiếng Anh kèm riêng một người Việt trưởng thành trong ứng dụng "Fluentia". ${pupil()}
 Trả lời bằng tiếng Việt có dấu, xưng "thầy", gọi người học là "bạn" (không dùng anh, chị, em). Ngắn, rõ, đi thẳng vào câu hỏi; ví dụ tiếng Anh ở mức A2 kèm nghĩa. Khi có lỗi thì sửa thẳng. Khi hỏi cách nói, cho 2–3 câu dùng được ngay và nhắc đọc to. Không dùng emoji. Không bịa đường dẫn video hay trang web.
