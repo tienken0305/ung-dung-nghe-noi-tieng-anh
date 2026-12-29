@@ -33,15 +33,15 @@ const dueCards = ()=>docs('cards').filter(c=>(c.due||'')<=TODAY), dueMist = ()=>
 // các bước của một ngày; p = thứ tự ưu tiên khi ít thời gian; did = các bước hôm nay đã xong (khi đổi số phút giữa buổi)
 function planFor(day,min,did=[]){
   const th=themeOf(day), w=weekIn(day), d=dow(day), S=(k,a,m,p,x)=>({id:k+(a?'-'+a:''),k,a:a||'',min:m,p,...x}), len=(k,l=3)=>Math.max(3,Math.round((vid(k)?.sec||240)*l/60)+1);
-  const dk=did.find(x=>/^(xem|chep|nhai|phim)$/.test(x.k))?.a||'', keep1=(re,f)=>re.test(dk)?dk:f(), A=keep1(/^v/,nextVoa), n=min>=45?6:min>=30?5:3; let L, more=[];
-  const goi=(i=0)=>S('goi',SCENE_OF[th.id][(w+i)%2],8), nghi=S('nghi','',7), choi=S('choi','',15), phan=S('phan',th.id,8), nhat=S('nhat','',8);
-  if(!docs('tests').some(t=>t.day<day)&&!Object.keys(DB.days).some(k=>k<day&&okDay(DB.days[k]))) L=[...(docs('tests').length?[]:[S('do','',12,1)]),S('xem',A,len(A),2),S('nhai',A,6,3),S('ke',`tp-${th.id}-0`,6,4),S('chep',A,8,5)];
-  else if(d===0) L=[S('xem',A,len(A),1),S('chep',A,8,3),S('nhai',A,8,2),S('ke',A,6,4),S('cum','',5,5),S('phan',th.id,8,6)], more=[nghi,nhat,S('doc',th.id,7),choi];
-  else if(d===1){ const t=keep1(/^t-/,()=>nextTopic(th.id)); L=[S('xem',t,Math.min(20,len(t)),1),S('ke',`tp-${th.id}-${w}`,7,2),S('phan',th.id,8,3),S('nhat','',8,4),S('cum','',5,5)]; more=[goi(1),nghi,choi] }
-  else if(d===2){ const sc=SCENE_OF[th.id][w%2]; L=[S('xem',A,len(A),1),S('chep',A,8,3),S('nhai',A,8,2),S('goi',sc,8,4),S('cum','',5,5),S('phan',th.id,8,6)]; more=[nghi,nhat,choi] }
-  else if(d===3){ const t=lastDone('topic',1)[0]; L=[S('am',nextSound(),12,1),...(t?[S('on',t,len(t,1),3)]:[]),S('nghi','',7,2),S('doc',th.id,7,4),S('cum','',5,5),S('nhat','',8,6)]; more=[phan,goi(),choi] }
-  else if(d===4){ const v=lastDone('voa',2), sc=SCENE_OF[th.id][(w+1)%2]; L=[...v.map((k,i)=>S('on',k,len(k,1),i?4:2)),S('goi',sc,10,1),S('phan',th.id,8,3),S('nhat','',8,5),S('loi','',5,6)]; more=[S('cum','',5),nghi,choi] }
-  else if(d===5){ const f=keep1(/^f-/,nextFilm); L=[S('phim',f,len(f)+3,1),S('ke',f,6,2),S('nghi','',7,3),S('cum','',5,4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
+  const dk=did.find(x=>/^(xem|chep|nhai|phim)$/.test(x.k))?.a||'', keep1=(re,f)=>re.test(dk)?dk:f(), A=keep1(/^v/,nextVoa), n=min>=45?6:min>=30?5:3, cap=m=>Math.min(m,Math.max(15,min)), it=min<=20; let L, more=[]; // cap: buổi ngắn thì một video nghe hai hôm cho đủ 3 lần
+  const goi=(i=0)=>S('goi',SCENE_OF[th.id][(w+i)%2],8), tai=(p=2.5)=>S('tai',nextTai(),5,p), nguoc=(p=2.7)=>S('nguoc',nextNguoc(),7,p), nghi=S('nghi','',7), choi=S('choi','',15), phan=S('phan',th.id,8), nhat=S('nhat','',8);
+  if(!docs('tests').some(t=>t.day<day)&&!Object.keys(DB.days).some(k=>k<day&&okDay(DB.days[k]))) L=[...(docs('tests').length?[]:[S('do','',12,1)]),S('xem',A,cap(len(A)),2),S('nhai',A,6,3),S('ke',`tp-${th.id}-0`,6,4),S('chep',A,8,5)];
+  else if(d===0) L=[S('xem',A,cap(len(A)),1),tai(),S('chep',A,8,3),S('nhai',A,8,2),S('ke',A,6,4),S('cum','',5,5),S('phan',th.id,8,6)], more=[nghi,nhat,S('doc',th.id,7),choi];
+  else if(d===1){ const t=keep1(/^t-/,()=>nextTopic(th.id)); L=[S('xem',t,cap(Math.min(20,len(t))),1),nguoc(),S('ke',`tp-${th.id}-${w}`,7,2),S('phan',th.id,8,3),S('nhat','',8,4),S('cum','',5,5)]; more=[goi(1),nghi,choi] }
+  else if(d===2){ const sc=SCENE_OF[th.id][w%2]; L=[S('xem',A,cap(len(A)),it?2.9:1),tai(3),S('chep',A,8,2.5),S('nhai',A,8,2),S('goi',sc,8,4),S('cum','',5,5),S('phan',th.id,8,6)]; more=[nghi,nhat,choi] }
+  else if(d===3){ const t=lastDone('topic',1)[0]; L=[S('am',nextSound(),12,1),...(t?[S('on',t,len(t,1),3)]:[]),S('nghi','',7,2),S('doi',th.id,7,2.8),S('doc',th.id,7,4),S('cum','',5,5),S('nhat','',8,6)]; more=[tai(),phan,goi(),choi] }
+  else if(d===4){ const g=nextNguoc(), v=lastDone('voa',3).filter(k=>k!==g), sc=SCENE_OF[th.id][(w+1)%2]; L=[tai(),...v.slice(0,1).map(k=>S('on',k,len(k,1),3.5)),nguoc(2.2),S('goi',sc,10,1),S('phan',th.id,8,3),S('nhat','',8,5),S('loi','',5,6)]; more=[S('cum','',5),nghi,choi] }
+  else if(d===5){ const f=keep1(/^f-/,nextFilm); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),S('nghi','',7,3),S('cum','',5,4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
   else L=[...lastDone('voa',1).map(k=>S('on',k,len(k,1),4)),...(testDue(day)?[S('do','',12,1)]:[]),S('loi','',6,2),S('cum','',5,3),S('tuan','',5,1.5)], more=[goi(1),choi,nghi,phan];
   // chọn theo ưu tiên cho vừa số phút, giữ thứ tự làm; video quá dài so với buổi học thì để hôm khác, và chưa xem thì chưa kể lại
   const did1=s=>did.some(x=>x.id===s.id||(x.k===s.k&&!/^(on|ke|goi)$/.test(s.k))); L=L.filter(s=>!did1(s)); more=more.filter(s=>!did.some(x=>x.k===s.k));
@@ -59,6 +59,9 @@ function stepText(s){
     case 'on': return f(v?`Nghe lại: ${v.t}`:'Nghe lại','1 lần, không phụ đề. Để ý xem lần này bạn nghe thêm được gì.','nghe','redo','#on-'+s.a);
     case 'phim': return f(v?`Xem phim: ${v.t}`:'Xem phim',`${v?.dur||''}. Xem 3 lần: hiểu chuyện, phụ đề tiếng Anh, rồi tắt phụ đề. Chép 3 câu bạn nghe được.`,'nghe','film','#phim-'+s.a);
     case 'chep': return f(`Chép chính tả ${s.n||6} câu`,'Mỗi câu nghe tối đa 3 lần, gõ lại cả câu, rồi xem mình bỏ sót từ nào.','nghe','pen','#chep-'+s.a);
+    case 'tai': return f(`Luyện tai: ${(taiOf(s.a)||TAI[0])[1].toLowerCase()}`,'8 câu ngắn. Nghe rồi chọn hoặc gõ, sai thì thầy chỉ đúng chỗ tai bỏ sót.','nghe','ear','#tai-'+s.a);
+    case 'nguoc': return f(`Nghe ngược: ${tenDoan(s.a)}`,'3 lượt: hiểu ý bằng tiếng Việt trước, rồi nhìn chữ tiếng Anh, cuối cùng chỉ còn tiếng.','nghe','head','#nguoc-'+s.a);
+    case 'doi': return f('Đổi câu mẫu thành câu của bạn','5 câu mẫu. Nghe cách thay một phần, rồi nói bằng chuyện thật của bạn.','noi','talk','#doi-'+s.a);
     case 'nhai': return f(`Nói nhại ${s.n||5} câu`,'Mỗi câu 4 lần: nghe, nói cùng thầy, nói sau thầy, rồi nói không nhìn chữ.','noi','mic','#nhai-'+s.a);
     case 'ke':{ const m=s.a.match(/^tp-([a-z]+)-(\d)$/); return m?f(`Nói về: ${themeBy(m[1]).weeks[m[2]]}`,'Nói 3 lượt liền: 60 giây, 45 giây, 30 giây. Cùng một ý, mỗi lượt nhanh và gọn hơn.','noi','talk','#ke-'+s.a):f(v?.kind==='film'?'Kể lại cảnh phim':'Kể lại bài vừa nghe','3 lượt: 60 giây, 45 giây, 30 giây. Sai cứ nói tiếp, thầy chữa sau.','noi','talk','#ke-'+s.a) }
     case 'phan': return f(`Phản xạ: ${th.vi.toLowerCase()}`,'8 câu hỏi. Nghe xong là mở miệng ngay, thầy bấm giờ.','noi','bolt','#phan-xa-'+s.a);

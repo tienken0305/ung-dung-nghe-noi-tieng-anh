@@ -22,14 +22,23 @@ const clips = (()=>{
     A.onended=()=>fin(true); A.onerror=()=>fin(null); A.onplaying=()=>{ const ms=(isFinite(A.duration)&&A.duration>0?A.duration:8)*1000/rate; onGo?.(ms); clearTimeout(guard); guard=setTimeout(()=>fin(true),ms+2500) };
     A.src=src; A.defaultPlaybackRate=A.playbackRate=rate; guard=setTimeout(()=>fin(null),9000); A.play()?.catch(e=>{ if(e?.name!=='AbortError') fin(null) }) }) }
   function stop(){ const f=end; if(f){ try{ A.pause() }catch{} f(false) } }
-  async function say(text,{pack='',rate=1,alive=()=>true,onGo}={}){
-    let acc=conf('accent'), I=await index(acc), c=I&&find(I,text,pack); if(!c&&acc==='uk'&&!goodVoices('uk').length){ I=await index(acc='us'); c=I&&find(I,text,pack) } if(!c) return null; if(!alive()) return false;
+  async function say(text,{pack='',rate=1,alive=()=>true,onGo,only=''}={}){
+    let acc=only||conf('accent'), I=await index(acc), c=I&&find(I,text,pack); if(!c&&!only&&acc==='uk'&&!goodVoices('uk').length){ I=await index(acc='us'); c=I&&find(I,text,pack) } if(!c) return null; if(!alive()) return false;
     try{ const b=await Promise.race([Promise.all(c.map(x=>part(acc,x))),wait(9000)]); if(!alive()) return false; if(!b) return null; const u=URL.createObjectURL(new Blob(b,{type:'audio/mpeg'})), r=await run(u,rate,onGo); URL.revokeObjectURL(u); return r }catch{ return alive()?null:false }
   }
+  // Ghép nhiều câu thành một file liền, giữa hai câu có khoảng lặng: nghe lặp được cả khi tắt màn hình. L: [{t câu, pack}]
+  // Mọi câu thu ở 48 kbps, 24 kHz: 6 byte là một phần nghìn giây. Khung lặng là 4 byte đầu khung rồi toàn số 0.
+  async function tape(L,gap=.7){
+    let acc=conf('accent'), I=await index(acc), get=()=>I&&L.map(x=>find(I,x.t,x.pack)), C=get(); if(!C?.every(Boolean)&&acc==='uk'){ I=await index(acc='us'); C=get() } if(!C?.every(Boolean)) return null;
+    const out=[], at=[]; let ms=0, head=null; const lull=s=>{ const n=Math.round(s/.024), b=new Uint8Array(n*144); for(let i=0;i<n;i++) b.set(head,i*144); out.push(b); ms+=n*24 };
+    await Promise.all([...new Set(C.flat().map(c=>c.p))].map(p=>full(acc,p)));
+    for(let i=0;i<C.length;i++){ at.push(ms/1000); for(const c of C[i]){ const b=new Uint8Array(await part(acc,c)); head??=b.slice(0,4); out.push(b); ms+=b.length/6 } lull(i<C.length-1?gap:gap*2) }
+    return {url:URL.createObjectURL(new Blob(out,{type:'audio/mpeg'})),at,dur:ms/1000};
+  }
   // vào một bài thì tải sẵn cả gói để bấm là nghe
-  const ready=pack=>{ if(conf('voice')!=='auto'||navigator.connection?.saveData) return; const acc=conf('accent'); index(acc).then(I=>I?.by[pack]&&full(acc,pack)).catch(()=>{}) };
+  const ready=(pack,only)=>{ if((!only&&conf('voice')!=='auto')||navigator.connection?.saveData) return; const acc=only||conf('accent'); index(acc).then(I=>I?.by[pack]&&full(acc,pack)).catch(()=>{}) };
   // iPhone chỉ cho phát tiếng sau một cú bấm: cú bấm đầu tiên trong trang mở khoá máy phát này
   const QUIET='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133);
   addEventListener('click',()=>{ if(woke||end) return; woke=true; A.src=QUIET; A.play()?.catch(e=>{ if(e?.name==='NotAllowedError') woke=false }); if(isIOS) try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch{} },true);
-  return {say,run,stop,ready,index};
+  return {say,run,stop,ready,index,tape,QUIET};
 })();

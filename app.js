@@ -48,7 +48,7 @@ async function start(snap){
   const C=window.claude; if(SOLO||!C?.use){ link.wire(); cap.ready=true; await openStore(null); return go() }
   const use=n=>{ try{ return Promise.resolve(C.use(n)).catch(()=>null) }catch{ return Promise.resolve(null) } };
   use('sample').then(x=>{ cap.sample=x; cap.ready=true; tell('cap') }); use('downloads').then(x=>{ cap.dl=x; tell('cap') });
-  use('tts').then(x=>{ cap.tts=x; x?.onState?.(s=>{ if(s.state==='speaking'&&ttsRun&&nowSay) lipSync(nowSay.text,nowSay.rate); if(s.reason==='viewer_stopped') hush() }); tell('voices') });
+  use('tts').then(x=>{ cap.tts=x; x?.voices?.()?.then?.(L=>{ if(Array.isArray(L)&&L.length){ CLAUDEV=L.filter(v=>/^[a-z]{2,20}$/.test(v)); tell('voices') } }).catch(()=>{}); x?.onSound?.(e=>{ snd.drawn=!!e?.drawn; snd.on=!!e?.on; tell('sound') }); x?.onState?.(s=>{ if(s.state==='speaking'&&ttsRun&&nowSay) lipSync(nowSay.text,nowSay.rate); if(s.reason==='viewer_stopped') hush() }); tell('voices') });
   use('dictation').then(x=>{ cap.dict=x; if(x){ x.onPartial(e=>dictHook?.p(e.text||'')); x.onFinal(e=>dictHook?.f(e.text||'')); x.onState(e=>dictHook?.s(e)) } tell('cap') });
   let chosen=false; const local=async()=>{ if(chosen) return; chosen=true; await openStore(null); go() };
   const slow=()=>{ if(chosen||ready) return; splash('Mạng đang chậm, chưa mở được sổ học trong tài khoản.','<div class="btns"><button type="button" class="btn big" id="sp1">Thử lại</button><button type="button" class="btn line" id="sp2">Học tạm trên máy này</button></div><p class="tip">Phần học tạm sẽ được gộp vào sổ khi có mạng.</p>'); $('#sp1').onclick=()=>{ splash('Đang mở sổ học của bạn…'); connect() }; $('#sp2').onclick=local };

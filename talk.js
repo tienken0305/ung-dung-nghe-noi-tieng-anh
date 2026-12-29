@@ -54,7 +54,7 @@ function talkRoom(root,arg,byPhone){
   const sam=i=>play[i][2]?[{en:play[i][2],vi:play[i][3]}]:[], first=id==='free'?[...sam(0),...[STARTERS[themeOf(TODAY).id],...STARTERS.any].map(([en,vi])=>({en,vi}))]:sam(0);
   const log=[{t:s.open,vi:s.openvi,tips:first}]; let call=byPhone, phase=byPhone?'idle':'you', script=false, k=0, live=0, typing=earKind()==='type', tips=!!ls.get('chat-tips',1), allVi=!!ls.get('chat-vi',0), sec=0, tk=0, ses=null, ac=null, warn='', err=false, spk=0, dead=false, off=false, told=false, heard='', draft='', dirty=false;
   const last=()=>log.findLast(x=>!x.me), words=()=>sum(log.filter(x=>x.me).map(x=>/[à-ỹđ]/i.test(x.t)?0:wordsOf(x.t).length));
-  const say1=()=>({idle:`${p.n} đang chờ bạn gọi`,talk:`${p.n} đang nói`,think:`${p.n} đang nghĩ`,you:typing?'Đến lượt bạn':'Đến lượt bạn. Bấm micro rồi nói',hear:'Đang nghe. Nói xong thì bấm lần nữa',over:'Hết kịch bản rồi'})[phase];
+  const say1=()=>({idle:`${p.n} đang chờ bạn gọi`,talk:`${p.n} đang nói`,think:`${p.n} đang nghĩ`,you:!script&&sndOff()?'Bấm nút loa ở góc trên để nghe giọng Claude':typing?'Đến lượt bạn':'Đến lượt bạn. Bấm micro rồi nói',hear:'Đang nghe. Nói xong thì bấm lần nữa',over:'Hết kịch bản rồi'})[phase];
   const save=()=>{ if(!log.some(x=>x.me)) return; dirty=false; mut('talks',key,d=>{ Object.assign(d,{day:d.day||TODAY,kind:'goi',who:id,topic:s.vi,w:words(),sec:Math.round(sec),log:log.filter(x=>x.t).slice(-40).map(x=>({me:!!x.me,t:x.t,...(x.fix?{b:x.fix.b}:{})}))}); if(script) d.sc=1 }) };
 
   // từng lượt nói trong khung chữ
@@ -78,10 +78,14 @@ function talkRoom(root,arg,byPhone){
   const grow=t=>{ t.style.height='auto'; t.style.height=Math.min(130,Math.max(52,t.scrollHeight+3))+'px' };
   const tick=()=>{ if(document.hidden||off) return; sec++; const e=q('#ths'); if(e) e.textContent=mmss(sec)+(want?` / ${mmss(want)}`:''); if(want&&!told&&sec>=want){ told=true; toast('Đủ giờ rồi. Nói nốt rồi bấm Xong để thầy chữa.') } };
   function open(){
-    off=false; clock.sk='noi'; root.innerHTML=`<section class="talk"><header class="th0"><a class="back" href="${cur.step?'#hom-nay':'#tro-chuyen'}" aria-label="Quay lại">${ico('back')}</a><button type="button" class="who" data-act="who" data-live aria-label="Đổi giọng và tốc độ của ${esc(p.n)}">${face(id)}</button><div><h1>${esc(p.n)}</h1><small id="ths">${esc(p.r)}</small></div><button type="button" class="ib" data-act="mode"></button><button type="button" class="btn sm soft" data-act="bye">Xong</button></header>
+    off=false; clock.sk='noi'; root.innerHTML=`<section class="talk"><header class="th0"><a class="back" href="${cur.step?'#hom-nay':'#tro-chuyen'}" aria-label="Quay lại">${ico('back')}</a><button type="button" class="who" data-act="who" data-live aria-label="Đổi giọng và tốc độ của ${esc(p.n)}">${face(id)}</button><div><h1>${esc(p.n)}</h1><small id="ths">${esc(p.r)}</small></div><span class="snd" hidden></span><button type="button" class="ib" data-act="mode"></button><button type="button" class="btn sm soft" data-act="bye">Xong</button></header>
       <div class="log" role="log" aria-label="Cuộc trò chuyện" tabindex="0"></div><div class="callf"><div data-live>${face(id)}</div><p class="st" aria-live="polite"></p><p class="sub">Tập nghe bằng tai. Bí quá thì bấm biểu tượng chữ ở góc trên để xem lời.</p></div>
-      <div class="dock"><div class="nt"></div><div class="sug" hidden></div><p class="hear1" aria-live="polite" hidden></p><div class="ctl"></div><p class="hintl"></p></div></section>`; faceNow(root); putLog(); paint(); acts(root,map); if(!tk) tk=setInterval(tick,1000);
+      <div class="dock"><div class="nt"></div><div class="sug" hidden></div><p class="hear1" aria-live="polite" hidden></p><div class="ctl"></div><p class="hintl"></p></div></section>`; faceNow(root); putLog(); paint(); acts(root,map); if(!tk) tk=setInterval(tick,1000); loa(true);
   }
+  // Safari và điện thoại: chừa một chỗ ở đầu trang để Claude vẽ nút loa. Máy khác thì không có nút này
+  function loa(on){ const t=cap.tts, el=q('.snd'); if(!t?.soundButton||ttsOff){ snd.slot=false; return } if(!on){ if(snd.slot){ snd.slot=false; try{ t.soundButton(null)?.catch?.(()=>{}) }catch{} } return }
+    if(!el||snd.own===false) return; el.hidden=false; Promise.resolve().then(()=>t.soundButton(el)).then(own=>{ snd.own=!!own; if(own) snd.drawn=true; snd.slot=!!own&&el.isConnected&&!dead&&!off; el.hidden=!own; if(own) paint() }).catch(()=>{ el.hidden=true }) }
+  const onLoa=()=>{ if(dead||off) return; paint(); const x=last(); if(snd.on&&!script&&phase==='you'&&x&&!x.run) speak(x,{old:1}) }; bus.addEventListener('sound',onLoa);
 
   // nói và nghe
   async function speak(x,o={}){ const n=++spk, was=phase; phase='talk'; paint(); const ok=await say(x.t,{v:p.v,pid:id,pack,live:!script,rate:o.rate}); if(dead||off||n!==spk||phase!=='talk') return; phase=was==='over'||x.end?'over':'you'; paint(); if(ok&&call&&phase==='you'&&!o.old&&!isIOS&&earKind()!=='type'&&!typing) mic() }
@@ -105,7 +109,7 @@ function talkRoom(root,arg,byPhone){
     // kịch bản: đưa câu mẫu của lượt vừa rồi để so, rồi nói câu kế tiếp
     await wait(500); if(dead||off) return; const m=play[k]; if(m?.[2]&&me&&!live) me.fix={b:m[2],w:m[3]}; k++; const n=play[k]; x.run=0; if(!n){ log.splice(log.indexOf(x),1); phase='over'; save(); putLog(); return paint() } Object.assign(x,{t:n[0],vi:n[1],tips:sam(k),end:!n[2]}); save(); putLog(); speak(x);
   }
-  const quiet=()=>{ off=true; spk++; ac?.abort(); ac=null; ses=null; silence(); clearInterval(tk); tk=0 };
+  const quiet=()=>{ off=true; loa(false); spk++; ac?.abort(); ac=null; ses=null; silence(); clearInterval(tk); tk=0 };
   // hết cuộc: thầy đọc lại cả cuộc rồi chữa vài lỗi đáng chữa nhất
   function bye(){
     quiet(); const x=log.at(-1); if(x&&!x.me&&x.run) log.pop(); const me=log.filter(y=>y.me), w=words(); if(!me.length) return location.hash=cur.step?'#hom-nay':'#tro-chuyen'; if(phase==='hear'||phase==='talk'||phase==='think') phase='you'; save();
@@ -116,8 +120,8 @@ function talkRoom(root,arg,byPhone){
   }
   // đổi giọng, tốc độ, luôn hiện nghĩa
   function whoSheet(){
-    const acc=conf('accent'), mine=ls.get('pv',{})[id]||'', cl=cap.tts&&!ttsOff, V=[...(cl?[['',id==='free'?'Giọng bạn đang dùng trong Claude':'Tự chọn'],...CLAUDEV.map((v,i)=>['c:'+v,`Giọng Claude ${i+1}`])]:[['','Tự chọn']]),...(azVoice()?[...AZV[acc].w,...AZV[acc].m].map(v=>['a:'+v,`${v.slice(6).replace('Neural','')} (Azure)`]):[]),...(cl?[]:goodVoices(acc).slice(0,6).map(v=>['b:'+v.voiceURI,v.name.replace(/Microsoft |Google /,'').slice(0,34)]))];
-    sheet(`<div class="wsheet"><div class="wm" data-live>${face(id)}</div><h2>${esc(p.n)}</h2><p class="tip">${esc(p.r)}. ${esc(s.vi)}.</p>${script?'<p class="tip">Kịch bản dùng giọng thu sẵn. Khi nói chuyện với Claude, bạn chọn được giọng ở đây.</p>':`<h3>Giọng của ${esc(p.n)}</h3><div class="seg" role="group" aria-label="Giọng">${V.map(([v,t])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===mine}">${esc(t)}</button>`).join('')}</div>`}<h3>Tốc độ nói</h3><div class="seg" role="group" aria-label="Tốc độ">${[[.8,'Chậm'],[.9,'Hơi chậm'],[1,'Bình thường']].map(([v,t])=>`<button type="button" data-r="${v}" aria-pressed="${conf('rate')===v}">${t}</button>`).join('')}</div><label class="ck"><input type="checkbox" ${allVi?'checked':''}> <span>Luôn hiện nghĩa tiếng Việt</span></label></div>`,d=>{ faceNow(d); d.onclose=()=>{ silence(); d.onclose=null };
+    const acc=conf('accent'), mine=ls.get('pv',{})[id]||'', cl=cap.tts&&!ttsOff, V=[...(cl?[['',id==='free'?'Giọng bạn đang dùng trong Claude':'Tự chọn'],...CLAUDEV.map(v=>['c:'+v,voName(v)])]:[['','Tự chọn']]),...(azVoice()?[...AZV[acc].w,...AZV[acc].m].map(v=>['a:'+v,`${v.slice(6).replace('Neural','')} (Azure)`]):[]),...(cl?[]:goodVoices(acc).slice(0,6).map(v=>['b:'+v.voiceURI,v.name.replace(/Microsoft |Google /,'').slice(0,34)]))];
+    sheet(`<div class="wsheet"><div class="wm" data-live>${face(id)}</div><h2>${esc(p.n)}</h2><p class="tip">${esc(p.r)}. ${esc(s.vi)}.</p>${script?'<p class="tip">Kịch bản dùng giọng thu sẵn. Khi nói chuyện với Claude, bạn chọn được giọng ở đây.</p>':`<h3>Giọng của ${esc(p.n)}</h3><div class="seg" role="group" aria-label="Giọng">${V.map(([v,t])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===mine}">${esc(t)}</button>`).join('')}</div>${cl&&!CLAUDEV.includes('mellow')?'<p class="tip">Claude mới cho app dùng mấy giọng này. Khi nào mở thêm, như Mellow, thì tự có ở đây.</p>':''}`}<h3>Tốc độ nói</h3><div class="seg" role="group" aria-label="Tốc độ">${[[.8,'Chậm'],[.9,'Hơi chậm'],[1,'Bình thường']].map(([v,t])=>`<button type="button" data-r="${v}" aria-pressed="${conf('rate')===v}">${t}</button>`).join('')}</div><label class="ck"><input type="checkbox" ${allVi?'checked':''}> <span>Luôn hiện nghĩa tiếng Việt</span></label></div>`,d=>{ faceNow(d); d.onclose=()=>{ silence(); d.onclose=null };
       $('.wsheet',d).onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const on=x=>$$(x,d).forEach(y=>y.setAttribute('aria-pressed',y===b)); if(b.dataset.v!==undefined){ const m=ls.get('pv',{}); b.dataset.v?m[id]=b.dataset.v:delete m[id]; ls.set('pv',m); on('[data-v]') } else if(b.dataset.r){ setConf('rate',+b.dataset.r); on('[data-r]') } else return; say(TRYLINE,{v:p.v,pid:id,live:!script}) };
       $('input',d).onchange=e=>{ allVi=e.target.checked; ls.set('chat-vi',allVi?1:null); log.forEach(x=>delete x.sv); putLog() } });
   }
@@ -138,7 +142,7 @@ function talkRoom(root,arg,byPhone){
   root.addEventListener('keydown',e=>{ if(e.target.id==='wr1'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.target.form.requestSubmit() } });
   open(); aiReady().then(on=>{ if(dead||on||script||log.length>1) return; script=true; log[0].tips=sam(0); putLog(); paint() });
   if(!byPhone&&(navigator.userActivation?navigator.userActivation.hasBeenActive:true)) speak(log[0]); // chưa bấm gì trên trang thì trình duyệt chưa cho phát tiếng
-  return ()=>{ dead=true; if(dirty) save(); quiet(); VV?.removeEventListener('resize',fit); VV?.removeEventListener('scroll',fit); document.documentElement.style.removeProperty('--vvh') };
+  return ()=>{ dead=true; if(dirty) save(); quiet(); bus.removeEventListener('sound',onLoa); VV?.removeEventListener('resize',fit); VV?.removeEventListener('scroll',fit); document.documentElement.style.removeProperty('--vvh') };
 }
 ROOMS.chat={open:(root,arg)=>talkRoom(root,arg,false)};
 ROOMS.goi={open:(root,arg)=>talkRoom(root,arg,true)};

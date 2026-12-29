@@ -42,7 +42,7 @@ function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế
 }
 function watchRoom(mode){ return {open(root,key){
   const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', L=mode==='on'?LAPS.one:film?LAPS.film:LAPS.base, long=v.sec>480;
-  const s0=vst(key); let n=s0.lapDay===TODAY&&s0.lapMode===mode?Math.min(s0.lapN||0,L.length):0, tf=[], pct=null, ask=false;
+  const s0=vst(key); let n=s0.lapDay&&ddiff(s0.lapDay,TODAY)<=3&&s0.lapMode===mode?Math.min(s0.lapN||0,L.length):0, tf=[], pct=null, ask=false;
   const el=frame(root,{title:film?v.t:v.t,sk:'nghe',lead:`${mode==='on'?'Nghe 1 lần, không phụ đề.':'Nghe đủ 3 lần, mỗi lần một việc.'}`});
   // tb: video chạy ngay trong trang. bad: chủ video chỉ cho xem trên YouTube, khi đó quay về cách mở đường dẫn
   const tb=tube.ok(v); let bad=false, end=false; el.innerHTML=`${tb?'<div class="tube"></div>':''}<div class="vb"></div>`; const box=$('.tube',el), bd=$('.vb',el), inPage=()=>tb&&!bad;

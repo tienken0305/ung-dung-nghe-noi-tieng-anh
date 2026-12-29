@@ -29,7 +29,54 @@ WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈ�
 LEX = {'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
 import re
 def spell(t):
-    t = t.replace('’', "'").replace('…', '.').replace('Wi-Fi', 'wifi'); t = re.sub(r"(I'm|name is) An\b", r'\1 [An](/ˈɑn/)', t); return t
+    t = nums(t).replace('’', "'").replace('…', '.').replace('Wi-Fi', 'wifi'); t = re.sub(r"(I'm|name is) An\b", r'\1 [An](/ˈɑn/)', t); return re.sub(r'(?<=[,.] )([AI])(?=[,.])', lambda m: f'[{m[1]}](/ˈ{m[1]}/)', t) # đánh vần tên: A, I đọc là tên chữ cái
+
+# câu nối âm, nuốt âm, đọc lướt như người Mỹ nói nhanh vừa: viết tay từng âm, từ dính nhau thì bỏ dấu cách (T là âm t gõ lưỡi)
+NAT = dict(x.split(' = ') for x in '''Can you pick it up for me? = kən jə pˈɪkɪTˌʌp fəɹ mˌi?
+Turn it off before you go to bed. = tˈɜɹnɪTˈɔf bəfˈɔɹ jə ɡˌO tə bˈɛd.
+They live in an old house. = ðˌA lˈɪvɪnənˈOld hˈWs.
+She has a lot of friends. = ʃi hæz ɐlˈɑTəv fɹˈɛndz.
+Come in and sit down. = kˈʌmˈɪnən sˈɪt dˌWn.
+My brother works as a driver. = mI bɹˈʌðəɹ wˈɜɹksəzə dɹˈIvəɹ.
+I'll see you next week. = ˌIl sˈi jə nˈɛks wˈik.
+What did you do last night? = wˌʌt dˈɪʤə dˈu lˈæs nˈIt?
+I don't know his number. = ˌI dˈOn nˈO ɪz nˈʌmbəɹ.
+It must be cold outside. = ɪt mˈʌs bi kˈOld ˌWtsˈId.
+He just bought a new phone. = hi ʤˈʌs bˈɔTə nˈu fˈOn.
+My old friend lives in London. = mI ˈOl fɹˈɛnd lˈɪvzɪn lˈʌndən.
+Give him a call tonight. = ɡˈɪvɪmə kˈɔl tənˈIt.
+Can you tell her I'm late? = kən jə tˈɛləɹ ˌIm lˈAt?
+What's his name? = wˌʌtsɪz nˈAm?
+Is he at home? = ˌɪzi ət hˈOm?
+I asked him twice. = ˌI ˈæstɪm twˈIs.
+Where does he work? = wˌɛɹ dəzi wˈɜɹk?
+Did you eat yet? = dˌɪʤə ˈit jˈɛt?
+I want to go home. = ˌI wˈɑnə ɡˌO hˈOm.
+We're going to be late. = wɪɹ ɡˈʌnə bi lˈAt.
+I have to work on Sunday. = ˌI hˈæftə wˈɜɹk ˌɔn sˈʌndˌA.
+You should have told me. = ju ʃˈʊdəv tˈOld mi.
+What are you doing? = wˌʌTəjə dˈuɪŋ?
+I'd like fish and chips. = ˌId lˈIk fˈɪʃən ʧˈɪps.
+She's at the office. = ʃiz ət ði ˈɔfəs.
+I've lived here for years. = ˌIv lˈɪvd hˈɪɹ fəɹ jˈɪɹz.
+He was at home last night. = hi wəzət hˈOm lˈæs nˈIt.
+I can help you. = ˌI kən hˈɛlp jə.
+What do you want? = wˌʌt dəjə wˈɑnt?
+This one's for you. = ðˌɪs wˈʌnz fəɹ jˈu.
+We're going to the beach. = wɪɹ ɡˈOɪŋ tə ðə bˈiʧ.
+I'll ask them later. = ˌIl ˈæsk ðəm lˈATəɹ.
+It's bigger than mine. = ɪts bˈɪɡəɹ ðən mˈIn.
+There are two people outside. = ðˌɛɹə tˈu pˈipᵊl ˌWtsˈId.
+Do you want tea or coffee? = dəjə wˈɑnt tˈi əɹ kˈɔfi?
+I have seen it before. = ˌI əv sˈinɪt bəfˈɔɹ.
+Does she live here? = dəz ʃi lˈɪv hˈɪɹ?
+It's a cup of tea. = ɪtsə kˈʌpə tˈi.
+He's as tall as me. = hizəz tˈɔləz mˌi.'''.split('\n'))
+nói = lambda n: __import__('num2words').num2words(n).replace('-', ' ')
+def nums(t):
+    """giờ và số phòng đọc như người ta nói: 6:45 là six forty five, room 318 là room three eighteen"""
+    t = re.sub(r'\b(\d{1,2}):(\d\d)\b', lambda m: nói(int(m[1]))+' '+('' if int(m[2]) > 9 else 'oh ')+nói(int(m[2])), t)
+    return re.sub(r'\b([Rr]oom) (\d)(\d\d)\b', lambda m: f'{m[1]} {nói(int(m[2]))} '+('' if int(m[3]) > 9 else 'oh ')+nói(int(m[3])), t)
 
 def h32(s):
     h = 5381
@@ -124,6 +171,8 @@ def key(acc, t, v, k):
 
 def say_as(acc, t, k):
     i = acc == 'uk'
+    if t[0] == '~': return NAT[t[1:]]
+    if nums(t) != t: return nums(t)+' '.join(LEX[w][i] for w in re.findall(r"[A-Za-z']+", t) if w in LEX)
     return WORD[t][i] if k == 'word' and t in WORD else ' '.join(LEX[w][i] for w in re.findall(r"[A-Za-z']+", t) if w in LEX)
 
 def digits(t):
@@ -158,7 +207,7 @@ class Ear:
 LEAD = ('Now you try', 'One more time', 'Okay')
 def make(sp, G, ear, acc, t, v, k):
     """thu một câu hay một từ: thử lần lượt vài cách, nghe lại, giữ bản nghe đúng nhất"""
-    mix, speed = CAST[acc][v]; i = acc == 'uk'; ph = (WORD[t][i] if k == 'word' and t in WORD else G[acc](spell(t))[0]).strip(); best = None; L = [G[acc](x)[0].strip()+'. ' for x in LEAD]+['']
+    mix, speed = CAST[acc][v]; i = acc == 'uk'; nat = t[0] == '~'; t = t.lstrip('~'); speed *= 1.12 if nat else 1; ph = (NAT[t] if nat else WORD[t][i] if k == 'word' and t in WORD else G[acc](spell(t))[0]).strip(); best = None; L = [G[acc](x)[0].strip()+'. ' for x in LEAD]+['']
     if k == 'word': T = [(0, .85, 2.5), (1, .85, 2.5), (0, .85, 1.3), (2, .85, 2.5), (1, .9, 1.6)]; T = [T[1], T[0], *T[2:]] if i else T
     else: T = [(0, speed, 2.5), (3, speed, 2.5), (1, speed, 2.5), (0, speed*1.06, 1.8)]
     for n, sd, end in T:

@@ -11,7 +11,11 @@ if(window.speechSynthesis){ loadVoices(); speechSynthesis.addEventListener?.('vo
 const ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Junior|Kathy|Ralph|Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
 const rankVoice = v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?6:0)+(/google/i.test(v.name)?4:0)+(/samantha|ava|allison|daniel|serena|kate|aria|jenny|guy|sonia|ryan|libby/i.test(v.name)?3:0)+(v.default?1:0);
 const goodVoices = acc=>webVoices.filter(v=>(acc==='uk'?/en[-_]GB/i:/en[-_]US/i).test(v.lang)&&!ODD.test(v.name)).sort((a,b)=>rankVoice(b)-rankVoice(a));
-const CLAUDEV = ['airy','buttery','glassy','rounded'], AZV = {us:{w:['en-US-AvaNeural','en-US-EmmaNeural'],m:['en-US-AndrewNeural','en-US-BrianNeural']},uk:{w:['en-GB-SoniaNeural','en-GB-LibbyNeural'],m:['en-GB-RyanNeural','en-GB-ThomasNeural']}};
+// tên các giọng Claude cho trang dùng, hỏi lại mỗi lần mở: Claude mở thêm giọng nào thì tự có ở đây
+let CLAUDEV = ['buttery','airy','glassy','rounded']; const voName = v=>v[0].toUpperCase()+v.slice(1);
+// Safari và điện thoại: Claude tự vẽ nút loa, phải bấm nút đó thì giọng Claude mới phát. slot: phòng trò chuyện đang chừa chỗ cho nút, drawn: máy này có nút, on: đang bật
+const snd = {slot:false,drawn:false,on:false}, sndOff = ()=>snd.slot&&snd.drawn&&!snd.on;
+const AZV = {us:{w:['en-US-AvaNeural','en-US-EmmaNeural'],m:['en-US-AndrewNeural','en-US-BrianNeural']},uk:{w:['en-GB-SoniaNeural','en-GB-LibbyNeural'],m:['en-GB-RyanNeural','en-GB-ThomasNeural']}};
 const FEMV = /female|google us english|samantha|\bava\b|allison|susan|zoe|nicky|joelle|noelle|karen|moira|tessa|serena|\bkate\b|martha|stephanie|fiona|\baria\b|jenny|michelle|\bemma\b|sonia|libby|maisie|\bana\b|zira|hazel/i, MALV = /\bmale\b|daniel|aaron|\bevan\b|nathan|\btom\b|\balex\b|arthur|oliver|\bguy\b|davis|andrew|brian|\bryan\b|thomas|christopher|\beric\b|roger|steffan|david|mark|george/i;
 const sexOf = v=>FEMV.test(v.name)?'w':MALV.test(v.name)?'m':'';
 const azVoice = ()=>SOLO&&azure.on();
@@ -26,17 +30,21 @@ function speaker(o={}){
   const L=goodVoices(acc); return L.length?{web:(g&&L.find(v=>sexOf(v)===g))||L[0]}:window.speechSynthesis?{web:null}:null;
 }
 function hush(){ sayN++; const was=talking; talking=false; nowSay=null; clips.stop(); try{ window.speechSynthesis?.cancel() }catch{} if(ttsRun){ ttsRun=false; try{ cap.tts.stop() }catch{} } lipStop(); if(was) tell('talk') }
-// Đọc một câu, ưu tiên giọng thu sẵn. o: {rate, v vai, pack gói của bài, pid người trò chuyện}. Trả về true nếu đọc hết.
+// Đọc một câu, ưu tiên giọng thu sẵn. o: {rate, v vai, pack gói của bài, pid người trò chuyện, real nói như thật}. Trả về true nếu đọc hết.
 async function say(text,o={}){
   hush(); if(ear.cur) ear.cur.cancel(); const n=sayN, rate=clamp((o.rate||1)*conf('rate'),.55,1.4), alive=()=>n===sayN; talking=true; nowSay={text,rate}; tell('talk'); let ok=null;
-  if(conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,{pack:o.pack,rate:Math.max(.6,rate),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }}); // bản thu nói theo nhịp trò chuyện tự nhiên, nghe chậm thì trình duyệt hãm lại mà giữ nguyên cao độ
+  const cl={pack:o.pack,rate:Math.max(.6,rate),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }};
+  if(o.real) ok=await clips.say('~'+text,{...cl,only:'us'}); // bản nói như thật, nối âm và nuốt âm: chỉ thu giọng Mỹ
+  if(ok===null&&alive()&&conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,cl); // bản thu nói theo nhịp trò chuyện tự nhiên, nghe chậm thì trình duyệt hãm lại mà giữ nguyên cao độ
   if(ok===null&&alive()){ const sp=speaker(o); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); ok=false } else ok='claude' in sp?await sayClaude(text,rate,sp.claude,n):sp.az?await sayAzure(text,rate,sp.az,n):await sayWeb(text,rate,sp.web,n) }
   if(alive()){ talking=false; nowSay=null; lipStop(); tell('talk'); return !!ok } return false;
 }
 const webFor = o=>{ const L=goodVoices(conf('accent')); return L.find(v=>o&&sexOf(v)===o)||L[0]||null };
 async function sayClaude(text,rate,voice,n){
+  if(sndOff()){ tell('sound'); return false }
   try{ ttsRun=true; await cap.tts.speak(text.slice(0,1990),{rate:clamp(rate,.7,1.5),language:'en',...(voice?{voice}:{})}); ttsRun=false; return true }
   catch(e){ if(n!==sayN) return false; ttsRun=false;
+    if(e?.code==='stopped') return false;
     if(e?.code==='not_granted'){ ttsOff=true; ls.set('ttsoff',1); tell('voices'); toast('Giọng Claude đang tắt cho trang này. Chọn giọng khác trong Cài đặt.'); return false }
     return sayWeb(text,rate,webFor(''),n) }
 }
@@ -141,11 +149,11 @@ function sayBox(el,text,o={}){
   const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob };
   async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
   el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
-    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate,v:o.v,pack:o.pack}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate,v:o.v,pack:o.pack})) await playUrl(st.url); return }
+    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real})) await playUrl(st.url); return }
     if('mic' in b.dataset) return mic(); if('tape' in b.dataset) return rec(); if('show' in b.dataset){ o.hide=false; return draw() }
     if(b.dataset.w){ const x=st.res.words[b.dataset.w]; return wordSheet(x.w,x.h,x.st) } if(b.dataset.pw!==undefined) return wordSheet(b.dataset.pw,b.dataset.h||'') };
   el.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); const v=$('textarea',el).value; if(v.trim()){ st.typed=false; st.msg=''; done(matchWords(text,v)) } };
-  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate,v:o.v,pack:o.pack})};
+  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real})};
 }
 
 // ---- tờ giấy của một từ: phiên âm, khẩu hình từng âm, nghe chậm, nói thử ----

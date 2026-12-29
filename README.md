@@ -19,6 +19,15 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 - **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
+## Bốn cách luyện tai
+
+- **Luyện tai từng kỹ năng:** nối âm, từ nhỏ đọc lướt, âm cuối, âm gần giống nhau, con số, tên đánh vần, bắt ý. Mỗi buổi 8 câu, câu nào sai thì buổi sau gặp lại. Câu nối âm và đọc lướt có thêm bản thu nói liền như thật, để so với bản đọc rõ từng từ.
+- **Nghe ngược:** hiểu ý bằng tiếng Việt trước, rồi nghe và nhìn chữ tiếng Anh, cuối cùng chỉ còn tiếng. Câu nào không nghe ra thì bấm để xem.
+- **Nghe lặp cả tuần:** mỗi tuần một đoạn khoảng một phút, tự chạy lại và tự đếm lượt, mặc định 10 lượt mỗi ngày. Tắt màn hình vẫn nghe được.
+- **Đổi câu:** nghe ba câu cùng khung, rồi thay bằng chuyện của mình. Nối với Claude thì được chữa ngay.
+
+Luyện tai, nghe ngược và đổi câu có sẵn trong lịch học mỗi tuần. Nghe lặp nằm ở trang Hôm nay, nghe lúc nào cũng được.
+
 ## Sổ từ vựng
 
 - **Lưu từ:** bấm một từ trong bất kỳ câu nào, xem nghĩa và cách đọc, rồi bấm Lưu. Từ vào sổ kèm cả câu đang học và cả cụm đi liền với nó, ví dụ bấm `off` thì lưu `turn … off`.
@@ -86,6 +95,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Giọng thu sẵn: mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
+| `rooms3.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp, đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `art.js`, `img/` | Khuôn mặt vẽ cho thầy và người trò chuyện, cảnh theo mùa, ảnh minh hoạ và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
@@ -102,6 +112,7 @@ node rooms.js sound think write resume saybox denied
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
+node rooms3.js soi tai typed y nguoc lap laptay doi doinoai loa giong   # luyện tai, nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau                             # câu nào trong bài cũng có bản thu, file khớp mục lục
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
