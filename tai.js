@@ -56,7 +56,7 @@ function nguonTai(id){
 function cauTai(id,n=8){
   const p=doc('prog','tai')||{}, bad=p.bad||{}, seen=p.seen||{}, L=nguonTai(id).flatMap(cauThat), A=shuffle(L.flatMap(x=>HOI[id](x).map(q=>({...q,x,k:`${id}|${x.key}|${x.i}|${q.o[0]}`}))));
   const B=A.filter(q=>bad[q.k]).slice(0,n/2), co=new Set(B.map(q=>q.x.key+q.x.i)), C=A.filter(q=>!co.has(q.x.key+q.x.i)).sort((a,b)=>(seen[a.k]||0)-(seen[b.k]||0)), D=[]; for(const q of C){ if(D.length>=n-B.length) break; const t=q.x.key+q.x.i; if(co.has(t)) continue; co.add(t); D.push(q) }
-  const Q=shuffle([...B,...D]); if(id==='y') Q.forEach(q=>{ const far=shuffle(L.filter(y=>y.vi&&y.vi!==q.a&&y.t!==q.x.t)).sort((a,b)=>Math.abs(a.vi.length-q.a.length)-Math.abs(b.vi.length-q.a.length)); q.op=shuffle(far.slice(0,8)).slice(0,2).map(y=>y.vi) });
+  const Q=shuffle([...B,...D]); if(id==='y') Q.forEach(q=>{ const far=[...new Map(shuffle(L.filter(y=>y.vi&&y.vi.toLowerCase()!==q.a.toLowerCase()&&y.t!==q.x.t)).map(y=>[y.vi.toLowerCase(),y])).values()].sort((a,b)=>Math.abs(a.vi.length-q.a.length)-Math.abs(b.vi.length-q.a.length)); q.op=shuffle(far.slice(0,8)).slice(0,2).map(y=>y.vi) });
   return Q.map(q=>q.type?q:{...q,op:shuffle([q.a,...q.op])});
 }
 // con số: gõ 645, 6:45 hay 6h45 đều được; 4.5 cũng là 4.50
