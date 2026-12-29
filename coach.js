@@ -57,9 +57,9 @@ function planFor(day,min,did=[]){
 function stepText(s){
   const v=vid(s.a), th=themeBy(s.a), f=(t,d,sk,ic,go)=>({t,d,sk,ic,go});
   switch(s.k){
-    case 'xem': return f(v?`Nghe: ${v.t}`:'Nghe',`${v?.ch||''}, ${v?.dur||''}. Nghe 3 lần: lần 1 không có chữ, lần 2 có chữ tiếng Anh, lần 3 tắt chữ.`,'nghe','ear','#xem-'+s.a);
+    case 'xem': return f(v?`Nghe: ${v.t}`:'Nghe',`${v?.ch||''}, ${v?.dur||''}. Xem 3 lần: lần 1 chữ Việt, lần 2 chữ Anh, lần 3 tắt chữ.`,'nghe','ear','#xem-'+s.a);
     case 'on': return f(v?`Nghe lại: ${v.t}`:'Nghe lại','1 lần, không phụ đề. Để ý xem lần này bạn nghe thêm được gì.','nghe','redo','#on-'+s.a);
-    case 'phim': return f(v?`Xem phim: ${v.t}`:'Xem phim',`${v?.dur||''}. Xem 3 lần: hiểu chuyện, phụ đề tiếng Anh, rồi tắt phụ đề. Chép 3 câu bạn nghe được.`,'nghe','film','#phim-'+s.a);
+    case 'phim': return f(v?`Xem phim: ${v.t}`:'Xem phim',`${v?.dur||''}. Xem 3 lần như RM của BTS: chữ Việt, chữ Anh, rồi tắt chữ. Chép 3 câu bạn nghe được.`,'nghe','film','#phim-'+s.a);
     case 'chep': return f(`Chép chính tả: ${tenTap(s.a)}`,'Một cảnh phim người thật, chừng nửa phút. Xem cả cảnh, rồi gõ lại từng câu: đúng thì xanh, sai thì đỏ.','nghe','pen','#chep-'+s.a);
     case 'tai': return f(`Luyện tai: ${(taiOf(s.a)||TAI[0])[1].toLowerCase()}`,'8 câu người thật nói trong phim. Nghe rồi chọn hoặc gõ, sai thì thầy chỉ đúng chỗ tai bỏ sót.','nghe','ear','#tai-'+s.a);
     case 'nguoc': return f(`Nghe ngược: ${tenDoan(s.a)}`,'Một cảnh phim, 3 lượt: hiểu ý bằng tiếng Việt trước, rồi nhìn chữ tiếng Anh, cuối cùng chỉ còn hình và tiếng.','nghe','head','#nguoc-'+s.a);

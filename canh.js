@@ -46,25 +46,25 @@ const hinhCho = L=>L.length?(L[0].a+L[0].b)/2:0;
 const daiCanh = L=>L.length?Math.round(L.at(-1).b-L[0].a):0;
 // khung phim: phim đã cắt bỏ mép dưới, nơi in sẵn lời thoại, nên không lộ chữ. Cần chữ thì phuDe hiện từng câu ngay dưới phim
 const phimBox = (k,c='')=>`<div class="phim ${c}" style="--h:${CANH[k]?.c||.73}"><button type="button" class="phat" data-act="phat" aria-label="Phát hoặc dừng đoạn phim">${ico('play')}</button></div>`;
-// chữ chạy dưới phim: trả về hàm nhận giây hiện tại, câu nào đang nói thì hiện câu đó
-const phuDe = (o,L,vi=true)=>{ let i=-2; return t=>{ let j=-1; for(let k=0;k<L.length;k++) if(t>=L[k].a-.08&&t<L[k].b+.25) j=k; if(j===i||j<0&&i===-2) return; i=j; if(j>=0) o.innerHTML=`<span lang="en">${plainWords(L[j].t)}</span>${vi&&L[j].vi?`<small>${esc(L[j].vi)}</small>`:''}` } };
+// chữ chạy dưới phim: trả về hàm nhận giây hiện tại, câu nào đang nói thì hiện câu đó. Bật cả hai thì chữ Anh to, chữ Việt nhỏ ở dưới; chỉ bật chữ Việt thì chữ Việt to
+const phuDe = (o,L,vi=true,en=true)=>{ let i=-2; return t=>{ let j=-1; for(let k=0;k<L.length;k++) if(t>=L[k].a-.08&&t<L[k].b+.25) j=k; if(j===i||j<0&&i===-2) return; i=j; if(j>=0) o.innerHTML=en?`<span lang="en">${plainWords(L[j].t)}</span>${vi&&L[j].vi?`<small>${esc(L[j].vi)}</small>`:''}`:vi?`<span>${esc(L[j].vi||'')}</span>`:'' } };
 
 // ---- rạp nhỏ trong trang: gọi giống tube (YouTube) nhưng chạy phim người thật có sẵn trong app, có nút lùi, chậm và bật tắt chữ ----
 const rap = (()=>{
-  let box=null, k='', L=[], d=0, o={}, cc=false, vi=ls.get('rap-vi',true), at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false;
+  let box=null, k='', L=[], d=0, o={}, en=false, vi=false, at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false;
   const giay=t=>{ const r=$('.rapt',box); if(r&&!keo) r.value=t; const g=$('.rapg',box); if(g) g.textContent=`${mmss(t)} / ${mmss(d)}` };
-  const tick=t=>{ const x=t-tr; if(x>0&&x<1.5) got+=x; tr=at=t; if(cc) chu(t); giay(t); if(got-moi>=1){ moi=got; o.on?.({got}) } };
-  const nut=()=>{ if(!box) return; $('.phude',box).hidden=!cc; $$('[data-r]',box).forEach(b=>{ const q=b.dataset.r; if(q==='cc') b.setAttribute('aria-pressed',cc); if(q==='cham') b.setAttribute('aria-pressed',rate<1); if(q==='vi'){ b.hidden=!cc; b.setAttribute('aria-pressed',vi) } }) };
-  const laiChu=()=>{ const p=$('.phude',box); p.innerHTML=''; chu=phuDe(p,L,vi); if(cc) chu(at) };
+  const tick=t=>{ const x=t-tr; if(x>0&&x<1.5) got+=x; tr=at=t; if(en||vi) chu(t); giay(t); if(got-moi>=1){ moi=got; o.on?.({got}) } };
+  const nut=()=>{ if(!box) return; $('.phude',box).hidden=!en&&!vi; $$('[data-r]',box).forEach(b=>{ const q=b.dataset.r; if(q!=='lui') b.setAttribute('aria-pressed',q==='en'?en:q==='vi'?vi:rate<1) }) };
+  const laiChu=()=>{ const p=$('.phude',box); p.innerHTML=''; chu=phuDe(p,L,vi,en); if(en||vi) chu(at) };
   const chay=async()=>{ if(!box) return; if(canh.on()) return canh.stop(); const b0=box, o0=o; if(at>=d-.4) at=0; tr=at; o.on?.({play:true}); const r=await canh.play(at,d-.02,{rate,tick}); if(box!==b0||o!==o0) return; if(r===true){ at=0; o.on?.({end:true,got}) } else if(r===null) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') };
-  const toi=t=>{ const c=canh.on(); canh.stop(); at=clamp(t,0,d); giay(at); if(cc) chu(at); canh.toi(at); if(c) chay() };
+  const toi=t=>{ const c=canh.on(); canh.stop(); at=clamp(t,0,d); giay(at); if(en||vi) chu(at); canh.toi(at); if(c) chay() };
   function open(b,key,op={}){
     if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k); d=CANH[k].d; rate=1;
-      b.innerHTML=`${phimBox(k)}<p class="phude" hidden></p><div class="rapn"><input class="rapt" type="range" min="0" max="${d}" step="0.1" value="0" aria-label="Kéo tới chỗ khác"><span class="rapg"></span><div class="chips"><button type="button" class="chip" data-r="lui">Lùi 5 giây</button><button type="button" class="chip" data-r="cham">Chậm</button><button type="button" class="chip" data-r="cc">Chữ Anh</button><button type="button" class="chip" data-r="vi">Chữ Việt</button></div></div>`;
+      b.innerHTML=`${phimBox(k)}<p class="phude" hidden></p><div class="rapn"><input class="rapt" type="range" min="0" max="${d}" step="0.1" value="0" aria-label="Kéo tới chỗ khác"><span class="rapg"></span><div class="chips"><button type="button" class="chip" data-r="en">Chữ Anh</button><button type="button" class="chip" data-r="vi">Chữ Việt</button><button type="button" class="chip" data-r="lui">Lùi 5 giây</button><button type="button" class="chip" data-r="cham">Chậm</button></div></div>`;
       canh.open($('.phim',b),k,hinhCho(L));
-      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } if(x.dataset.act) return chay(); const q=x.dataset.r; if(q==='lui') return toi(at-5); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(canh.on()){ canh.stop(); chay() } return } if(q==='cc') cc=!cc; else ls.set('rap-vi',vi=!vi); laiChu(); nut() };
+      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } if(x.dataset.act) return chay(); const q=x.dataset.r; if(q==='lui') return toi(at-5); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(canh.on()){ canh.stop(); chay() } return } if(q==='en') en=!en; else vi=!vi; laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
-    canh.stop(); o=op; got=moi=at=0; cc=!!op.cc; laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
+    canh.stop(); o=op; got=moi=at=0; en=op.cc==='en'; vi=op.cc==='vi'; laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
   }
   function close(){ if(!box) return; canh.close(); box.onclick=null; box=null; k=''; o={} }
   return {ok:v=>!!CANH[v?.key],open,close,pause:()=>canh.stop(),live:()=>true,on:()=>canh.on(),len:key=>CANH[key].d};

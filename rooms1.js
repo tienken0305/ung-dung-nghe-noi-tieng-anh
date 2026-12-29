@@ -28,15 +28,14 @@ const vs = (now,k,unit='%',low=false)=>{ const L=allPts(k); const p=L.length>1?L
 
 // ---- phòng nghe: ba lần nghe, có dẫn từng lần ----
 const LAPS = {
-  base:[['Lần 1: hiểu chuyện','Tắt phụ đề. Không dừng, không tra từ. Chỉ cần bắt được: ai, ở đâu, chuyện gì.'],['Lần 2: phụ đề tiếng Anh','Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C). Gặp câu hay thì dừng lại, đọc to theo 2 lần.'],['Lần 3: tắt phụ đề, nhại theo','Nghe lại từ đầu, miệng nhại theo ngay sau người nói. Không cần đúng hết, cần mở miệng.']],
-  film:[['Lần 1: xem để hiểu nội dung','Đọc tóm tắt ở trên trước. Có phụ đề tiếng Việt thì bật, không có thì nhìn hình mà đoán.'],['Lần 2: phụ đề tiếng Anh','Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C). Nối tiếng nghe được với chữ. Thích câu nào thì dừng, nói theo.'],['Lần 3: tắt phụ đề','Nhìn mặt nhân vật và nghe. Thử nói cùng lúc với họ, bắt chước cả giọng điệu.']],
-  voa:[['Lần 1: hiểu chuyện','Phim không có chữ. Cứ xem, bắt được ai, ở đâu, chuyện gì là đủ.'],['Lần 2: có chữ tiếng Anh','Chữ hiện ngay dưới phim. Gặp câu hay thì bấm dừng, đọc to theo 2 lần. Từ nào lạ thì bấm vào để xem nghĩa.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, miệng nói theo ngay sau người ta. Không cần đúng hết, cần mở miệng.']],
-  // video YouTube chạy trong trang: chữ tự bật tự tắt theo từng lần, có nút đổi Chữ Anh, Chữ Việt ngay dưới video
-  yt:[['Lần 1: hiểu chuyện','Lần này chưa có chữ. Không dừng, không tra từ. Chỉ cần bắt được: ai, ở đâu, chuyện gì.'],['Lần 2: có chữ tiếng Anh','Chữ Anh tự bật. Đoạn nào chưa hiểu thì bấm Chữ Việt. Gặp câu hay thì bấm Lặp một đoạn, đọc to theo.'],['Lần 3: tắt chữ, nói theo','Nghe lại từ đầu, miệng nói theo ngay sau người ta. Không cần đúng hết, cần mở miệng.']],
-  ytphim:[['Lần 1: có chữ tiếng Việt','Chữ Việt tự bật. Cứ xem, nắm được ai, ở đâu, chuyện gì.'],['Lần 2: có chữ tiếng Anh','Chữ Anh tự bật. Nối tiếng nghe được với chữ. Thích câu nào thì bấm Lặp một đoạn, nói theo.'],['Lần 3: tắt chữ','Nhìn mặt nhân vật và nghe. Thử nói cùng lúc với họ, bắt chước cả giọng điệu.']],
+  // ba lượt theo cách RM của BTS kể đã học tiếng Anh qua phim Friends: phụ đề tiếng mẹ đẻ, phụ đề tiếng Anh, rồi bỏ phụ đề
+  base:[['Lần 1: phụ đề Việt, hiểu chuyện','Bật phụ đề tiếng Việt nếu có. Xem một mạch, nắm được ai, ở đâu, chuyện gì.'],['Lần 2: phụ đề Anh','Đổi sang phụ đề tiếng Anh. Nối tiếng nghe được với chữ. Gặp câu hay thì dừng lại, đọc to theo 2 lần.'],['Lần 3: tắt phụ đề, nói theo','Nghe lại từ đầu, không nhìn chữ. Miệng nói theo ngay sau người ta. Không cần đúng hết, cần mở miệng.']],
+  // phim và video chạy ngay trong trang: chữ tự đổi theo từng lần
+  trong:[['Lần 1: chữ Việt, hiểu chuyện','Chữ Việt tự bật. Xem một mạch, nắm được ai, ở đâu, chuyện gì.'],['Lần 2: chữ Anh, nối tiếng với chữ','Chữ Anh tự bật. Từ lạ thì bấm vào để xem nghĩa, câu chưa hiểu thì bấm Chữ Việt. Câu nào thích thì nghe lại và đọc to theo.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, không nhìn chữ. Miệng nói theo ngay sau người ta, bắt chước cả giọng điệu.']],
   one:[['Nghe lại, không phụ đề','Nghe trọn một lần, không dừng. Để ý câu nào lần trước chưa nghe ra mà giờ nghe ra.']]
 };
-const CHUYT = {yt:['','en',''],ytphim:['vi','en','']}; // chữ bật sẵn ở mỗi lần nghe
+const CHU3 = ['vi','en','']; // chữ bật sẵn ở mỗi lần xem
+const RM3 = 'Xem 3 lần như RM của BTS học qua phim Friends: chữ Việt, chữ Anh, rồi tắt chữ.';
 const ytFind = q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const vidMeta = v=>[v.ch,v.no,v.acc?'giọng '+ACC[v.acc]:'',v.lv,v.dur].filter(Boolean).map(esc).join(' · ');
 function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế hoạch hôm nay
@@ -44,9 +43,9 @@ function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế
   lockPlan(); mut('days',TODAY,d=>{ d.plan=d.plan.map(s=>s.a===key?{...s,a:nk,id:s.k+'-'+nk}:s) }); return nk;
 }
 function watchRoom(mode){ return {open(root,key){
-  const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', nha=rap.ok(v), R=nha?rap:tube, kieu=mode==='on'?'one':nha?'voa':tube.ok(v)?(film?'ytphim':'yt'):film?'film':'base'; let L=LAPS[kieu]; if(nha) v.sec=Math.round(rap.len(key)); const long=v.sec>480;
+  const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', nha=rap.ok(v), R=nha?rap:tube, kieu=mode==='on'?'one':nha||tube.ok(v)?'trong':'base'; let L=LAPS[kieu]; if(nha) v.sec=Math.round(rap.len(key)); const long=v.sec>480;
   const s0=vst(key); let n=s0.lapDay&&ddiff(s0.lapDay,TODAY)<=3&&s0.lapMode===mode?Math.min(s0.lapN||0,L.length):0, tf=[], pct=null, ask=false;
-  const el=frame(root,{title:film?v.t:v.t,sk:'nghe',lead:`${mode==='on'?'Nghe 1 lần, không phụ đề.':'Nghe đủ 3 lần, mỗi lần một việc.'}`});
+  const el=frame(root,{title:film?v.t:v.t,sk:'nghe',lead:mode==='on'?'Nghe 1 lần, không phụ đề.':RM3});
   // tb: video chạy ngay trong trang. bad: chủ video chỉ cho xem trên YouTube, khi đó quay về cách mở đường dẫn
   const tb=nha||tube.ok(v); let bad=false, end=false; el.innerHTML=`${tb?`<div class="${nha?'rap':'tube'}"></div>`:''}<div class="vb"></div>`; const box=$('.tube,.rap',el), bd=$('.vb',el), inPage=()=>tb&&!bad;
   const w=()=>{ const x=ls.get('watch'); return x&&x.key===key&&x.lap===n?x:null }, been=x=>!x?0:x.s!==undefined?x.s:inPage()&&R.live()?0:(Date.now()-x.t0)/1000; // đã xem bao nhiêu giây: khung báo thì theo khung, không thì theo đồng hồ
@@ -60,8 +59,8 @@ function watchRoom(mode){ return {open(root,key){
     <h2>Bạn hiểu khoảng bao nhiêu?</h2><div class="btns rate">${rate.map(([t,p])=>`<button type="button" class="btn soft" data-act="rate" data-p="${p}">${t}</button>`).join('')}</div></div>`;
   // xem ngay trong trang thì đồng hồ học đã đếm rồi, chỉ cộng thêm khi bạn xem ở ngoài hoặc khung không báo giờ
   const credit=(s,out=!inPage()||!R.live())=>{ if(out) addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
-  const play=()=>{ end=false; R.open(box,nha?key:ytId(v),{title:v.t,cc:nha?n===1&&L.length>1:CHUYT[kieu]?.[n]||'',auto:n<L.length,on:m=>{
-    if(m.err){ bad=true; L=mode==='on'?LAPS.one:film?LAPS.film:LAPS.base; ls.set('watch',null); R.close(); box.remove(); return draw() }
+  const play=()=>{ end=false; R.open(box,nha?key:ytId(v),{title:v.t,cc:L.length>1&&CHU3[n]||'',auto:n<L.length,on:m=>{
+    if(m.err){ bad=true; L=mode==='on'?LAPS.one:LAPS.base; ls.set('watch',null); R.close(); box.remove(); return draw() }
     if(m.dur){ if(!v.sec) v.sec=Math.round(m.dur); if(v.kind==='my') mut('videos',key,x=>{ x.len=Math.round(m.dur); if(m.name&&x.t==='Video YouTube') x.t=m.name.slice(0,120) }); return }
     if(n>=L.length) return; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=v.sec*(long&&n>0?300/v.sec:1);
     if(m.end&&x.s>=need*.4) end=true; if(m.play||m.end||(was<need*.6&&x.s>=need*.6)){ ask=false; draw() } }}); const x=w(); if(x?.s) ls.set('watch',{...x,s0:x.s}) };
@@ -73,7 +72,7 @@ function watchRoom(mode){ return {open(root,key){
     rate:b=>{ pct=+b.dataset.p; const T=v.kind==='voa'&&mode!=='on'?v.L.tf:null; if(T&&[0,1,2].some(i=>tf[i]===undefined)) return toast('Trả lời nốt ba câu ở trên đã.'); const note=$$('.three input',el).map(i=>i.value.trim());
       const ok=T?T.filter((q,i)=>q[1]===tf[i]).length:null; if(ok!==null) addPt('comp',Math.round(ok/3*100)); addPt('und',pct); mut('videos',key,x=>{ x.done=x.done||TODAY; x.pct=pct; x.lapN=0; x.lapDay=''; if(note.some(Boolean)) x.note=note });
       const say=pct<60?'Bài này còn khó, không sao cả. Thầy sẽ cho nghe lại cuối tuần.':pct<80?'Đúng tầm rồi. Nghe lại một lần nữa vào cuối tuần là chắc.':pct<96?'Vừa sức nhất để tai lên tay.':'Bạn nghe tốt bài này.';
-      finish(el,{title:mode==='on'?'Nghe lại xong':'Xong ba lần nghe',line:esc(`${ok!==null?`Đúng ${ok}/3 câu. `:''}Hiểu ${b.textContent.toLowerCase()}. ${say}`),extra:v.kind==='voa'&&pct>=97&&(ok??3)===3&&mode!=='on'?'<p><button type="button" class="btn line" data-act="jump">Bài này dễ quá, nhảy thêm 3 bài</button></p>':''}) },
+      finish(el,{title:mode==='on'?'Nghe lại xong':'Xong ba lần xem',line:esc(`${ok!==null?`Đúng ${ok}/3 câu. `:''}Hiểu ${b.textContent.toLowerCase()}. ${say}`),extra:v.kind==='voa'&&pct>=97&&(ok??3)===3&&mode!=='on'?'<p><button type="button" class="btn line" data-act="jump">Bài này dễ quá, nhảy thêm 3 bài</button></p>':''}) },
     jump:b=>{ mut('prog','voa',p=>{ p.i=Math.min(VOA.length-1,Math.max(p.i||0,VOA.findIndex(x=>x.id===key)+1)+3) }); b.disabled=true; b.textContent='Đã nhảy 3 bài' } });
   const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); if(tb) play(); draw(); return ()=>{ R.close(); document.removeEventListener('visibilitychange',vis) };
 }} }
