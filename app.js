@@ -1,17 +1,16 @@
 // Khởi động và chuyển trang.
 {
 const NAV = [['hom-nay','Hôm nay','home'],['nghe','Nghe','head'],['noi','Nói','mic'],['tro-chuyen','Trò chuyện','chat'],['doc-viet','Đọc viết','book'],['tien-bo','Tiến bộ','chart'],['nam-2027','2027','cal']], TABS = ['hom-nay','nghe','tro-chuyen','noi','doc-viet'];
-const main = $('#main'), top0 = $('#top'), tabs = $('#tabs'), bar = $('#bar'), askb = $('#askb'); let ready=false, view=null;
+const main = $('#main'), top0 = $('#top'), tabs = $('#tabs'), bar = $('#bar'); let ready=false, view=null;
 const KEYS = [...Object.keys(VIEWS),...Object.keys(ROOMS)].sort((a,b)=>b.length-a.length);
 datMua();
-top0.innerHTML = `<a class="logo" href="#hom-nay" aria-label="Fluentia, về hôm nay">${logoSVG()}<span class="vt">Fluentia</span></a><nav aria-label="Mục chính">${NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('')}</nav><span class="tools"><a href="#tien-bo" class="only-s" data-h="tien-bo" aria-label="Tiến bộ">${ico('chart')}</a><a href="#nam-2027" class="only-s" data-h="nam-2027" aria-label="Năm 2027">${ico('cal')}</a><a href="#hoi-thay" data-h="hoi-thay">${ico('ask')}<span>Hỏi thầy</span></a><a href="#cai-dat" data-h="cai-dat" aria-label="Cài đặt">${ico('gear')}<span>Cài đặt</span></a><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>`;
+top0.innerHTML = `<a class="logo" href="#hom-nay" aria-label="Fluentia, về hôm nay">${logoSVG()}<span class="vt">Fluentia</span></a><nav aria-label="Mục chính">${NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('')}</nav><span class="tools"><a href="#tien-bo" class="only-s" data-h="tien-bo" aria-label="Tiến bộ">${ico('chart')}</a><a href="#nam-2027" class="only-s" data-h="nam-2027" aria-label="Năm 2027">${ico('cal')}</a><a href="#hoi-thay" class="hoi" data-h="hoi-thay" aria-label="Hỏi thầy">${toi('ua')}<span>Hỏi thầy</span></a><a href="#cai-dat" data-h="cai-dat" aria-label="Cài đặt">${ico('gear')}<span>Cài đặt</span></a><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>`;
 tabs.innerHTML = TABS.map(h=>{ const [,t,i]=NAV.find(x=>x[0]===h), mid=h==='tro-chuyen'; return `<a href="#${h}" data-h="${h}" ${mid?'class="mid"':''}>${mid?`<i>${baraSVG()}</i>`:ico(i)}<span>${t}</span></a>` }).join('');
-askb.innerHTML = toi('ua');
 const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>6); addEventListener('scroll',onScroll,{passive:true});
 
 function route(){
   if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
-  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); B.toggle('noask',['hom-nay','tro-chuyen','cai-dat','so-tu'].includes(k)); datMua();
+  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   B.toggle('coanh',!!$('.anh',root)); for(const a of $$('[data-h]')) name===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
