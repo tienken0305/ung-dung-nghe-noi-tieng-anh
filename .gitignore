@@ -1,0 +1,13 @@
+# kết quả của lệnh node build.js, tạo lại lúc nào cũng được
+/mo-mieng.html
+/solo.json
+
+# file sao lưu tiến độ học và khoá: chuyện riêng, đừng đưa lên đây
+mo-mieng-*.json
+.env
+.env.*
+
+# gói cài thêm, ảnh chụp và phông dùng khi thử
+node_modules/
+/tests/out/
+/tests/fonts/

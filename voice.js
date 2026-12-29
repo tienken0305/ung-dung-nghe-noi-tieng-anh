@@ -1,0 +1,164 @@
+// Giọng đọc, micro, máy ghi âm và khung "nói theo câu mẫu".
+const UA = navigator.userAgent, isIOS = /iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), isAndroid = /Android/i.test(UA), isPhone = isIOS||isAndroid;
+const inApp = (UA.match(/Zalo|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Line\//i)||[''])[0];
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition, hasTape = !!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+const cap = {}; // công cụ của Claude trên trang này: sample, tts, dict, dl
+
+// ---- giọng đọc ----
+let talking=false, sayN=0, player=null, ttsRun=false, ttsOff=!!ls.get('ttsoff',0), nowSay=null, webVoices=[];
+const loadVoices = ()=>{ try{ webVoices=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)) }catch{} };
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.addEventListener?.('voiceschanged',()=>{ loadVoices(); tell('voices') }) }
+const ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Junior|Kathy|Ralph|Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+const rankVoice = v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?6:0)+(/google/i.test(v.name)?4:0)+(/samantha|ava|allison|daniel|serena|kate|aria|jenny|guy|sonia|ryan|libby/i.test(v.name)?3:0)+(v.default?1:0);
+const goodVoices = acc=>webVoices.filter(v=>(acc==='uk'?/en[-_]GB/i:/en[-_]US/i).test(v.lang)&&!ODD.test(v.name)).sort((a,b)=>rankVoice(b)-rankVoice(a));
+const CLAUDEV = ['airy','buttery','glassy','rounded'];
+function speaker(who){
+  const c=conf('voice'), acc=conf('accent'), cl=cap.tts&&!ttsOff;
+  if(who===undefined){ if(c.startsWith('b:')){ const v=webVoices.find(x=>x.voiceURI===c.slice(2)); if(v) return {web:v} } if(c.startsWith('c:')&&cl) return {claude:c.slice(2)} }
+  if(cl&&(acc==='us'||c.startsWith('c:'))&&!c.startsWith('b:')) return {claude:who===undefined?'':CLAUDEV[who%4]};
+  const g=goodVoices(acc); if(g.length) return {web:g[(who||0)%Math.min(g.length,2)]};
+  if(cl) return {claude:who===undefined?'':CLAUDEV[who%4]}; return window.speechSynthesis?{web:null}:null;
+}
+function hush(){ sayN++; const was=talking; talking=false; nowSay=null; try{ window.speechSynthesis?.cancel() }catch{} if(ttsRun){ ttsRun=false; try{ cap.tts.stop() }catch{} } if(player){ try{ player.pause() }catch{} player=null } lipStop(); if(was) tell('talk') }
+// đọc một câu; trả về true nếu đọc hết
+async function say(text,o={}){
+  hush(); const n=sayN, sp=speaker(o.who), rate=clamp((o.rate||1)*conf('rate'),.55,1.4); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); return false }
+  if(ear.cur) ear.cur.cancel(); talking=true; nowSay={text,rate}; tell('talk'); let ok=false;
+  ok = 'claude' in sp ? await sayClaude(text,rate,sp.claude,n) : await sayWeb(text,rate,sp.web,n);
+  if(n===sayN){ talking=false; nowSay=null; lipStop(); tell('talk'); return ok } return false;
+}
+async function sayClaude(text,rate,voice,n){
+  try{ ttsRun=true; await cap.tts.speak(text.slice(0,1990),{rate:clamp(rate,.7,1.5),language:'en',...(voice?{voice}:{})}); ttsRun=false; return true }
+  catch(e){ if(n!==sayN) return false; ttsRun=false;
+    if(e?.code==='not_granted'){ ttsOff=true; ls.set('ttsoff',1); tell('voices'); toast('Giọng Claude đang tắt cho trang này. Chọn giọng khác trong Cài đặt.'); return false }
+    return sayWeb(text,rate,goodVoices(conf('accent'))[0]||null,n) }
+}
+function sayWeb(text,rate,v,n){ return new Promise(ok=>{
+  const S=window.speechSynthesis; if(!S) return ok(false); const parts=(text.match(/[^.!?…]+[.!?…]*["”’']?\s*/g)||[text]).map(x=>x.trim()).filter(Boolean); let i=0, guard=0;
+  const next=()=>{ clearTimeout(guard); if(n!==sayN) return ok(false); if(i>=parts.length) return ok(true); const p=parts[i++], u=new SpeechSynthesisUtterance(p); u.lang=v?.lang||(conf('accent')==='uk'?'en-GB':'en-US'); if(v) u.voice=v; u.rate=rate; let went=false; const go=()=>{ if(!went){ went=true; next() } }; u.onstart=()=>{ if(n===sayN) lipSync(p,rate) }; u.onend=go; u.onerror=go; S.speak(u); try{ S.resume() }catch{} guard=setTimeout(go,3500+p.length*140/rate) };
+  S.speaking||S.pending?(S.cancel(),setTimeout(next,70)):next();
+}) }
+async function sayAll(lines,o={}){ for(const [i,l] of lines.entries()){ o.onLine?.(i); const r=await say(l.t,{...o,who:l.who}); if(!r) return false; await wait(o.gap??260) } return true }
+function playUrl(url){ hush(); const n=sayN; return new Promise(ok=>{ const a=player=new Audio(url); talking=true; tell('talk'); const end=r=>{ if(n===sayN){ talking=false; player=null; tell('talk') } ok(r) }; a.onended=()=>end(true); a.onerror=()=>end(false); a.play().catch(()=>end(false)) }) }
+
+// ---- micro: đổi lời nói thành chữ ----
+const ear = {cur:null}, earBad = {web:ls.get('webbad',0)>=3,claude:false}; let dictHook=null;
+function earKind(){ const c=conf('ear'), w=!!SR&&!earBad.web, k=!!cap.dict&&!earBad.claude; if(c==='type') return 'type'; if(c==='claude'&&k) return 'claude'; if(c==='web'&&w) return 'web'; return w?'web':k?'claude':'type' }
+const EARMSG = {
+  denied:()=>inApp?`Bạn đang mở trang trong ứng dụng khác (${inApp}). Bấm dấu ba chấm, chọn mở bằng ${isIOS?'Safari':'Chrome'} để dùng micro.`:isIOS?'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Safari, rồi vào Cài đặt iPhone, Cài đặt chung, Bàn phím, bật Đọc chính tả.':'Micro chưa dùng được. Nếu bạn vừa bấm Cho phép, bấm micro lần nữa. Nếu vẫn không được: mở trang bằng Chrome, bấm biểu tượng bên trái thanh địa chỉ và cho phép Micro.',
+  nomic:()=>'Không tìm thấy micro. Cắm tai nghe có mic hoặc kiểm tra máy có đang gọi điện không.', network:()=>'Nhận giọng nói cần mạng. Kiểm tra mạng rồi bấm lại.', 'no-speech':()=>'Thầy chưa nghe thấy gì. Đưa máy gần miệng hơn, nói to hơn một chút.', lang:()=>'Trình duyệt này không nhận tiếng Anh. Hãy dùng Chrome hoặc Safari.', dismissed:()=>'Bấm micro lần nữa khi bạn sẵn sàng.', fail:()=>'Micro bị ngắt giữa chừng. Bấm lại lần nữa.' };
+const glue = (a,b)=>{ a=a.trim(); b=b.trim(); if(!a) return b; if(!b) return a; const A=a.toLowerCase(), B=b.toLowerCase(); if(B.startsWith(A)) return b; if(A.endsWith(B)&&B.split(' ').length>2) return a; return a+' '+b };
+// Phải gọi ngay trong cú bấm (Safari đòi như vậy). o: {ref, line, wait, quiet, max, onText, onStart}
+function hear(o={}){
+  ear.cur?.cancel(); hush(); const kind=earKind(), t0=performance.now(); let text='', first=0, over=false, tq=0, tm=0, stopping=false, fin; const S={kind,on:true,done:new Promise(r=>fin=r)};
+  const end=code=>{ if(over) return; over=true; clearTimeout(tq); clearTimeout(tm); if(ear.cur===S) ear.cur=null; S.on=false; lipStop(); const t=text.trim(); if(t&&kind==='web') ls.set('webbad',null); fin({text:code==='cancel'?'':t,code:code==='cancel'?'cancel':t?'ok':code||'no-speech',first,ms:performance.now()-t0,kind}); tell('ear') };
+  const still0=ms=>{ clearTimeout(tq); tq=setTimeout(()=>text.trim()?S.stop():end('no-speech'),ms) };
+  const begin=()=>{ if(!first){ first=performance.now()-t0; o.onStart?.(first) } };
+  const got=t=>{ if(over||t===text) return; const add=t.toLowerCase().startsWith(text.toLowerCase())?t.slice(text.length):t.split(' ').slice(-2).join(' '); text=t; if(t.trim()) begin(); lipSync(add,1.3); o.onText?.(t); still0(o.quiet||2600); if(o.line&&o.ref&&matchWords(o.ref,t).pct===100) still0(650) };
+  S.cancel=()=>{ end('cancel'); S.kill?.() }; ear.cur=S; tell('ear'); if(kind==='type'){ end('type'); return S }
+  still0(o.wait||9000); tm=setTimeout(()=>S.stop(),o.max||90000); const lang=conf('accent')==='uk'?'en-GB':'en-US';
+  if(kind==='web'){
+    let r, kept='', live='', err='', begun=0, quick=0;
+    const spin=()=>{ err=''; r=new SR(); r.lang=lang; r.interimResults=true; r.continuous=!isPhone; r.maxAlternatives=1; begun=performance.now();
+      r.onspeechstart=()=>{ if(!over) begin() };
+      r.onresult=e=>{ let f='',t=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i], w=x[0]?.transcript||''; if(x.isFinal) f=glue(f,w); else t=glue(t,w) } live=t?glue(f,t):f; got(glue(kept,live)) };
+      r.onerror=e=>{ err=e.error; if(err==='not-allowed'||err==='service-not-allowed'){ earBad.web=!!cap.dict; ls.set('webbad',ls.get('webbad',0)+1); end('denied') } else if(err==='audio-capture') end('nomic'); else if(err==='network') end('network'); else if(err==='language-not-supported') end('lang') };
+      r.onend=()=>{ if(over) return; kept=glue(kept,live); live=''; if(stopping) return end('no-speech');
+        const q=performance.now()-begun<600; if(q&&++quick>4) return end('fail');
+        if(o.line&&kept&&(!o.ref||wordsOf(kept).length>=wordsOf(o.ref).length*.7)) return end();
+        setTimeout(()=>{ if(!over&&!stopping) try{ spin() }catch{ end('fail') } },q?380:140) };
+      try{ r.start() }catch{ end('fail') } };
+    S.stop=()=>{ if(over||stopping) return; stopping=true; try{ r.stop() }catch{} setTimeout(()=>end('no-speech'),1500) }; S.kill=()=>{ try{ r.onend=null; r.abort() }catch{} }; spin();
+  } else {
+    let kept='', live='', on=false; dictHook={p:t=>{ live=t; got(glue(kept,live)) },f:t=>{ kept=glue(kept,t); live=''; got(kept) },s:s=>{ if(s.state==='listening') on=true; else if(s.state==='idle'&&on&&!stopping) end('no-speech') }};
+    S.stop=()=>{ if(over||stopping) return; stopping=true; Promise.race([cap.dict.stop(),wait(3000)]).catch(()=>{}).then(()=>end('no-speech')) }; S.kill=()=>{ try{ cap.dict.stop().catch(()=>{}) }catch{} };
+    try{ cap.dict.start().catch(e=>{ if(e?.code==='not_granted') earBad.claude=true; end(e?.code==='not_granted'?'denied':e?.code==='dismissed'?'dismissed':'fail') }) }catch{ end('fail') }
+  } return S;
+}
+
+// ---- máy ghi âm ----
+const tape = {cur:null};
+const tapeType = ()=>(isIOS?['audio/mp4','audio/webm;codecs=opus']:['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']).find(t=>MediaRecorder.isTypeSupported?.(t))||'';
+// o: {auto tự dừng khi im lặng, max, onLevel, bits}
+function record(o={}){
+  tape.cur?.cancel(); hush(); let fin, over=false, stream=null, mr=null, ctx=null, raf=0, t0=0, tm=0, cancelled=false; const chunks=[], S={on:true,done:new Promise(r=>fin=r)}; tape.cur=S; tell('ear');
+  const close=()=>{ cancelAnimationFrame(raf); clearTimeout(tm); stream?.getTracks().forEach(t=>t.stop()); try{ ctx?.close() }catch{} if(tape.cur===S) tape.cur=null; S.on=false; lipStop(); tell('ear') };
+  const end=r=>{ if(over) return; over=true; close(); fin(r) };
+  S.stop=()=>{ if(mr&&mr.state!=='inactive') mr.stop(); else if(!mr){ cancelled=true; end({code:'cancel'}) } }; S.cancel=()=>{ cancelled=true; if(mr&&mr.state!=='inactive') mr.stop(); else end({code:'cancel'}) };
+  if(!hasTape){ end({code:'none'}); return S }
+  try{ const AC=window.AudioContext||window.webkitAudioContext; ctx=AC?new AC():null }catch{}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(s=>{
+    stream=s; if(cancelled) return end({code:'cancel'}); ls.set('micok',1); const type=tapeType(); mr=new MediaRecorder(s,{...(type?{mimeType:type}:{}),audioBitsPerSecond:o.bits||48000}); mr.ondataavailable=e=>{ if(e.data?.size) chunks.push(e.data) };
+    mr.onstop=()=>{ if(cancelled) return end({code:'cancel'}); const blob=new Blob(chunks,{type:mr.mimeType||type||'audio/webm'}); end(blob.size>600?{code:'ok',blob,ms:performance.now()-t0,url:URL.createObjectURL(blob)}:{code:'no-speech'}) };
+    mr.start(); t0=performance.now(); o.onGo?.(); tm=setTimeout(()=>S.stop(),o.max||30000);
+    if(ctx) try{ ctx.resume?.(); const an=ctx.createAnalyser(); an.fftSize=1024; ctx.createMediaStreamSource(s).connect(an); const buf=new Uint8Array(an.fftSize); let floor=.02, voice=0, last=0;
+      const loop=()=>{ if(over) return; an.getByteTimeDomainData(buf); let q=0; for(const b of buf) q+=((b-128)/128)**2; const lv=Math.sqrt(q/buf.length), now=performance.now(); if(now-t0<350) floor=Math.max(.008,floor*.7+lv*.3); const hit=lv>Math.max(.018,floor*2.2); if(hit){ voice||=now; last=now }
+        o.onLevel?.(lv); $$('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,{o:clamp(lv*7,.04,1),w:.2},.5)); if(o.auto&&voice&&last-voice>250&&now-last>(o.quiet||1700)) return S.stop(); if(o.auto&&!voice&&now-t0>9000){ cancelled=false; return S.stop() } raf=requestAnimationFrame(loop) }; loop() }catch{}
+  }).catch(e=>end({code:/NotFound|Overconstrained/.test(e?.name)?'nomic':'denied'}));
+  return S;
+}
+const silence = ()=>{ ear.cur?.cancel(); tape.cur?.cancel(); hush() };
+
+// ---- một câu mẫu: nghe, nói, chấm từng từ, nghe lại giọng mình ----
+const stText = {ok:'đúng',bad:'sai',miss:'thiếu',near:'sai chính tả',skip:'tên riêng, không chấm'};
+const wordsHTML = (res,cls='')=>res.words.map((x,i)=>`<button type="button" class="w ${x.st} ${cls}" data-w="${i}" aria-label="${esc(x.w)}: ${stText[x.st]}">${esc(x.w)}</button>`).join(' ');
+const plainWords = t=>String(t).split(/\s+/).map(w=>`<button type="button" class="w" data-pw="${esc(w)}">${esc(w)}</button>`).join(' ');
+function faults(res,max=3){ const seen=new Set(), L=res.words.filter(x=>(x.st==='bad'||x.st==='miss')&&!seen.has(clean(x.w))&&seen.add(clean(x.w))); return L.sort((a,b)=>clean(b.w).length-clean(a.w).length).slice(0,max).map(x=>({...x,why:whyWord(x.w,x.h)})).filter(x=>!x.why.ok) }
+const faultHTML = L=>L.length?`<ul class="faults">${L.map(x=>`<li><button type="button" class="w ${x.st}" data-pw="${esc(x.w)}" data-h="${esc(x.h||'')}">${esc(x.w)}</button><span>${esc(x.why.t)}</span></li>`).join('')}</ul>`:'';
+const scoreWord = p=>p>=95?'Rất rõ':p>=80?'Rõ, còn vài từ':p>=60?'Nghe được, cần chậm hơn':'Chậm lại, nói từng cụm';
+
+function sayBox(el,text,o={}){
+  const st={busy:'',res:null,az:null,url:'',blob:null,msg:'',live:'',typed:false,ses:null}; el.classList.add('saybox');
+  const draw=()=>{
+    if(!el.isConnected&&st.res) return; const az=azure.on(), h=st.busy==='hear', t=st.busy==='tape', kind=az?'azure':earKind();
+    el.innerHTML=`<p class="en ${text.length>70?'long':''}">${o.hide&&!st.res?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res):plainWords(text)}</p>${o.vi?`<p class="vi">${esc(o.vi)}</p>`:''}
+    <div class="pair"><button type="button" class="btn soft" data-model>${ico('play')}<span>Giọng mẫu</span></button><button type="button" class="btn soft" data-mine ${st.url?'':'disabled'}>${ico('play')}<span>Giọng của tôi</span></button>${st.url?`<button type="button" class="btn soft wide" data-both>${ico('redo')}<span>Nghe hai giọng liền nhau</span></button>`:''}</div>
+    <div class="mics"><button type="button" class="btn big mic ${h?'on':''}" data-mic aria-pressed="${h}">${ico(h?'stop':'mic')}<span>${h?'Đang nghe, bấm để dừng':st.res?'Nói lại':'Nói để chấm'}</span></button>${az||!hasTape?'':`<button type="button" class="btn line ${t?'on':''}" data-tape aria-pressed="${t}">${ico(t?'stop':'rec')}<span>${t?'Đang ghi, bấm để dừng':st.url?'Ghi lại':'Ghi âm giọng tôi'}</span></button>`}</div>
+    <p class="live" aria-live="polite">${esc(st.live)}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}
+    ${st.typed?`<form class="typed"><label>Đọc to câu trên, rồi gõ lại đúng những gì bạn vừa nói. Trên điện thoại: chọn bàn phím tiếng Anh rồi bấm micro của bàn phím.<textarea rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en"></textarea></label><button class="btn">Chấm</button></form>`:''}
+    <div class="out">${st.az?azureHTML(st.az):st.res?`<p class="verdict"><b>${st.res.ok}/${st.res.n} từ đúng.</b> ${scoreWord(st.res.pct)}.</p>${faultHTML(faults(st.res))}`:''}</div>`;
+  };
+  const done=(res,az)=>{ st.res=res; st.az=az||null; st.busy=''; st.live=''; noteWords(res); addPt('say',az?az.score:res.pct); addWords(res.ok); draw(); o.onScore?.(res,az) };
+  const fail=c=>{ st.busy=''; st.live=''; if(c==='type'||c==='denied'||c==='lang') st.typed=true; st.msg=c==='type'?'':(EARMSG[c]||EARMSG.fail)(); if(c==='cancel') st.msg=''; draw() };
+  async function mic(){
+    if(st.busy==='hear') return st.ses?.stop(); if(st.busy) return; st.msg=''; st.live=''; st.typed=false;
+    if(azure.on()){ st.busy='hear'; const s=st.ses=record({auto:true,max:25000}); draw(); const r=await s.done; if(r.code!=='ok') return fail(r.code); setUrl(r); st.live='Azure đang chấm từng âm…'; st.busy='wait'; draw(); try{ const a=await azureScore(r.blob,text); done(a.res,a) }catch(e){ st.busy=''; st.live=''; st.msg=String(e?.message||e); draw() } return }
+    if(earKind()==='type') return fail('type');
+    const both=!isPhone&&hasTape&&ls.get('micok',0); st.busy='hear'; const s=st.ses=hear({ref:text,line:true,onText:t=>{ st.live=t; const l=$('.live',el); if(l) l.textContent=t }}); let tp=null; if(both) tp=record({auto:false,max:60000}); draw();
+    const r=await s.done; if(tp){ await wait(150); tp.stop(); const q=await tp.done; if(q.code==='ok') setUrl(q) } if(r.code!=='ok') return fail(r.code); done(matchWords(text,r.text));
+  }
+  const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob };
+  async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
+  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
+    if('model' in b.dataset) return talking?hush():say(text,{rate:o.rate}); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await say(text,{rate:o.rate})) await playUrl(st.url); return }
+    if('mic' in b.dataset) return mic(); if('tape' in b.dataset) return rec(); if('show' in b.dataset){ o.hide=false; return draw() }
+    if(b.dataset.w){ const x=st.res.words[b.dataset.w]; return wordSheet(x.w,x.h,x.st) } if(b.dataset.pw!==undefined) return wordSheet(b.dataset.pw,b.dataset.h||'') };
+  el.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); const v=$('textarea',el).value; if(v.trim()){ st.typed=false; st.msg=''; done(matchWords(text,v)) } };
+  draw(); return {st,draw,mic,play:()=>say(text,{rate:o.rate})};
+}
+
+// ---- tờ giấy của một từ: phiên âm, khẩu hình từng âm, nghe chậm, nói thử ----
+const PHTIP = {'θ':'Thò đầu lưỡi giữa hai hàm răng, thổi hơi.','ð':'Lưỡi như trên, cổ họng rung.','ʃ':'Chu môi: shhh.','tʃ':'Chu môi, bật ra: ch.','dʒ':'Chu môi, bật ra, cổ rung.','ʒ':'Chu môi, cổ rung.','iː':'Khoé miệng kéo ngang, giữ dài.','ɪ':'Thả lỏng môi, đọc ngắn.',i:'Như i nhưng ngắn.','æ':'Há rộng, khoé miệng kéo ngang.',e:'Hé miệng vừa.','ʌ':'Miệng thả lỏng, bật ngắn như ă.','ə':'Âm lướt, như ơ rất nhẹ.','ɑː':'Há miệng to, dài.','ɔː':'Miệng tròn, há sâu.','ʊ':'Môi hơi chu, ngắn.','uː':'Chu môi tròn, dài.','ɜː':'Môi hơi chu, giữ dài như ơ.','eɪ':'Từ e trượt lên i.','aɪ':'Từ a trượt lên i.','aʊ':'Từ a trượt sang u.','oʊ':'Môi tròn dần lại.','ɔɪ':'Từ o trượt lên i.',l:'Đầu lưỡi chạm lợi trên và giữ.',r:'Cong lưỡi, không chạm gì.',n:'Đầu lưỡi chạm lợi trên, hơi ra mũi.','ŋ':'Cuống lưỡi nâng, hơi ra mũi.',m:'Mím môi, hơi ra mũi.',p:'Mím môi rồi bật hơi.',b:'Mím môi, cổ rung.',f:'Răng trên chạm môi dưới, thổi hơi.',v:'Răng trên chạm môi dưới, cổ rung.',t:'Đầu lưỡi chạm lợi trên, bật hơi.',d:'Đầu lưỡi chạm lợi trên, cổ rung.',s:'Khép răng, xì hơi.',z:'Khép răng, cổ rung như tiếng ong.',k:'Cuống lưỡi chặn rồi bật hơi.','ɡ':'Cuống lưỡi chặn, cổ rung.',h:'Thở ra nhẹ.',w:'Chu môi rồi mở ra.',j:'Như i rồi trượt nhanh sang âm sau.'};
+const wordLinks = w=>{ const k=encodeURIComponent(clean(w).replace(/[^a-z']/g,'')), a=conf('accent')==='uk'?'uk':'us'; return `<p class="links"><a href="https://youglish.com/pronounce/${k}/english/${a}" target="_blank" rel="noopener">Nghe người thật nói từ này (YouGlish) ${ico('out')}</a><a href="https://dictionary.cambridge.org/dictionary/english/${k}" target="_blank" rel="noopener">Từ điển Cambridge ${ico('out')}</a></p>` };
+function wordSheet(raw,heard='',stt=''){
+  const w=raw.replace(/^[^\w']+|[^\w']+$/g,''), ip=ipaOf(w), ph=phones(ip), y=stt==='ok'||stt==='skip'?null:heard||stt==='miss'||stt==='bad'?whyWord(w,heard):null; let msg='', busy=false, ses=null;
+  sheet(`<div class="wsheet"><div class="wm" data-live>${mouthSVG('',ph[0]?SHAPE[ph[0]]:{})}</div><h2 lang="en">${esc(w)}</h2>${ip?`<p class="ipa big">/${esc(ip)}/</p><div class="phs">${ph.map((p,i)=>`<button type="button" class="ph" data-ph="${i}">${esc(p)}</button>`).join('')}</div><p class="tip" id="phtip">Bấm từng âm để xem khẩu hình.</p>`:'<p class="tip">Từ này chưa có phiên âm sẵn. Bấm nghe hoặc mở từ điển.</p>'}${y?`<p class="note">${esc(y.t)}</p>`:''}
+  <div class="pair"><button type="button" class="btn soft" data-n>${ico('play')}<span>Nghe</span></button><button type="button" class="btn soft" data-s>${ico('slow')}<span>Nghe chậm</span></button></div><button type="button" class="btn big mic" data-m>${ico('mic')}<span>Nói từ này</span></button><p class="live" id="wsay" aria-live="polite"></p>${wordLinks(w)}</div>`,d=>{
+    const m=$('.mouth',d); mouthNow(m,ph[0]?SHAPE[ph[0]]:{}); d.onclose=()=>{ silence(); d.onclose=null };
+    $('.wsheet',d).onclick=async e=>{ const b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.ph){ const p=ph[b.dataset.ph]; hush(); mouthTo(m,SHAPE[p]); $('#phtip',d).textContent=`/${p}/ ${PHTIP[p]||''}`; $$('.ph',d).forEach(x=>x.classList.toggle('on',x===b)); return }
+      if('n' in b.dataset) return say(w); if('s' in b.dataset) return say(w,{rate:.62});
+      if('m' in b.dataset){ if(busy) return ses.stop(); const out=$('#wsay',d); if(earKind()==='type'){ out.textContent=EARMSG.denied(); return } busy=true; b.classList.add('on'); $('span',b).textContent='Đang nghe'; ses=hear({ref:w,line:true,wait:6000,quiet:1400}); const r=await ses.done; busy=false; b.classList.remove('on'); $('span',b).textContent='Nói lại'; if(r.code==='cancel') return; if(r.code!=='ok'){ out.textContent=(EARMSG[r.code]||EARMSG.fail)(); return } const res=matchWords(w,r.text), ok=res.pct===100||wordsOf(r.text).some(x=>clean(x)===clean(w)||sameSound(x,w)); noteWords(ok?{words:[{w,st:'ok'}]}:res); out.className='live '+(ok?'good':'badt'); out.textContent=ok?'Đúng rồi, máy nghe ra ngay.':whyWord(w,r.text.split(' ')[0]).t } } });
+}
+
+// ---- thử micro trước buổi đầu ----
+// Lần đầu cho phép micro, trang có thể tự tải lại một lần. Làm việc đó trước khi vào bài để không mất bài đang làm.
+const micFresh = ()=>!ls.get('hearok',0)&&earKind()!=='type';
+function micBox(el,done){
+  let step=1, busy=false, ses=null, msg='', good='';
+  const draw=()=>{ el.innerHTML=`<div class="saybox" data-live><h3>${step===1?'Cho thầy nghe giọng bạn trước':'Thử ghi âm để nghe lại giọng mình'}</h3><p>${step===1?'Bấm nút, chọn <b>Cho phép</b>, rồi nói: <b lang="en">Hello, I am ready.</b>':'Bấm nút, nói một câu bất kỳ rồi ngừng. Máy phát lại ngay giọng của bạn.'}</p>${good?`<p class="note good">${esc(good)}</p>`:''}<p class="live" role="status"></p>${msg?`<p class="note">${esc(msg)}</p>`:''}<div class="btns"><button type="button" class="btn big mic ${busy?'on':''}" data-mb="go">${ico(busy?'stop':step===1?'mic':'rec')}<span>${busy?'Đang nghe':step===1?'Bật micro':'Ghi âm'}</span></button><button type="button" class="btn line" data-mb="skip">${step===1?'Không có micro, tôi gõ tay':'Vào bài luôn'}</button></div>${step===1?'<p class="tip">Lần đầu cho phép, trang có thể tự tải lại một lần. Khi đó bấm nút này lần nữa.</p>':''}</div>` };
+  el.addEventListener('click',async e=>{ const b=e.target.closest('[data-mb]'); if(!b) return; e.stopPropagation(); if(b.dataset.mb==='skip'){ silence(); if(step===1) ls.set('hearok','skip'); return done() } if(busy) return ses?.stop(); busy=true; msg='';
+    if(step===1){ ses=hear({line:true,ref:'Hello, I am ready.',onText:t=>{ const l=$('.live',el); if(l) l.textContent=t }}); draw(); const r=await ses.done; busy=false; if(r.code==='cancel') return; if(r.code!=='ok'){ msg=(EARMSG[r.code]||EARMSG.fail)(); return draw() } ls.set('hearok',1); if(!hasTape) return done(); good=`Máy nghe được: “${r.text}”. Micro chạy tốt.`; step=2; return draw() }
+    ses=record({auto:true,max:8000}); draw(); const r=await ses.done; busy=false; if(r.code==='cancel') return; if(r.code!=='ok'){ good=''; msg=(EARMSG[r.code]||EARMSG.denied)(); return draw() } good='Đang phát lại giọng của bạn.'; draw(); await wait(isIOS?260:60); await playUrl(r.url); URL.revokeObjectURL(r.url); done() });
+  draw();
+}

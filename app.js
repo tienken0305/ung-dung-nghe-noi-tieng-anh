@@ -1,0 +1,59 @@
+// Khởi động và chuyển trang.
+{
+const NAV = [['hom-nay','Hôm nay','home'],['nghe','Nghe','ear'],['noi','Nói','talk'],['doc-viet','Đọc viết','book'],['tien-bo','Tiến bộ','chart'],['nam-2027','2027','cal']];
+const main = $('#main'), top0 = $('#top'), tabs = $('#tabs'), bar = $('#bar'); let ready=false, view=null;
+const KEYS = [...Object.keys(VIEWS),...Object.keys(ROOMS)].sort((a,b)=>b.length-a.length);
+top0.innerHTML = `<a class="logo" href="#hom-nay" aria-label="Mở miệng, về hôm nay">${mouthSVG('',{o:.5,s:.7})}<span>Mở miệng</span></a><nav aria-label="Mục chính">${NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('')}</nav><span class="tools"><a href="#nam-2027" class="only-s" data-h="nam-2027" aria-label="Năm 2027">${ico('cal')}</a><a href="#hoi-thay" data-h="hoi-thay">${ico('ask')}<span>Hỏi thầy</span></a><a href="#cai-dat" data-h="cai-dat" aria-label="Cài đặt">${ico('gear')}<span>Cài đặt</span></a><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>`;
+tabs.innerHTML = NAV.slice(0,5).map(([h,t,i])=>`<a href="#${h}" data-h="${h}">${ico(i)}<span>${t}</span></a>`).join('');
+mouthNow($('.logo .mouth'),{o:.5,s:.7});
+
+function route(){
+  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
+  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); document.body.classList.toggle('inroom',!isView);
+  if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
+  for(const a of $$('[data-h]')) name===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
+}
+route.n=0;
+addEventListener('hashchange',route);
+$('#skip').onclick=()=>main.focus();
+
+// dải báo: lưu lỗi, học tạm trên máy, nhắc sao lưu
+function strip(){
+  let h=''; const lb=ls.get('backup',''), n=Object.keys(DB.days).length;
+  if(store.fail) h=`<p>${esc(store.fail)}</p><button type="button" data-b="again">Lưu lại</button>`;
+  else if(store.old) h='<p>Mạng chậm, đang hiện bản lưu gần nhất. Cứ học tiếp, app tự nối lại khi có mạng.</p>';
+  else if(store.left) h=`<p>Có phần học tạm lưu trên máy này (${Object.keys(store.left.D.days).length} ngày).</p><button type="button" data-b="left">Gộp vào sổ học</button>`;
+  else if(store.mode==='local'&&n>=7&&(!lb||ddiff(lb,TODAY)>=14)&&ls.get('nag','')!==TODAY) h=`<p>${lb?'Đã hơn hai tuần chưa sao lưu.':'Tiến độ chỉ nằm trên máy này.'} Xuất một file để khỏi mất.</p><a href="#cai-dat">Mở Cài đặt</a><button type="button" data-b="nag" aria-label="Để sau">${ico('x')}</button>`;
+  bar.innerHTML=h; bar.hidden=!h;
+}
+bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='nag'){ ls.set('nag',TODAY); strip() } if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
+hearBus('save',strip);
+let red=0; hearBus('data',d=>{ if(d.far&&view?.redraw){ clearTimeout(red); red=setTimeout(()=>view?.redraw?.(),200) } });
+hearBus('cap',()=>{ if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(cur.hash==='#cai-dat') view?.redraw?.() });
+hearBus('voices',()=>{ if(cur.hash==='#cai-dat') view?.redraw?.() });
+document.addEventListener('click',e=>{ const c=e.target.closest('[data-copy]'); if(c) copyText(c.dataset.copy); const s=e.target.closest('[data-sheet-close]'); if(s) shut() });
+$('#sheet').addEventListener('click',e=>{ if(e.target===e.currentTarget) shut() });
+// sang ngày mới khi trang vẫn mở
+// đang học dở qua nửa đêm thì vẫn tính cho ngày cũ, tới 3 giờ sáng hoặc khi rời phòng học
+function newDay(){ const k=dkey(); if(!ready||k===TODAY||document.hidden||(!view&&new Date().getHours()<3&&ddiff(TODAY,k)===1)) return; clockSave(); TODAY=k; if(view){ route(); toast('Ngày mới rồi. Thầy đã xếp bài mới.') } else cur.step=stepAt(cur.hash)||null }
+setInterval(newDay,30000);
+document.addEventListener('visibilitychange',newDay);
+
+const splash = (t,btn='')=>{ const p=$('#sp'); if(p) p.innerHTML=`<p>${esc(t)}</p>${btn}` };
+function go(){ ready=true; TODAY=dkey(); strip(); route(); if(navigator.storage?.persisted&&store.mode==='local') navigator.storage.persist?.().catch(()=>{}) }
+async function start(snap){
+  const sv=$('#main .splash .mouth'); if(sv) sv.outerHTML=mouthSVG('',{o:.15,s:.5}); const m=$('#main .splash .mouth'); if(m){ mouthNow(m,{o:.15,s:.5}); if(!still){ let i=0; const t=setInterval(()=>{ if(!m.isConnected) return clearInterval(t); mouthTo(m,{o:[.6,.15,.8,.3][i++%4],s:.5}) },420) } }
+  if(snap?.hash&&!location.hash) history.replaceState(null,'',snap.hash);
+  const C=window.claude; if(SOLO||!C?.use){ cap.ready=true; await openStore(null); return go() }
+  const use=n=>{ try{ return Promise.resolve(C.use(n)).catch(()=>null) }catch{ return Promise.resolve(null) } };
+  use('sample').then(x=>{ cap.sample=x; cap.ready=true; tell('cap') }); use('downloads').then(x=>{ cap.dl=x; tell('cap') });
+  use('tts').then(x=>{ cap.tts=x; x?.onState?.(s=>{ if(s.state==='speaking'&&ttsRun&&nowSay) lipSync(nowSay.text,nowSay.rate); if(s.reason==='viewer_stopped') hush() }); tell('voices') });
+  use('dictation').then(x=>{ cap.dict=x; if(x){ x.onPartial(e=>dictHook?.p(e.text||'')); x.onFinal(e=>dictHook?.f(e.text||'')); x.onState(e=>dictHook?.s(e)) } tell('cap') });
+  let chosen=false; const local=async()=>{ if(chosen) return; chosen=true; await openStore(null); go() };
+  const slow=()=>{ if(chosen||ready) return; splash('Mạng đang chậm, chưa mở được sổ học trong tài khoản.','<div class="btns"><button type="button" class="btn big" id="sp1">Thử lại</button><button type="button" class="btn line" id="sp2">Học tạm trên máy này</button></div><p class="tip">Phần học tạm sẽ được gộp vào sổ khi có mạng.</p>'); $('#sp1').onclick=()=>{ splash('Đang mở sổ học của bạn…'); connect() }; $('#sp2').onclick=local };
+  async function connect(){ const t=setTimeout(slow,12000); const [db,user]=await Promise.all([use('db'),use('user')]); if(chosen) return clearTimeout(t); let id=null; try{ id=db&&user?await user.id():null }catch{} if(!db||!id){ clearTimeout(t); return local() } try{ await openStore(db,id); clearTimeout(t); if(!chosen){ chosen=true; go() } }catch{ clearTimeout(t); slow() } }
+  connect();
+}
+const hot=window.claude?.hot; hot?.snapshot?.(()=>({hash:location.hash})); hot?.ready?hot.ready(start):start(hot?.data??{});
+}

@@ -1,0 +1,22 @@
+// in kết quả so khớp từng từ và lời khuyên cho các từ hay lẫn, để đọc bằng mắt: node words.js
+const path=require('path'), ROOT=path.join(__dirname,'..')+'/';
+const fs=require('fs');const F=['ipa.js','data.js','voa.js','videos.js','plan.js'].map(f=>fs.readFileSync(ROOT+f,'utf8')).join('\n');
+const mouth=fs.readFileSync(ROOT+'mouth.js','utf8').replace("matchMedia('(prefers-reduced-motion:reduce)').matches",'false');
+const M=fs.readFileSync(ROOT+'match.js','utf8');
+const x=new Function(F+mouth+M+';return {matchWords,whyWord,forms}')();
+const show=(r,h,o)=>{const m=x.matchWords(r,h,o);console.log(m.pct+'%',m.words.map(w=>w.st==='ok'?w.w:`[${w.w}:${w.st}${w.h?'='+w.h:''}]`).join(' '),m.extra.length?'thừa '+m.extra:'')};
+show("I usually get up at six thirty.","i usually get up at 6:30");
+show("I usually get up at six thirty.","I usual get up at sick thirty");
+show("It costs thirty dollars, not thirteen.","It cost $30 not 30");
+show("I'm close to my mom.","i am close to my mum");
+show("They're going to move to another city this summer.","they are gonna move to another city this summer");
+show("Tell Bill I feel well.","tell bill i fill well");
+show("Welcome to 1400 Irving Street!","welcome to fourteen hundred irving street");
+show("Nice to meet you, Keyana.","nice to meat you canna");
+show("She has two cats and three dogs.","she has to cat and tree dog");
+show("I had breakfast at a cafe.","i had breakfest at cafe",{typed:true});
+show("He's been working here for 20 years.","he has been working here for twenty years",{typed:true});
+show("What do you do?","");
+show("I'd love to come, but I've already made other plans for tonight.","I would love to come but I already made other plan for tonight");
+show("Two of my friends live on the third floor.","2 of my friends live on the 3rd floor");
+for(const [a,b] of [['ship','sheep'],['cats','cat'],['think','sink'],['they','day'],['will','win'],['card','car'],['bad','bed'],['thirteen','thirty'],['cheap','jeep'],['house',''],['vegetables','vegetable'],['usually','usual'],['she','see'],['pack','back']]) console.log(a,'→',b||'∅',':',x.whyWord(a,b).id,'|',x.whyWord(a,b).t);
