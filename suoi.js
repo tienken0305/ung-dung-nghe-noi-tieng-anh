@@ -27,7 +27,7 @@ function suoiSVG(n,xong,gon=false){
 const cauKe = n=>{ const b=banKe(n); return b?`Còn ${b[1]-n} ngày học nữa là ${b[2]} tới.`:'Cả hội đã đông đủ.' };
 const cauCam = (n,xong)=>xong?'Quả cam hôm nay đã ở trong suối.':n?'Học 10 phút là thả được quả cam hôm nay.':'Học 10 phút hôm nay là Bara có quả cam đầu tiên.';
 // thẻ ở trang Hôm nay và Tiến bộ
-const suoiCard = ()=>{ const n=soCam(), xong=okDay(today()), M=MUA[muaDang()]; return `<a class="card suoic" href="#suoi-cam"><span class="im">${anhRong(M.anh,M.vt)}${suoiSVG(n,xong,true)}<em>${n} quả cam</em></span><span class="in"><b>Suối cam của Bara</b><small>${cauCam(n,xong)} ${cauKe(n)}</small></span></a>` };
+const suoiCard = ()=>{ const n=soCam(), xong=okDay(today()), M=MUA[muaDang()]; return `<a class="card suoic" href="#suoi-cam"><span class="im">${anhRong(M.anh,M.vt)}${suoiSVG(n,xong,true)}<em>${n} quả cam</em></span><span class="in"><b>Suối cam của Bara</b><small><i>${n} quả cam. </i>${cauCam(n,xong)} ${cauKe(n)}</small></span></a>` };
 // báo một lần trong ngày: vừa có thêm quả cam, và bạn nào vừa tới
 function camMoi(){
   const n=soCam(); if(!okDay(today())||ls.get('cam','')===TODAY) return ''; ls.set('cam',TODAY); const b=HOISUOI.find(x=>x[1]===n), t=n>1&&(n-1)%30===0;

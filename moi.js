@@ -1,0 +1,30 @@
+// Bản mới của app, và dòng "Mới" ở trang Hôm nay.
+// Trang đặt trên GitHub: mỗi lần mở hoặc quay lại app thì hỏi máy chủ cỡ của từng file đang chạy (chỉ hỏi phần đầu thư, vài KB). Cỡ khác là đã có bản mới: tải sẵn về rồi mở lại trang.
+// iPhone hay giữ app ghim trong bộ nhớ nhiều ngày; không có phần này thì phải tự đóng hẳn app rồi mở lại mới thấy thứ vừa thêm.
+const banMoi = (()=>{
+  const R={co:false}; let luc=0, dang=null, ky='';
+  const duong=u=>new URL(u,location.href).pathname;
+  const files=()=>[...new Set([location.pathname,...$$('script[src],link[rel=stylesheet]').map(x=>x.src||x.href).filter(u=>new URL(u,location.href).origin===location.origin).map(duong)])];
+  // GitHub ghi cỡ thật của file ở cuối ETag, sau dấu gạch; nơi khác thì xem Content-Length nếu file không bị nén
+  const co=r=>{ const m=/-([0-9a-f]+)"$/i.exec(r.headers.get('etag')||''); return m?parseInt(m[1],16):r.headers.get('content-encoding')?0:+r.headers.get('content-length')||0 };
+  async function hoi(){
+    const L=files(), H=await Promise.all(L.map(u=>fetch(u,{method:'HEAD',cache:'no-store'}))); if(H.some(r=>!r.ok)) return 'loi';
+    const nay={}, cu={...ls.get('ban',{})}; L.forEach((u,i)=>{ nay[u]=co(H[i]) }); // trình duyệt cũ không cho biết cỡ file đang chạy thì dùng số ghi lại lần trước
+    for(const e of [...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]) if(e.decodedBodySize&&/^(navigation|script|link)$/.test(e.initiatorType)) cu[duong(e.name)]=e.decodedBodySize;
+    ky=L.map(u=>nay[u]).join(); const khac=L.some(u=>nay[u]&&cu[u]&&cu[u]!==nay[u]);
+    if(!khac||ls.get('ban-thu','')===ky){ ls.set('ban',nay); return 'nhu-cu' } // đã mở lại vì đúng bản này một lần rồi thì thôi, khỏi quay vòng
+    await Promise.all(L.map(async u=>{ const r=await fetch(u,{cache:'reload'}); if(!r.ok) throw 0; await r.arrayBuffer() }));
+    ls.set('ban',nay); R.co=true; tell('ban'); return 'moi';
+  }
+  // trả về: moi, nhu-cu, loi, hoặc rỗng khi vừa hỏi xong chưa tới một phút
+  R.xem=(ep=false)=>{ if(!HOSTED) return Promise.resolve(''); if(R.co) return Promise.resolve('moi'); if(dang) return dang; if(!ep&&Date.now()-luc<60000) return Promise.resolve(''); luc=Date.now(); return dang=hoi().catch(()=>'loi').finally(()=>{ dang=null }) };
+  R.mo=()=>{ ls.set('ban-thu',ky); ls.set('ban-xong',1); clockSave(); location.reload() };
+  return R;
+})();
+
+// Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
+const MOI = [
+ ['rm','2026-12-30','Xem phim 3 lần như RM của BTS','#phim-f-12']
+];
+const moiDong = ()=>{ const xem=ls.get('moi-xem',[]), m=MOI.find(x=>{ const d=ddiff(x[1],TODAY); return d>-2&&d<14&&!xem.includes(x[0]) }); return m?`<a class="moi" href="${m[3]}" data-moi="${m[0]}"><em>Mới</em><span>${esc(m[2])}</span>${ico('right')}</a>`:'' };
+document.addEventListener('click',e=>{ const a=e.target.closest?.('[data-moi]'); if(a) ls.set('moi-xem',[...new Set([...ls.get('moi-xem',[]),a.dataset.moi])].slice(-30)) },true);

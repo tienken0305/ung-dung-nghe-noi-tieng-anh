@@ -145,6 +145,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
+| `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
 | `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
 | `art.js`, `img/` | Ảnh minh hoạ cho từng bài và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
@@ -169,7 +170,7 @@ node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
-node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc
+node pages.js safari pinned oldios desktop claude onefile insets capnhat   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm
