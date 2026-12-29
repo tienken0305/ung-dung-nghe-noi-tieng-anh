@@ -24,7 +24,8 @@ CAST = {
 }
 KBPS = {'': 48, 'word': 40}
 # từ điển đọc sai hoặc có hai cách đọc: ghi rõ cách đọc (giọng Mỹ, giọng Anh)
-WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'close':('klˈOz','klˈQz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm')}
+WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
+        'close':('klˈOs','klˈQs'),'houses':('hˈWzᵻz','hˈWzɪz'),'lives':('lˈɪvz','lˈɪvz'),'catch':('kˈæʧ','kˈaʧ'),'august':('ˈɔɡəst','ˈɔːɡəst'),'anna':('ˈænə','ˈanə'),"anna's":('ˈænəz','ˈanəz'),'hanoi':('hænˈY','hanˈY')}
 LEX = {'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
 import re
 def spell(t):
