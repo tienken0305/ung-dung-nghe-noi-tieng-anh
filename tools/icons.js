@@ -1,7 +1,7 @@
 // Vẽ lại các file trong icons/: mặt Bara trên nền trời xanh. node tools/icons.js (cần Playwright)
 const fs=require('fs'), path=require('path'), {chromium}=require('playwright'); const R=path.join(__dirname,'..'), rd=f=>fs.readFileSync(path.join(R,f),'utf8');
-// [tên file, cạnh, cỡ mặt]; bản maskable chừa mép rộng vì Android có thể cắt thành hình tròn
-const OUT=[['apple-touch-icon',180,1],['icon-192',192,1],['icon-512',512,1],['icon-maskable-512',512,.8]];
+// [tên file, cạnh, cỡ mặt]; vẽ hình khác thì đặt tên file khác, vì Safari nhớ hình theo tên; bản mask chừa mép rộng vì Android có thể cắt thành hình tròn
+const OUT=[['bara-180',180,1],['bara-192',192,1],['bara-512',512,1],['bara-mask-512',512,.8]];
 (async()=>{ const b=await chromium.launch(), p=await b.newPage({viewport:{width:600,height:600}});
   await p.setContent('<body style="margin:0"><div id="ic" style="overflow:hidden"></div></body>'); await p.addScriptTag({content:rd('ban.js')+';window.B={THU}'});
   for(const [name,size,k] of OUT){
