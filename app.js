@@ -3,7 +3,7 @@
 const NAV = [['hom-nay','Hôm nay','home'],['nghe','Nghe','head'],['noi','Nói','mic'],['tro-chuyen','Trò chuyện','chat'],['doc-viet','Đọc viết','book'],['tien-bo','Tiến bộ','chart'],['nam-2027','2027','cal']], TABS = ['hom-nay','nghe','tro-chuyen','noi','doc-viet'];
 const main = $('#main'), top0 = $('#top'), tabs = $('#tabs'), bar = $('#bar'), askb = $('#askb'); let ready=false, view=null;
 const KEYS = [...Object.keys(VIEWS),...Object.keys(ROOMS)].sort((a,b)=>b.length-a.length);
-gradsIn(); datMua();
+datMua();
 top0.innerHTML = `<a class="logo" href="#hom-nay" aria-label="Fluentia, về hôm nay">${logoSVG()}<span class="vt">Fluentia</span></a><nav aria-label="Mục chính">${NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('')}</nav><span class="tools"><a href="#tien-bo" class="only-s" data-h="tien-bo" aria-label="Tiến bộ">${ico('chart')}</a><a href="#nam-2027" class="only-s" data-h="nam-2027" aria-label="Năm 2027">${ico('cal')}</a><a href="#hoi-thay" data-h="hoi-thay">${ico('ask')}<span>Hỏi thầy</span></a><a href="#cai-dat" data-h="cai-dat" aria-label="Cài đặt">${ico('gear')}<span>Cài đặt</span></a><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>`;
 tabs.innerHTML = TABS.map(h=>{ const [,t,i]=NAV.find(x=>x[0]===h), mid=h==='tro-chuyen'; return `<a href="#${h}" data-h="${h}" ${mid?'class="mid"':''}>${mid?`<i>${baraSVG()}</i>`:ico(i)}<span>${t}</span></a>` }).join('');
 askb.innerHTML = toi('ua');
