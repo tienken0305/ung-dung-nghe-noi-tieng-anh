@@ -3,7 +3,7 @@ const ONES='zero one two three four five six seven eight nine ten eleven twelve 
 function numWords(n){ n=+n; if(n<20) return ONES[n]; if(n<100) return TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:''); if(n<1000) return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+numWords(n%100):''); if(n<1e6) return numWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numWords(n%1000):''); return String(n) }
 const CON={"won't":'will not',"can't":'can not',cannot:'can not',gonna:'going to',wanna:'want to',gotta:'got to',"let's":'let us',ok:'okay',mr:'mister',mrs:'missus',dr:'doctor',"o'clock":'oclock',tv:'t v',"y'all":'you all',"'cause":'because',cuz:'because',yeah:'yes',yep:'yes'};
 const UKUS={colour:'color',colours:'colors',favourite:'favorite',favourites:'favorites',neighbour:'neighbor',neighbours:'neighbors',centre:'center',theatre:'theater',grey:'gray',litre:'liter',metres:'meters',metre:'meter',kilometre:'kilometer',kilometres:'kilometers',programme:'program',travelling:'traveling',travelled:'traveled',cosy:'cozy',flavour:'flavor',behaviour:'behavior',humour:'humor',honour:'honor',practise:'practice',mum:'mom',alright:'all right',advertize:'advertise',realise:'realize',organise:'organize',apologise:'apologize',recognise:'recognize',jewellery:'jewelry',tyre:'tire',pyjamas:'pajamas'};
-const clean=w=>String(w).toLowerCase().replace(/[’‘`]/g,"'").replace(/\b([ap])\.m\.?/g,'$1m').replace(/[^a-z0-9':$%&]/g,'').replace(/^'+|'+$/g,m=>m&&0?m:'');
+const clean=w=>String(w).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\b([ap])\.m\.?/g,'$1m').replace(/[^a-z0-9':$%&]/g,'').replace(/^'+|'+$/g,m=>m&&0?m:'');
 // các cách viết tương đương của một từ
 const VCACHE=new Map();
 function forms(tok){
@@ -22,7 +22,7 @@ const same=(a,b)=>{ const B=joinForms(b), bs=new Set(B), bj=new Set(B.map(x=>x.r
 const sound=w=>ipaOf(clean(w)).replace(/[ˈˌ.]/g,'');
 const sameSound=(a,b)=>{ const x=sound(a), y=sound(b); return !!x&&x===y };
 function lev(a,b){ const d=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return d[b.length] }
-const wordsOf=t=>String(t||'').replace(/[—–]/g,' ').replace(/([a-z])-([a-z])/gi,'$1 $2').split(/\s+/).filter(w=>clean(w));
+const wordsOf=t=>String(t||'').replace(/[—–]/g,' ').replace(/(\d)([ap]m)\b/gi,'$1 $2').replace(/([a-z])-([a-z])/gi,'$1 $2').split(/\s+/).filter(w=>clean(w));
 // tiếng đệm: gõ thiếu, gõ thừa hay gõ khác kiểu đều không tính là sai
 const DEM=/^(u+h+m*|u+m+h*|h+m+|m+h*m*|huh|a+h+m*|o+h+|a+w+|e+r+m*)$/, laDem=w=>DEM.test(clean(w));
 // từ nhỏ hay bị nghe sót nhất

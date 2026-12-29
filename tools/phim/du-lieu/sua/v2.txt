@@ -1,0 +1,71 @@
+## v2-1
+0|=Hmm. Oh! Important meeting.
+30|=You've done such a great job as a videographer.
+38|=Update your resume.
+## v2-3
+1|=Yesterday, Pete had promised to meet me here at 8 a.m., but he did not come on time.
+5|=I can see already that you two need my help.
+10|=So, we decided to meet at 8 a.m.
+11|=8 a.m. to come to work together.
+20|=I had arrived on time at 8 a.m. but didn't see Anna.
+24|=But she said that would take too long and that a scooter would be faster.|Nhưng cô ấy bảo đi bộ lâu quá, đi xe trượt nhanh hơn.
+## v2-4
+70|-
+## v2-5
+7|=Welcome to the World's Best Travel Agency!|Chào mừng đến Công ty Du lịch Tốt Nhất Thế Giới!
+36|=So, tell me how you like to travel.|Chị kể xem, chị thích đi du lịch kiểu nào.
+50|=We really want to sell you the most ex-, I mean, the best vacation ever!
+55|=Can I help you fix this?
+## v2-8
+8|@0,-1.15
+9|@-1.15,0
+9|=This festival, which is known as one of the biggest food festivals in the United States,|Lễ hội này, vốn nổi tiếng là một trong những lễ hội ẩm thực lớn nhất nước Mỹ,
+## v2-9
+32|=But then I was invited to enter the "One-of-a-Kind Pet" contest.
+## v2-10
+55|=You know you're in the kids' section, right?
+60|=Oh no, this one's not mine.|Ồ không, cái này không phải của mình.
+## v2-12
+36|=But aren't you afraid they're gonna come out and kill you?
+61|=Give me one minute to be calm.
+## v2-14
+12|=His name? His name is, uh... Buster... Carter.|Tên anh ấy á? Tên anh ấy là, ờ... Buster... Carter.
+13|=Buster... Carter?|Buster... Carter à?
+## v2-15
+5|=We're so competitive!|Bọn mình hiếu thắng thật!
+5|@-0.25,0
+25|=Because I'm from the Alaskan wilderness, I'm skilled in all outdoor activities of the wild.
+## v2-16
+40|=But now that I started my business, I've just been too busy.
+## v2-20
+5|=And she also said to have fun.|Chị ấy còn bảo cứ chơi cho vui.
+9|=Okay, Rick, are you... are you ready? Okay.
+21|=Me too! People all had very different opinions.
+35|=I think a lot of people here are saying that, Anna.
+## v2-21
+32|=It's really good for you too.|Cũng rất tốt cho bạn nữa.
+40|=Oh, oh, sorry.|Ôi, ôi, xin lỗi.
+## v2-22
+41|=There's... there's no glue.
+## v2-23
+51|=There... there's no tambourine in this.
+## v2-24
+57|@0,0.25
+## v2-26
+4|@-0.25,0.12
+5|=No. No. It's still there. Just the... there.|Chưa. Chưa. Vẫn còn. Ngay chỗ... đó.
+39|=Hey, wait, I haven't picked a day yet!|Này, khoan, mình đã chọn ngày đâu!
+43|=We'll just be a minute...|Chỉ một phút nữa thôi...
+62|=Let's go play somewhere else.
+## v2-27
+56|@0,-0.12
+57|@-0.12,0
+57|=You know, I need some fresh land air.|Bạn biết không, mình cần không khí trong lành trên đất liền.
+## v2-29
+25|@0,-0.34
+25|=Firefighter Jones, Firefighter Hatcher, can you tell me some ways to prepare for a fire emergency?
+26|@-0.81,0
+26|=Sure, Anna. There's one really important thing you can do: Install a fire alarm.|Được chứ, Anna. Có một việc rất quan trọng bạn nên làm: lắp chuông báo cháy.
+39|=Stay low. The smoke rises.
+## v2-30
+21|=So, she's not going to make it... to graduation.|Nên em ấy sẽ không dự được... lễ tốt nghiệp.

@@ -213,9 +213,9 @@
 40|Cô hài hước quá.
 41|Nhưng nói thật, tập với tôi xong, thử thách nào cô cũng sẵn sàng.
 42|Bắt đầu nào!
-43|=I'm bad at Call of the Wild Parkour because I don't want to do Call of the Wild Parkour!|Tôi dở món Parkour Tiếng Gọi Hoang Dã vì tôi không muốn tập Parkour Tiếng Gọi Hoang Dã!
-44|+
-45|=Speed walking is part of who I am.|Đi bộ nhanh là một phần con người tôi.
+43|Anna, cô cố gắng lắm rồi, nhưng cô tập Parkour Tiếng Gọi Hoang Dã dở thật!
+44|Tôi dở món Parkour Tiếng Gọi Hoang Dã vì tôi không muốn tập Parkour Tiếng Gọi Hoang Dã!
+45|Nó là một phần con người tôi.
 46|Sao cô không nói gì?
 47|Tôi nói rồi. Mấy lần liền!
 48|Anh tưởng tôi đùa.

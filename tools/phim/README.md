@@ -10,6 +10,7 @@ Cần `ffmpeg`, Python có `numpy`, `soundfile`, `sherpa_onnx` (nghe lại bằn
 | 2 | `loi.py <voa>`, `bo-loi.py <voa>` | Đọc lời thoại trên trang, bỏ phần giảng ngữ pháp và lời hát |
 | 3 | `nghe-phim.py`, `mat-na.py` | Máy nghe cả phim để lấy giờ từng từ, tìm đoạn phim dừng cho học viên tập nói |
 | 4 | `cat-phim.py <S> <voa> tinh <bài,…>` | Khớp lời với giờ, chia câu, chia cảnh, ghi `moc/` |
+| 4b | `va-moc.py <S> <voa>` | Vá tay vài chỗ máy gán câu vào nhầm đoạn phim. `nghe-ky.py` nghe lại một câu ở nhiều tốc độ để quyết định chữ nào đúng |
 | 5 | `nghia.py <voa>` | Ghép nghĩa tiếng Việt trong `vi/` và các chỗ sửa trong `sua/`, ghi `moc-xong/` |
 | 6 | `cat-phim.py <S> <voa> phim <bài,…>` | Cắt và nén phim. Phải chạy trước bước 7 |
 | 7 | `tieng-xong.py <S> <voa> <bài,…>` | Cắt tiếng từng câu rồi cho máy nghe lại |
