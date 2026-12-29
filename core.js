@@ -9,7 +9,8 @@ const vnum = n=>Math.round(n).toLocaleString('vi-VN'), num1 = n=>(Math.round(n*1
 const mmss = s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') };
 const secs = t=>{ const p=String(t||'').split(':').map(Number); return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0) };
 const ls = { get(k,d){ try{ const v=localStorage.getItem('mm-'+k); return v===null?d:JSON.parse(v) }catch{ return d } }, set(k,v){ try{ v===null?localStorage.removeItem('mm-'+k):localStorage.setItem('mm-'+k,JSON.stringify(v)); return true }catch{ return false } } };
-const SOLO = !!window.MO_MIENG_SOLO; // bản chạy riêng một file
+// FILE1: bản ghép một file. SOLO: mọi nơi ngoài claude.ai, kể cả trang đặt trên GitHub Pages. PINNED: mở từ biểu tượng trên màn hình chính
+const FILE1 = !!window.MO_MIENG_SOLO, SOLO = FILE1||(!window.claude?.use&&!/claude/i.test(location.hostname)), PINNED = navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 
 // ---- ngày theo giờ máy của người học ----
 const p2 = n=>String(n).padStart(2,'0');
@@ -39,7 +40,7 @@ const ico = (n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true
 const COLS = ['days','cards','mist','journal','videos','lessons','prog','tests','reviews','talks','recs'];
 const COLVI = {days:'ngày học',cards:'cụm từ',mist:'lỗi đã ghi',journal:'bài viết',videos:'video',lessons:'bài nghe',prog:'chỉ số',tests:'lần đo trình độ',reviews:'nhận xét tuần',talks:'cuộc nói chuyện',recs:'bản ghi giọng'};
 const DB = {conf:{}}; COLS.forEach(c=>DB[c]={});
-const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto'};
+const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00'};
 const conf = k=>DB.conf[k]??CONF0[k];
 const doc = (c,id)=>DB[c][id], docs = c=>Object.entries(DB[c]).map(([id,d])=>({id,...d}));
 const store = {mode:'',uid:'',back:null,dirty:new Map(),busy:new Set(),wrote:new Map(),fail:'',tmr:0,left:false,old:false};
@@ -158,8 +159,9 @@ async function writeBackup(bk,whole,onStep){
   for(let t=0;t<1200&&(store.dirty.size||store.busy.size);t++){ onStep?.(1-(store.dirty.size+store.busy.size)/all); if(store.fail) throw store.fail; await wait(100) }
   onStep?.(1); tell('data',{col:'all',far:1}); return n;
 }
-// đưa file cho người học: trang trên claude.ai phải qua cửa của Claude, bản chạy riêng thì tải thẳng
+// đưa file cho người học: trang trên claude.ai phải qua cửa của Claude, nơi khác thì tải thẳng; app ghim trên iPhone đưa qua bảng Chia sẻ để lưu vào Tệp
 async function giveFile(name,text,type='application/json'){
+  if(SOLO&&isIOS&&PINNED){ const f=new File([text],name,{type}); if(navigator.canShare?.({files:[f]})) try{ await navigator.share({files:[f]}); return true }catch(e){ if(e?.name==='AbortError') return false } }
   if(SOLO||!window.claude?.use){ const u=URL.createObjectURL(new Blob([text],{type})), a=document.createElement('a'); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),20000); return true }
   if(!cap.dl) throw 'Trang đang mở ở nơi không cho tải file. Hãy mở bằng Chrome hoặc Safari trên máy tính hoặc điện thoại.';
   try{ await cap.dl.save({filename:name,data:text}); return true }

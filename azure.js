@@ -1,9 +1,9 @@
-// Chấm từng âm bằng Microsoft Azure Speech. Chỉ chạy ở bản riêng một file, vì trang trên claude.ai không được gọi máy chủ khác.
+// Chấm từng âm bằng Microsoft Azure Speech. Chạy ở bản riêng một file và ở trang trên GitHub Pages; trang trên claude.ai không được gọi máy chủ khác.
 // Khoá chỉ nằm trong trình duyệt của máy này: không vào sổ học, không vào file sao lưu.
 const azure = { get:()=>SOLO?ls.get('azure',null):null, set:v=>ls.set('azure',v), on(){ const a=this.get(); return !!(a&&a.key&&a.region&&!a.off&&hasTape) } };
-// Bộ chấm của Microsoft (Speech SDK 1.53.0) đi kèm trong bản riêng, chỉ chạy khi cần.
+// Bộ chấm của Microsoft (Speech SDK 1.53.0): nằm sẵn trong bản một file, còn trang trên GitHub Pages thì tải từ thư mục vendor/. Chỉ chạy khi cần.
 async function azSDK(){
-  if(!window.SpeechSDK){ const t=$('#azsdk')?.textContent; if(!t) throw Error('Bản này không kèm bộ chấm của Microsoft.'); const s=document.createElement('script'); s.textContent=t; document.head.append(s) }
+  if(!window.SpeechSDK){ const t=$('#azsdk')?.textContent, s=document.createElement('script'); if(t){ s.textContent=t; document.head.append(s) } else await new Promise((ok,no)=>{ s.src='vendor/speechsdk-1.53.0.min.js'; s.onload=ok; s.onerror=()=>{ s.remove(); no(Error('Chưa tải được bộ chấm của Microsoft. Kiểm tra mạng rồi thử lại.')) }; document.head.append(s) }) }
   if(!window.SpeechSDK) throw Error('Bộ chấm của Microsoft không chạy được trên trình duyệt này. Hãy dùng Chrome hoặc Safari mới.'); return window.SpeechSDK;
 }
 async function pcm16(blob){

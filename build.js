@@ -1,5 +1,6 @@
 // Ghép mọi file thành một bản chạy riêng: node build.js
-// Kết quả: mo-mieng.html (mở bằng Chrome) và solo.json (để trang trên claude.ai cho tải bản đó về).
+// Kết quả: mo-mieng.html (mở bằng Chrome), solo.json (để trang trên claude.ai cho tải bản đó về)
+// và thư mục lich/ (file lịch nhắc cho từng giờ học, để trang trên GitHub Pages mở thẳng được trên iPhone).
 const fs=require('fs'), path=require('path'), D=__dirname, rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 let h=rd('index.html');
 const js=[...h.matchAll(/<script src="([\w.-]+)"><\/script>\n?/g)].map(m=>m[1]);
@@ -8,8 +9,10 @@ const safe=(s,f)=>{ if(/<\/script/i.test(s)||/<!--/.test(s)) throw Error('Có ch
 h=h.replace(/<script src="[\w.-]+"><\/script>\n?/g,'');
 h=h.replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+rd('style.css')+'</style>');
 h=h.replace(/<meta name="claude:search"[^>]*>\n/,()=>'<meta name="description" content="Người thầy tiếng Anh kèm riêng cho năm 2027: mỗi ngày giao đúng một buổi nghe, nói, đọc, viết.">\n');
+h=h.replace(/<link rel="(?:manifest|apple-touch-icon)"[^>]*>\n/g,'').replace('href="icons/icon-192.png"',()=>'href="data:image/png;base64,'+fs.readFileSync(path.join(D,'icons/icon-192.png')).toString('base64')+'"'); // bản một file thì không ghim được, chỉ giữ biểu tượng của thẻ
 const sdk=safe(rd('vendor/speechsdk-1.53.0.min.js').replace(/\n?\/\/# sourceMappingURL=.*$/m,''),'speechsdk');
 const lic=safe(rd('vendor/speechsdk-LICENSE.txt'),'license').trim();
 h=h.replace('</body>',()=>`<script type="text/plain" id="azsdk">/*\nMicrosoft Cognitive Services Speech SDK for JavaScript 1.53.0\n${lic.replace(/\*\//g,'* /')}\n*/\n${sdk}\n</script>\n<script>window.MO_MIENG_SOLO=true</script>\n${js.map(f=>`<script>\n${safe(rd(f),f)}</script>`).join('\n')}\n</body>`);
 fs.writeFileSync(path.join(D,'mo-mieng.html'),h); fs.writeFileSync(path.join(D,'solo.json'),JSON.stringify([h]));
+const {CALTIMES,calPath,calText}=require('./calendar.js'); fs.mkdirSync(path.join(D,'lich'),{recursive:true}); for(const t of CALTIMES) fs.writeFileSync(path.join(D,calPath(t)),calText(t));
 console.log('mo-mieng.html',(h.length/1024).toFixed(0)+' KB,',js.length,'file js');
