@@ -11,6 +11,7 @@ const secs = t=>{ const p=String(t||'').split(':').map(Number); return p.some(is
 const ls = { get(k,d){ try{ const v=localStorage.getItem('mm-'+k); return v===null?d:JSON.parse(v) }catch{ return d } }, set(k,v){ try{ v===null?localStorage.removeItem('mm-'+k):localStorage.setItem('mm-'+k,JSON.stringify(v)); return true }catch{ return false } } };
 // FILE1: bản ghép một file. SOLO: mọi nơi ngoài claude.ai, kể cả trang đặt trên GitHub Pages. PINNED: mở từ biểu tượng trên màn hình chính
 const WEB = 'https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/'; // bản trên GitHub Pages
+const HOSTED = !window.MO_MIENG_SOLO&&!window.claude?.use&&!/claude/i.test(location.hostname)&&/^https?:$/.test(location.protocol); // trang đặt trên GitHub Pages: có sẵn thư mục lich/ và ghim được ra màn hình chính
 const FILE1 = !!window.MO_MIENG_SOLO, SOLO = FILE1||(!window.claude?.use&&!/claude/i.test(location.hostname)), PINNED = navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 
 // ---- ngày theo giờ máy của người học ----

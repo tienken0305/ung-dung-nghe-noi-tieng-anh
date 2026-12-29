@@ -1,6 +1,5 @@
 // Cài đặt: giờ học và lịch nhắc, nối với Claude, giọng, micro, chấm từng âm bằng Azure, sao lưu và khôi phục.
 const REGIONS = ['southeastasia','eastasia','japaneast','australiaeast','eastus','eastus2','westus2','westeurope','northeurope','uksouth'];
-const HOSTED = SOLO&&!FILE1&&/^https?:$/.test(location.protocol); // trang đặt trên GitHub Pages: có sẵn thư mục lich/ và ghim được ra màn hình chính
 const DAYPARTS = [['Sáng','04:00','10:59'],['Trưa','11:00','12:59'],['Chiều','13:00','17:59'],['Tối','18:00','23:59']];
 const sumLine = s=>`${s.days} ngày học, ${num1(s.hours)} giờ, chuỗi ${s.streak} ngày (dài nhất ${s.best}), ${s.tests} lần đo trình độ, ${s.videos} video đã lưu, ${s.cards} cụm từ, ${s.mist} lỗi đã ghi`;
 VIEWS['cai-dat']={open(root){

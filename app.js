@@ -6,13 +6,15 @@ const KEYS = [...Object.keys(VIEWS),...Object.keys(ROOMS)].sort((a,b)=>b.length-
 datMua();
 top0.innerHTML = `<a class="logo" href="#hom-nay" aria-label="Fluentia, về hôm nay">${logoSVG()}<span class="vt">Fluentia</span></a><nav aria-label="Mục chính">${NAV.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('')}</nav><span class="tools"><a href="#tien-bo" class="only-s" data-h="tien-bo" aria-label="Tiến bộ">${ico('chart')}</a><a href="#nam-2027" class="only-s" data-h="nam-2027" aria-label="Năm 2027">${ico('cal')}</a><a href="#hoi-thay" class="hoi" data-h="hoi-thay" aria-label="Hỏi thầy">${toi('ua')}<span>Hỏi thầy</span></a><a href="#cai-dat" data-h="cai-dat" aria-label="Cài đặt">${ico('gear')}<span>Cài đặt</span></a><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>`;
 tabs.innerHTML = TABS.map(h=>{ const [,t,i]=NAV.find(x=>x[0]===h), mid=h==='tro-chuyen'; return `<a href="#${h}" data-h="${h}" ${mid?'class="mid"':''}>${mid?`<i>${baraSVG()}</i>`:ico(i)}<span>${t}</span></a>` }).join('');
+// Có Claude thì bấm Trò chuyện là vào nói luôn. Trang chọn tình huống nằm ở nút quay lại của phòng nói chuyện
+function door(){ const pg=aiOn()?'':pageTalk(); for(const a of $$('nav [data-h="tro-chuyen"]')){ a.href=pg||(!SOLO||aiOn()?'#chat-free':'#tro-chuyen'); if(pg){ a.target='_blank'; a.rel='noopener' } else { a.removeAttribute('target'); a.removeAttribute('rel') } } }
 const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>6); addEventListener('scroll',onScroll,{passive:true});
 
 function route(){
   if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
   const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
-  B.toggle('coanh',!!$('.anh',root)); for(const a of $$('[data-h]')) name===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  B.toggle('coanh',!!$('.anh',root)); door(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;
@@ -31,7 +33,7 @@ function strip(){
 bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='nag'){ ls.set('nag',TODAY); strip() } if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
 hearBus('save',strip);
 let red=0; hearBus('data',d=>{ if(d.far&&view?.redraw){ clearTimeout(red); red=setTimeout(()=>view?.redraw?.(),200) } });
-hearBus('cap',()=>{ if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(cur.hash==='#cai-dat'||cur.hash==='#tro-chuyen') view?.redraw?.() });
+hearBus('cap',()=>{ door(); if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(cur.hash==='#cai-dat'||cur.hash==='#tro-chuyen') view?.redraw?.() });
 hearBus('voices',()=>{ if(cur.hash==='#cai-dat') view?.redraw?.() });
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-copy]'); if(c) copyText(c.dataset.copy); const s=e.target.closest('[data-sheet-close]'); if(s) shut() });
 $('#sheet').addEventListener('click',e=>{ if(e.target===e.currentTarget) shut() });
