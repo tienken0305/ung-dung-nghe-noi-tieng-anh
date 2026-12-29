@@ -197,6 +197,8 @@ const total = f=>sum(Object.values(DB.days).map(f));
 let toastT=0;
 function toast(msg,label,fn){ const t=$('#toast'); t.innerHTML=`<span>${esc(msg)}</span>${label?`<button class="lk" type="button">${esc(label)}</button>`:''}`; t.classList.add('on'); if(label) $('button',t).onclick=()=>{ t.classList.remove('on'); fn() }; clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),label?9000:4200) }
 function sheet(html,onOpen){ const d=$('#sheet'); d.innerHTML=`<div class="in"><button class="ib close" type="button" aria-label="Đóng">${ico('x')}</button>${html}</div>`; if(!d.open) d.showModal(); $('.close',d).onclick=()=>d.close(); onOpen?.(d); return d }
+// vẽ lại một trang mà mục gấp nào đang mở thì vẫn mở
+function giuMo(root,ve){ const M=new Set($$('details[open]>summary',root).map(s=>s.textContent)); ve(); if(M.size) $$('details>summary',root).forEach(s=>{ if(M.has(s.textContent)) s.parentElement.open=true }) }
 const shut = ()=>{ const d=$('#sheet'); if(d.open) d.close() };
 // chữ Claude trả về: luôn thoát ký tự trước, chỉ hiểu đậm, gạch đầu dòng, xuống dòng
 function md(t){

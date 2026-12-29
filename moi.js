@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['bara-noi','2026-12-30','Nói chuyện thật với Bara, miễn phí','#tro-chuyen'],
  ['tepmay','2026-12-30','Video Facebook, TikTok: chữ Anh + Việt, nghe lại từng câu','#video-cua-toi'],
  ['phim','2026-12-30','Phim ảnh: 12 chủ đề, thêm nhiều cảnh mới','#phim-anh'],
  ['phude','2026-12-30','Phụ đề Anh + Việt, nghe lại từng câu','#phu-de'],

@@ -1,7 +1,7 @@
 // Người trò chuyện, kịch bản có sẵn và những câu thầy hay nói.
 // PEOPLE[cảnh]: tên, vai, giọng (w1–w5 nữ, m1–m3 nam), con vật đóng vai (vẽ trong ban.js). Giọng thu sẵn theo đúng tên giọng ở đây.
 const PEOPLE = {
- free:{n:'Claude',r:'Thầy của bạn',v:'m1',b:'bara'},
+ free:{get n(){ return tenThay() },r:'Thầy của bạn',v:'m1',b:'bara'}, // Claude khi máy nối Claude, còn lại là Bara (link.js)
  smalltalk:{n:'Sam',r:'Bạn mới quen',v:'m1',b:'cho'},
  hobby:{n:'Mia',r:'Bạn cùng sở thích',v:'w2',b:'meo'},
  cafe:{n:'Ella',r:'Nhân viên quán cà phê',v:'w4',b:'gau'},

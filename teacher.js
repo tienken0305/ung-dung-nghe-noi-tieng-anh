@@ -3,7 +3,7 @@ const AIERR = {rate_limited:'Bạn đã hỏi Claude khá nhiều trong lúc nà
 const aiOn = ()=>!!cap.sample;
 // lúc trang vừa mở, Claude có thể đến chậm vài giây: đợi một chút rồi mới coi như không có
 async function aiReady(){ for(let i=0;i<50&&!cap.ready;i++) await wait(200); return aiOn() }
-function aiFail(e){ const c=e?.code||''; if(['not_granted','sampling_disabled','capability_disabled','capability_removed'].includes(c)){ cap.sample=null; tell('cap'); return 'Trang này chưa được phép hỏi Claude, nên phần chữa bài tự động đang tắt.' } if(e?.name==='AbortError') return ''; return AIERR[c]??(c==='key_400'?/credit|billing|balance/i.test(e.message)?AIERR.key_money:`Claude báo lỗi: “${String(e.message).slice(0,200).replace(/\.$/,'')}”.`:'Chưa hỏi được thầy. Kiểm tra mạng rồi bấm lại.') }
+function aiFail(e){ const c=e?.code||''; if(['not_granted','sampling_disabled','capability_disabled','capability_removed'].includes(c)){ cap.sample=null; tell('cap'); return 'Trang này chưa được phép hỏi Claude, nên phần chữa bài tự động đang tắt.' } if(e?.name==='AbortError') return ''; if(e?.gem) return thayLoi(e); return AIERR[c]??(c==='key_400'?/credit|billing|balance/i.test(e.message)?AIERR.key_money:`Claude báo lỗi: “${String(e.message).slice(0,200).replace(/\.$/,'')}”.`:'Chưa hỏi được thầy. Kiểm tra mạng rồi bấm lại.') }
 const ask = (input,o={})=>cap.sample(input,{cache:false,...o});
 const askJSON = (input,o={})=>cap.sample.json(input,{cache:false,...o});
 
@@ -42,16 +42,17 @@ function wireFix(el,j,src){ el.addEventListener('click',e=>{ const b=e.target.cl
 
 // chữa một đoạn và hiện ra tại chỗ; trả về kết quả hoặc null
 async function teach(el,{kind,topic,text,src}){
-  const prompt=fixPrompt(kind,topic,text); if(!cap.ready) el.innerHTML='<p class="wait">Thầy đang mở sổ chữa bài…</p>'; if(!await aiReady()){ el.innerHTML=selfCheck(prompt); return null }
+  const prompt=fixPrompt(kind,topic,text); if(!cap.ready) el.innerHTML='<p class="wait">Thầy đang mở sổ chữa bài…</p>'; const tu=()=>tuSoat(el,prompt,()=>teach(el,{kind,topic,text,src})); if(!await aiReady()){ tu(); return null }
   el.innerHTML='<p class="wait">Thầy đang đọc bài của bạn…</p>';
   try{ const j=cleanFix(await askJSON(prompt)); keepMist(j.fixes,src); el.innerHTML=fixHTML(j); wireFix(el,j,src); return j }
-  catch(e){ const m=aiFail(e); if(!aiOn()){ el.innerHTML=selfCheck(prompt); return null } el.innerHTML=`<p class="note">${esc(m)}</p><button type="button" class="btn soft" data-again>Thử lại</button>`; $('[data-again]',el).onclick=()=>teach(el,{kind,topic,text,src}); return null }
+  catch(e){ const m=aiFail(e); if(!aiOn()){ tu(); return null } el.innerHTML=`<p class="note">${esc(m)}</p><button type="button" class="btn soft" data-again>Thử lại</button>`; $('[data-again]',el).onclick=()=>teach(el,{kind,topic,text,src}); return null }
 }
-// không có Claude trên trang: tự soát năm lỗi người Việt hay mắc, hoặc chép lời nhờ
-function selfCheck(prompt){ return `<div class="fix"><p class="tip">${SOLO?'Máy này chưa nối với Claude nên thầy chưa chữa được ngay. <a href="#cai-dat">Nối với Claude</a>, hoặc tự':'Claude chưa được bật cho trang này. Tự'} soát nhanh năm chỗ người Việt hay quên.</p><ul class="chk">${['Việc đã qua: động từ đã ở thì quá khứ chưa? (go, went)','He, she, it: động từ đã thêm s chưa? (she works)','Từ hai cái trở lên: danh từ đã thêm s chưa? (two friends)','Trước danh từ đếm được số ít: đã có a, an, the hoặc my chưa?','Câu nào cũng có chủ ngữ và động từ chưa? (I am tired, không phải I tired)'].map(x=>`<li><label><input type="checkbox"> <span>${x}</span></label></li>`).join('')}</ul><div class="btns"><button type="button" class="btn soft" data-copy="${esc(prompt)}">${ico('list')}<span>Chép lời nhờ chữa bài</span></button><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener"><span>Mở Claude rồi dán vào</span>${ico('out')}</a></div></div>` }
+// không có thầy AI trên trang: tự soát năm lỗi người Việt hay mắc, hoặc chép lời nhờ. Bật thầy miễn phí ngay tại đây thì chữa luôn bài đang mở (lai)
+function tuSoat(el,prompt,lai){ el.innerHTML=selfCheck(prompt); const b=$('[data-gembat]',el); if(b&&lai) b.onclick=()=>gemMo(lai) }
+function selfCheck(prompt){ return `<div class="fix"><p class="tip">${SOLO?'Thầy AI đang tắt trên máy này nên chưa chữa được ngay. Bật miễn phí ở nút dưới, hoặc tự':'Claude chưa được bật cho trang này. Tự'} soát nhanh năm chỗ người Việt hay quên.</p><ul class="chk">${['Việc đã qua: động từ đã ở thì quá khứ chưa? (go, went)','He, she, it: động từ đã thêm s chưa? (she works)','Từ hai cái trở lên: danh từ đã thêm s chưa? (two friends)','Trước danh từ đếm được số ít: đã có a, an, the hoặc my chưa?','Câu nào cũng có chủ ngữ và động từ chưa? (I am tired, không phải I tired)'].map(x=>`<li><label><input type="checkbox"> <span>${x}</span></label></li>`).join('')}</ul><div class="btns">${SOLO?nutBat('Bật thầy miễn phí'):''}<button type="button" class="btn soft" data-copy="${esc(prompt)}">${ico('list')}<span>Chép lời nhờ chữa bài</span></button><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener"><span>Mở Claude rồi dán vào</span>${ico('out')}</a></div></div>` }
 
 // ---- trò chuyện ----
-const scene = id=>{ const s=SCENES.find(x=>x[0]===id)||SCENES.find(x=>x[0]==='free'), l=PLAYS[s[0]][0]; return {id:s[0],vi:s[1],who:s[2],name:person(s[0]).n,open:l[0],openvi:l[1]} };
+const scene = id=>{ const s=SCENES.find(x=>x[0]===id)||SCENES.find(x=>x[0]==='free'), l=PLAYS[s[0]][0]; return {id:s[0],vi:s[1],who:s[0]==='free'&&tenThay()==='Bara'?s[2].replace('You are Claude,',"You are Bara, the app's friendly capybara and"):s[2],name:person(s[0]).n,open:l[0],openvi:l[1]} };
 // Claude trả lời kèm luôn nghĩa tiếng Việt, câu sửa và hai câu gợi ý, nên bấm Dịch hay Gợi ý là có ngay, không phải hỏi thêm lần nữa
 const mucNoi = ()=>/^B/.test(lastTest()?.lv||'')?['A2 to B1','one to three short sentences','Under 45 words']:['A2','one or two short sentences','Under 35 words'];
 const rolePrompt = (s,bare)=>{ const thay=s.id==='free', [lv,cau,dai]=mucNoi(); return `${thay?'':'Role-play for English speaking practice. '}${s.who}

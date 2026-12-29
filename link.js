@@ -36,7 +36,11 @@ const link = (()=>{
       if(x.code==='key_400'&&back&&/fallback/i.test(x.message)){ nofall.add(c.model); return sample(input,o,again) } throw x }
   }
   const pick=t=>{ const a=t.search(/[[{]/), b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']')); if(a<0||b<a) throw 0; return JSON.parse(t.slice(a,b+1)) };
-  sample.json=async(input,o={})=>{ const r=await sample(input,{effort:'medium',...o}); try{ return pick(r.text) }catch{ const q=typeof input==='string'?[{role:'user',content:input}]:input, r2=await sample([...q,{role:'assistant',content:r.text},{role:'user',content:'That was not valid JSON. Send the same answer again as valid JSON only.'}],{effort:'medium',...o}); try{ return pick(r2.text) }catch{ throw oops('invalid_json') } } };
-  function wire(){ if(!SOLO) return; cap.sample=on()?sample:null; box=null }
-  return {get,set,on,connect,models,wire,name(){ const c=get(); return (c.list||[]).find(m=>m.id===c.model)?.name||'' }};
+  // hỏi để lấy JSON: trả lời hỏng khuôn thì nhờ gửi lại đúng một lần. hoi là cửa hỏi nào cũng được (Claude ở đây, Gemini ở mienphi.js)
+  const quaJSON=hoi=>async(input,o={})=>{ const r=await hoi(input,{effort:'medium',...o}); try{ return pick(r.text) }catch{ const q=typeof input==='string'?[{role:'user',content:input}]:input, r2=await hoi([...q,{role:'assistant',content:r.text},{role:'user',content:'That was not valid JSON. Send the same answer again as valid JSON only.'}],{effort:'medium',...o}); try{ return pick(r2.text) }catch{ throw oops('invalid_json') } } };
+  sample.json=quaJSON(sample);
+  function wire(){ if(!SOLO) return; cap.sample=on()?sample:thayG.on()?thayG.sample:null; box=null } // khoá Claude trước, rồi tới Gemini miễn phí
+  return {get,set,on,connect,models,wire,quaJSON,name(){ const c=get(); return (c.list||[]).find(m=>m.id===c.model)?.name||'' }};
 })();
+// tên người thầy đang trả lời: Claude khi máy nối Claude, còn lại là Bara
+const tenThay = ()=>!SOLO||link.on()?'Claude':'Bara';

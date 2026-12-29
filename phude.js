@@ -29,19 +29,19 @@ const gem = (()=>{
     const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L}); return L;
   }
   // gọi một bản Gemini, chữ về tới đâu đưa ra tới đó. Trả về {text, het: lý do dừng}
-  async function goi(model,body,{onText,signal}={}){
+  async function goi(model,body,{onText,signal,cho=180000}={}){
     const ac=new AbortController(), bo=()=>ac.abort(); signal?.addEventListener('abort',bo); let hen=0, lau=false, text='', het=''; const doi=ms=>{ clearTimeout(hen); hen=setTimeout(()=>{ lau=true; bo() },ms) }, hong=e=>signal?.aborted||e?.code?e:oops(lau?'gem_ban':'offline',e?.message);
     const nhan=k=>{ const d=k.split(/\r?\n/).filter(x=>x.startsWith('data:')).map(x=>x.slice(5).trim()).join(''); if(!d||d==='[DONE]') return; let j; try{ j=JSON.parse(d) }catch{ return } if(j.error) throw doc1(j.error.code,j.error,true);
       if(j.promptFeedback?.blockReason) throw oops('gem_chan',j.promptFeedback.blockReason); const c=j.candidates?.[0]; if(!c) return; const t=(c.content?.parts||[]).filter(p=>!p.thought&&p.text).map(p=>p.text).join(''); if(t){ text+=t; onText?.(text) } if(c.finishReason) het=c.finishReason };
-    try{ doi(180000); const r=await fetch(`${GOC}models/${model}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':get().key||''},body:JSON.stringify(body),signal:ac.signal}); if(!r.ok) throw await loi(r,true);
-      const rd=r.body.getReader(), dc=new TextDecoder(); let dem=''; for(;;){ const {value,done}=await rd.read(); dem+=done?dc.decode()+'\n\n':dc.decode(value,{stream:true}); doi(90000); let m; while(m=/\r?\n\r?\n/.exec(dem)){ const k=dem.slice(0,m.index); dem=dem.slice(m.index+m[0].length); nhan(k) } if(done) break } }
+    try{ doi(cho); const r=await fetch(`${GOC}models/${model}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':get().key||''},body:JSON.stringify(body),signal:ac.signal}); if(!r.ok) throw await loi(r,true);
+      const rd=r.body.getReader(), dc=new TextDecoder(); let dem=''; for(;;){ const {value,done}=await rd.read(); dem+=done?dc.decode()+'\n\n':dc.decode(value,{stream:true}); doi(Math.min(cho,90000)); let m; while(m=/\r?\n\r?\n/.exec(dem)){ const k=dem.slice(0,m.index); dem=dem.slice(m.index+m[0].length); nhan(k) } if(done) break } }
     catch(e){ throw hong(e) } finally{ clearTimeout(hen); signal?.removeEventListener('abort',bo) }
     if(/SAFETY|RECITATION|PROHIBITED|BLOCKLIST|SPII/.test(het)) throw oops('gem_chan',het); return {text,het};
   }
   return {get,set,on,nho,connect,goi,oops};
 })();
 const gemFail = e=>({tep_mat:'Không thấy video này trong máy nữa. Chọn lại video nhé.',tep_cam:'Video này không có tiếng, hoặc máy không đọc được phần tiếng.',key_la:'Khoá này chưa đúng dạng. Chép lại cả khoá rồi dán vào ô trên.',key_bad:'Google không nhận khoá này. Có thể chép thiếu, hoặc khoá đã bị xoá.',key_denied:'Khoá này chưa được dùng Gemini. Tạo khoá mới trong Google AI Studio rồi dán lại.',gem_vung:'Google chưa mở Gemini ở nơi bạn đang nối mạng. Nếu đang bật VPN thì tắt đi rồi thử lại.',
-  gem_cho:'Google đang nhận quá nhiều yêu cầu. Đợi một phút rồi thử lại.',gem_het:'Hôm nay đã hết lượt miễn phí của Google, mai có lại. Giờ xem tạm bằng chữ của YouTube.',model_gone:'Khoá này không có bản Gemini nào dùng được. Bấm Kiểm tra lại trong Cài đặt.',gem_ban:'Máy chủ của Google đang quá tải. Lát nữa thử lại.',gem_video:'Google không mở được video này. Xem tạm bằng chữ của YouTube.',
+  gem_cho:'Google đang nhận quá nhiều yêu cầu. Đợi một phút rồi thử lại.',gem_het:`Hết lượt miễn phí của Google rồi, ${gioLai()} lại có. Giờ xem tạm bằng chữ của YouTube.`,model_gone:'Khoá này không có bản Gemini nào dùng được. Bấm Kiểm tra lại trong Cài đặt.',gem_ban:'Máy chủ của Google đang quá tải. Lát nữa thử lại.',gem_video:'Google không mở được video này. Xem tạm bằng chữ của YouTube.',
   gem_chan:'Google không chép lời video này. Xem tạm bằng chữ của YouTube.',offline:'Mất mạng giữa chừng. Có mạng lại thì app làm tiếp.'}[e?.code]||`Chưa làm được phụ đề. ${e?.message?'Google báo: '+String(e.message).slice(0,160):''}`);
 
 // ---- nơi cất phụ đề trên máy này ----
@@ -103,7 +103,7 @@ Rules:
         if(e.code==='gem_400'&&muc<2){ gem.nho(m,{muc:++muc}); continue }
         if(e.code==='gem_cho'&&lan<2&&e.cho<=90){ lan++; s.cho=Date.now()+(e.cho||20)*1000; bao(s); await wait((e.cho||20)*1000+400); s.cho=0; continue }
         if(e.code==='gem_ban'&&!lan){ lan++; await wait(2500); continue }
-        if(e.code==='gem_het') gem.nho(m,{het:Date.now()+3*3600e3}); if(['key_bad','key_denied','gem_vung','gem_video','offline'].includes(e.code)||e.code==='gem_chan'&&chan++) throw e; break } } }
+        if(e.code==='gem_het') gem.nho(m,{het:Math.min(thayG.lucLai(),Date.now()+3*3600e3)}); if(['key_bad','key_denied','gem_vung','gem_video','offline'].includes(e.code)||e.code==='gem_chan'&&chan++) throw e; break } } }
     throw loi;
   }
   async function lam(s){
@@ -143,16 +143,16 @@ const pdTin = s=>{
 
 // ---- ô dán khoá: dùng trong tờ giấy nổi dưới video, trang #phu-de và Cài đặt ----
 const pdBox = {msg:'',tot:false,ban:false,hien:false};
-const pdHTML = ()=>{
-  const m=pdBox.msg?`<p class="note ${pdBox.tot?'good':''}" role="status">${esc(pdBox.msg)}</p>`:'', giu='<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Đừng gửi khoá cho ai.</p>';
+const pdHTML = kieu=>{ const noi=kieu==='noi'; // noi: ô này nằm trong tờ bật trò chuyện (mienphi.js), nên không kể chuyện phụ đề
+  const m=pdBox.msg?`<p class="note ${pdBox.tot?'good':''}" role="status">${esc(pdBox.msg)}</p>`:'', giu=noi?'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. Đừng gửi khoá cho ai.</p>':'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Đừng gửi khoá cho ai.</p>';
   if(gem.on()) return `<p class="state on"><b>Đang bật.</b> Video YouTube nào trong app cũng có phụ đề Anh và Việt, video bạn chọn từ máy cũng vậy.</p><p>${phu.dem()?`Đã có phụ đề cho ${phu.dem()} video, cất trên máy này.`:'Video đầu tiên mất khoảng một phút. Làm xong thì cất trên máy này, lần sau hiện ngay.'}</p>${m}<div class="btns"><button type="button" class="btn line" data-g="thu" ${pdBox.ban?'disabled':''}>${ico('redo')}<span>${pdBox.ban?'Đang thử khoá…':'Kiểm tra lại'}</span></button><button type="button" class="btn line" data-g="xoa">Xoá khoá khỏi máy này</button></div>${giu}`;
-  return `<p>Google Gemini nghe video, chép lời tiếng Anh từng câu rồi dịch sang tiếng Việt. Miễn phí, không cần thẻ ngân hàng. Làm ba bước này một lần thôi:</p><ol class="tips"><li>Bấm <b>Lấy khoá miễn phí</b>, đăng nhập Google.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), rồi bấm <b>Copy</b>.</li><li>Quay lại đây, bấm <b>Dán khoá</b>.</li></ol>
+  return `<p>${noi?'':'Google Gemini nghe video, chép lời tiếng Anh từng câu rồi dịch sang tiếng Việt. '}Miễn phí, không cần thẻ ngân hàng. Làm ba bước này một lần thôi:</p><ol class="tips"><li>Bấm <b>Lấy khoá miễn phí</b>, đăng nhập Google.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), rồi bấm <b>Copy</b>.</li><li>Quay lại đây, bấm <b>Dán khoá</b>.</li></ol>
     <div class="btns"><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">${ico('out')}<span>Lấy khoá miễn phí</span></a><button type="button" class="btn" data-g="dan" ${pdBox.ban?'disabled':''}>${ico('key')}<span>${pdBox.ban?'Đang thử khoá…':'Dán khoá'}</span></button></div>
     <label class="pdk">Hoặc tự dán vào đây<span class="inb"><input class="tx" type="${pdBox.hien?'text':'password'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Khoá Gemini"><button type="button" class="ib" data-g="mat" aria-label="${pdBox.hien?'Ẩn khoá':'Hiện khoá'}">${ico('eye')}</button></span></label>${m}${giu}`;
 };
-function pdGan(el,xong){
-  if(!el) return; const ve=()=>{ if(el.isConnected) el.innerHTML=pdHTML() };
-  const thu=async k=>{ if(pdBox.ban) return; pdBox.ban=true; pdBox.msg=''; ve(); try{ await gem.connect(k); pdBox.tot=true; pdBox.msg='Xong. Từ giờ video nào cũng có phụ đề Anh và Việt.'; toast('Đã bật phụ đề Anh + Việt.') }catch(e){ pdBox.tot=false; pdBox.msg=gemFail(e) } pdBox.ban=false; ve(); if(pdBox.tot) xong?.(); else { const o=$('input',el); if(o) o.value=k } };
+function pdGan(el,xong,kieu){
+  if(!el) return; const ve=()=>{ if(el.isConnected) el.innerHTML=pdHTML(kieu) };
+  const thu=async k=>{ if(pdBox.ban) return; pdBox.ban=true; pdBox.msg=''; ve(); try{ await gem.connect(k); pdBox.tot=true; pdBox.msg='Xong. Từ giờ video nào cũng có phụ đề Anh và Việt.'; toast(kieu==='noi'?'Google đã nhận khoá.':'Đã bật phụ đề Anh + Việt.') }catch(e){ pdBox.tot=false; pdBox.msg=gemFail(e) } pdBox.ban=false; ve(); if(pdBox.tot) xong?.(); else { const o=$('input',el); if(o) o.value=k } };
   el.onclick=async e=>{ const g=e.target.closest('[data-g]')?.dataset.g; if(!g) return;
     if(g==='dan'){ let t=''; try{ t=(await navigator.clipboard.readText()).trim() }catch{} if(t) return thu(t); const o=$('input',el); o?.focus(); toast('Chạm giữ vào ô bên dưới rồi chọn Dán.') }
     if(g==='mat'){ pdBox.hien=!pdBox.hien; const o=$('input',el), v=o.value; ve(); $('input',el).value=v } if(g==='thu') thu(gem.get().key); if(g==='xoa'){ gem.set(null); pdBox.tot=true; pdBox.msg='Đã xoá khoá khỏi máy này. Phụ đề đã làm vẫn còn.'; ve() } };
