@@ -1,6 +1,14 @@
-# Mở miệng 2027
+# Fluentia
 
-Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết. Muốn nói chuyện thì bấm nút tròn vàng ở giữa thanh dưới để trò chuyện với Claude.
+Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết. Muốn nói chuyện thì bấm hình tròn mặt Bara ở giữa thanh dưới để trò chuyện với Claude.
+
+## Bara và các bạn
+
+Bara (capybara) dẫn đường ở trang Hôm nay và là người trò chuyện chính. Fio (cáo) lo phần nghe, Én phần nói, Mùi (dê) phần đọc viết, Vịt phần sổ từ; các con khác đóng vai trong 15 tình huống. Tất cả là hình vẽ riêng bằng SVG trong `ban.js`, dán như sticker lên ảnh thật.
+
+Giao diện tự đổi theo mùa và ngày lễ: mùa đông, năm mới, Tết Đinh Mùi, mùa xuân, mùa hè, mùa thu. Muốn giữ một kiểu thì vào **Cài đặt**, mục **Giao diện**. Ngày bắt đầu và kết thúc từng dịp nằm ở đầu `mua.js`.
+
+Hai sticker ảnh `canh/toi-ua.webp` và `canh/toi-mlem.webp` là ảnh của chủ nhân app. Ai chép kho này về dùng thì thay bằng ảnh của mình.
 
 ## Ba nơi chạy, cùng một mã nguồn
 
@@ -15,7 +23,7 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 ## Trò chuyện với Claude
 
 - **Trên claude.ai:** bấm Nói chuyện ngay, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có.
-- **Trên GitHub Pages, cách nhanh:** vào Trò chuyện, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm nút vàng là mở, không cần khoá. Đường dẫn chỉ lưu trên máy đó.
+- **Trên GitHub Pages, cách nhanh:** vào Trò chuyện, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm **Nói chuyện ngay** là mở, không cần khoá. Đường dẫn chỉ lưu trên máy đó.
 - **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
@@ -68,7 +76,7 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `canh/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
@@ -110,7 +118,9 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
 | `rooms3.js` | Soi chỗ nối âm trong một câu, phòng đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
-| `art.js`, `img/` | Khuôn mặt vẽ cho thầy và người trò chuyện, cảnh theo mùa, ảnh minh hoạ và tên người chụp |
+| `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
+| `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
+| `art.js`, `img/` | Ảnh minh hoạ cho từng bài và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
 | `tools/` | Vẽ lại biểu tượng, gom câu cần thu, thu và gói giọng đọc, gộp gói cho trang trên claude.ai, cắt phim |
 
@@ -134,13 +144,13 @@ node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Page
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm
-node contrast.js 390 0 '#hom-nay' '#tro-chuyen'    # độ rõ của chữ trên nền
+node contrast.js 390 0 '#hom-nay' '#tro-chuyen'    # độ rõ của chữ trên nền; thêm MUA=tet ở đầu để thử giao diện Tết
 node year.js                                       # cả năm 2027, chạy lâu
 ```
 
 ## Không đưa lên đây
 
-Khoá Claude API, khoá Azure và file sao lưu tiến độ (`mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
+Khoá Claude API, khoá Azure và file sao lưu tiến độ (`fluentia-….json`, bản cũ là `mo-mieng-….json`). Ứng dụng chỉ giữ khoá trong trình duyệt, không ghi vào file sao lưu.
 
 ## Nguồn
 
@@ -149,6 +159,6 @@ Khoá Claude API, khoá Azure và file sao lưu tiến độ (`mo-mieng-….json
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
 - Giọng thu sẵn cho câu mẫu và từ lẻ: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
 - Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
-- Khuôn mặt và cảnh theo mùa vẽ bằng mã trong `art.js`.
+- Bara và các bạn: vẽ riêng cho app này bằng mã trong `ban.js`. Phông chữ: Google Sans Flex và Shantell Sans, giấy phép OFL, lấy từ Google Fonts.
 - Nối với Claude: Anthropic SDK for TypeScript 1.21.0, giấy phép Apache 2.0. Giấy phép của các gói đi kèm nằm trong `vendor/anthropic-sdk-LICENSE.txt`. Bản trong `vendor/` được đóng gói bằng esbuild 0.28.2 từ mã gốc, không sửa gì: `esbuild --bundle --minify --format=iife --platform=browser`, gán vào `globalThis.AnthropicSDK`.
 - Các video khác chỉ là đường dẫn tới YouTube và thuộc về kênh gốc.

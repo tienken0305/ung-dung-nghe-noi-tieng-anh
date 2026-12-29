@@ -3,6 +3,7 @@
 
 # file sao lưu tiến độ học và khoá: chuyện riêng, đừng đưa lên đây
 mo-mieng-*.json
+fluentia-*.json
 .env
 .env.*
 

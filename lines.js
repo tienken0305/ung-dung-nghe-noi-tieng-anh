@@ -1,21 +1,21 @@
 // Người trò chuyện, kịch bản có sẵn và những câu thầy hay nói.
-// PEOPLE[cảnh]: tên, vai, giọng (w1–w5 nữ, m1–m3 nam), nét mặt. Giọng thu sẵn theo đúng tên giọng ở đây.
+// PEOPLE[cảnh]: tên, vai, giọng (w1–w5 nữ, m1–m3 nam), con vật đóng vai (vẽ trong ban.js). Giọng thu sẵn theo đúng tên giọng ở đây.
 const PEOPLE = {
- free:{n:'Claude',r:'Thầy của bạn',v:'m1',f:{skin:1,hair:'short',hc:0,top:0,glasses:1}},
- smalltalk:{n:'Sam',r:'Bạn mới quen',v:'m1',f:{skin:0,hair:'wavy',hc:2,top:1}},
- hobby:{n:'Mia',r:'Bạn cùng sở thích',v:'w2',f:{skin:2,hair:'bun',hc:0,top:2}},
- cafe:{n:'Ella',r:'Nhân viên quán cà phê',v:'w4',f:{skin:0,hair:'bob',hc:3,top:3,apron:1}},
- work:{n:'Alex',r:'Đồng nghiệp mới',v:'m2',f:{skin:3,hair:'curly',hc:0,top:4}},
- interview:{n:'Ms. Carter',r:'Người phỏng vấn',v:'w3',f:{skin:3,hair:'bob',hc:0,top:0,glasses:1}},
- hotel:{n:'Daniel',r:'Lễ tân khách sạn',v:'m3',f:{skin:1,hair:'side',hc:1,top:5}},
- doctor:{n:'Dr. Lee',r:'Bác sĩ',v:'w5',f:{skin:1,hair:'long',hc:0,top:6}},
- directions:{n:'Grace',r:'Người qua đường',v:'w5',f:{skin:2,hair:'long',hc:1,top:3}},
- movie:{n:'Ben',r:'Bạn mê phim',v:'m3',f:{skin:0,hair:'beard',hc:1,top:4}},
- shop:{n:'Lucy',r:'Nhân viên cửa hàng',v:'w4',f:{skin:1,hair:'bun',hc:3,top:1}},
- weekend:{n:'Sam',r:'Bạn thân',v:'m1',f:{skin:0,hair:'wavy',hc:2,top:1}},
- neighbor:{n:'Nora',r:'Hàng xóm mới',v:'w3',f:{skin:0,hair:'long',hc:3,top:2}},
- debate:{n:'Ben',r:'Bạn thích tranh luận',v:'m3',f:{skin:0,hair:'beard',hc:1,top:4}},
- plan:{n:'Mia',r:'Bạn rủ đi chơi',v:'w2',f:{skin:2,hair:'bun',hc:0,top:2}}
+ free:{n:'Claude',r:'Thầy của bạn',v:'m1',b:'bara'},
+ smalltalk:{n:'Sam',r:'Bạn mới quen',v:'m1',b:'cho'},
+ hobby:{n:'Mia',r:'Bạn cùng sở thích',v:'w2',b:'meo'},
+ cafe:{n:'Ella',r:'Nhân viên quán cà phê',v:'w4',b:'gau'},
+ work:{n:'Alex',r:'Đồng nghiệp mới',v:'m2',b:'ho'},
+ interview:{n:'Ms. Carter',r:'Người phỏng vấn',v:'w3',b:'cu'},
+ hotel:{n:'Daniel',r:'Lễ tân khách sạn',v:'m3',b:'canh'},
+ doctor:{n:'Dr. Lee',r:'Bác sĩ',v:'w5',b:'tho'},
+ directions:{n:'Grace',r:'Người qua đường',v:'w5',b:'koala'},
+ movie:{n:'Ben',r:'Bạn mê phim',v:'m3',b:'truc'},
+ shop:{n:'Lucy',r:'Nhân viên cửa hàng',v:'w4',b:'chuot'},
+ weekend:{n:'Sam',r:'Bạn thân',v:'m1',b:'cho'},
+ neighbor:{n:'Nora',r:'Hàng xóm mới',v:'w3',b:'nhim'},
+ debate:{n:'Ben',r:'Bạn thích tranh luận',v:'m3',b:'truc'},
+ plan:{n:'Mia',r:'Bạn rủ đi chơi',v:'w2',b:'meo'}
 };
 // PLAYS[cảnh]: [câu của họ, nghĩa, câu bạn có thể trả lời, nghĩa]. Câu đầu cũng là lời chào khi nói chuyện với Claude.
 const PLAYS = {
@@ -134,4 +134,3 @@ function castVoa(){ if(voaCast) return voaCast; voaCast={}; let odd=0; const pic
 // giọng của một nhân vật trong bài nghe; giọng hỏi một câu trong danh sách câu hỏi theo chủ đề
 function lineVoice(key,who){ const v=castVoa()[key]; if(v) return v[who]||'w1'; const i=LESSONS.findIndex(l=>l.id===key); return i<0?'w1':new Set(LESSONS[i].lines.map(l=>l[0])).size===1?(i%2?'w1':'m1'):who==='A'?'w1':'m1' }
 const askVoice = q=>{ for(const t of THEMES){ const i=t.q.indexOf(q); if(i>=0) return i%2?'m1':'w1' } return 'w1' };
-const VFACE = {w1:{skin:0,hair:'long',hc:1,top:1},w2:PEOPLE.hobby.f,w3:PEOPLE.interview.f,w4:PEOPLE.shop.f,w5:PEOPLE.directions.f,m1:PEOPLE.smalltalk.f,m2:PEOPLE.work.f,m3:PEOPLE.movie.f};

@@ -10,9 +10,9 @@ DTSTAMP:20261229T000000Z
 DTSTART:20270101T130000
 DTEND:20270101T134500
 RRULE:FREQ=DAILY;UNTIL=20271231T235959
-SUMMARY:Học tiếng Anh với Mở miệng
-DESCRIPTION:Mở ứng dụng Mở miệng và bấm Bắt đầu học. B
- ài hôm nay đã xếp sẵn.
+SUMMARY:Học tiếng Anh với Fluentia
+DESCRIPTION:Mở ứng dụng Fluentia và bấm Bắt đầu học. Bài h
+ ôm nay đã xếp sẵn.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Đến giờ học tiếng Anh

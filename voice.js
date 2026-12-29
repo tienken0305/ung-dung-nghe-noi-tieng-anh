@@ -137,7 +137,7 @@ function sayBox(el,text,o={}){
     ${st.typed?`<form class="typed"><label>Đọc to câu trên, rồi gõ lại đúng những gì bạn vừa nói. Trên điện thoại: chọn bàn phím tiếng Anh rồi bấm micro của bàn phím.<textarea rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en"></textarea></label><button class="btn">Chấm</button></form>`:''}
     <div class="out">${st.az?azureHTML(st.az):st.res?`<p class="verdict"><b>${st.res.ok}/${st.res.n} từ đúng.</b> ${scoreWord(st.res.pct)}.</p>${faultHTML(faults(st.res))}`:''}</div>`;
   };
-  const done=(res,az)=>{ st.res=res; st.az=az||null; st.busy=''; st.live=''; noteWords(res); addPt('say',az?az.score:res.pct); addWords(res.ok); draw(); o.onScore?.(res,az) };
+  const done=(res,az)=>{ st.res=res; st.az=az||null; st.busy=''; st.live=''; noteWords(res); addPt('say',az?az.score:res.pct); addWords(res.ok); if(res.pct>=90) dungSai(true); else if(res.pct<50) dungSai(false); draw(); o.onScore?.(res,az) };
   const fail=c=>{ st.busy=''; st.live=''; if(c==='type'||c==='denied'||c==='lang') st.typed=true; st.msg=c==='type'?'':(EARMSG[c]||EARMSG.fail)(); if(c==='cancel') st.msg=''; draw() };
   async function mic(){
     if(st.busy==='hear') return st.ses?.stop(); if(st.busy) return; st.msg=''; st.live=''; st.typed=false;

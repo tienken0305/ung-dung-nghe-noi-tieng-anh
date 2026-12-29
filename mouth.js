@@ -1,45 +1,57 @@
 // Cái miệng: vẽ bằng SVG, đổi hình theo tham số.
 // o mở (0–1), w bẹt sang ngang, r chu tròn, t hai hàm răng khép, g lưỡi thò ra, u đầu lưỡi đưa lên, s cười, v răng trên chạm môi dưới
-const REST = {o:0,w:.1,r:0,t:0,g:0,u:0,s:.45,v:0};
+const REST = {o:0,w:.1,r:0,t:0,g:0,u:0,s:.3,v:0};
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TW = [.62,.72,.86,1,1.16,1.16,1,.86,.72,.62], TWS = TW.reduce((a,b)=>a+b,0);
+const TW = [.6,.74,.9,1.2,1.2,.9,.74,.6], TWS = TW.reduce((a,b)=>a+b,0);
+
+// Màu chuyển dùng chung cho mọi cái miệng và khuôn mặt, chèn một lần vào trang.
+const GRADS = (()=>{
+  const L=(id,s,o='x1="0" y1="0" x2="0" y2="1"')=>`<linearGradient id="${id}" ${o}>${s.map(([k,c,a=1])=>`<stop offset="${k}" stop-color="${c}"${a<1?` stop-opacity="${a}"`:''}/>`).join('')}</linearGradient>`;
+  const R=(id,s,o='cx=".5" cy=".5" r=".5"')=>`<radialGradient id="${id}" ${o}>${s.map(([k,c,a=1])=>`<stop offset="${k}" stop-color="${c}"${a<1?` stop-opacity="${a}"`:''}/>`).join('')}</radialGradient>`;
+  return L('gUp',[[0,'#fff',.2],[.4,'#fff',0],[1,'#4a0c1c',.4]])+L('gLo',[[0,'#4a0c1c',.34],[.3,'#4a0c1c',0],[.55,'#fff',.14],[1,'#4a0c1c',.26]])+L('gHole',[[0,'#1d070f'],[.55,'#4c1422'],[1,'#7a2836']])+L('gTooth',[[0,'#e9dfe0'],[.35,'#fffdfb'],[1,'#fff']])+L('gTooth2',[[0,'#efe8e6'],[1,'#d5c7c7']])+
+    L('gSide',[[0,'#2a0a14',.62],[.2,'#2a0a14',0],[.8,'#2a0a14',0],[1,'#2a0a14',.62]],'x1="0" y1="0" x2="1" y2="0"')+R('gTong',[[0,'#f8a39f'],[.6,'#e9797d'],[1,'#c9525f']],'cx=".42" cy=".2" r=".9"')+R('gGl',[[0,'#fff',.85],[.5,'#fff',.35],[1,'#fff',0]])+R('gSh',[[0,'#a4513a',.5],[.6,'#a4513a',.2],[1,'#a4513a',0]])+R('gLi',[[0,'#fff',.6],[1,'#fff',0]])+
+    R('gSkin',[[0,'#ffe6d3'],[.5,'#fbd0b0'],[1,'#eaa983']],'cx=".4" cy=".34" r=".78"');
+})();
+const gradsIn = ()=>{ if(!document.getElementById('grads')) document.body.insertAdjacentHTML('beforeend',`<svg id="grads" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${GRADS}</defs></svg>`) };
 
 function mouthPaths(p,fat=1){ // fat: độ dày của môi, miệng trên khuôn mặt vẽ mỏng hơn
-  const q = {...REST,s:0,...p}, cx=200, cy=138, H=Math.max(q.o*124, q.t*38, q.g*34, q.v*14);
-  const W=148+24*q.w+10*q.s-76*q.r, iw=Math.max(26,W-32-6*q.r), hu=3+H*.38, hl=3+H*.62;
-  const tu=(33+8*q.r-4*q.w)*fat, tl=(45+9*q.r-6*q.w)*fat, yc=cy+4-20*q.s+H*.06, f=n=>n.toFixed(1);
-  const X=k=>[f(cx-k),f(cx+k)], up=k=>f(cy-hu-tu*k), lo=k=>f(cy+hl+tl*k);
-  const [a1,a2]=X(W),[b1,b2]=X(W*.72),[c1,c2]=X(W*.44),[d1,d2]=X(W*.2),[e1,e2]=X(W*.08);
-  const top=`M${a1} ${f(yc)}C${b1} ${up(.42)} ${c1} ${up(1.06)} ${d1} ${up(1)}Q${e1} ${up(.98)} ${cx} ${up(.72)}Q${e2} ${up(.98)} ${d2} ${up(1)}C${c2} ${up(1.06)} ${b2} ${up(.42)} ${a2} ${f(yc)}`;
-  const [g1,g2]=X(W*.78),[h1,h2]=X(W*.42);
-  const out=top+`C${g2} ${lo(.62)} ${h2} ${lo(1.1)} ${cx} ${lo(1.08)}C${h1} ${lo(1.1)} ${g1} ${lo(.62)} ${a1} ${f(yc)}Z`;
-  const [i1,i2]=X(iw),[j1,j2]=X(iw*.62),[k1,k2]=X(iw*.24),yi=f(yc+1);
-  const iu=`M${i1} ${yi}C${j1} ${f(cy-hu*1.12)} ${k1} ${f(cy-hu*1.1)} ${cx} ${f(cy-hu*.9)}C${k2} ${f(cy-hu*1.1)} ${j2} ${f(cy-hu*1.12)} ${i2} ${yi}`;
-  const inn=iu+`C${j2} ${f(cy+hl*1.16)} ${k2} ${f(cy+hl*1.1)} ${cx} ${f(cy+hl*1.1)}C${k1} ${f(cy+hl*1.1)} ${j1} ${f(cy+hl*1.16)} ${i1} ${yi}Z`;
-  const ul=top+`L${i2} ${yi}`+`C${j2} ${f(cy-hu*1.12)} ${k2} ${f(cy-hu*1.1)} ${cx} ${f(cy-hu*.9)}C${k1} ${f(cy-hu*1.1)} ${j1} ${f(cy-hu*1.12)} ${i1} ${yi}Z`;
-  const th=22+8*Math.min(1,q.o*1.6), ty=cy-hu*1.12-4, by0=cy+hl*1.12-15, by=by0+(ty+th-by0)*Math.max(q.t,0);
-  const ty2=q.v? ty+(cy+hl*.9-th-ty)*q.v : ty;
-  const tongueY=cy+hl*1.02, ry=hl*.5+6;
-  const tg=q.g>.05?`M${f(cx-iw*.46)} ${f(cy+hl*1.3)}C${f(cx-iw*.5)} ${f(ty+th-6)} ${f(cx+iw*.5)} ${f(ty+th-6)} ${f(cx+iw*.46)} ${f(cy+hl*1.3)}Z`
-    :q.u>.05?`M${f(cx-iw*.5)} ${f(cy+hl*1.4)}C${f(cx-iw*.46)} ${f(cy+hl*.3)} ${f(cx-iw*.2)} ${f(ty+th*.55)} ${cx} ${f(ty+th*.5)}C${f(cx+iw*.2)} ${f(ty+th*.55)} ${f(cx+iw*.46)} ${f(cy+hl*.3)} ${f(cx+iw*.5)} ${f(cy+hl*1.4)}Z`
-    :`M${f(cx-iw*.64)} ${f(tongueY+ry)}C${f(cx-iw*.6)} ${f(tongueY-ry*1.1)} ${f(cx-iw*.12)} ${f(tongueY-ry*1.1)} ${cx} ${f(tongueY-ry*.72)}C${f(cx+iw*.12)} ${f(tongueY-ry*1.1)} ${f(cx+iw*.6)} ${f(tongueY-ry*1.1)} ${f(cx+iw*.64)} ${f(tongueY+ry)}Z`;
-  const gl=`M${f(cx-W*.36)} ${lo(.42)}C${f(cx-W*.16)} ${lo(.62)} ${f(cx+W*.02)} ${lo(.62)} ${f(cx+W*.12)} ${lo(.52)}`;
-  const bow=`M${f(cx-W*.3)} ${up(.66)}Q${f(cx-W*.2)} ${up(.78)} ${f(cx-W*.1)} ${up(.68)}`;
-  const ta=iw*.36, y0=ty+th-3, y1=cy+hl*1.1+20*q.g, tp=q.g>.05?`M${f(cx-ta)} ${f(y0)}L${f(cx+ta)} ${f(y0)}C${f(cx+ta*1.12)} ${f(y1-3)} ${f(cx+ta*.6)} ${f(y1)} ${cx} ${f(y1)}C${f(cx-ta*.6)} ${f(y1)} ${f(cx-ta*1.12)} ${f(y1-3)} ${f(cx-ta)} ${f(y0)}Z`:'M0 0', tm=q.g>.05?`M${cx} ${f(y0+7)}L${cx} ${f(y1-11)}`:'M0 0';
-  return {out,inn,ul,tg,tp,tm,gl,bow,ty:ty2,th,by,iw,cx,H,q};
+  const q={...REST,s:0,...p}, cx=200, cy=140, f=n=>n.toFixed(1), H=Math.max(q.o*116,q.t*27,q.g*36,q.v*15,q.t?0:q.r*24), kin=Math.min(1,Math.max(0,(H-4)/9))*(q.t?1:1-Math.min(1,Math.max(0,q.r-.7)*4)); // kin: 0 là không thấy răng
+  const W=128+24*q.w+9*q.s-64*q.r-12*q.o, iw=Math.max(24,W-15-(q.t?5:20)*q.r), hu=1.6+H*.36, hl=1.6+H*.64;
+  const tu=(31+9*q.r-6*q.w-4*q.s)*fat, tl=(42+9*q.r-8*q.w-4*q.s)*fat, yc=cy+3-17*q.s+H*.1, yT=cy-hu-tu, yB=cy+hl+tl, dip=(8+3*q.r)*fat;
+  const x=k=>f(cx+W*k), up=k=>f(yc+(yT-yc)*k), lo=k=>f(yc+(yB-yc)*k);
+  // viền ngoài: môi trên có nhân trung, khoé miệng thon dần chứ không gãy góc
+  const top=`M${x(-1)} ${f(yc)}C${x(-.8)} ${up(.34)} ${x(-.5)} ${up(.98)} ${x(-.235)} ${up(1)}C${x(-.13)} ${up(1.01)} ${x(-.08)} ${f(yT+dip)} ${cx} ${f(yT+dip)}C${x(.08)} ${f(yT+dip)} ${x(.13)} ${up(1.01)} ${x(.235)} ${up(1)}C${x(.5)} ${up(.98)} ${x(.8)} ${up(.34)} ${x(1)} ${f(yc)}`;
+  const bot=`C${x(.84)} ${lo(.62)} ${x(.52)} ${lo(1.02)} ${cx} ${lo(1.01)}C${x(-.52)} ${lo(1.02)} ${x(-.84)} ${lo(.62)} ${x(-1)} ${f(yc)}Z`;
+  // mép trong
+  const X=k=>f(cx+iw*k), yi=f(yc+.6), sag=H<10?(10-H)*.36:0, y1=f(cy-hu*1.13-sag*.3), y2=f(cy-hu*1.05-sag*.5), y3=f(cy-hu*.98+sag), z1=f(cy+hl*1.16+sag*.2), z2=f(cy+hl*1.05+sag*.6), z3=f(cy+hl*1.03+sag);
+  const iR=`C${X(.7)} ${y1} ${X(.32)} ${y2} ${cx} ${y3}C${X(-.32)} ${y2} ${X(-.7)} ${y1} ${X(-1)} ${yi}`, iL=`C${X(-.7)} ${y1} ${X(-.32)} ${y2} ${cx} ${y3}C${X(.32)} ${y2} ${X(.7)} ${y1} ${X(1)} ${yi}`, iB=`C${X(.72)} ${z1} ${X(.36)} ${z2} ${cx} ${z3}C${X(-.36)} ${z2} ${X(-.72)} ${z1} ${X(-1)} ${yi}`, iBr=`C${X(-.72)} ${z1} ${X(-.36)} ${z2} ${cx} ${z3}C${X(.36)} ${z2} ${X(.72)} ${z1} ${X(1)} ${yi}`;
+  const inn=`M${X(-1)} ${yi}${iL}${iB}Z`, ul=`${top}L${X(1)} ${yi}${iR}Z`, ll=`M${x(-1)} ${f(yc)}L${X(-1)} ${yi}${iBr}L${x(1)} ${f(yc)}${bot}`;
+  // răng: một hàm liền, mép dưới lượn theo từng chiếc
+  const th=19+9*Math.min(1,q.o*1.5)+4*q.t, ty=cy-hu*1.1-7, tw=Math.min(iw*1.02,118), arc=u=>-6*u*u;
+  const hang=(y,h,dir,amp)=>{ let X0=cx-tw, d=`M${f(X0)} ${f(y+(dir>0?-14:14))}L${f(X0)} ${f(y+arc(-1)*dir+h*dir)}`, seams=''; TW.forEach((w,i)=>{ const a=X0+2*tw*TW.slice(0,i).reduce((m,n)=>m+n,0)/TWS, b=a+2*tw*w/TWS, ua=(a-cx)/tw, ub=(b-cx)/tw, ya=y+(h+arc(ua))*dir, yb=y+(h+arc(ub))*dir, e=(b-a)*.24; d+=`L${f(a)} ${f(ya-amp*dir)}C${f(a+1)} ${f(ya+amp*.6*dir)} ${f(a+e)} ${f(ya+amp*dir)} ${f((a+b)/2)} ${f((ya+yb)/2+amp*dir)}C${f(b-e)} ${f(yb+amp*dir)} ${f(b-1)} ${f(yb+amp*.6*dir)} ${f(b)} ${f(yb-amp*dir)}`; if(i) seams+=`M${f(a)} ${f(ya-amp*dir)}L${f(a+(cx-a)*.03)} ${f(ya-h*.62*dir)}` }); return [d+`L${f(cx+tw)} ${f(y+(dir>0?-14:14))}Z`,seams] };
+  const [tu1,se1]=hang((q.v?ty+(cy+hl*.86-th-ty)*q.v:ty)-34*(1-kin),th,1,2.6), gap=ty+th+arc(0)+4, byo=cy+hl*1.03+3, by=byo+(gap+17-byo)*Math.max(q.t,q.g*.2), [tl1,se2]=hang(by+34*(1-kin),15,-1,2);
+  // lưỡi: nằm yên, đưa đầu lên lợi, hoặc thò ra giữa hai hàm răng
+  const base=cy+hl*1.3+8, tip=q.u>.05?ty+th*.66:cy+hl*(.42-.1*q.o)+4+9*q.t, tk=q.u>.05?.5:.72;
+  const tg=`M${X(-tk)} ${f(base)}C${X(-tk*1.02)} ${f(tip+(base-tip)*.3)} ${X(-tk*.62)} ${f(tip)} ${X(-tk*.2)} ${f(tip)}Q${cx} ${f(tip+(q.u>.05?0:4))} ${X(tk*.2)} ${f(tip)}C${X(tk*.62)} ${f(tip)} ${X(tk*1.02)} ${f(tip+(base-tip)*.3)} ${X(tk)} ${f(base)}Z`;
+  const tm=q.g>.05||q.u>.05?'M0 0':`M${cx} ${f(tip+9)}L${cx} ${f(base)}`;
+  const ta=Math.min(iw*.5,60), g0=ty+th-7, g1=cy+hl*.98+20*q.g, tp=q.g>.05?`M${f(cx-ta)} ${f(g0)}L${f(cx+ta)} ${f(g0)}C${f(cx+ta*1.16)} ${f(g0+(g1-g0)*.62)} ${f(cx+ta*.72)} ${f(g1)} ${cx} ${f(g1)}C${f(cx-ta*.72)} ${f(g1)} ${f(cx-ta*1.16)} ${f(g0+(g1-g0)*.62)} ${f(cx-ta)} ${f(g0)}Z`:'M0 0';
+  // vệt bóng trên môi: hai nét ở môi trên, một mảng ở môi dưới
+  const ml=cy+hl+tl*.42, gl=`M${x(-.52)} ${f(ml-tl*.02)}C${x(-.4)} ${f(ml-tl*.2)} ${x(.05)} ${f(ml-tl*.13)} ${x(.2)} ${f(ml-tl*.07)}C${x(.1)} ${f(ml+tl*.17)} ${x(-.36)} ${f(ml+tl*.2)} ${x(-.52)} ${f(ml-tl*.02)}Z`;
+  const bow=`M${x(-.44)} ${up(.7)}Q${x(-.3)} ${up(.88)} ${x(-.17)} ${up(.86)}M${x(.17)} ${up(.86)}Q${x(.27)} ${up(.87)} ${x(.36)} ${up(.78)}`;
+  return {out:top+bot,ul,ll,inn,tu:tu1,tl:tl1,se:se1+se2,tg,tm,tp,gl,bow,yB,yT,W,q,cx,yc};
 }
-function mouthSVG(cls='',p={},gold=[]){
-  const id='m'+Math.random().toString(36).slice(2,8), m=mouthPaths(p);
-  const teeth=(k)=>TW.map((_,i)=>`<rect class="${k}${k==='tu'&&gold[i]?' au':''}" rx="6"/>`).join('');
-  const s=`<svg class="mouth ${cls}" viewBox="0 0 400 300" aria-hidden="true" data-m="${id}"><defs><clipPath id="${id}"><path class="inn" d="${m.inn}"/></clipPath></defs><path class="lip" d="${m.out}"/><path class="inn hole" d="${m.inn}"/><g clip-path="url(#${id})">${teeth('tl')}<path class="tg" d="${m.tg}"/>${teeth('tu')}</g><path class="ul" d="${m.ul}"/><path class="gl" d="${m.gl}"/><path class="gl b" d="${m.bow}"/><path class="tp" d="${m.tp}"/><path class="tm" d="${m.tm}"/></svg>`;
-  return s;
+const MP=['ul','ll','inn','tu','tl','se','tg','tm','tp','gl','bow'];
+// da: vẽ kèm phần mặt quanh miệng (mũi, nhân trung, cằm) để người học thấy đúng một khuôn miệng thật
+function mouthSVG(cls='',p={},da=true){
+  const id='m'+Math.random().toString(36).slice(2,8), m=mouthPaths(p), P=(c,x='')=>`<path class="${c}" ${x}d="${m[c.split(' ')[0]]}"/>`;
+  const mat=da?`<rect class="da" width="400" height="300" fill="url(#gSkin)"/><g class="cam" transform="translate(0 ${(m.yB-200).toFixed(1)})"><ellipse cx="200" cy="216" rx="78" ry="17" fill="url(#gSh)"/><ellipse cx="190" cy="262" rx="74" ry="34" fill="url(#gLi)" opacity=".7"/></g><ellipse cx="200" cy="40" rx="74" ry="24" fill="url(#gSh)"/><path d="M142-6C132 18 146 34 164 31C176 40 188 43 200 43S224 40 236 31C254 34 268 18 258-6Z" fill="#f9c8a6"/><path d="M142-6C132 18 146 34 164 31C176 40 188 43 200 43S224 40 236 31C254 34 268 18 258-6" fill="none" stroke="#d58b66" stroke-width="3" stroke-linecap="round" opacity=".55"/><ellipse cx="190" cy="12" rx="26" ry="17" fill="url(#gLi)"/><path d="M165 27C170 17 182 18 186 29C180 33 171 32 165 27Z" fill="#a55a3e"/><path d="M235 27C230 17 218 18 214 29C220 33 229 32 235 27Z" fill="#a55a3e"/><path d="M193 52Q190 66 192 78M207 52Q210 66 208 78" fill="none" stroke="#d58b66" stroke-width="7" stroke-linecap="round" opacity=".15"/>`:'';
+  return `<svg class="mouth ${da?'mat ':''}${cls}" viewBox="0 0 400 300" aria-hidden="true" data-m="${id}"><defs><clipPath id="${id}">${P('inn')}</clipPath></defs>${mat}${P('inn hole')}<g clip-path="url(#${id})">${P('tl','fill="url(#gTooth2)" ')}${P('tg','fill="url(#gTong)" ')}${P('tm')}${P('tu','fill="url(#gTooth)" ')}${P('se')}<path class="inn" fill="url(#gSide)" d="${m.inn}"/></g>${P('ll lip')}${P('ll','fill="url(#gLo)" ')}${P('ul lip')}${P('ul','fill="url(#gUp)" ')}${P('gl','fill="url(#gGl)" ')}${P('bow')}${P('tp','fill="url(#gTong)" ')}</svg>`;
 }
+// miệng trên khuôn mặt: ít nét hơn, vì vẽ rất nhỏ
 function mouthPut(el,p){
-  const m=mouthPaths(p,el.localName==='g'?.66:1), set=(c,d)=>el.querySelectorAll('.'+c).forEach(n=>n.setAttribute('d',d));
-  set('lip',m.out); set('inn',m.inn); set('ul',m.ul); set('tg',m.tg); set('tp',m.tp); set('tm',m.tm); set('gl',m.gl); el.querySelector('.gl.b').setAttribute('d',m.bow);
-  el.querySelector('.tg').classList.toggle('ra',m.q.g>.05);
-  const put=(c,y,h)=>{let x=m.cx-m.iw*.98; el.querySelectorAll('.'+c).forEach((n,i)=>{const w=m.iw*1.96*TW[i]/TWS; n.setAttribute('x',(x+.8).toFixed(1)); n.setAttribute('width',(w-1.6).toFixed(1)); n.setAttribute('y',y.toFixed(1)); n.setAttribute('height',h); x+=w})};
-  put('tu',m.ty,m.th); put('tl',m.by,m.H*.3+18);
+  if(el.dataset.thu) return miengThu(el,p); // con vật (ban.js)
+  const m=mouthPaths(p,el.localName==='g'?.62:1); for(const c of MP) for(const n of el.querySelectorAll('.'+c)) n.setAttribute('d',m[c]);
+  el.querySelector('.cam')?.setAttribute('transform',`translate(0 ${(m.yB-200).toFixed(1)})`);
 }
 // bộ điều khiển: mỗi miệng trên trang có đích đến, một vòng lặp chung kéo dần về đích
 const mouths=new Map(); let mraf=0;
@@ -76,7 +88,7 @@ function shapesOf(text){
   const out=[]; for(const w of String(text).split(/\s+/)){ const p=phones(ipaOf(w)); if(p.length) out.push(...p); else for(const c of w.toLowerCase()) if(/[aeiou]/.test(c)) out.push('k',{a:'æ',e:'e',i:'ɪ',o:'oʊ',u:'ʌ'}[c]); out.push(' ') } return out;
 }
 let lipT=0;
-function lipStop(p){ clearTimeout(lipT); lipT=0; document.querySelectorAll('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,p||(e.closest('.fc')?{...REST,...LIPS}:{...REST}))) }
+function lipStop(p){ clearTimeout(lipT); lipT=0; document.querySelectorAll('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,p||(e.dataset.thu?LIPS:REST))) }
 const lipMs = text=>shapesOf(text).reduce((a,p)=>a+(p===' '?46:VOW.has(p)?108:70),0); // thời gian miệng cần để nhép hết câu ở tốc độ thường
 function lipSync(text,rate=1,once=false){
   clearTimeout(lipT); const seq=shapesOf(text); let i=0; const els=()=>document.querySelectorAll('[data-live] .mouth,.mouth[data-live]');

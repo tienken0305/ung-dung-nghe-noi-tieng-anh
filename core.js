@@ -36,6 +36,7 @@ const ICON = {
  find:'M10.500 5a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM14.600 14.600 19.500 19.500',slow:'M12 5a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM12 8.500v4l2.800 1.800',brain:'M9.500 18.500h5M10 21h4M8.600 15.500C7 14.300 6 12.600 6 10.500a6 6 0 0 1 12 0c0 2.100-1 3.800-2.600 5z',bolt:'M13 3.500 6 13.500h5l-1 7 7-10h-5z',cards:'M8 4.500h11.500v11H8zM16 15.500V19.500H4.500v-11H8',gift:'M4.500 9h15v4h-15zM6 13v7h12v-7M12 9v11M12 9C9 9 7.500 7.800 7.500 6.300S9.500 4 12 9c2.500-5 4.500-4.200 4.500-2.700S15 9 12 9z',list:'M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01',plus:'M12 5v14M5 12h14',ask:'M9 9.300A3 3 0 0 1 12 6.500c1.700 0 3 1.100 3 2.700 0 2.200-3 2.400-3 4.800M12 17.500h.01',
  chat:'M4 5h12.500v8.500H9.500L6 16.500v-3H4zM19 9h1.500v8.500H19V20l-3-2.500h-4.500',head:'M4.500 15v-3a7.500 7.500 0 0 1 15 0v3M4.500 14H8v5.500H6A1.500 1.500 0 0 1 4.500 18zM19.500 14H16v5.500h2a1.500 1.500 0 0 0 1.500-1.500z',right:'M9.500 6 15.500 12l-6 6',star:'M12 4.200l2.400 4.900 5.400.8-3.900 3.800.9 5.300-4.800-2.500L7.200 19l.9-5.300-3.900-3.800 5.400-.8z',
  link:'M10 14.500a3.600 3.600 0 0 0 5.200 0l3-3a3.700 3.700 0 0 0-5.200-5.200l-1.200 1.200M14 9.500a3.600 3.600 0 0 0-5.200 0l-3 3a3.700 3.700 0 0 0 5.200 5.200l1.200-1.200',
+ lua:'M12.5 3c.6 3.6 4.9 5.6 4.9 10.2A5.4 5.4 0 0 1 12 18.8a5.4 5.4 0 0 1-5.4-5.5c0-2.300 1.200-3.800 2.200-5 .3 1.400 1 2.200 1.800 2.500C10.3 8 10.8 5.2 12.5 3z',
  send:'M12 19V5.500M6 11l6-6 6 6',key:'M15 4.500a4.500 4.500 0 1 0-3.900 6.800L5 17.500V20h2.500v-2H10v-2.500l2.800-2.800A4.500 4.500 0 0 0 15 4.500zM16 8h.01',text:'M5 6h14a2.500 2.500 0 0 1 2.500 2.500v7a2.500 2.500 0 0 1-2.500 2.500H5a2.500 2.500 0 0 1-2.500-2.500v-7A2.500 2.500 0 0 1 5 6zM6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8.500 14.200h7',vi:'M4 6h9M8.500 4v2M11.500 6c-.8 3.600-3.500 6.200-7 7.700M6 9.300c1 2 2.800 3.600 5.200 4.400M12.500 20l4-9.500 4 9.500M14 16.800h5',edit:'M12 6.500V4M12 20v-2.500M17.500 12H20M4 12h2.500M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'
 };
 const ico = (n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]||''}"/></svg>`;
@@ -147,8 +148,8 @@ async function makeBackup(withRec){
   return out;
 }
 function readBackup(text){
-  let j; try{ j=JSON.parse(text) }catch{ throw 'File này không đọc được. Hãy chọn đúng file .json đã xuất từ Mở miệng.' }
-  if(j?.app!=='mo-mieng'||!j.data||typeof j.data!=='object') throw 'Đây không phải file sao lưu của Mở miệng.';
+  let j; try{ j=JSON.parse(text) }catch{ throw 'File này không đọc được. Hãy chọn đúng file .json đã xuất từ Fluentia.' }
+  if(j?.app!=='mo-mieng'||!j.data||typeof j.data!=='object') throw 'Đây không phải file sao lưu của Fluentia.';
   if(j.v>1) throw 'File này được tạo từ bản mới hơn. Hãy mở bản mới nhất rồi thử lại.';
   const D={conf:j.data.conf&&typeof j.data.conf==='object'?j.data.conf:{}}, okId=k=>/^[\w\-.~:@+]{1,120}$/.test(k);
   for(const c of COLS){ D[c]={}; const s=j.data[c]; if(s&&typeof s==='object') for(const k in s) if(okId(k)&&k!=='__proto__'&&s[k]&&typeof s[k]==='object') D[c][k]=s[k] }
