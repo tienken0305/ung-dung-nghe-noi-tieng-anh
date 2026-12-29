@@ -72,6 +72,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `talk.js`, `lines.js` | Trang và phòng Trò chuyện, gọi điện, kịch bản của 15 tình huống |
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
+| `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Giọng thu sẵn: mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |

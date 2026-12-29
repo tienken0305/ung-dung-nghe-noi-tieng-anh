@@ -6,7 +6,7 @@ const SKVI = {nghe:'Nghe',noi:'Nói',doc:'Đọc',viet:'Viết'};
 const clock = {sk:'',acc:0,act:Date.now()};
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,()=>clock.act=Date.now(),{passive:true}));
 const clockSave = ()=>{ if(clock.acc>=5&&clock.sk) addMin(clock.sk,clock.acc); clock.acc=0 };
-setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act<75000||talking||ear.cur||tape.cur) clock.acc++; if(clock.acc>=60) clockSave() },1000);
+setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act<75000||talking||ear.cur||tape.cur||tube.on()) clock.acc++; if(clock.acc>=60) clockSave() },1000);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) clockSave() });
 
 const voFace = (v,o)=>faceSVG(VFACE[v]||VFACE.w1,o); // mặt khớp với giọng đang đọc
@@ -33,6 +33,7 @@ const LAPS = {
   film:[['Lần 1: xem để hiểu nội dung','Đọc tóm tắt ở trên trước. Có phụ đề tiếng Việt thì bật, không có thì nhìn hình mà đoán.'],['Lần 2: phụ đề tiếng Anh','Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C). Nối tiếng nghe được với chữ. Thích câu nào thì dừng, nói theo.'],['Lần 3: tắt phụ đề','Nhìn mặt nhân vật và nghe. Thử nói cùng lúc với họ, bắt chước cả giọng điệu.']],
   one:[['Nghe lại, không phụ đề','Nghe trọn một lần, không dừng. Để ý câu nào lần trước chưa nghe ra mà giờ nghe ra.']]
 };
+const CCON = ['Bật phụ đề tiếng Anh (nút CC, máy tính bấm phím C).','Phụ đề tiếng Anh tự bật, chưa thấy chữ thì bấm nút CC trên video.'];
 const ytFind = q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const vidMeta = v=>[v.ch,v.no,v.acc?'giọng '+ACC[v.acc]:'',v.lv,v.dur].filter(Boolean).map(esc).join(' · ');
 function swapVid(key){ // đổi sang video khác cùng loại, sửa luôn kế hoạch hôm nay
@@ -43,19 +44,27 @@ function watchRoom(mode){ return {open(root,key){
   const v=vid(key); if(!v) return lost(root); const film=v.kind==='film', L=mode==='on'?LAPS.one:film?LAPS.film:LAPS.base, long=v.sec>480;
   const s0=vst(key); let n=s0.lapDay===TODAY&&s0.lapMode===mode?Math.min(s0.lapN||0,L.length):0, tf=[], pct=null, ask=false;
   const el=frame(root,{title:film?v.t:v.t,sk:'nghe',lead:`${mode==='on'?'Nghe 1 lần, không phụ đề.':'Nghe đủ 3 lần, mỗi lần một việc.'}`});
-  const w=()=>{ const x=ls.get('watch'); return x&&x.key===key&&x.lap===n?x:null };
+  // tb: video chạy ngay trong trang. bad: chủ video chỉ cho xem trên YouTube, khi đó quay về cách mở đường dẫn
+  const tb=tube.ok(v); let bad=false, end=false; el.innerHTML=`${tb?'<div class="tube"></div>':''}<div class="vb"></div>`; const box=$('.tube',el), bd=$('.vb',el), inPage=()=>tb&&!bad;
+  const w=()=>{ const x=ls.get('watch'); return x&&x.key===key&&x.lap===n?x:null }, been=x=>!x?0:x.s!==undefined?x.s:inPage()&&tube.live()?0:(Date.now()-x.t0)/1000; // đã xem bao nhiêu giây: khung báo thì theo khung, không thì theo đồng hồ
   const draw=()=>{
-    const x=w(), away=x?(Date.now()-x.t0)/1000:0, need=v.sec*(long&&n>0?300/v.sec:1);
-    el.innerHTML=`<div class="card vhead"><span class="im">${vidPhoto(v)}<em>${esc(v.ch)}</em>${v.dur?`<i>${v.dur}</i>`:''}</span><div class="in"><p class="meta">${vidMeta(v)}</p>${v.s?`<p>${esc(v.s)}</p>`:''}<p class="mini"><button type="button" class="lk" data-act="save" aria-pressed="${!!vst(key).save}">${ico('mark')}${vst(key).save?'Đã lưu':'Lưu video này'}</button>${v.kind==='topic'||film?`<button type="button" class="lk" data-act="swap">${ico('redo')}Đổi video khác</button>`:''}<a class="lk" href="${ytFind(film?v.film+' '+v.t.split(': ')[1]+' movie clip':v.t+' '+v.ch)}" target="_blank" rel="noopener">${ico('find')}Không mở được? Tìm lại</a></p></div></div>
-    <ol class="laps">${L.map(([t,d],i)=>`<li class="${i<n?'done':i===n?'now':''}"><h2>${i<n?ico('check'):''}${t}</h2>${i===n?`<p>${d}${long&&i>0?' Video dài, lần này chỉ cần 5 phút đầu.':''}</p><div class="btns"><a class="btn big" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('play')}<span>${x?'Mở lại video':'Mở video'}</span></a>${x?`<button type="button" class="btn ${away>=need*.6?'big':'line'}" data-act="lap">${ico('check')}<span>Tôi đã nghe xong ${L.length>1?'lần '+(i+1):''}</span></button>`:''}</div>${ask?`<div class="note"><p>Bạn mới rời trang ${mmss(away)}. Bạn đã nghe hết trên máy khác chưa?</p><button type="button" class="btn soft" data-act="yes">Rồi, đã nghe hết</button></div>`:x&&away>=need*.6?`<p class="tip">Bạn đã xem khoảng ${mmss(Math.min(away,need*1.5))}.</p>`:x?'<p class="tip">Nghe xong thì quay lại đây bấm nút trên.</p>':''}`:''}</li>`).join('')}</ol>${n>=L.length?after():''}`;
+    const x=w(), away=been(x), need=v.sec*(long&&n>0?300/v.sec:1), enough=end||(x&&away>=need*.6&&(v.sec||!inPage()));
+    bd.innerHTML=`<div class="card vhead">${tb?'':`<span class="im">${vidPhoto(v)}<em>${esc(v.ch)}</em>${v.dur?`<i>${v.dur}</i>`:''}</span>`}<div class="in"><p class="meta">${vidMeta(v)}</p>${v.s?`<p>${esc(v.s)}</p>`:''}<p class="mini"><button type="button" class="lk" data-act="save" aria-pressed="${!!vst(key).save}">${ico('mark')}${vst(key).save?'Đã lưu':'Lưu video này'}</button>${v.kind==='topic'||film?`<button type="button" class="lk" data-act="swap">${ico('redo')}Đổi video khác</button>`:''}${inPage()?`<a class="lk" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('out')}Không hiện video? Mở YouTube</a>`:''}<a class="lk" href="${ytFind(film?v.film+' '+v.t.split(': ')[1]+' movie clip':v.t+' '+v.ch)}" target="_blank" rel="noopener">${ico('find')}${tb?'Video đã bị xoá? Tìm lại':'Không mở được? Tìm lại'}</a></p></div></div>${bad?'<p class="note">Chủ video này chỉ cho xem trên YouTube. Bấm Mở video ở dưới, nghe xong thì quay lại đây.</p>':''}
+    <ol class="laps">${L.map(([t,d],i)=>`<li class="${i<n?'done':i===n?'now':''}"><h2>${i<n?ico('check'):''}${t}</h2>${i===n?`<p>${inPage()?d.replace(CCON[0],CCON[1]):d}${long&&i>0?' Video dài, lần này chỉ cần 5 phút đầu.':''}</p><div class="btns">${inPage()?'':`<a class="btn big" href="${esc(v.url)}" target="_blank" rel="noopener" data-act="go">${ico('play')}<span>${x?'Mở lại video':'Mở video'}</span></a>`}${x||inPage()?`<button type="button" class="btn ${enough?'big':'line'}" data-act="lap">${ico('check')}<span>Tôi đã nghe xong ${L.length>1?'lần '+(i+1):''}</span></button>`:''}</div>${ask?`<div class="note"><p>${inPage()?(away>=1?`Bạn mới xem ${mmss(away)}.`:'Video chưa chạy ở đây.'):`Bạn mới rời trang ${mmss(away)}.`} Bạn đã nghe hết trên máy khác chưa?</p><button type="button" class="btn soft" data-act="yes">Rồi, đã nghe hết</button></div>`:enough?`<p class="tip">${end?'Video đã chạy hết.':`Bạn đã xem khoảng ${mmss(v.sec?Math.min(away,need*1.5):away)}.`}</p>`:inPage()?`<p class="tip">${x?'Nghe xong thì bấm nút trên.':'Bấm vào video ở trên là chạy ngay tại đây.'}</p>`:x?'<p class="tip">Nghe xong thì quay lại đây bấm nút trên.</p>':''}`:''}</li>`).join('')}</ol>${n>=L.length?after():''}`;
   };
   const rate=[['Dưới 60%',50],['60 đến 80%',70],['80 đến 95%',88],['Gần hết',97]];
   const after=()=>`<div class="after">${mode==='on'?'':v.kind==='voa'?`<h2>Ba câu kiểm tra</h2><ul class="tf">${v.L.tf.map(([q,a],i)=>`<li class="${tf[i]===undefined?'':tf[i]===a?'right':'wrong'}"><p lang="en">${esc(q)}</p><div class="btns">${[[1,'Đúng'],[0,'Sai']].map(([b,t])=>`<button type="button" class="btn sm ${tf[i]===b?'':'soft'}" data-act="tf" data-i="${i}" data-b="${b}" ${tf[i]!==undefined?'disabled':''}>${t}</button>`).join('')}</div>${tf[i]!==undefined?`<small>${tf[i]===a?'Chính xác.':`Chưa đúng. Câu này ${a?'đúng':'sai'} với bài.`}</small>`:''}</li>`).join('')}</ul>`:`<h2>${film?'Ba câu thoại bạn nghe được':'Ba điều bạn nghe được'}</h2><p class="tip">${film?'Chép lại theo tai, sai chính tả cũng được. Rồi nói to mỗi câu 3 lần như nhân vật.':'Viết tiếng Anh, từ hay cụm từ cũng được.'}</p><div class="three">${[0,1,2].map(i=>`<input class="tx" lang="en" aria-label="Điều ${i+1}" value="${esc(vst(key).note?.[i]||'')}" autocomplete="off">`).join('')}</div>`}
     <h2>Bạn hiểu khoảng bao nhiêu?</h2><div class="btns rate">${rate.map(([t,p])=>`<button type="button" class="btn soft" data-act="rate" data-p="${p}">${t}</button>`).join('')}</div></div>`;
-  const credit=s=>{ addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
-  const next=()=>{ ask=false; n++; mut('videos',key,x=>{ x.lapDay=TODAY; x.lapMode=mode; x.lapN=n; x.laps=(x.laps||0)+1; x.last=TODAY }); draw(); if(n>=L.length) $('.after',el)?.scrollIntoView({behavior:still?'auto':'smooth'}) };
-  acts(root,{ go:()=>{ silence(); if(!w()) ls.set('watch',{key,lap:n,t0:Date.now()}); ask=false; setTimeout(draw,400) },
-    lap:()=>{ const x=w(), a=x?(Date.now()-x.t0)/1000:0, need=v.sec?v.sec*(long&&n>0?300/v.sec:1):60; if(a<need*.4&&!ask){ ask=true; return draw() } credit(a); next() }, yes:()=>{ credit(v.sec||300); next() },
+  // xem ngay trong trang thì đồng hồ học đã đếm rồi, chỉ cộng thêm khi bạn xem ở ngoài hoặc khung không báo giờ
+  const credit=(s,out=!inPage()||!tube.live())=>{ if(out) addMin('nghe',Math.min(s,(long&&n>0?300:v.sec||300)*1.5)); ls.set('watch',null) };
+  const play=()=>{ end=false; tube.open(box,ytId(v),{title:v.t,cc:n===1&&L.length>1,auto:n<L.length,on:m=>{
+    if(m.err){ bad=true; ls.set('watch',null); box.remove(); return draw() }
+    if(m.dur){ if(!v.sec) v.sec=Math.round(m.dur); if(v.kind==='my') mut('videos',key,x=>{ x.len=Math.round(m.dur); if(m.name&&x.t==='Video YouTube') x.t=m.name.slice(0,120) }); return }
+    if(n>=L.length) return; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=v.sec*(long&&n>0?300/v.sec:1);
+    if(m.end&&x.s>=need*.4) end=true; if(m.play||m.end||(was<need*.6&&x.s>=need*.6)){ ask=false; draw() } }}); const x=w(); if(x?.s) ls.set('watch',{...x,s0:x.s}) };
+  const next=()=>{ ask=false; n++; mut('videos',key,x=>{ x.lapDay=TODAY; x.lapMode=mode; x.lapN=n; x.laps=(x.laps||0)+1; x.last=TODAY }); if(inPage()){ if(n<L.length) play(); else tube.pause() } draw(); (n>=L.length?$('.after',el):inPage()?box:null)?.scrollIntoView({behavior:still?'auto':'smooth'}) };
+  acts(root,{ go:()=>{ silence(); tube.pause(); if(!w()) ls.set('watch',{key,lap:n,t0:Date.now()}); ask=false; setTimeout(draw,400) },
+    lap:()=>{ const a=been(w()), need=v.sec?v.sec*(long&&n>0?300/v.sec:1):60; if(!end&&a<need*.4&&!ask){ ask=true; return draw() } credit(a); next() }, yes:()=>{ credit(v.sec||300,true); next() },
     save:()=>{ mut('videos',key,x=>{ x.save=x.save?0:TODAY }); draw() }, swap:()=>{ const k=swapVid(key); toast('Thầy đã đổi sang video khác.'); location.hash=(film?'#phim-':'#xem-')+k },
     tf:b=>{ tf[b.dataset.i]=+b.dataset.b; draw() },
     rate:b=>{ pct=+b.dataset.p; const T=v.kind==='voa'&&mode!=='on'?v.L.tf:null; if(T&&[0,1,2].some(i=>tf[i]===undefined)) return toast('Trả lời nốt ba câu ở trên đã.'); const note=$$('.three input',el).map(i=>i.value.trim());
@@ -63,7 +72,7 @@ function watchRoom(mode){ return {open(root,key){
       const say=pct<60?'Bài này còn khó, không sao cả. Thầy sẽ cho nghe lại cuối tuần.':pct<80?'Đúng tầm rồi. Nghe lại một lần nữa vào cuối tuần là chắc.':pct<96?'Vừa sức nhất để tai lên tay.':'Bạn nghe tốt bài này.';
       finish(el,{title:mode==='on'?'Nghe lại xong':'Xong ba lần nghe',line:esc(`${ok!==null?`Đúng ${ok}/3 câu. `:''}Hiểu ${b.textContent.toLowerCase()}. ${say}`),extra:v.kind==='voa'&&pct>=97&&(ok??3)===3&&mode!=='on'?'<p><button type="button" class="btn line" data-act="jump">Bài này dễ quá, nhảy thêm 3 bài</button></p>':''}) },
     jump:b=>{ mut('prog','voa',p=>{ p.i=Math.min(VOA.length-1,Math.max(p.i||0,VOA.findIndex(x=>x.id===key)+1)+3) }); b.disabled=true; b.textContent='Đã nhảy 3 bài' } });
-  const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); draw(); return ()=>document.removeEventListener('visibilitychange',vis);
+  const vis=()=>{ if(!document.hidden&&w()) draw() }; document.addEventListener('visibilitychange',vis); if(tb) play(); draw(); return ()=>{ tube.close(); document.removeEventListener('visibilitychange',vis) };
 }} }
 ROOMS.xem=watchRoom('xem'); ROOMS.on=watchRoom('on'); ROOMS.phim=watchRoom('phim');
 
