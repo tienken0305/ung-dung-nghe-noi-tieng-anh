@@ -27,7 +27,9 @@ App ghim có sổ học riêng, không chung với Safari, nên hãy ghim trư�
 
 ## Lịch nhắc học
 
-Trong Cài đặt, mục **Giờ học và lịch nhắc**: chọn giờ, tải file `.ics`, mở file rồi chọn **Thêm tất cả**. Lịch lặp mỗi ngày từ 1/1 đến 31/12/2027 và báo đúng giờ đã chọn.
+Trong Cài đặt, mục **Giờ học và lịch nhắc**: chọn giờ, tải file `.ics`, mở file rồi bấm **Thêm vào lịch** (hoặc **Thêm tất cả**). Lịch lặp mỗi ngày từ 1/1 đến 31/12/2027 và báo đúng giờ đã chọn.
+
+Nếu dùng cách **Đăng ký trong Lịch**, nhớ tắt công tắc xoá cảnh báo (Remove Alarms). Để công tắc đó bật thì lịch vẫn hiện mà máy không nhắc.
 
 ## Ghép lại sau khi sửa mã
 
