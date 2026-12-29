@@ -18,7 +18,9 @@ function route(){
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;
-addEventListener('hashchange',route);
+// Bấm vào đường dẫn trong app thì mở trang mới ngay trong lúc bấm, không đợi trình duyệt báo sau: iPhone chỉ cho phim có tiếng tự chạy khi lệnh phát nằm trong cú bấm đó
+let cho=0; addEventListener('hashchange',()=>{ if(cho>0){ cho--; return } route() });
+document.addEventListener('click',e=>{ if(!ready||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const a=e.target.closest?.('a[href^="#"]'); if(!a||a.id==='skip'||a.target==='_blank') return; const h=a.getAttribute('href'), cu=location.href; if(h.length<2) return; e.preventDefault(); location.hash=h; if(location.href===cu) return; cho++; route() });
 $('#skip').onclick=()=>main.focus();
 
 // dải báo: lưu lỗi, học tạm trên máy, nhắc sao lưu

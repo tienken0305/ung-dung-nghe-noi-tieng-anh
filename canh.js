@@ -20,7 +20,7 @@ const canh = (()=>{
     stop(); if(!v) return Promise.resolve(null); if(talking) hush();
     return new Promise(ok=>{ const my=v; xong=ok; cam0=im; const cua=()=>xong===ok&&v===my; clearTimeout(hen); hen=setTimeout(()=>{ if(cua()&&my.readyState<3) het(null) },20000); my.parentElement.classList.add('chay');
       const xem=()=>{ if(!cua()) return; const t=my.currentTime; if(t>=b-.03||my.ended) return het(true); if(im.length) my.muted=im.some(([x,y])=>t>=x-.03&&t<y); tick?.(t); raf=requestAnimationFrame(xem) };
-      const di=()=>{ if(!cua()) return; my.playbackRate=rate; if(Math.abs(my.currentTime-a)>.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-.03) het(true) }; xem(); tell('phim') } };
+      const di=()=>{ if(!cua()) return; my.playbackRate=rate; if(Math.abs(my.currentTime-a)>.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(e?.name==='NotAllowedError'?false:null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-.03) het(true) }; xem(); tell('phim') } };
       my.onerror=()=>{ if(cua()) het(null) }; if(my.readyState>=1) di(); else { my.addEventListener('loadedmetadata',di,{once:true}); my.play()?.catch?.(()=>{}) } });
   }
   hearBus('talk',()=>{ if(talking) stop() });
@@ -64,7 +64,7 @@ const rap = (()=>{
       canh.open($('.phim',b),k,hinhCho(L));
       b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } if(x.dataset.act) return chay(); const q=x.dataset.r; if(q==='lui') return toi(at-5); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(canh.on()){ canh.stop(); chay() } return } if(q==='cc') cc=!cc; else ls.set('rap-vi',vi=!vi); laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
-    canh.stop(); o=op; got=moi=at=0; cc=!!op.cc; laiChu(); nut(); giay(0); canh.toi(hinhCho(L));
+    canh.stop(); o=op; got=moi=at=0; cc=!!op.cc; laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
   }
   function close(){ if(!box) return; canh.close(); box.onclick=null; box=null; k=''; o={} }
   return {ok:v=>!!CANH[v?.key],open,close,pause:()=>canh.stop(),live:()=>true,on:()=>canh.on(),len:key=>CANH[key].d};
