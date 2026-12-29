@@ -19,6 +19,13 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 - **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
+## Sổ từ vựng
+
+- **Lưu từ:** bấm một từ trong bất kỳ câu nào, xem nghĩa và cách đọc, rồi bấm Lưu. Từ vào sổ kèm cả câu đang học và cả cụm đi liền với nó, ví dụ bấm `off` thì lưu `turn … off`.
+- **Claude ghi thêm** nghĩa trong đúng câu đó, ba cụm hay đi cùng và lưu ý. Không nối với Claude thì nghĩa lấy trong bảng có sẵn (`nghia.js`, khoảng 2.000 từ và 480 cụm).
+- **Ôn:** thẻ nào nhớ thì thưa dần, thẻ nào quên thì mai gặp lại. Mặt trước là nghĩa và câu có chỗ trống, nói to cả câu rồi mới lật.
+- **Trò chuyện:** Claude biết các từ đang học và gợi để người học dùng lại. Dùng được từ nào thì từ đó được ghi nhận ngay.
+
 ## Bật GitHub Pages
 
 1. Trong kho này, vào **Settings**, chọn **Pages**.
@@ -71,6 +78,9 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `coach.js` | Xếp buổi học mỗi ngày, tính điểm tiến bộ |
 | `talk.js`, `lines.js` | Trang và phòng Trò chuyện, gọi điện, kịch bản của 15 tình huống |
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
+| `sotu.js` | Sổ từ vựng: lưu từ, Claude ghi thêm, trang sổ từ, nối với phần ôn và trò chuyện |
+| `nghia.js` | Nghĩa tiếng Việt của khoảng 2.000 từ và 480 cụm, tìm từ gốc, tìm cụm trong một câu |
+| `skills.js` | Câu luyện nối âm, âm lướt, số và tên, câu để thay phần giữa, cụm từ theo tháng |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
@@ -91,6 +101,7 @@ node rooms.js firstday                             # học trọn buổi đầu 
 node rooms.js sound think write resume saybox denied
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
+node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node audio.js file cau                             # câu nào trong bài cũng có bản thu, file khớp mục lục
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc

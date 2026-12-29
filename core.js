@@ -129,7 +129,9 @@ function mergeDoc(col,a,b){
     const mx=(x={},y={})=>{ const z={...x}; for(const k in y) z[k]=Math.max(z[k]||0,y[k]||0); return z }, lg=(x=[],y=[])=>x.length>=y.length?x:y;
     r.m=mx(a.m,b.m); r.w=Math.max(a.w||0,b.w||0); r.done={...o.done,...n.done}; r.pts={}; for(const k of new Set([...Object.keys(a.pts||{}),...Object.keys(b.pts||{})])) r.pts[k]=lg(a.pts?.[k],b.pts?.[k]);
   } else if(col==='prog') for(const k in r){ if(typeof n[k]==='number'&&typeof o[k]==='number'&&k!=='up') r[k]=Math.max(n[k],o[k]); else if(n[k]&&o[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])) r[k]={...o[k],...n[k]} }
-  else if(col==='cards') return (b.n||0)>(a.n||0)?b:(a.n||0)>(b.n||0)?a:n;
+  else if(col==='cards'){ // chữ nghĩa theo bản sửa sau, tiến độ ôn theo máy ôn nhiều hơn
+    const p=(b.n||0)>(a.n||0)?b:(a.n||0)>(b.n||0)?a:n; for(const k of ['box','n','due']) if(k in p) r[k]=p[k]; else delete r[k]; if(o.used||n.used) r.used=Math.max(o.used||0,n.used||0);
+  }
   r.up=Math.max(a.up||0,b.up||0); return r;
 }
 

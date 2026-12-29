@@ -67,7 +67,7 @@ function stepText(s){
     case 'nghi': return f('Nghĩ bằng tiếng Anh','Tả một vật cho thầy đoán, rồi tự nói một mình 60 giây. Không dịch trong đầu.','noi','brain','#nghi');
     case 'doc': return f(`Đọc: ${READS[s.a]?.t||''}`,'Đọc thầm có bấm giờ, trả lời 3 câu, rồi đọc to một đoạn.','doc','book','#doc-'+s.a);
     case 'nhat': return f('Viết nhật ký 5 câu','Viết 5 câu về ngày hôm nay, thầy chữa, rồi đọc to bản đã sửa.','viet','pen','#nhat-ky');
-    case 'cum': return f('Ôn cụm từ','Nhìn tiếng Việt, nói to bằng tiếng Anh, rồi mới lật xem.','noi','cards','#cum-tu');
+    case 'cum': return f('Ôn từ và cụm từ','Nhìn nghĩa tiếng Việt, nói to cả câu tiếng Anh, rồi mới lật xem.','noi','cards','#cum-tu');
     case 'loi': return f('Sửa lỗi cũ','Nói lại cho đúng những câu bạn từng sai.','viet','redo','#so-loi');
     case 'tuan': return f('Thầy nhận xét tuần này','Xem mình tiến bộ gì, lỗi nào còn lặp, tuần sau tập trung vào đâu.','doc','chart','#tuan');
     case 'do': return f('Đo trình độ','Khoảng 12 phút, đủ nghe, nói, đọc, viết. Để biết bạn đang ở đâu và so với tháng sau.','nghe','chart','#do-trinh-do');
