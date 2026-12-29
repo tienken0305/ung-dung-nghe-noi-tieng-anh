@@ -376,7 +376,32 @@ const FILMS=[
  ["jFQUE_6Zhn0", "How to Train Your Dragon", "Cái đuôi mới", "us", "B1", "2:49", "Hiccup làm cho chú rồng một cái đuôi mới.", "hobby"],
  ["50YQeugOMOw", "Hitch", "Tập nhảy", "us", "B1", "2:43", "Hitch dạy bạn nhảy cho đỡ quê.", "hobby"],
  ["cUJzie2qeLc", "The Parent Trap", "Vào trại hè", "us", "B1", "3:02", "Ngày đầu đến trại hè Walden.", "hobby"],
- ["rDXQlnWjgEE", "Titanic", "Nhổ cho xa", "us", "B1", "2:06", "Jack dạy Rose nhổ nước bọt cho thật xa.", "hobby"]
+ ["rDXQlnWjgEE", "Titanic", "Nhổ cho xa", "us", "B1", "2:06", "Jack dạy Rose nhổ nước bọt cho thật xa.", "hobby"],
+ ["dIoRncsoFm8", "Hey Duggee", "Huy hiệu mua sắm", "uk", "A1", "7:09", "Các bạn nhỏ đi mua sắm để giành huy hiệu.", "shop"],
+ ["7tcdetI4BhI", "Sarah & Duck", "Đi trung tâm thương mại", "uk", "A1", "6:45", "Sarah và bạn vịt đi trung tâm thương mại.", "shop"],
+ ["16eRG2hDWz8", "Friends", "Mua vé số", "us", "B1", "3:51", "Cả nhóm góp tiền mua thật nhiều vé số.", "shop"],
+ ["lkbr5qnYSUU", "Friends", "Không đủ tiền ăn tối", "us", "B1", "5:10", "Nửa nhóm không đủ tiền ăn ở nhà hàng sang.", "shop"],
+ ["C-m3RtoguAQ", "The Office", "Tôi tuyên bố phá sản", "us", "B1", "1:36", "Michael tưởng cứ hét lên là phá sản xong.", "shop"],
+ ["6LcXw-ATVYY", "Everybody Hates Chris", "Xin tiền tiêu vặt", "us", "B1", "5:16", "Chris xin tiền tiêu vặt làm bố sững người.", "shop"],
+ ["5W-a0tl9Fu0", "Harry Potter", "Hẻm Xéo", "uk", "B1", "3:43", "Harry đi mua đồ dùng cho trường phép thuật.", "shop"],
+ ["DRGtGiWbr-Y", "Pretty Woman", "Đi mua quần áo", "us", "B1", "4:32", "Vivian đi mua quần áo ở khu phố sang.", "shop"],
+ ["cfNzZre-sIU", "Love Actually", "Gói quà", "uk", "B1", "3:28", "Người bán hàng gói quà quá kỹ, mà khách thì đang vội.", "shop"],
+ ["TVGbLOM0YSE", "How I Met Your Mother", "Đồng hồ đỗ xe", "us", "B1", "0:50", "Cảnh chưa tới một phút, hợp để nghe đi nghe lại.", "shop"],
+ ["ycTygJjcaFk", "Ben & Holly", "Đi Bắc Cực", "uk", "A1", "10:06", "Ben và Holly đi Bắc Cực.", "travel"],
+ ["_tOU5Le9YiY", "Tangled", "Dỗ chú ngựa Maximus", "us", "A2", "2:18", "Trên đường đi, Rapunzel dỗ được chú ngựa Maximus.", "travel"],
+ ["iropsnsCEjA", "Shrek", "Toà tháp cao nhất", "us", "A2", "3:39", "Shrek đi cứu công chúa trong toà tháp cao nhất.", "travel"],
+ ["br3WoppCCyQ", "Friends", "Chuyến đi biển hỏng", "us", "B1", "1:51", "Cả nhóm ra biển mà chẳng có gì như ý.", "travel"],
+ ["cZh-kPkKcvU", "Friends", "Từ Hy Lạp về", "us", "B1", "3:11", "Rachel vừa về sau chuyến đi Hy Lạp.", "travel"],
+ ["oPB2KaBVMZQ", "The Big Bang Theory", "Sheldon học lái xe", "us", "B1", "2:55", "Sheldon đi lấy giấy phép tập lái.", "travel"],
+ ["8Fa9PjTTyzM", "The Big Bang Theory", "Giành chỗ đỗ xe", "us", "B1", "2:33", "Sheldon và Howard giành nhau một chỗ đỗ xe.", "travel"],
+ ["Gn34mLwYEzY", "Everybody Hates Chris", "Đi học trong bão tuyết", "us", "B1", "4:45", "Bão tuyết mà mẹ vẫn bắt Chris đi học.", "travel"],
+ ["mfnU00cpr44", "Emily in Paris", "Cô gái Mỹ ở Paris", "us", "B1", "4:12", "Những lúc Emily rất Mỹ giữa Paris.", "travel"],
+ ["x4hyAAV1kwQ", "Harry Potter", "Sân ga 9¾", "uk", "B1", "3:22", "Harry tìm sân ga mà không ai nhìn thấy.", "travel"],
+ ["kPE7ZCGjw4o", "Madagascar", "Ở nhà ga Grand Central", "us", "B1", "3:56", "Mấy con thú trốn sở thú bị bắt ở nhà ga New York.", "travel"],
+ ["wV7vM4-FzJM", "Madagascar", "Bị chở sang châu Phi", "us", "B1", "2:21", "Bốn bạn thú bị đóng thùng gửi sang châu Phi.", "travel"],
+ ["k9YQgsQSGSw", "Elemental", "Bông hoa Vivisteria", "us", "B1", "2:40", "Wade đưa Ember đi xem loài hoa mà Ember luôn muốn thấy.", "travel"],
+ ["E8WaFvwtphY", "Jurassic Park", "Chào mừng đến công viên", "us", "B1", "3:09", "Nhóm khách lần đầu thấy khủng long sống.", "travel"],
+ ["_qTZRD1_ybQ", "Titanic", "Bạn nhảy, tôi nhảy", "us", "B1", "1:37", "Jack và Rose nói chuyện trên tàu.", "travel"]
 ];
 // video có chữ Anh do chính kênh gõ (nhãn CC trên YouTube, xem lại ngày 30/12/2026): chữ đúng từng câu, không phải máy nghe
 const CHUGO = new Set('-AOQl94ZYn8 0DO1Kv2GIsg 0_1NU60qHWs 0b1sPJq1BaA 0yCg1rut3m8 0zHmeTeLgMY 16eRG2hDWz8 2fbTXucw5sg 2ib3_TBZGkU 2kgIVPPSUSo 2mnL9jPVzsk 43xsHPFMMOU 4C4wlOAscvY 4KJD4aP90YQ 4zXys7i8Zrc 56fngopihOo 59tKl37x1d4 5VGtCbFclgk 5W-a0tl9Fu0 6Bzmb8uFQz4 6xZif3WmG7I 75M1XXEZciU 7Lh1tMsRw3U 7WvW2KZm8S0 7dVyEbHRTlU 7fUk5bVvjCk 8DTb-lseCdQ 8nEqBInbdp0 8t_qFivFGaM 8vuzfcVel6I 9MkngoRI2Lk 9QzSVPhLKsM ArlsU2_cUbg BBleojshabk BFJsSnEEGrI BSABmr8hX7s C5JPw3qKCP8 CBqlDWHkdHk CNrd0sLDP7s COB_5wL_xv4 COhCCjB0Ha4 CQc7LMVlnOc ChYnYM0txRk DBQG0WTM22k DGABqdbtQnA DRGtGiWbr-Y DXCnjLXhiX0 DYpqs413zB8 DgG6tXHru8c DjA3naFOTvc Do9ikN_NqtE E3G-dsvZHGU EQDk2NCmUSI EebIaiwNh9k F3U-5iHbpBo FNcDgfDfwGs FYpGSG-C2L0 FpH28kCk9ww Fxi4uYmCrPo G6f0w5BRasw GBiRbb9w3SE Gn34mLwYEzY H7RB2HTYQ6s HUXzbefQzWY I4G9TjlbdtM I_tRSrPru94 JS9KpbF_804 JgB6-RWnV9M JjESWHykTJQ K2hcF1oOHb8 KkrhHUeMjIU KqcdS8Hfzg0 Ky5Y99wb_00 L-TL8qvrZus L81XWiDgmTk LKVNSdVpfQ4 LU0uvKy7gn8 LUDEjulbqzk LebMvhwiov8 LmDOQbwwlhw M03vuos_nLI MI5z3VmMVMY MYX7RVOf3Yc MdwuW8n3JYA MqvCqskYor8 N2StxicQois NDwGlzf2B9s NG-de6quWkE NH2GfNTfqsE NhVXCMjhmho O6h8qq5rBi0 OlyYE6USuO0 P1nydF443xM PPEDrB14Rok Q3u8sp8I5x0 Q599U7yzJVQ QSCOxdpxeYM QnxESeRB2j4 R0d98vmCjCU R3oVOu-sxHE RQAWAS-c7xw S7OWoc-j8qQ SHXPpsIJTb0 SQrD5lkN18o STqJ_Up4iFg SdzChEASYTo T8AL1Oj-Agc TL61VKkme14 TS1kFsPpzoY UIfdjPDPM-I UZb2NOHPA2A VvK6aZ61oxQ W1WF3PSIDXo WGZFo81hvj0 WHYMGNbPv2U WaaANll8h18 WcYG-5b7448 XHrw3AFW0Z0 XfV6_WTFACw YJPALsdYp_o YxH4TPZJANE Z2GIRfWmW7k Z6pHAPhiQqM ZGcBNibwSrY _7StEEBRjJ8 _K-L9uhsBLM _N-kluNgr90 _ZItCNFdnU0 _etmPC2y-Tc _lSHMawLiVo _qu4ZBCU6Fc aElZ9Y81vFA aiUGN3TDvw4 b-zpDblg9k4 b2f2Kqt_KcE bGxdYW_6rjQ bVRIpmjTSxM bq6GBbh3uhU c1KFqXL0I0Q cNeevRXlxfk cUJzie2qeLc cZcwcRgKK-o cfNzZre-sIU ckjDSzjU-cQ dAE7uOO_4v4 dIoRncsoFm8 dOw3G0hi4ys ddsSdrdpS7I eK5Tsornvng ecF1y2bI2T4 f7131IkiSCg fLB70DZdqIE fUGRyWAyAPA ffryI72TFt0 fw3Y7l0EFgs gL6DT-PdLoQ gO8N3L_aERg g_gB_x0jP6o geiS49_p84Q hZ6Vrd5QUAI iGVsptoMsKE iUB-sCiZIUw iUDfTbBg1bc iropsnsCEjA jciRPDMJ_ao jgyZ7yb2mmI jn-S81Gme-A kTf0V4HyFtM kx8_wF9HOX8 kxBu82Dte10 lAFtv19rvkQ lHZCWPdQr80 lLVqselymX8 lrTRNbC3BDQ mFl8nzZuExE mOo909c50Ko o-NuXSWtL2s oGEa-b4sn2Q oLUjx9hkHfM oO4y4d-3Eus osDr7To4Ml4 ovl9kM46r10 pLm07s8fnzM pYCZ6XJ_7RA qHWtJtRSYjc qRs20TeOPuo q_97OvHN0jQ qfQ61oYIbxY rHvCQEr_ETk re5veV2F7eY s4D0IuP2bbc sHBLVaIEwj4 sJ7sRSK2in4 t78zZyF3Pq4 tJ5-nTV86-M tVhyq-PD8lk t_0aE0VBJzQ u40ZKHC98k0 u5AHBqh2Ujs uJPI1qu9bE4 uOpfb4lyAIs uUMPULuwdLI v8EZmbQTy8k v9EU41cuhHY vdtqSaJO-iM vxWSlYCz0WA vx_r_9Z7DrY wUF33157hYI wVYJrROpDgE x4hyAAV1kwQ x72gP4HrU58 xYUw8ESMXoc xwdYHde4ZgM yHNOHXFbP78 yLu_M4yiCho yZeCWdZeKUk yyClpj_GJDc z4K2F_OALPQ zvY-EPgYB4Y'.split(' '));
