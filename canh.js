@@ -2,8 +2,10 @@
 // CANH (phim.js): khoá bài -> {d: độ dài, l: [[người nói, câu, nghĩa, giây bắt đầu, giây kết thúc, mốc từng từ], …]}
 const canh = (()=>{
   const BASE=(FILE1?WEB:'')+'video/', kho=new Map(); let v=null, xong=null, raf=0, hen=0, khoa='';
-  // trang trên claude.ai không cho xin từng khúc của file, nên ở đó tải cả tập một lần rồi giữ lại
-  const nguon=k=>SOLO?BASE+k+'.mp4':kho.get(k)||(()=>{ const p=fetch(BASE+k+'.mp4').then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))); p.then(u=>kho.set(k,u),()=>kho.delete(k)); kho.set(k,p); if(kho.size>5){ const [o,x]=kho.entries().next().value; kho.delete(o); Promise.resolve(x).then(u=>URL.revokeObjectURL(u)).catch(()=>{}) } return p })();
+  // trang trên claude.ai không chứa hết phim, nên phim nằm trong kho riêng của trang; video/kho.json (chỉ có ở đó) ghi mã của từng tập
+  let ma=null; const duong=k=>(ma??=fetch(BASE+'kho.json').then(r=>r.ok?r.json():{}).catch(()=>{ ma=null; return {} })).then(m=>m[k]?'/_blob/'+m[k]:BASE+k+'.mp4');
+  // ở đó cũng không xin được từng khúc của file, nên tải cả tập một lần rồi giữ lại
+  const nguon=k=>SOLO?BASE+k+'.mp4':kho.get(k)||(()=>{ const p=duong(k).then(u=>fetch(u)).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))); p.then(u=>kho.set(k,u),()=>kho.delete(k)); kho.set(k,p); if(kho.size>5){ const [o,x]=kho.entries().next().value; kho.delete(o); Promise.resolve(x).then(u=>URL.revokeObjectURL(u)).catch(()=>{}) } return p })();
   const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
   const stop=()=>het(false), toi=t=>{ if(v&&!xong) try{ v.currentTime=t }catch{} };
   function close(){ stop(); if(v){ v.removeAttribute('src'); v.load(); v.remove(); v=null } khoa='' }
@@ -34,6 +36,8 @@ const catKhoa = key=>{ const [k,so]=String(key||'').split('.'); return [k,Math.m
 const motCanh = key=>{ const [k,c]=catKhoa(key); return canhCua(k)[c]||[] };
 const tenTap = k=>CANH[k]?.t||vid(k)?.t||'';
 const tenCanh = key=>{ const [k,c]=catKhoa(key); return `${tenTap(k)}, cảnh ${c+1}` };
+// hình đứng yên lúc chưa bấm phát: giữa câu đầu, vì khung ngay đầu cảnh hay trúng lúc chuyển cảnh, tối đen hoặc trắng xoá
+const hinhCho = L=>L.length?(L[0].a+L[0].b)/2:0;
 const daiCanh = L=>L.length?Math.round(L.at(-1).b-L[0].a):0;
 // khung phim: phim đã cắt bỏ mép dưới, nơi in sẵn lời thoại, nên không lộ chữ. Cần chữ thì phuDe hiện từng câu ngay dưới phim
 const phimBox = (k,c='')=>`<div class="phim ${c}" style="--h:${CANH[k]?.c||.73}"><button type="button" class="phat" data-act="phat" aria-label="Phát hoặc dừng đoạn phim">${ico('play')}</button></div>`;
@@ -52,10 +56,10 @@ const rap = (()=>{
   function open(b,key,op={}){
     if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k); d=CANH[k].d; rate=1;
       b.innerHTML=`${phimBox(k)}<p class="phude" hidden></p><div class="rapn"><input class="rapt" type="range" min="0" max="${d}" step="0.1" value="0" aria-label="Kéo tới chỗ khác"><span class="rapg"></span><div class="chips"><button type="button" class="chip" data-r="lui">Lùi 5 giây</button><button type="button" class="chip" data-r="cham">Chậm</button><button type="button" class="chip" data-r="cc">Chữ Anh</button><button type="button" class="chip" data-r="vi">Chữ Việt</button></div></div>`;
-      canh.open($('.phim',b),k,0);
+      canh.open($('.phim',b),k,hinhCho(L));
       b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } if(x.dataset.act) return chay(); const q=x.dataset.r; if(q==='lui') return toi(at-5); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(canh.on()){ canh.stop(); chay() } return } if(q==='cc') cc=!cc; else ls.set('rap-vi',vi=!vi); laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
-    canh.stop(); o=op; got=moi=at=0; cc=!!op.cc; laiChu(); nut(); giay(0); canh.toi(0);
+    canh.stop(); o=op; got=moi=at=0; cc=!!op.cc; laiChu(); nut(); giay(0); canh.toi(hinhCho(L));
   }
   function close(){ if(!box) return; canh.close(); box.onclick=null; box=null; k=''; o={} }
   return {ok:v=>!!CANH[v?.key],open,close,pause:()=>canh.stop(),live:()=>true,on:()=>canh.on(),len:key=>CANH[key].d};
@@ -83,7 +87,7 @@ ROOMS.chep={open(root,arg){
   // i: -1 xem cả cảnh, 0… từng câu. sai: các từ nghe sót hoặc nghe nhầm lúc đầu
   let i=-1, val='', xem=false, goi='', mo=false, lan=0; const kq=[]; let sai=new Set();
   const x=()=>L[i], xanh=S=>S.every(w=>w.st==='ok'||w.st==='skip'||w.st==='near');
-  el.innerHTML=phimBox(key,'dinh')+'<div class="duoi"></div>'; const box=$('.phim',el), d=$('.duoi',el); canh.open(box,key,L[0].a);
+  el.innerHTML=phimBox(key,'dinh')+'<div class="duoi"></div>'; const box=$('.phim',el), d=$('.duoi',el); canh.open(box,key,hinhCho(L));
   const phat=async(rate=1,a,b)=>{ if(canh.on()) return canh.stop(); const at=i, r=await canh.play(a??(i<0?L[0].a:x().a),b??(i<0?L.at(-1).b:x().b),{rate}); if(!el.isConnected||at!==i) return; if(r===null) return toast('Chưa tải được đoạn phim. Xem lại mạng rồi bấm lần nữa.'); if(r&&i<0&&!xem){ xem=true; draw() } if(i>=0&&r) lan++ };
   const loi=q=>{ const W=wordsOf(q.t).filter((_,k)=>sai.has(k)); return W.filter(w=>NHOCHEP.test(clean(w))).length>=W.length/2?'Bạn sót từ nhỏ. Người bản xứ lướt mấy từ này rất nhanh.':'Từ đỏ là từ bạn chưa nghe ra. Bấm vào để xem nghĩa.' };
   const draw=()=>{
@@ -99,7 +103,7 @@ ROOMS.chep={open(root,arg){
   const end=()=>{ const p=Math.round(avg(kq)); addPt('dict',p); addMin('viet',60); mut('prog','chep',m=>{ const t=m[key]??={}; (t.c??={})[c]=p; t.d=TODAY }); canh.close();
     finish(el,{title:`Nghe đúng ${p}% số từ`,line:esc((p>=90?'Tai bạn bắt được gần hết.':p>=70?'Đủ để hiểu chuyện. Phần sót chủ yếu là từ nhỏ.':'Còn sót nhiều, bình thường với cảnh mới. Mai chép lại cảnh này là khác ngay.')+vs(p,'dict')),
       extra:`<h3>Xem lại cả cảnh, lần này có chữ</h3>${phimBox(key)}<p class="phude"></p><ul class="phr">${L.map((y,k)=>`<li><span><b lang="en">${esc(y.t)}</b>${y.vi?`<small>${esc(y.vi)}</small>`:''}</span><span class="mn ${kq[k]>=90?'tot':''}">${kq[k]}%</span></li>`).join('')}</ul><div class="btns">${c+1<C.length?`<a class="btn line" href="#chep-${key}.${c+2}">Cảnh tiếp theo</a>`:''}<a class="btn line" href="#chep">Chọn tập khác</a></div>`});
-    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),L); canh.open(b,key,L[0].a); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(L[0].a,L.at(-1).b,{tick:chu}) }}) };
+    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),L); canh.open(b,key,hinhCho(L)); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(L[0].a,L.at(-1).b,{tick:chu}) }}) };
   el.addEventListener('input',e=>{ if(e.target.id!=='dic'||mo) return; val=e.target.value; if(cur.step) lockPlan(); to() });
   el.onsubmit=e=>{ e.preventDefault(); if(!val.trim()) return toast('Gõ những từ bạn nghe được, sót cũng không sao.'); to(true); if(!mo) toast('Còn chỗ chưa đúng. Nghe lại rồi sửa chỗ đỏ nhé.') };
   // bấm nút nghe lại mà vẫn giữ bàn phím đang mở

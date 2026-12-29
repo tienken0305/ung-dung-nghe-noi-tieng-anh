@@ -68,7 +68,7 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và `video/`. Một trang trên claude.ai chỉ nhận tối đa 512 file, nên giọng Anh được gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên đó. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `user`, `downloads` và `ui`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
