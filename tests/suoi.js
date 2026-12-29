@@ -1,0 +1,19 @@
+// suối cam của Bara: node suoi.js dem trang moi
+const F=require('./rooms.js'), {start,go}=require('./run.js'); const {ok,c,has,wf,txt}=F, T={}, PH={w:390,h:844,touch:true,now:'2027-10-20T19:00:00+07:00'};
+const key=d=>new Date(+d+7*36e5).toISOString().slice(0,10), ngay=(n,xong,them={})=>{ const D={}, nay=+new Date('2027-10-20T12:00:00+07:00'); for(let i=0;i<n;i++){ const d=nay-864e5*(i+(xong?0:1)); D['data/users/u1/lists/days/'+key(d)]={up:d,b:45,m:{nghe:900,noi:700},w:210} } return {...D,...them} };
+const xem=p=>p.evaluate(()=>{ const s=document.querySelector('.suoi'); return {cam:s.querySelectorAll('.qc').length,cho:s.querySelectorAll('.chocam').length,ban:s.querySelectorAll('.nhun').length-1,moi:s.querySelectorAll('.qc.moi').length,thung:document.querySelectorAll('.thung.on').length,so:document.querySelector('.nums').textContent,rong:document.documentElement.scrollWidth-innerWidth} });
+
+// đếm: số cam, thùng, bạn đúng với số ngày đã học; ngày học ít thì không tính
+T.dem=async()=>{ for(const [n,xong,cam,ban,thung] of [[0,0,0,0,0],[1,1,1,0,0],[2,1,2,1,0],[30,1,30,7,0],[31,1,1,7,1],[61,0,1,9,2],[260,1,20,15,8]]){ const S=await start({docs:ngay(n,xong)}), p=await S.mk(PH); await go(p,'#suoi-cam'); const r=await xem(p); ok(r.cam===cam&&r.ban===ban&&r.thung===thung&&r.cho===(xong?0:1)&&r.moi===(xong?1:0)&&r.rong<=0,`${n} ngày${xong?', hôm nay đã học':''}`,JSON.stringify(r)); ok(!p.errs.length,'không lỗi JS',p.errs.join(' | ')); await S.stop() }
+ const D=ngay(3,0); D['data/users/u1/lists/days/2027-10-20']={up:1,b:45,m:{nghe:120}}; const S=await start({docs:D}), p=await S.mk(PH); await go(p,'#suoi-cam'); ok((await xem(p)).cam===3&&/Học 10 phút/.test(await txt(p,'.suoih .lead')),'mới học 2 phút thì chưa có cam',await txt(p,'.suoih .lead')); await S.stop() };
+
+// đi từ trang chủ và trang Tiến bộ sang suối, nút học dẫn tới đúng bài
+T.trang=async()=>{ const S=await start({docs:ngay(5,0)}), p=await S.mk(PH); await go(p,'#hom-nay'); ok(/5 quả cam/.test(await txt(p,'.suoic'))&&/Còn 2 ngày học nữa là Én tới/.test(await txt(p,'.suoic')),'thẻ ở trang chủ',await txt(p,'.suoic')); await c(p,'.suoic'); await wf(p,'.suoih'); ok(await txt(p,'h1')==='Suối cam của Bara','bấm thẻ là sang suối'); ok(await p.locator('.hoisuoi li').count()===15&&await p.locator('.hoisuoi .chuatoi').count()===13,'15 bạn, 2 bạn đã tới'); const h=await p.evaluate(()=>[document.querySelector('.suoih .btn').getAttribute('href'),stepText(nextStep()).go]); ok(h[0]===h[1],'nút học dẫn tới bài kế tiếp',h.join(' ')); await go(p,'#tien-bo'); ok(await has(p,'a.suoic[href="#suoi-cam"]'),'có ở trang Tiến bộ'); ok(!p.errs.length,'không lỗi JS',p.errs.join(' | ')); await S.stop() };
+
+// học xong thì báo có cam mới, một ngày chỉ báo một lần, đúng mốc thì có bạn tới
+T.moi=async()=>{ const S=await start({docs:ngay(4,1)}), p=await S.mk(PH); await go(p,'#xong'); ok(/Fio tới ngâm suối cùng Bara/.test(await txt(p,'.camm')),'đủ 4 ngày thì Fio tới',await txt(p,'.camm')); await go(p,'#hom-nay'); await go(p,'#xong'); ok(!await has(p,'.camm'),'cùng ngày không báo lại'); await S.stop();
+ const S2=await start({docs:ngay(5,1)}), p2=await S2.mk(PH); await go(p2,'#xong'); ok(/Quả cam thứ 5/.test(await txt(p2,'.camm')),'ngày thường thì báo số quả',await txt(p2,'.camm')); await c(p2,'.camm'); await wf(p2,'.suoih'); ok((await xem(p2)).cam===5,'bấm vào là thấy suối'); await S2.stop();
+ const S3=await start({docs:ngay(4,0)}), p3=await S3.mk(PH); await go(p3,'#xong'); ok(!await has(p3,'.camm'),'hôm nay chưa học thì chưa có cam'); await S3.stop() };
+
+module.exports=T;
+if(require.main===module) (async()=>{ for(const n of process.argv.slice(2).length?process.argv.slice(2):Object.keys(T)){ console.log('== '+n); try{ await T[n]() }catch(e){ F.T._bad++; console.log('  FAIL ngoại lệ',String(e.message).split('\n').slice(0,3).join(' ')) } } console.log(F.T._bad?F.T._bad+' LỖI':'tất cả đạt'); process.exit(F.T._bad?1:0) })();

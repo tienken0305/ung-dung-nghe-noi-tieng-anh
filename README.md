@@ -6,6 +6,8 @@
 
 Bara (capybara) dẫn đường ở trang Hôm nay và là người trò chuyện chính. Fio (cáo) lo phần nghe, Én phần nói, Mùi (dê) phần đọc viết, Vịt phần sổ từ; các con khác đóng vai trong 15 tình huống. Tất cả là hình vẽ riêng bằng SVG trong `ban.js`, dán như sticker lên ảnh thật.
 
+**Suối cam của Bara** là phần thưởng lớn dần: mỗi ngày học từ 10 phút (hoặc xong hết bài thầy giao) thả được một quả cam vào suối, đủ 30 quả thì đóng một thùng, tới mốc 2, 4, 7, 10… ngày thì có thêm một bạn đến ngâm, đủ 15 bạn ở ngày thứ 250. Nghỉ ngày nào cũng không mất quả nào.
+
 Giao diện tự đổi theo mùa và ngày lễ: mùa đông, năm mới, Tết Đinh Mùi, mùa xuân, mùa hè, mùa thu. Muốn giữ một kiểu thì vào **Cài đặt**, mục **Giao diện**. Ngày bắt đầu và kết thúc từng dịp nằm ở đầu `mua.js`.
 
 Hai sticker ảnh `canh/toi-ua.webp` và `canh/toi-mlem.webp` là ảnh của chủ nhân app. Ai chép kho này về dùng thì thay bằng ảnh của mình.
@@ -142,6 +144,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `rooms3.js` | Soi chỗ nối âm trong một câu, phòng đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
+| `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
 | `art.js`, `img/` | Ảnh minh hoạ cho từng bài và tên người chụp |
 | `vendor/` | Bộ chấm phát âm của Microsoft và thư viện của Anthropic, kèm giấy phép |
@@ -161,6 +164,7 @@ node chat.js mo viet giu app                       # lời mở đầu, nói ti�
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
+node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai

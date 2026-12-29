@@ -58,9 +58,11 @@ const DOI = {
 };
 const LIXI = (x,y,g)=>`<g transform="translate(${x} ${y}) rotate(${g})"><rect x="-19" y="-28" width="38" height="56" rx="5" fill="#e6303c"/><path d="M-19 -23L0 -6L19 -23V-28H-19Z" fill="#b81f2a"/><circle r="9" cy="4" fill="#ffcb3d"/></g>`;
 const HOATIET = {pha:[[26,60,'#ff7f50',12],[52,22,'#ffcb3d',40],[208,18,'#2f74ff',-20],[238,58,'#18a77f',30],[16,112,'#2f74ff',-30],[246,112,'#f0355b',10]].map(([x,y,c,g])=>`<rect x="${x-6}" y="${y-3.5}" width="13" height="8" rx="3" fill="${c}" transform="rotate(${g} ${x} ${y})"/>`).join('')};
+// đầu Bara kèm đồ đội theo mùa, khung 200x200
+const dauBara = (k,mu)=>{ const cao=mu==='tet'?-14:mu==='thu'?-9:0; return THU.bara.dau(k).replace('<g class="cam">',(DOI[mu]||'')+(mu==='nam'?'<g class="cam" display="none">':cao?`<g class="cam" transform="translate(0 ${cao})">`:'<g class="cam">')) };
 function bara(p='chao',{chu='',mau,cls='',mua=''}={}){
-  const D=MUA[mua]||MUA[muaDang()], kh=D.kh, mu=D.doi, cao=mu==='tet'?-14:mu==='nam'?0:mu==='thu'?-9:0;
-  const dau=k=>`<g transform="translate(30 0)">${THU.bara.dau(k).replace('<g class="cam">',(DOI[mu]||'')+(mu==='nam'?'<g class="cam" display="none">':cao?`<g class="cam" transform="translate(0 ${cao})">`:'<g class="cam">'))}</g>`, chan=E_(92,280,23,11,BR.d)+E_(168,280,23,11,BR.d), nguoi=P_('M54 246C46 198 66 158 130 158S214 198 206 246C202 274 178 284 130 284S58 274 54 246Z',BR.t)+E_(130,238,50,41,BR.b);
+  const D=MUA[mua]||MUA[muaDang()], kh=D.kh, mu=D.doi;
+  const dau=k=>`<g transform="translate(30 0)">${dauBara(k,mu)}</g>`, chan=E_(92,280,23,11,BR.d)+E_(168,280,23,11,BR.d), nguoi=P_('M54 246C46 198 66 158 130 158S214 198 206 246C202 274 178 284 130 284S58 274 54 246Z',BR.t)+E_(130,238,50,41,BR.b);
   let s='', tren='';
   if(p==='ngam'){ // ngâm suối nước nóng: xong việc rồi
     s=`<g transform="translate(0 34)">${dau('cuoi')}</g>`+P_('M14 196H246L232 276C230 286 224 290 214 290H46C36 290 30 286 28 276Z','#b9793f')+P_('M14 196H246L243.5 212H16.5Z','#8fd8f5')+N_('M66 214L72 288M112 214L114 290M148 214L146 290M194 214L188 288','#9a602d',4)+N_('M21 238H239M27 268H233','#e9b04c',8)+E_(58,198,15,13,'#ff9a26')+E_(206,199,14,12,'#ff9a26')+P_('M58 186C61 180 68 179 72 182C70 187 64 190 58 186Z','#39a845')+P_('M206 188C209 182 216 181 220 184C218 189 212 192 206 188Z','#39a845');
