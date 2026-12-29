@@ -15,7 +15,8 @@ Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xu�
 ## Trò chuyện với Claude
 
 - **Trên claude.ai:** bấm Nói chuyện ngay, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có.
-- **Trên GitHub Pages:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
+- **Trên GitHub Pages, cách nhanh:** vào Trò chuyện, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm nút vàng là mở, không cần khoá. Đường dẫn chỉ lưu trên máy đó.
+- **Trên GitHub Pages, bằng khoá riêng:** vào Trò chuyện, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
 - **Không nối với Claude:** vẫn tập được 15 tình huống theo kịch bản, có giọng thu sẵn và câu mẫu để so.
 
 ## Bật GitHub Pages
@@ -88,7 +89,8 @@ node smoke.js                                      # mở mọi trang, tìm lỗ
 node rooms.js firstday                             # học trọn buổi đầu tiên
 node rooms.js sound think write resume saybox denied
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
-node chat.js key stream voice norange              # khoá Claude API (máy chủ giả), giọng thu sẵn
+node chat.js page key stream voice norange         # đường dẫn sang claude.ai, khoá Claude API (máy chủ giả), giọng thu sẵn
+node audio.js file cau                             # câu nào trong bài cũng có bản thu, file khớp mục lục
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node solo-button.js                                # nút tải bản chạy riêng
 node pages.js safari pinned oldios desktop claude onefile insets   # GitHub Pages, app ghim, lịch nhắc

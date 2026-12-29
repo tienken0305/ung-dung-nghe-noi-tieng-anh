@@ -15,7 +15,7 @@ warnings.filterwarnings('ignore'); logging.disable(logging.WARNING)
 import numpy as np
 
 SR = 24000
-# mỗi giọng là một pha trộn của các giọng gốc và tốc độ vừa cho người mới học
+# mỗi giọng là một pha trộn của các giọng gốc, kèm nhịp đọc: chừng 4 đến 5 âm tiết mỗi giây, như người nói chuyện thường ngày
 CAST = {
  'us': {'w1':({'af_heart':1},.76),'w2':({'af_bella':.7,'af_heart':.3},.78),'w3':({'af_kore':.6,'af_heart':.4},.76),'w4':({'af_sarah':.6,'af_heart':.4},.8),'w5':({'af_aoede':.6,'af_heart':.4},.74),
         'm1':({'am_michael':.75,'am_fenrir':.25},.8),'m2':({'am_fenrir':1},.76),'m3':({'am_puck':.75,'am_michael':.25},.76)},
@@ -144,8 +144,9 @@ class Ear:
         n = int(len(a)*16000/SR); x = np.interp(np.arange(n)*SR/16000, np.arange(len(a)), a).astype(np.float32); z = np.zeros(5600, dtype=np.float32); s = self.r.create_stream(); s.accept_waveform(16000, np.concatenate([z, x, z])); self.r.decode_stream(s); return s.result.text.strip()
     def bare(self, t): return re.sub(r'[ˈˌ .,!?;:"“”()—…-]', '', self.g(t)[0]).replace('ɾ', 't').replace('ᵊ', 'ə').replace('ᵻ', 'ə').replace('ɐ', 'ə')
     def far(self, want, got):
+        same = lambda x: re.sub(r"[^a-z0-9']", '', x.lower()) == re.sub(r"[^a-z0-9']", '', want.lower())
+        if same(got) or same(digits(got)): return 0
         got = digits(got)
-        if re.sub(r"[^a-z0-9']", '', want.lower()) == re.sub(r"[^a-z0-9']", '', got.lower()): return 0
         a, b = self.bare(want), self.bare(got); p = list(range(len(b)+1))
         for i, x in enumerate(a, 1):
             q = [i]

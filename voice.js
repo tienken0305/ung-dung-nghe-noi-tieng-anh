@@ -29,7 +29,7 @@ function hush(){ sayN++; const was=talking; talking=false; nowSay=null; clips.st
 // Đọc một câu, ưu tiên giọng thu sẵn. o: {rate, v vai, pack gói của bài, pid người trò chuyện}. Trả về true nếu đọc hết.
 async function say(text,o={}){
   hush(); if(ear.cur) ear.cur.cancel(); const n=sayN, rate=clamp((o.rate||1)*conf('rate'),.55,1.4), alive=()=>n===sayN; talking=true; nowSay={text,rate}; tell('talk'); let ok=null;
-  if(conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,{pack:o.pack,rate:Math.max(.66,1-(1-rate)*.8),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }}); // bản thu đã nói chậm sẵn nên chỉ hãm thêm một phần
+  if(conf('voice')==='auto'&&!(o.live&&liveVoice(o.pid))) ok=await clips.say(text,{pack:o.pack,rate:Math.max(.6,rate),alive,onGo:ms=>{ if(alive()) lipSync(text,lipMs(text)/Math.max(300,ms-140),true) }}); // bản thu nói theo nhịp trò chuyện tự nhiên, nghe chậm thì trình duyệt hãm lại mà giữ nguyên cao độ
   if(ok===null&&alive()){ const sp=speaker(o); if(!sp){ toast('Máy này chưa có giọng đọc tiếng Anh.'); ok=false } else ok='claude' in sp?await sayClaude(text,rate,sp.claude,n):sp.az?await sayAzure(text,rate,sp.az,n):await sayWeb(text,rate,sp.web,n) }
   if(alive()){ talking=false; nowSay=null; lipStop(); tell('talk'); return !!ok } return false;
 }
