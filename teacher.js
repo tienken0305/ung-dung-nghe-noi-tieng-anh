@@ -55,6 +55,8 @@ function selfCheck(prompt){ return `<div class="fix"><p class="tip">${SOLO?'Th�
 const scene = id=>{ const s=SCENES.find(x=>x[0]===id)||SCENES.find(x=>x[0]==='free'), l=PLAYS[s[0]][0]; return {id:s[0],vi:s[1],who:s[0]==='free'&&tenThay()==='Bara'?s[2].replace('You are Claude,',"You are Bara, the app's friendly capybara and"):s[2],name:person(s[0]).n,open:l[0],openvi:l[1]} };
 // Claude trả lời kèm luôn nghĩa tiếng Việt, câu sửa và hai câu gợi ý, nên bấm Dịch hay Gợi ý là có ngay, không phải hỏi thêm lần nữa
 const mucNoi = ()=>/^B/.test(lastTest()?.lv||'')?['A2 to B1','one to three short sentences','Under 45 words']:['A2','one or two short sentences','Under 35 words'];
+const DONGSUA = "###FIX the learner's last message rewritten as correct, natural, simple English || the reason in Vietnamese, at most 14 words. Write only OK here when the message has no real grammar or word-choice mistake. Ignore punctuation, capital letters and speech-to-text slips. When the message is in Vietnamese, write the English sentence the learner can say || một lời nhắc ngắn bằng tiếng Việt.";
+const DONGTRY = '###TRY a short answer the learner could really give to that line, first person, 4 to 10 words = nghĩa tiếng Việt | a different one = nghĩa tiếng Việt. When the learner was stuck, the first one is the English sentence just given.';
 const rolePrompt = (s,bare)=>{ const thay=s.id==='free', [lv,cau,dai]=mucNoi(); return `${thay?'':'Role-play for English speaking practice. '}${s.who}
 ${pupil()}${s.before?'\n'+s.before:''}
 ${thay?nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
@@ -71,8 +73,8 @@ ${bare?`After each reply, add one short line in Vietnamese that corrects my most
 
 After your spoken reply, always add these three lines, exactly in this format:
 ###VI your reply in natural Vietnamese with full diacritics
-###FIX the learner's last message rewritten as correct, natural, simple English || the reason in Vietnamese, at most 14 words. Write only OK here when the message has no real grammar or word-choice mistake. Ignore punctuation, capital letters and speech-to-text slips. When the message is in Vietnamese, write the English sentence the learner can say || một lời nhắc ngắn bằng tiếng Việt.
-###TRY a short answer the learner could really give to your last line, first person, 4 to 10 words = nghĩa tiếng Việt | a different one = nghĩa tiếng Việt. When the learner was stuck, the first one is the English sentence you just gave.`}` };
+${DONGSUA}
+${DONGTRY.replace('that line','your last line').replace('just given','you just gave')}`}` };
 function readReply(full){
   const [en,...rest]=String(full).split(/\n?\s*###\s*/), bare=t=>t.replace(/[*_#`]/g,'').replace(/\s+/g,' ').trim(), r={t:bare(en).slice(0,900),vi:'',fix:null,ok:false,tips:[]};
   for(const x of rest){ const m=x.match(/^(VI|FIX|TRY)\b[:\s]*([\s\S]*)$/i); if(!m) continue; const v=bare(m[2]), k=m[1].toUpperCase();

@@ -1,6 +1,6 @@
 # Fluentia
 
-Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết. Muốn nói chuyện thì bấm hình tròn mặt Bara ở giữa thanh dưới để trò chuyện với Claude.
+Ứng dụng kèm tiếng Anh cho người Việt mới bắt đầu, dồn sức vào nghe và nói. Mỗi ngày ứng dụng giao đúng một buổi học: nghe video nào, nghe mấy lần, nói chủ đề gì, nói mấy lần. Sau đó ứng dụng sửa lỗi, chấm phát âm và ghi lại tiến bộ của bốn kỹ năng nghe, nói, đọc, viết. Muốn nói chuyện thì bấm hình tròn mặt Bara ở giữa thanh dưới: bạn nói tiếng Anh, Bara nghe rồi đáp ngay bằng giọng tự nhiên.
 
 ## Bara và các bạn
 
@@ -17,7 +17,7 @@ Hai sticker ảnh `canh/toi-ua.webp` và `canh/toi-mlem.webp` là ảnh của ch
 | Nơi chạy | Có gì | Tiến độ lưu ở đâu |
 |---|---|---|
 | Trang riêng trên claude.ai | Trò chuyện với Claude và được chữa bài ngay, không cần khoá, Claude nói bằng giọng tự nhiên | Tài khoản Claude |
-| GitHub Pages (`index.html`) | Ghim được ra màn hình chính. Bật Bara (Google Gemini, miễn phí) thì trò chuyện và chữa bài được, dán khoá Azure Speech thì chấm được từng âm. Không có khoá vẫn học được, kể cả 15 cuộc trò chuyện theo kịch bản | Trình duyệt của máy đang dùng |
+| GitHub Pages (`index.html`) | Ghim được ra màn hình chính. Bật Bara (Google Gemini, miễn phí) thì gọi bằng giọng thật, trò chuyện và chữa bài được, dán khoá Azure Speech thì chấm được từng âm. Không có khoá vẫn học được, kể cả 15 cuộc trò chuyện theo kịch bản | Trình duyệt của máy đang dùng |
 | Một file `mo-mieng.html` | Như GitHub Pages, mở thẳng từ máy, không ghim được. Giọng thu sẵn lấy từ trang GitHub Pages nên cần mạng | Trình duyệt của máy đang dùng |
 
 Ba nơi này không tự chung tiến độ. Muốn chuyển: Cài đặt, **Xuất dữ liệu (.json)** ở nơi cũ rồi **Khôi phục dữ liệu (.json)** ở nơi mới.
@@ -32,10 +32,11 @@ Bấm hình Bara ở giữa thanh dưới là vào nói luôn. Người trả l�
 - **Bấm Xong:** thầy chữa lỗi, đưa câu hay hơn, viết sẵn câu hỏi cho lần sau và ghi vài điều đáng nhớ về bạn. Những điều đó hiện ở cuối trang Trò chuyện, chỗ nào sai thì bỏ đi.
 - **Lỡ thoát ra** hoặc trang tự tải lại sau khi cho phép micro: vào lại trong khoảng 20 phút là nói tiếp cuộc đang dở.
 - **Gọi điện** là nói mà không nhìn chữ. Nghe xong máy tự bật micro, trên iPhone thì sau khi bạn bấm micro lần đầu.
+- **Gọi bằng giọng thật** (Bara miễn phí, trên GitHub Pages): bấm **Gọi cho Bara** một lần rồi cứ nói. Tiếng nói đi thẳng tới Google Gemini Live, Bara nghe được cả cách phát âm và đáp ngay bằng giọng tự nhiên. Nghĩa tiếng Việt, câu sửa và gợi ý vẫn hiện dưới mỗi câu; bấm **Nghe** là nghe lại đúng tiếng vừa nói. Nói xong thì ngừng một chút, hoặc bấm nút giữa. Bara đang nói mà muốn chen thì cũng bấm nút giữa. Đổi giọng nam, nữ, tốc độ và thời gian chờ bằng cách bấm vào mặt Bara.
 
 Nối với ai:
 
-- **Miễn phí, trên GitHub Pages:** vào Trò chuyện, bấm **Bật và nói chuyện ngay**. App dùng chung khoá Gemini của phần phụ đề; chưa có khoá thì tờ hướng dẫn chỉ cách lấy trong ba bước, không cần thẻ ngân hàng. Chỉ bật sau khi bạn bấm đồng ý: câu nói, bài viết, câu hỏi, trình độ, lỗi hay mắc và điều Bara ghi nhớ được gửi tới Google, và bản miễn phí cho phép Google đọc, dùng lại nội dung đó. Trò chuyện hỏi bản Gemini nhẹ trước để trả lời nhanh và để dành lượt của bản giỏi cho phụ đề; bản nào hết lượt thì tự sang bản sau. Tắt trong Cài đặt.
+- **Miễn phí, trên GitHub Pages:** vào Trò chuyện, bấm **Bật và nói chuyện ngay**. App dùng chung khoá Gemini của phần phụ đề; chưa có khoá thì tờ hướng dẫn chỉ cách lấy trong ba bước, không cần thẻ ngân hàng. Chỉ bật sau khi bạn bấm đồng ý: câu nói, bài viết, câu hỏi, trình độ, lỗi hay mắc và điều Bara ghi nhớ được gửi tới Google, và bản miễn phí cho phép Google đọc, dùng lại nội dung đó. Trò chuyện hỏi bản Gemini nhẹ trước để trả lời nhanh và để dành lượt của bản giỏi cho phụ đề; bản nào hết lượt thì tự sang bản sau. Gọi bằng giọng thật thì tiếng nói của bạn cũng được gửi đi, chỉ trong lúc gọi; micro tắt khi cúp máy hoặc khi rời app quá 45 giây. Google hết lượt gọi miễn phí thì phòng tự quay về cách cũ: chữ và giọng của máy. Tắt riêng phần gọi, hoặc tắt hẳn, trong Cài đặt.
 - **Claude, trên claude.ai:** có sẵn, chọn Cho phép ở lần đầu. Mỗi câu tính vào lượt dùng của gói Claude đang có. Trong ứng dụng Claude trên điện thoại, trang không được dùng micro nên app hướng dẫn nói bằng micro của bàn phím; mở trang bằng Safari hoặc Chrome thì có micro.
 - **Claude, trên GitHub Pages, không cần khoá:** vào Trò chuyện, mở mục **Muốn nói chuyện với Claude?**, dán đường dẫn của trang riêng trên claude.ai một lần. Từ đó bấm hình Bara là mở thẳng phòng nói chuyện bên đó, không cần khoá. Đường dẫn chỉ lưu trên máy đó. App ghim trên iPhone có bộ nhớ riêng, nên muốn khỏi dán lại thì mở `…/?claude=<mã trang>` bằng Safari rồi mới ghim; mã trang là phần cuối của đường dẫn claude.ai.
 - **Claude, trên GitHub Pages, bằng khoá riêng:** cũng trong mục đó, dán khoá Claude API lấy ở [platform.claude.com](https://platform.claude.com/keys/api-keys). Khoá API trả tiền theo lượng dùng, tính riêng với gói Claude hằng tháng, nên hãy đặt mức chi tối đa mỗi tháng. Khoá chỉ nằm trong trình duyệt của máy đó và chỉ được gửi tới Claude.
@@ -149,6 +150,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
+| `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
@@ -179,6 +181,7 @@ node chat.js live call errors script               # trò chuyện: có Claude, 
 node chat.js mo viet giu app                       # lời mở đầu, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
+node goithat.js goi loi dut go mic im tat          # gọi bằng giọng thật, với máy chủ Gemini Live giả
 node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch

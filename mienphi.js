@@ -1,7 +1,7 @@
 // Thầy miễn phí: trò chuyện, chữa bài và hỏi thầy bằng khoá Gemini đã có trên máy (chính là khoá làm phụ đề).
 // Chỉ bật khi bạn bấm đồng ý, vì bản miễn phí cho phép Google đọc và dùng lại nội dung gửi lên. Máy đã nối Claude thì Claude vẫn được dùng trước.
 const thayG = (()=>{
-  const ok=()=>SOLO&&!!ls.get('gem-noi',0), on=()=>ok()&&gem.on(), bat=v=>{ ls.set('gem-noi',v?1:null); link.wire(); tell('cap') };
+  const ok=()=>SOLO&&!!ls.get('gem-noi',0), on=()=>ok()&&gem.on(), bat=v=>{ ls.set('gem-noi',v?1:null); if(!v) ls.set('gem-song',null); link.wire(); tell('cap') };
   // Trò chuyện: bản nhẹ đi trước, vì trả lời nhanh, nhiều lượt miễn phí, lại để dành lượt của bản giỏi cho phụ đề. Chữa bài: bản khá đi trước, bản nhẹ đi cuối.
   const xep=(L,ky)=>{ const nhe=L.filter(m=>/lite/.test(m)), gioi=L.filter(m=>!/lite/.test(m)).reverse(); return ky?[...gioi,...nhe]:[...nhe,...gioi] };
   const nghi=(m,ky)=>/lite/.test(m)?ky?'MEDIUM':'MINIMAL':/helium/.test(m)&&!ky?'MINIMAL':'LOW'; // nghĩ càng ít thì trả lời càng nhanh
@@ -31,10 +31,10 @@ const thayLoi = e=>({gem_het:`Hết lượt miễn phí của Google rồi, ${gi
 // ---- tờ giấy xin phép: nói rõ gửi gì, gửi cho ai, rồi mới bật ----
 function gemMo(xong){
   sheet('<div class="wsheet gmo"></div>',d=>{ const el=$('.gmo',d);
-    const ve=()=>{ const co=gem.on(); el.innerHTML=`<div class="gmh">${face('free')}<h2>Nói chuyện với Bara</h2></div><p>Bara nghe câu bạn nói, trả lời đúng câu đó, chỉ chỗ sai và chữa bài viết. Không mất tiền.</p>
-      <ul class="tips"><li>Bara trả lời bằng <b>Google Gemini</b> bản miễn phí, dùng chung một khoá với phần phụ đề.</li><li>App gửi cho Google câu bạn nói, bài bạn viết, câu bạn hỏi, kèm trình độ, lỗi hay mắc và điều Bara ghi nhớ về bạn.</li><li>Bản miễn phí cho phép Google đọc và dùng lại nội dung đó, nên <b>đừng kể chuyện riêng tư</b>.</li></ul>
+    const ve=()=>{ const co=gem.on(); el.innerHTML=`<div class="gmh">${face('free')}<h2>Nói chuyện với Bara</h2></div><p>${goiThat.may()?'Bara nghe thẳng giọng bạn và đáp ngay bằng giọng tự nhiên, chỉ chỗ sai và chữa bài viết. Không mất tiền.':'Bara nghe câu bạn nói, trả lời đúng câu đó, chỉ chỗ sai và chữa bài viết. Không mất tiền.'}</p>
+      <ul class="tips"><li>Bara trả lời bằng <b>Google Gemini</b> bản miễn phí, dùng chung một khoá với phần phụ đề.</li><li>App gửi cho Google câu bạn nói, bài bạn viết, câu bạn hỏi, kèm trình độ, lỗi hay mắc và điều Bara ghi nhớ về bạn. ${goiThat.may()?'Lúc đang gọi thì gửi cả <b>tiếng nói của bạn</b>, cúp máy là thôi.':''}</li><li>Bản miễn phí cho phép Google đọc và dùng lại nội dung đó, nên <b>đừng kể chuyện riêng tư</b>.</li></ul>
       ${co?`<div class="btns"><button type="button" class="btn big" data-gdy>${ico('check')}<span>Đồng ý, bật luôn</span></button><button type="button" class="btn line" data-gth>Để sau</button></div><p class="tip">Tắt lúc nào cũng được trong Cài đặt.</p>`:'<h3>Cần một khoá Gemini</h3><div class="pdb"></div>'}`; if(!co) pdGan($('.pdb',el),ve,'noi') };
-    el.onclick=e=>{ if(e.target.closest('[data-gdy]')){ shut(); thayG.bat(1); xong?xong():toast('Bara sẵn sàng nói chuyện rồi.') } else if(e.target.closest('[data-gth]')) shut() }; ve() });
+    el.onclick=e=>{ if(e.target.closest('[data-gdy]')){ shut(); thayG.bat(1); ls.set('gem-song',1); xong?xong():toast('Bara sẵn sàng nói chuyện rồi.') } else if(e.target.closest('[data-gth]')) shut() }; ve() });
 }
 // nút bật đặt ở bất cứ trang nào: gắn data-gembat, bật xong thì mở trang ghi trong đó
 document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-gembat]'); if(!b||b.onclick) return; const h=b.dataset.gembat; gemMo(()=>{ if(h&&location.hash!==h) location.hash=h }) });

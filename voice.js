@@ -57,7 +57,7 @@ function sayWeb(text,rate,v,n){ return new Promise(ok=>{
   const next=()=>{ clearTimeout(guard); if(n!==sayN) return ok(false); if(i>=parts.length) return ok(true); const p=parts[i++], u=new SpeechSynthesisUtterance(p); u.lang=v?.lang||(conf('accent')==='uk'?'en-GB':'en-US'); if(v) u.voice=v; u.rate=rate; let went=false; const go=()=>{ if(!went){ went=true; next() } }; u.onstart=()=>{ if(n===sayN) lipSync(p,rate) }; u.onend=go; u.onerror=go; S.speak(u); try{ S.resume() }catch{} guard=setTimeout(go,3500+p.length*140/rate) };
   S.speaking||S.pending?(S.cancel(),setTimeout(next,70)):next();
 }) }
-async function playUrl(url){ hush(); const n=sayN; talking=true; tell('talk'); const r=await clips.run(url); if(n===sayN){ talking=false; tell('talk') } return !!r }
+async function playUrl(url,rate=1){ hush(); const n=sayN; talking=true; tell('talk'); const r=await clips.run(url,rate); if(n===sayN){ talking=false; tell('talk') } return !!r }
 
 // ---- micro: đổi lời nói thành chữ ----
 const ear = {cur:null}, earBad = {web:ls.get('webbad',0)>=3,claude:false}; let dictHook=null;
