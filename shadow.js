@@ -108,7 +108,7 @@ ROOMS.shadowing={open(root,arg){
 
   const luu=()=>{ const S=[...kq.filter(v=>v!==undefined),...(long?.p?[long.p]:[])], p=S.length?Math.round(avg(S)):0; mut('prog','bong',m=>{ const t=m[key]??={}; (t.c??={})[c]=p||t.c[c]||0; t.d=TODAY }); return p };
   const xong=()=>{ thoi(); canh.close(); ls.set('bong-cho',null); const p=luu(), yeu=P.map((q,k)=>[q,kq[k]]).filter(y=>y[1]!==undefined).sort((y,z)=>y[1]-z[1])[0];
-    finish(el,{title:p?`Giống người ta ${p}%`:'Xong một cảnh',line:esc(p?`${loiGiong(p)}.${vs(p,'bong')}${yeu&&yeu[1]<70?' Câu nên nói lại nhiều nhất nằm ở đầu danh sách.':''}`:'Miệng đã chạy theo người ta cả cảnh rồi.'),
+    finish(el,{diem:p||100,title:p?`Giống người ta ${p}%`:'Xong một cảnh',line:esc(p?`${loiGiong(p)}.${vs(p,'bong')}${yeu&&yeu[1]<70?' Câu nên nói lại nhiều nhất nằm ở đầu danh sách.':''}`:'Miệng đã chạy theo người ta cả cảnh rồi.'),
       extra:`${phimBox(key,'nho')}<ul class="phr">${P.map((q,k)=>[q,k]).sort((y,z)=>(kq[y[1]]??999)-(kq[z[1]]??999)).map(([q,k])=>`<li><span><b lang="en">${esc(q.t)}</b><small>${esc(q.vi||'')}</small></span>${kq[k]!==undefined?`<span class="mn ${kq[k]>=80?'tot':''}">${kq[k]}%</span>`:''}<button type="button" class="ib" data-act="cau" data-i="${k}" aria-label="Nghe câu này">${ico('play')}</button></li>`).join('')}</ul><div class="btns">${c+1<C.length?`<a class="btn line" href="#shadowing-${key}.${c+2}">Cảnh tiếp theo</a>`:''}<a class="btn line" href="#shadowing">Chọn cảnh khác</a></div>`});
     canh.open($('.end .phim',el),key,hinhCho(ca)); acts(root,{cau:z=>{ canh.stop(); const q=P[z.dataset.i]; canh.play(q.a,q.b) },phat:()=>{ if(canh.on()) return canh.stop(); canh.play(a0,b1) }}) };
   const sangLong=()=>{ lan++; canh.stop(); b=2; viec=''; luu(); ghiCho(); buoc(); ve2(); scrollTo(0,0) };

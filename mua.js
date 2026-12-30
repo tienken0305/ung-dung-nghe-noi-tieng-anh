@@ -23,8 +23,9 @@ const dauTrang = (t,{anh,vt,tem='',mau='',duoi='',cls=''})=>`<header class="vh1 
 // ---- hai sticker mặt của chủ nhân app: "Ủa???" khi sai, "Mlem mlem~" khi xong ----
 const toi = (k,cls='')=>`<img class="toi ${cls}" src="${esc(canhPic('toi-'+k))}" alt="" decoding="async" width="320" height="320">`;
 let loT = 0;
-// ló lên ở góc dưới rồi tự lặn; cách nhau ít nhất 8 giây để không gây rối
-function loLen(k){ const t=Date.now(); if(t-loT<8000||document.hidden||$('.end,.slip',main)) return; loT=t; const e=document.createElement('div'); e.className='lo'; e.setAttribute('aria-hidden','true'); e.innerHTML=toi(k); document.body.append(e); setTimeout(()=>e.remove(),2000) }
+// ló lên ở góc dưới rồi tự lặn; góc dưới đang có nút thì ló ở đầu trang, ngay chỗ bạn dẫn phòng đứng, để không che nút. Cách nhau ít nhất 8 giây để không gây rối
+function loLen(k){ const t=Date.now(); if(t-loT<8000||document.hidden||$('.end,.slip',main)) return; loT=t; const e=document.createElement('div'); e.className='lo'; e.setAttribute('aria-hidden','true'); e.innerHTML=toi(k);
+  requestAnimationFrame(()=>{ if($('.end,.slip',main)) return; const day=Math.max(0,...$$('.rb button,.rb a,.rb input,.rb textarea',main).map(x=>x.getBoundingClientRect()).filter(r=>r.height&&r.top<innerHeight&&r.right>innerWidth-170).map(r=>r.bottom)), ban=$('.rh1 .tem',main)?.getBoundingClientRect(); if(innerHeight-day<150&&ban&&ban.top>-8){ e.className='lo tren'; e.style.top=Math.max(0,ban.top-14)+'px' } document.body.append(e); setTimeout(()=>e.remove(),2000) }) }
 const loCat = ()=>$$('.lo').forEach(e=>e.remove());
 
 // sai thì "Ủa???", đúng ba câu liền thì "Mlem mlem~"

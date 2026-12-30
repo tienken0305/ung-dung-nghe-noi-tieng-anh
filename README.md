@@ -202,6 +202,7 @@ node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
+node rooms3.js khen                                # điểm thấp thì động viên, sticker ló lên không che nút
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
 node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng
