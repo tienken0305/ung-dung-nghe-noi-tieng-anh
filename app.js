@@ -18,11 +18,11 @@ document.addEventListener('click',()=>{ if(ready) giuMan() },true); document.add
 setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Date.now()+24e4; if(!canSang()||Date.now()>hanMan) thaMan() },5000);
 
 function route(){
-  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
+  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} tube.close(); cur.off=null; view=null;
   const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&(name===k||!!VIEWS[k].con); if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root,name.slice(k.length+1))||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
-  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); const now=k==='chat'||k==='goi'?'tro-chuyen':isView?k:name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); tube.nap(root); const now=k==='chat'||k==='goi'?'tro-chuyen':isView?k:name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); if(root.vao) root.vao(); else main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;

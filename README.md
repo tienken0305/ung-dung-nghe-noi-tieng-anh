@@ -191,7 +191,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
 | `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
-| `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
+| `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages). Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
@@ -217,7 +217,7 @@ Cần Playwright. Chạy trong thư mục `tests`, mỗi lệnh in `ok` hoặc `
 node smoke.js                                      # mở mọi trang, tìm lỗi và tràn khung
 node rooms.js firstday                             # học trọn buổi đầu tiên
 node rooms.js sound think write resume saybox denied
-node rooms.js tube tubes rap                       # video YouTube và phim VOA chạy ngay trong trang
+node rooms.js tube tubes cham rap                  # video YouTube và phim VOA chạy ngay trong trang
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js mo le viet giu app                    # lời mở đầu, ngày lễ, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
@@ -241,7 +241,7 @@ node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe l�
 node rooms3.js khen                                # điểm thấp thì động viên, sticker ló lên không che nút
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
-node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang gap# GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng
+node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang gap   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm
