@@ -3,8 +3,8 @@
 const thayG = (()=>{
   const ok=()=>SOLO&&!!ls.get('gem-noi',0), on=()=>ok()&&gem.on(), bat=v=>{ ls.set('gem-noi',v?1:null); if(!v){ ls.set('gem-song',null); if(ls.get('gem-tai',null)) ls.set('gem-tai',0) } link.wire(); tell('cap') };
   // Trò chuyện: bản nhẹ đi trước, vì trả lời nhanh, nhiều lượt miễn phí, lại để dành lượt của bản giỏi cho phụ đề. Chữa bài: bản khá đi trước, bản nhẹ đi cuối.
-  const xep=(L,ky)=>{ const nhe=L.filter(m=>/lite/.test(m)), gioi=L.filter(m=>!/lite/.test(m)).reverse(); return ky?[...gioi,...nhe]:[...nhe,...gioi] };
-  const nghi=(m,ky)=>/lite/.test(m)?ky?'MEDIUM':'MINIMAL':/helium/.test(m)&&!ky?'MINIMAL':'LOW'; // nghĩ càng ít thì trả lời càng nhanh
+  const xep=(L,ky)=>{ const nhe=L.filter(GEMINI.nhe), gioi=L.filter(m=>!GEMINI.nhe(m)).reverse(); return ky?[...gioi,...nhe]:[...nhe,...gioi] };
+  const nghi=(m,ky)=>GEMINI.nghi(m)[ky?1:0];
   const doi=x=>(typeof x==='string'?[{role:'user',content:x}]:x).map(m=>({role:m.role==='assistant'?'model':'user',parts:m.parts||[{text:String(m.content)}]}));
   // lượt miễn phí của Google tính lại lúc nửa đêm giờ California
   const lucLai=()=>{ const d=new Date(), p=new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'})); return +d+864e5-((p.getHours()*60+p.getMinutes())*60+p.getSeconds())*1e3 };

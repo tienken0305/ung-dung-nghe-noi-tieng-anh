@@ -3,7 +3,7 @@
 // Khoá Gemini là khoá miễn phí của người học: chỉ nằm trong trình duyệt của máy này, không vào sổ học hay file sao lưu, và chỉ gửi tới generativelanguage.googleapis.com.
 // Kho trên GitHub không chứa sẵn lời thoại phim, vì lời thoại là của hãng phim. Phụ đề được làm ngay trên máy người học, cho người đó dùng.
 const gem = (()=>{
-  const GOC='https://generativelanguage.googleapis.com/v1beta/', UU=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']; // các bản có lượt dùng miễn phí, bản giỏi đứng trước
+  const GOC='https://generativelanguage.googleapis.com/v1beta/', BANG=hid([GEMINI.chu,GEMINI.song,GEMINI.tai].map(x=>x.ten.join()+x.moi).join()); // BANG: dấu của bảng tên các bản (gemini.js), bảng đổi thì dấu đổi
   const oops=(code,msg='',o={})=>Object.assign(Error(msg||code),{code,...o});
   const get=()=>ls.get('gemini',null)||{}, on=()=>{ const c=get(); return !!(c.key&&c.list?.length) }, set=v=>{ ls.set('gemini',v?.key?v:null); tell('phude') };
   // nhớ riêng cho từng bản: het: hết lượt tới lúc nào, muc: mức yêu cầu bản đó hiểu được
@@ -23,17 +23,18 @@ const gem = (()=>{
   }
   // thử khoá và lấy danh sách các bản dùng được
   const cacBan=async key=>{ let r; try{ r=await fetch(GOC+'models?pageSize=200',{headers:{'x-goog-api-key':key}}) }catch{ throw oops('offline') } if(!r.ok) throw await loi(r); return ((await r.json()).models||[]).map(m=>({ten:String(m.name).replace(/^models\//,''),cach:m.supportedGenerationMethods||[]})) };
-  const US=['gemini-4-live','gemini-3.8-live','gemini-live-1'], locSong=A=>{ const S=A.filter(m=>m.cach.includes('bidiGenerateContent')).map(m=>m.ten); return [...US.filter(x=>S.includes(x)),...S.filter(x=>!US.includes(x)&&/live|native-audio/.test(x)&&!/translate|transcribe|duplex|lyria|music|genie|tts/.test(x)).sort().reverse()].slice(0,4) };
+  const goiDuoc=(A,cach)=>A.filter(m=>m.cach.includes(cach)).map(m=>m.ten), locSong=A=>banGem('song',goiDuoc(A,'bidiGenerateContent')), locTai=A=>banGem('tai',A.map(m=>m.ten)), locChu=A=>banGem('chu',goiDuoc(A,'generateContent'));
   // các bản gọi được bằng giọng (goithat.js). Khoá nối từ trước chưa có danh sách này thì hỏi một lần rồi nhớ
-  async function song(){ const c=get(); if(c.song?.length) return c.song; try{ const L=locSong(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),song:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return US.slice(0,1) }
+  async function song(){ const c=get(); if(c.song?.length) return c.song; try{ const L=locSong(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),song:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return GEMINI.song.ten.slice(0,1) }
   // các bản chuyên chép lời nói ra chữ (tainghe.js)
-  const TAIS=['gemini-transcribe-live-1','gemini-3.5-transcribe-live'], locTai=A=>{ const S=A.map(m=>m.ten).filter(x=>/transcribe/.test(x)&&/live/.test(x)); return [...TAIS.filter(x=>S.includes(x)),...S.filter(x=>!TAIS.includes(x)).sort().reverse()].slice(0,3) };
-  async function tai(){ const c=get(); if(c.tai?.length) return c.tai; try{ const L=locTai(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),tai:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return TAIS }
+  async function tai(){ const c=get(); if(c.tai?.length) return c.tai; try{ const L=locTai(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),tai:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return GEMINI.tai.ten }
   async function connect(key){
     key=String(key||'').trim(); if(!/^[\w.-]{20,200}$/.test(key)) throw oops('key_la');
-    const A=await cacBan(key), M=A.filter(m=>m.cach.includes('generateContent')).map(m=>m.ten);
-    const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A),tai:locTai(A)}); for(const k of ['gem-songhet','gt-day','gt-ghi']) ls.set(k,null); return L;
+    const A=await cacBan(key), L=locChu(A); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A),tai:locTai(A),bang:BANG}); for(const k of ['gem-songhet','gt-day','gt-ghi']) ls.set(k,null); return L;
   }
+  // bảng tên trong gemini.js vừa đổi mà khoá đã nối từ trước: lặng lẽ hỏi lại Google một lần rồi lấy đúng các bản theo bảng mới
+  async function theoBang(){ const c=get(); if(!on()||c.bang===BANG) return; try{ const A=await cacBan(c.key), L=locChu(A); if(L.length&&get().key===c.key) ls.set('gemini',{...get(),list:L,song:locSong(A),tai:locTai(A),bang:BANG}) }catch{} }
+  setTimeout(theoBang,5000);
   // gọi một bản Gemini, chữ về tới đâu đưa ra tới đó. Trả về {text, het: lý do dừng}
   async function goi(model,body,{onText,signal,cho=180000}={}){
     const ac=new AbortController(), bo=()=>ac.abort(); signal?.addEventListener('abort',bo); let hen=0, lau=false, text='', het=''; const doi=ms=>{ clearTimeout(hen); hen=setTimeout(()=>{ lau=true; bo() },ms) }, hong=e=>signal?.aborted||e?.code?e:oops(lau?'gem_ban':'offline',e?.message);
@@ -44,7 +45,7 @@ const gem = (()=>{
     catch(e){ throw hong(e) } finally{ clearTimeout(hen); signal?.removeEventListener('abort',bo) }
     if(/SAFETY|RECITATION|PROHIBITED|BLOCKLIST|SPII/.test(het)) throw oops('gem_chan',het); return {text,het};
   }
-  return {get,set,on,nho,connect,song,tai,goi,oops};
+  return {get,set,on,nho,connect,song,tai,goi,oops,bang:BANG};
 })();
 const gemFail = e=>({tep_mat:'Không thấy video này trong máy nữa. Chọn lại video nhé.',tep_cam:'Video này không có tiếng, hoặc máy không đọc được phần tiếng.',key_la:'Khoá này chưa đúng dạng. Chép lại cả khoá rồi dán vào ô trên.',key_bad:'Google không nhận khoá này. Có thể chép thiếu, hoặc khoá đã bị xoá.',key_denied:'Khoá này chưa được dùng Gemini. Tạo khoá mới trong Google AI Studio rồi dán lại.',gem_vung:'Google chưa mở Gemini ở nơi bạn đang nối mạng. Nếu đang bật VPN thì tắt đi rồi thử lại.',
   gem_cho:'Google đang nhận quá nhiều yêu cầu. Đợi một phút rồi thử lại.',gem_het:`Hết lượt miễn phí của Google rồi, ${gioLai()} lại có. Giờ xem tạm bằng chữ của YouTube.`,model_gone:'Khoá này không có bản Gemini nào dùng được. Bấm Kiểm tra lại trong Cài đặt.',gem_ban:'Máy chủ của Google đang quá tải. Lát nữa thử lại.',gem_video:'Google không mở được video này. Xem tạm bằng chữ của YouTube.',
@@ -111,11 +112,11 @@ Rules:
   const la=r=>r.text.trim()&&!/[\]}]/.test(r.text)?gem.oops('gem_la',r.text.slice(0,80)):null; // trả lời không ra khuôn nào cả
   const conLuot=m=>!(gem.get().het?.[m]>Date.now()), hetLuot=m=>gem.nho(m,{het:Math.min(thayG.lucLai(),Date.now()+3*3600e3)});
   // ---- tay nhanh: bản nhẹ có nhiều lượt miễn phí nhất. Khoá không có bản nhẹ thì chỉ nhờ bản cuối danh sách làm đoạn đầu
-  const nhe=()=>{ const L=(gem.get().list||[]).filter(conLuot), A=L.filter(m=>/lite/.test(m)); return A.length?A:L.slice(-1) };
+  const nhe=()=>{ const L=(gem.get().list||[]).filter(conLuot), A=L.filter(GEMINI.nhe); return A.length?A:L.slice(-1) };
   let hang=Promise.resolve(); const layTieng=(...a)=>hang=hang.catch(()=>{}).then(()=>tepMay.tieng(...a)); // cắt tiếng của video trong máy lần lượt từng việc, kẻo điện thoại hết bộ nhớ
   const thoi2=s=>{ s.ac2?.abort(); s.ac2=null };
   async function nhanh(s,t){
-    if(s.ac2||s.xong||!gem.on()||!s.dur||s.hong2>Date.now()) return; const M=nhe(), dau=lien(s,t), tu=dau>t?dau:Math.max(0,t-3), sau=Math.min(s.dur,...s.P.map(x=>x[0]).filter(x=>x>tu)); let den=Math.min(sau,tu+(dau>t?NOI:DAU)); if(sau-den<15) den=sau; if(!M.length||den-tu<2||s.P.length&&!/lite/.test(M[0])) return;
+    if(s.ac2||s.xong||!gem.on()||!s.dur||s.hong2>Date.now()) return; const M=nhe(), dau=lien(s,t), tu=dau>t?dau:Math.max(0,t-3), sau=Math.min(s.dur,...s.P.map(x=>x[0]).filter(x=>x>tu)); let den=Math.min(sau,tu+(dau>t?NOI:DAU)); if(sau-den<15) den=sau; if(!M.length||den-tu<2||s.P.length&&!GEMINI.nhe(M[0])) return;
     const ac=s.ac2=new AbortController(), P0=s.P, T0=s.T.filter(x=>x.a<tu-.3||x.a>=den); let xong=false, lau=45000; bao(s);
     try{ const am=s.tep?await layTieng(s.tep,tu,den):null; for(const m of M){ let muc=gem.get().mucN?.[m]||0, lan=0; for(;;){
       const moi=[]; s.T=T0.slice(); s.P=P0; const them=docCau(s,tu,den,am,tu,(x,b)=>{ if(s.ac2!==ac) return; moi.push(x); s.T=[...T0,...moi]; s.P=[...P0,[tu,Math.min(den,b)]] });
@@ -159,7 +160,7 @@ Rules:
   // ---- làm sẵn trước, để mở ra là có chữ
   const ranh=()=>tube.co&&gem.on()&&!document.hidden&&!navigator.connection?.saveData, dem=(k,max)=>{ const d=ls.get('phude-san',{}), n=d.d===TODAY?d:{d:TODAY}; if((n[k]||0)>=max) return false; ls.set('phude-san',{...n,[k]:(n[k]||0)+1}); return true };
   // 40 giây đầu của một video: nhiều nhất 8 video một phút và 80 video một ngày, để dành lượt cho video bạn mở ra xem. Trả về false khi nên dừng lại
-  const luot=[]; async function dauVideo(v){ const id=ytId(v); if(!id||!v.sec||rap.ok(v)) return true; const s=await nap(id); if(s.xong||s.ac||s.ac2||s.kd||s.P.length||s.hong2>Date.now()) return true; while(luot.length&&Date.now()-luot[0]>6e4) luot.shift(); if(luot.length>7||!/lite/.test(nhe()[0]||'')||!dem('dau',80)) return false; luot.push(Date.now()); s.title||=v.t; s.dur=v.sec; await nhanh(s,0); return !!s.P.length }
+  const luot=[]; async function dauVideo(v){ const id=ytId(v); if(!id||!v.sec||rap.ok(v)) return true; const s=await nap(id); if(s.xong||s.ac||s.ac2||s.kd||s.P.length||s.hong2>Date.now()) return true; while(luot.length&&Date.now()-luot[0]>6e4) luot.shift(); if(luot.length>7||!GEMINI.nhe(nhe()[0]||'')||!dem('dau',80)) return false; luot.push(Date.now()); s.title||=v.t; s.dur=v.sec; await nhanh(s,0); return !!s.P.length }
   // app đang rảnh: đoạn đầu cho mọi video của bài hôm nay, rồi làm kỹ cả bài cho nhiều nhất 3 video một ngày
   async function chuanBi(){
     if(!ranh()) return; const L=planOf(TODAY).filter(x=>!isDone(x)).map(x=>vid(x.a)).filter(v=>ytId(v)&&v.sec&&!rap.ok(v));

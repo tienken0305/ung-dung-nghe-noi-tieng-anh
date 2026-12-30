@@ -179,6 +179,12 @@ async function giveFile(name,text,type='application/json'){
   catch(e){ if(e?.code==='declined') return false; throw {host_unavailable:'Ứng dụng Claude trên máy này chưa cho lưu file. Mở trang bằng Chrome hoặc Safari rồi bấm lại.',rate_limited:'Bạn vừa bấm nhiều lần. Đợi một phút rồi thử lại.'}[e?.code]||'Chưa tải được file. Thử lại, hoặc mở trang bằng trình duyệt trên máy tính.' }
 }
 
+// Xuất file dự phòng trong một chạm: nút ở Cài đặt và thẻ nhắc ở Hôm nay cùng dùng. Trả về tên file, hoặc '' khi bạn đóng bảng lưu giữa chừng
+async function xuatLuu(kemGiong){ clockSave(); const ten=`fluentia-${TODAY}.json`; if(!await giveFile(ten,JSON.stringify(await makeBackup(kemGiong)))) return ''; ls.set('backup',TODAY); ls.set('nag',null); return ten }
+// Nhắc sao lưu: đã 7 ngày kể từ lần xuất .json gần nhất, chưa xuất lần nào thì tính từ ngày học đầu tiên. Bấm ẩn thì 3 ngày nữa mới nhắc lại. Sổ nằm trong tài khoản Claude thì không cần nhắc. Trả về số ngày đã qua, 0 là chưa phải nhắc
+const HANLUU = 7, HOANLUU = 3;
+function nhacLuu(){ if(store.mode!=='local') return 0; const b=brief(DB), tu=ls.get('backup','')||b.from, an=ls.get('nag',''), qua=an?ddiff(an,TODAY):-1; if(!b.days||qua>=0&&qua<HOANLUU) return 0; const n=ddiff(tu,TODAY); return n>=HANLUU?n:0 }
+
 // ---- số liệu ----
 const dayMin = d=>sum(Object.values(d?.m||{}))/60;
 const today = ()=>DB.days[TODAY]||{};

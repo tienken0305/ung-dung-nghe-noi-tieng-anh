@@ -54,17 +54,16 @@ $('#skip').onclick=()=>main.focus();
   main.addEventListener('touchend',e=>{ if(!g?.d) return tha(); const {x,luc,d,h,i}=g, xa=(e.changedTouches[0].clientX-x)*d, nhanh=xa/Math.max(1,e.timeStamp-luc)>.45; if(!h||xa<(nhanh?34:72)) return tha(); g=null; sap(''); di(h,d); nhac(i,d) },{passive:true});
   main.addEventListener('touchcancel',tha,{passive:true}) }
 
-// dải báo: lưu lỗi, học tạm trên máy, nhắc sao lưu
+// dải báo: lưu lỗi, học tạm trên máy, có bản mới. Nhắc sao lưu là một thẻ ở trang Hôm nay (views.js, luuThe)
 function strip(){
-  let h=''; const lb=ls.get('backup',''), n=Object.keys(DB.days).length;
+  let h='';
   if(store.fail) h=`<p>${esc(store.fail)}</p><button type="button" data-b="again">Lưu lại</button>`;
   else if(store.old) h='<p>Mạng chậm, đang hiện bản lưu gần nhất. Cứ học tiếp, app tự nối lại khi có mạng.</p>';
   else if(store.left) h=`<p>Có phần học tạm lưu trên máy này (${Object.keys(store.left.D.days).length} ngày).</p><button type="button" data-b="left">Gộp vào sổ học</button>`;
-  else if(store.mode==='local'&&n>=7&&(!lb||ddiff(lb,TODAY)>=14)&&ls.get('nag','')!==TODAY) h=`<p>${lb?'Đã hơn hai tuần chưa sao lưu.':'Tiến độ chỉ nằm trên máy này.'} Xuất một file để khỏi mất.</p><a href="#cai-dat-luu">Sao lưu</a><button type="button" data-b="nag" aria-label="Để sau">${ico('x')}</button>`;
   if(!h&&banMoi.co&&!document.body.classList.contains('inroom')) h='<p>Có bản mới của app.</p><button type="button" data-b="ban">Cập nhật</button>';
   bar.innerHTML=h; bar.hidden=!h; document.body.classList.toggle('cobar',!!h);
 }
-bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='ban') banMoi.mo(); if(b==='nag'){ ls.set('nag',TODAY); strip() } if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
+bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='ban') banMoi.mo(); if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
 hearBus('save',strip);
 let red=0; hearBus('data',d=>{ if(d.far&&view?.redraw){ clearTimeout(red); red=setTimeout(()=>view?.redraw?.(),200) } });
 hearBus('cap',()=>{ door(); if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(/^#cai-dat/.test(cur.hash)||cur.hash==='#tro-chuyen') view?.redraw?.() });
