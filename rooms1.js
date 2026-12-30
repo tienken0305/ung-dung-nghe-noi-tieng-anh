@@ -9,9 +9,9 @@ const clockSave = ()=>{ if(clock.acc>=5&&clock.sk) addMin(clock.sk,clock.acc); c
 setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act<75000||talking||ear.cur||tape.cur||tube.on()||canh.on()) clock.acc++; if(clock.acc>=60) clockSave() },1000);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) clockSave() });
 
-function frame(root,{title,lead='',sk,back}){
+function frame(root,{title,lead='',sk,back,tem=''}){
   const s=cur.step, P=planOf(TODAY), i=s?P.findIndex(x=>x.id===s.id):-1; clock.sk=sk||'';
-  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${back?back[0]:'#hom-nay'}">${ico('back')}<span>${back?back[1]:'Hôm nay'}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${BAN[sk]?temSVG(BAN[sk]):''}</div></div></header><div class="wrap rb"></div></section>`;
+  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${back?back[0]:'#hom-nay'}">${ico('back')}<span>${back?back[1]:'Hôm nay'}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${tem||(BAN[sk]?temSVG(BAN[sk]):'')}</div></div></header><div class="wrap rb"></div></section>`;
   return $('.rb',root);
 }
 function acts(root,map){ root.onclick=e=>{ if(cur.step&&e.target.closest('button,a')) lockPlan(); const b=e.target.closest('[data-act]'); if(!b||b.disabled) return; const f=map[b.dataset.act]; if(f) f(b,e) } }
@@ -21,7 +21,7 @@ const LAUGH = [['Làm tốt lắm.','Bạn vừa làm việc mà hôm qua còn n
 function finish(el,{title,line='',extra=''}){
   silence(); clockSave(); const s=cur.step; if(s){ lockPlan(); if(!isDone(s)) mut('days',TODAY,d=>{ d.done??={}; d.done[s.id]=Date.now() }) }
   const nx=nextStep(), P=planOf(TODAY), all=!nx&&P.length, mi=newMiles(), cam=camMoi();
-  el.innerHTML=`<div class="end"><div class="em">${bara(all?'ngam':'mung',{chu:all?'Phê quá~':'Đỉnh nóc!'})}${toi('mlem')}</div>${goldWeeks().length?starRow():''}<h2 tabindex="-1">${esc(title)}</h2>${line?`<p>${line}</p>`:''}${cam}${mi.map(mocMoi).join('')}${extra}<div class="btns">${all?'<a class="btn big" href="#xong">Nhận phiếu cuối ngày</a>':nx?`<a class="btn big" href="${stepText(nx).go}">${ico('next')}<span>Tiếp: ${esc(stepText(nx).t)}</span></a>`:''}<a class="btn soft" href="#hom-nay">Về hôm nay</a></div></div>`;
+  el.innerHTML=`<div class="end"><div class="em">${bara(all?'ngam':'mung',{chu:all?'Phê quá~':'Đỉnh nóc!'})}${toi('mlem')}</div>${goldWeeks().length?starRow():''}<h2 tabindex="-1">${esc(title)}</h2>${line?`<p>${line}</p>`:''}${cam}${mocKhoe(mi)}${extra}<div class="btns">${all?'<a class="btn big" href="#xong">Nhận phiếu cuối ngày</a>':nx?`<a class="btn big" href="${stepText(nx).go}">${ico('next')}<span>Tiếp: ${esc(stepText(nx).t)}</span></a>`:''}<a class="btn soft" href="#hom-nay">Về hôm nay</a></div></div>`;
   $('h2',el).focus({preventScroll:true}); el.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 }
 const vs = (now,k,unit='%',low=false)=>{ const L=allPts(k); const p=L.length>1?L.at(-2):null; if(p===null) return ''; const d=Math.round((now-p)*10)/10; return !d?` Bằng lần trước.`:` Lần trước ${num1(p)}${unit}, ${(d>0)!==low?'tốt hơn':'thấp hơn'} ${num1(Math.abs(d))}${unit==='%'?' điểm':unit}.` };

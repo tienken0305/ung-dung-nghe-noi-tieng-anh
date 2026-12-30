@@ -35,3 +35,4 @@ function mocHTML(){
 }
 const mocBam = b=>{ const o=b.closest('.mocn'); $$('button',o).forEach(x=>x.classList.toggle('on',x===b)); $('.mocd',o).innerHTML=mocChu(mocXem(b.dataset.k)) };
 const mocMoi = m=>`<div class="mile co">${huyHieu(m[0],'co')}<p><b>${esc(m[2])}</b><br>${esc(m[3])}</p></div>`; // hiện lúc vừa đạt
+const mocKhoe = L=>`${(L.length>4?L.slice(-3):L).map(mocMoi).join('')}${L.length>4?`<p><a href="#tien-bo">Xem cả ${L.length} huy hiệu mới</a></p>`:''}`; // vừa khôi phục dữ liệu cũ thì được cả chục cái một lúc, chỉ khoe ba cái

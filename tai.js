@@ -12,6 +12,7 @@ const TAI = [
  ['xep','Xếp lại câu','nghe rồi bấm từng từ theo đúng thứ tự','Nghe câu, rồi bấm các từ theo đúng thứ tự. Có vài từ thừa.','text'],
  ['y','Bắt ý nhanh','nghe một lần là hiểu ý cả câu','Nghe rồi chọn đúng ý. Không cần nghe ra từng chữ.','bolt'],
 ];
+const TAIO = {noi:'k<i class="tie">‿</i>i',yeu:'of',cuoi:'-s',am:'i/ee',so:'15',xep:'123',y:'!?'}; // chữ trên ô của từng kỹ năng
 const taiOf = id=>TAI.find(x=>x[0]===id);
 // đi hết bảy kỹ năng một vòng, sau đó ưu tiên chỗ yếu và chỗ lâu chưa luyện
 function nextTai(){ const p=doc('prog','tai')||{}, first=TAI.find(x=>!p.n?.[x[0]]); if(first) return first[0]; const w=x=>avg((p.p?.[x[0]]||[]).slice(-3))-3*ddiff(p.last?.[x[0]]||YEAR0,TODAY); return [...TAI].sort((a,b)=>w(a)-w(b))[0][0] }
@@ -75,8 +76,8 @@ ROOMS.tai={open(root,id){
   const draw=()=>{ const q=Q[i], xong=pick!==null; $('.cnt',el).textContent=`Câu ${i+1} trong ${Q.length}`;
     d.innerHTML=`<div class="btns nho2"><button type="button" class="btn ${heard?'soft':''} sm" data-act="nghe">${ico(heard?'redo':'play')}<span>${heard?'Nghe lại':'Nghe'}</span></button><button type="button" class="btn soft sm" data-act="cham">${ico('slow')}<span>Nghe chậm</span></button></div>${xong?after(q):`${q.o[0]>=0&&q.type!=='num'?`<p class="en">${cau(q,cho)}</p>`:q.type==='num'?`<p class="en">${cau(q,cho)}</p>`:''}
       ${q.type==='num'?`${sai?`<p class="note" role="status">Bạn gõ ${esc(sai)}, chưa đúng. Nghe lại rồi sửa nhé.</p>`:''}<form class="dict"><label class="vh" for="tg">Con số</label><input id="tg" class="tx" inputmode="numeric" placeholder="Gõ số bạn nghe được" autocomplete="off"><button class="btn big">Kiểm tra</button></form><p class="tip">Chỉ cần gõ chữ số, ví dụ 6:45 gõ là 645.</p>`
-      :q.type==='xep'?`<p class="xepo" lang="en">${xep.map((k,n)=>`<button type="button" class="w" data-act="bo" data-n="${n}">${esc(q.O[k])}</button>`).join(' ')||'<span class="tip">Bấm các từ ở dưới theo thứ tự bạn nghe được.</span>'}</p><div class="xepw" lang="en">${q.O.map((w,k)=>`<button type="button" class="opt" data-act="them" data-k="${k}" ${xep.includes(k)||!heard?'disabled':''}>${esc(w)}</button>`).join('')}</div>`
-      :`<div class="opts ${q.viet||q.op[0].length>18?'dai':''}">${q.op.map((o,k)=>`<button type="button" class="opt" data-act="pick" data-k="${k}" ${heard?'':'disabled'}><b ${q.viet?'':'lang="en"'}>${esc(o)}</b>${q.ipa&&ipaOf(o)?`<small class="ipa">/${esc(ipaOf(o))}/</small>`:''}</button>`).join('')}</div>`}`}` };
+      :q.type==='xep'?`<p class="xepo" lang="en">${xep.map((k,n)=>`<button type="button" class="w" data-act="bo" data-n="${n}">${esc(q.O[k])}</button>`).join(' ')||'<span class="tip">Bấm các từ ở dưới theo thứ tự bạn nghe được.</span>'}</p><div class="xepw" lang="en">${q.O.map((w,k)=>`<button type="button" class="opt" data-act="${heard?'them':'doi'}" data-k="${k}" ${xep.includes(k)?'disabled':heard?'':'aria-disabled="true"'}>${esc(w)}</button>`).join('')}</div>`
+      :`<div class="opts ${q.viet||q.op[0].length>18?'dai':''}">${q.op.map((o,k)=>`<button type="button" class="opt" data-act="${heard?'pick':'doi'}" data-k="${k}" ${heard?'':'aria-disabled="true"'}><b ${q.viet?'':'lang="en"'}>${esc(o)}</b>${q.ipa&&ipaOf(o)?`<small class="ipa">/${esc(ipaOf(o))}/</small>`:''}</button>`).join('')}</div>`}`}` };
   const mo=()=>{ const q=Q[i]; if(q.type==='xep') q.O??=shuffle([...q.W,...q.T]); kp.innerHTML=phimBox(q.x.key,'dinh nho'); canh.open($('.phim',kp),q.x.key,hinhCho([q.x])) };
   // nghe được nửa câu là cho trả lời, không bắt chờ hết
   const phat=async(rate=1,a,b)=>{ if(canh.on()) return canh.stop(); const q=Q[i], r=await canh.play(a??q.x.a,b??q.x.b,{rate}); if(!el.isConnected||Q[i]!==q) return; if(r===null) return toast('Chưa tải được đoạn phim. Xem lại mạng rồi bấm lần nữa.'); if(!heard){ const v=$('#tg',d)?.value; heard=true; if(pick===null){ draw(); const f=$('#tg',d); if(f){ f.value=v||''; if(!isPhone) f.focus({preventScroll:true}) } } } };
@@ -87,7 +88,7 @@ ROOMS.tai={open(root,id){
     finish(el,{title:`Đúng ${num1(sum(hit))}/${Q.length} câu`,line:esc((p>=90?'Tai bạn bắt được chỗ này rồi.':p>=60?'Đang quen dần. Câu nào sai sẽ quay lại buổi sau.':'Chỗ này khó với ai mới tập. Câu nào sai sẽ quay lại buổi sau.')+(was===undefined?'':was===p?' Bằng lần trước.':` Lần trước đúng ${was}%, lần này ${p}%.`)),
       extra:`${m.length?`<h3>Nghe lại mấy câu vừa sai</h3><div class="kp"></div><ul class="phr">${m.map(q=>`<li><span><b lang="en">${esc(q.x.t)}</b>${q.x.vi?`<small>${esc(q.x.vi)}</small>`:''}</span><button type="button" class="ib" data-act="lai" data-i="${Q.indexOf(q)}" aria-label="Nghe câu này">${ico('play')}</button></li>`).join('')}</ul>`:''}<div class="btns"><button type="button" class="btn line" data-act="again">Làm thêm một lượt</button><a class="btn line" href="#tai">Kỹ năng khác</a></div>`}) };
   const lam=()=>{ pick=null; sai=''; heard=false; xep=[]; mo(); draw(); scrollTo(0,0); phat() };
-  acts(root,{phat:()=>phat(),nghe:()=>{ canh.stop(); phat() },cham:()=>{ canh.stop(); phat(.72) },pick:b=>tra(Q[i].op[b.dataset.k]),
+  acts(root,{phat:()=>phat(),doi:()=>{ if(canh.on()) return; toast('Nghe trước rồi chọn nhé.'); phat() },nghe:()=>{ canh.stop(); phat() },cham:()=>{ canh.stop(); phat(.72) },pick:b=>tra(Q[i].op[b.dataset.k]),
     them:b=>{ const q=Q[i]; if(xep.length<q.W.length) xep.push(+b.dataset.k); if(xep.length===q.W.length) return tra(xep.map(k=>q.O[k]).join(' ')); draw() },bo:b=>{ xep.splice(+b.dataset.n,1); draw() },
     cho:()=>{ const {x,o}=Q[i]; canh.stop(); phat(.8,Math.max(x.a,x.a+x.w[o[0]]-.12),x.w[o[1]+1]!==undefined?x.a+x.w[o[1]+1]+.08:x.b) },
     canh:()=>{ const x=Q[i].x, L=canhCua(x.key).find(c=>c.some(y=>y.i===x.i)); canh.stop(); phat(1,L[0].a,L.at(-1).b) },
@@ -97,7 +98,7 @@ ROOMS.tai={open(root,id){
 }};
 function taiList(root){
   const p=doc('prog','tai')||{}, nx=taiOf(nextTai()), el=frame(root,{title:'Luyện tai từng kỹ năng',sk:'nghe',lead:'Nghe không ra thường chỉ vì vài chỗ nhỏ: âm dính nhau, từ đọc lướt, con số. Luyện riêng từng chỗ, mỗi buổi 8 câu, toàn người thật nói trong phim.',back:['#nghe','Nghe']});
-  el.innerHTML=`<a class="btn big" href="#tai-${nx[0]}">${ico('play')}<span>Luyện: ${esc(nx[1])}</span></a><ul class="rows card">${TAI.map(([k,t,d,,ic])=>{ const L=(p.p?.[k]||[]).slice(-3), v=L.length?Math.round(avg(L)):null; return `<li><a href="#tai-${k}"><span class="ic sk-nghe">${ico(ic)}</span><span class="tx1"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="mn">${v===null?'':`đúng ${v}%`}</span></a></li>` }).join('')}</ul>`; root.onclick=null;
+  el.innerHTML=`<a class="btn big" href="#tai-${nx[0]}">${ico('play')}<span>Luyện: ${esc(nx[1])}</span></a><ul class="rows card">${TAI.map(([k,t,d])=>{ const L=(p.p?.[k]||[]).slice(-3), v=L.length?Math.round(avg(L)):null; return `<li><a href="#tai-${k}"><span class="ic sk-nghe oc" aria-hidden="true"><span>${TAIO[k]}</span></span><span class="tx1"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="mn">${v===null?'':`đúng ${v}%`}</span></a></li>` }).join('')}</ul>`; root.onclick=null;
 }
 
 // ---- các cảnh để nghe đi nghe lại ----
@@ -112,7 +113,7 @@ const dongOn = (el,i)=>{ const was=$('.ll>li.on',el), theo=!was||inView(was); $$
 // thanh nút dính ở đáy màn hình
 const thanhNut = (btns,c='')=>`<div class="gan ${c}"><div class="btns">${btns}</div></div>`;
 // các tập để chọn: vài tập vừa học, rồi mấy tập kế tiếp
-const chonCanh = (h,ghi)=>{ const vi=Math.max(0,voaIdx()-6), L=VOA.slice(vi,vi+14).filter(v=>CANH[v.id]); return L.map((v,n)=>{ const C=canhCua(v.id); return `<details class="tapx" ${n===Math.min(voaIdx(),6)?'open':''}><summary lang="en">${esc(v.t)}</summary><ul class="rows">${C.map((c,j)=>{ const k=`${v.id}.${j+1}`; return `<li><a href="#${h}-${k}"><span class="tx1"><b>Cảnh ${j+1}</b><small lang="en">${esc(c[0].t)}</small></span><span class="mn">${esc(ghi(k)||daiCanh(c)+' giây')}</span></a></li>` }).join('')}</ul></details>` }).join('') };
+const chonCanh = (h,ghi)=>{ const vi=Math.max(0,voaIdx()-6), L=VOA.slice(vi,vi+14).filter(v=>CANH[v.id]); return L.map((v,n)=>{ const C=canhCua(v.id); return `<details class="tapx" ${n===Math.min(voaIdx(),6)?'open':''}><summary lang="en"><span class="ap">${vidPhoto(vid(v.id))}</span>${esc(v.t)}</summary><ul class="rows">${C.map((c,j)=>{ const k=`${v.id}.${j+1}`; return `<li><a href="#${h}-${k}"><span class="ap">${hinhCanh(k)}</span><span class="tx1"><b>Cảnh ${j+1}</b><small lang="en">${esc(c[0].t)}</small></span><span class="mn">${esc(ghi(k)||daiCanh(c)+' giây')}</span></a></li>` }).join('')}</ul></details>` }).join('') };
 
 // ---- nghe ngược (reverse listening): hiểu ý trước, nhìn chữ sau, cuối cùng chỉ còn hình và tiếng ----
 // DB.prog.nguoc[cảnh]: d ngày làm, ok số câu nghe ra, n số câu, hard các câu chưa nghe ra

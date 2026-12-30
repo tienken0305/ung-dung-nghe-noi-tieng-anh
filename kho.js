@@ -5,7 +5,7 @@
 const KHO_MOI = 4; // số cụm mới mỗi buổi
 const KHOC = KHO.map(g=>({...g,L:g.L.map(([w,m,en,vi,gi,op,x])=>({id:wid(w),g:g.id,pack:'k-'+g.id,w,m,en,vi,gi,op,...x}))}));
 // 96 mẫu câu theo tháng vốn có trong app: giữ nguyên mã thẻ cũ (c-…) để không ai phải học lại
-const KHOT = THEMES.map((t,i)=>({id:'thang-'+t.id,n:`Mẫu câu tháng ${i+1}: ${t.vi.toLowerCase()}`,ic:'cal',L:t.chunks.map(([vi,en],k)=>({id:`c-${t.id}-${k}`,g:'thang-'+t.id,pack:'t-'+t.id,w:'',m:'',en,vi,gi:''}))}));
+const KHOT = THEMES.map((t,i)=>({id:'thang-'+t.id,ngan:`Tháng ${i+1}: ${t.vi}`,n:`Mẫu câu tháng ${i+1}: ${t.vi.toLowerCase()}`,ic:'cal',L:t.chunks.map(([vi,en],k)=>({id:`c-${t.id}-${k}`,g:'thang-'+t.id,pack:'t-'+t.id,w:'',m:'',en,vi,gi:''}))}));
 const NHOMK = [...KHOC,...KHOT], KHOA = NHOMK.flatMap(g=>g.L), nhomKho = id=>NHOMK.find(g=>g.id===id), cumKho = id=>KHOA.find(x=>x.id===id), daGap = x=>!!DB.cards[x.id];
 // tháng nào học nhóm nào trước
 const KHO_THANG = {daily:['sang','nha'],hobby:['ban','mang'],family:['nha','ban'],food:['an','khach'],work:['viec','giay'],shop:['tien','an'],travel:['di','khach'],health:['khoe','sang'],story:['ban','di'],media:['mang','y'],plans:['y','viec'],opinion:['y','giay']};
@@ -80,10 +80,12 @@ ROOMS['kho-nhom']={open(root,id){
 }};
 
 // ---- trang Kho cụm từ ----
+const KHOANH = {sang:'bed',nha:'house',an:'noodles',viec:'desk',tien:'market',di:'plane',khoe:'shoes',ban:'cups',mang:'phone',y:'signs',khach:'welcome',giay:'meeting',noi:'train'};
+const anhKho = id=>{ const t=id.slice(6); return photo(KHOANH[id]||THPIC[t][{work:2,shop:1,health:1}[t]||0]) };
 VIEWS.kho={open(root){
   let q=''; const chu=t=>khongDau(t).replace(/[^a-z0-9' ]/g,' ');
   const tim=()=>{ const k=chu(q).trim(); if(k.length<2) return ''; const L=KHOA.filter(x=>chu([x.w,x.m,x.en,x.vi].join(' ')).includes(k)).slice(0,20); return L.length?`<div class="card"><ul class="phr khol">${L.map(x=>dongKho(x)).join('')}</ul></div>`:'<p class="tip">Kho chưa có cụm này. Gõ thử ở <a href="#so-tu">Sổ từ vựng</a>, ở đó tìm được nhiều từ hơn.</p>' };
-  const dong=g=>{ const n=g.L.filter(daGap).length, het=n===g.L.length; return `<li class="${het?'done':''}"><a href="#kho-nhom-${g.id}"><span class="ic sk-noi">${ico(g.ic)}${het?`<span class="bd">${ico('check')}</span>`:''}</span><span class="tx1"><b>${esc(g.n)}</b><small>${n?`Đã học ${n}/${g.L.length}`:`${g.L.length} câu`}</small><span class="bar"><i style="width:${Math.round(n/g.L.length*100)}%"></i></span></span></a></li>` };
+  const dong=g=>{ const n=g.L.filter(daGap).length, het=n===g.L.length; return `<li class="${het?'done':''}"><a href="#kho-nhom-${g.id}"><span class="ic">${anhKho(g.id)}${het?`<span class="bd">${ico('check')}</span>`:''}</span><span class="tx1"><b>${esc(g.ngan||g.n)}</b><small>${n?`Đã học ${n}/${g.L.length}`:`${g.L.length} câu`}</small>${n?`<span class="bar"><i style="width:${Math.round(n/g.L.length*100)}%"></i></span>`:''}</span></a></li>` };
   const draw=()=>{ const n=KHOA.filter(daGap).length, due=dueCards().length, moi=khoMoi().length, th=KHO_THANG[themeOf(TODAY).id], hop=g=>th.includes(g.id)?0:1, L=KHOC.filter(g=>g.id!=='noi').sort((a,b)=>hop(a)-hop(b));
     root.innerHTML=`${dauTrang('Kho cụm từ',{anh:'garden',vt:'50% 55%',mau:'#0d7a49',cls:'dai',tem:temSVG('chuot',{chu:'Cất nè~',mau:'#c24a08'}),duoi:`<p class="lead">Học cả cụm nằm sẵn trong câu, không học từ lẻ. Cụm nào cũng nghe, chọn, nói cả câu, rồi quay lại đúng lúc bạn sắp quên.</p><dl class="nums"><div><dt>Đã học</dt><dd>${n}/${KHOA.length}</dd></div><div><dt>Đã nhớ chắc</dt><dd>${KHOA.filter(x=>daGap(x)&&wordDone(DB.cards[x.id])).length}</dd></div></dl><div class="btns">${moi?`<a class="btn big" href="#kho-hoc">${ico('cards')}<span>Học ${moi} cụm mới</span></a>`:''}${due?`<a class="btn soft" href="#cum-tu-so">${ico('mic')}<span>Ôn ${Math.min(due,12)} thẻ đến hạn</span></a>`:''}</div>`})}
     <div class="wide sec"><section class="row1"><h2 class="sh">Tìm trong kho</h2><label class="vh" for="tk">Tìm cụm từ</label><input id="tk" class="tx" type="search" autocomplete="off" placeholder="Tính tiền, bật đèn, take…" value="${esc(q)}"><div id="kq">${tim()}</div></section>
