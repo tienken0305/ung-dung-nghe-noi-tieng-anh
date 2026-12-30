@@ -115,10 +115,11 @@ Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp c
 
 ## Kho cụm từ
 
-Mở từ trang Nói hoặc từ Sổ từ vựng. Có 319 cụm người bản xứ dùng hằng ngày và 96 mẫu câu theo tháng. Không học thuộc danh sách: vào kho là luyện luôn, mỗi cụm nằm trong một cảnh có đầu có đuôi.
+Mở từ trang Nói hoặc từ Sổ từ vựng. Có 446 cụm người bản xứ dùng hằng ngày và 96 mẫu câu theo tháng. Không học thuộc danh sách: vào kho là luyện luôn, mỗi cụm nằm trong một cảnh có đầu có đuôi.
 
-- **Cảnh thật:** 191 cụm có đúng đoạn diễn viên VOA nói cụm đó, kèm lời thoại, nghĩa và một dòng kể chuyện gì đang xảy ra.
+- **Cảnh thật:** 319 cụm có đúng đoạn diễn viên VOA nói cụm đó, kèm lời thoại, nghĩa và một dòng kể chuyện gì đang xảy ra.
 - **Theo từng động từ:** mở `take`, `get`, `have`, `make`, `do`, `go`, `come`, `look` hay `give, turn, put` là thấy mọi cụm đi với từ đó, cụm hay gặp đứng trước.
+- **Theo kiểu câu:** câu hỏi, câu đáp, nhờ và mời, nói về mình, 67 từ nối, và một trang gom hết các cụm động từ. Mỗi ngày bốn cụm, mỗi kiểu một cụm.
 - **Mỗi cụm ba bước:** xem người thật nói, nói theo đúng câu đó, rồi có người hỏi và bạn trả lời bằng chuyện của mình, máy xem câu của bạn có dùng cụm vừa học không. Chỗ nào người Việt hay dịch từng chữ thì có nhắc.
 - **Cuối buổi:** đáp nhanh không nhìn chữ, rồi chọn một cụm mang ra đời thực trong ngày. Dùng ngoài đời rồi thì bấm “Tôi vừa dùng rồi”, app đếm số lần.
 - **Ba cấp phổ biến:** cấp 1 là cụm gần như ngày nào cũng gặp, cấp 2 tuần nào cũng gặp, cấp 3 thỉnh thoảng gặp. Buổi học hằng ngày lấy cấp 1 trước. Cách đếm nằm ở mục [Xếp cấp phổ biến](#xếp-cấp-phổ-biến).

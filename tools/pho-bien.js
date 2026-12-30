@@ -9,7 +9,7 @@ const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__di
 if(!F.length){ console.log('Cần file lời thoại, xem hướng dẫn ở đầu file này.'); process.exit(1) }
 const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({KHO,KHOP,chiaTu,cumTu,khop})', {KHO,KHOP,chiaTu,cumTu,khop}=vm.runInNewContext(src);
 const BO=new Set(['a','an','the','some','any']), nho=x=>BO.has(x.a[0])||x.a.includes("one's")&&!x.a.includes('be'); // take the bus, take a bus, take my bus: cùng một cụm
-const DAU=new Set('so well then first now plus besides next'.split(' ')), CUOI=new Set(['too']); // mấy từ này còn nghĩa khác khi đứng giữa câu (so good, my first job, too big)
+const DAU=new Set('so well then first now plus besides next'.split(' ')), CUOI=new Set(['too','either']); // mấy từ này còn nghĩa khác khi đứng giữa câu (so good, my first job, too big)
 const KHONG=new Set('i you we they he she it who not do would will really to be look feel sound seem smell taste like just also always never people'.split(' ')); // trước “like” mà là mấy từ này thì là “thích” hoặc “trông như”, không phải “kiểu như”
 const KHOI=F.map(f=>{ const W=fs.readFileSync(f,'utf8').split('\n').flatMap(l=>l.split(/(?<=[.!?…]["”]?)\s+/)).filter(Boolean).map(chiaTu), V=W.map(w=>w.some(nho)?w.filter(x=>!nho(x)):w), B=new Map(); let tu=0; W.forEach((w,i)=>{ tu+=new Set(w.map(x=>x.i)).size; for(const a of new Set(w.flatMap(x=>x.a))){ let L=B.get(a); if(!L) B.set(a,L=[]); L.push(i) } }); return {W,V,B,tu} });
 // số lần trong một triệu từ, lấy trung bình của các file. noi: từ nối và câu cửa miệng thì phải đúng từng chữ
@@ -17,6 +17,6 @@ const dem=(w,noi)=>{ const s=w.toLowerCase(), p0=cumTu(w), r=p0.filter(x=>!BO.ha
 const tb=L=>L.reduce((a,x)=>a+x,0)/L.length, gon=x=>x>=10?Math.round(x):Math.round(x*10)/10;
 console.log(KHOI.map((x,i)=>`${path.basename(F[i])}: ${x.W.length} câu, ${x.tu} từ`).join('\n'));
 if(THU){ let noi=false; for(const l of fs.readFileSync(THU,'utf8').split('\n').filter(Boolean)){ if(l[0]==='#'){ noi=/noi|chunk/.test(l); console.log('\n'+l); continue } console.log([...new Set(l.split('|'))].map(w=>[w,tb(dem(w,noi))]).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`${w} ${gon(n)}`).join(' | ')) } process.exit(0) }
-const C=[...new Map([...KHOP,...KHO].flatMap(g=>g.L.map(x=>[x[0],g.id==='noi'||g.id==='y'])))].map(([w,noi])=>[w,gon(tb(dem(w,noi)))]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+const C=[...new Map([...KHOP,...KHO].flatMap(g=>g.L.map(x=>[x[0],g.id==='noi'||g.id==='y'||g.loai==='cau'])))].map(([w,noi])=>[w,gon(tb(dem(w,noi)))]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
 fs.writeFileSync(path.join(D,'phobien.js'),`// Mỗi cụm được nói bao nhiêu lần trong một triệu từ, đếm trên lời thoại phim và chuyện hằng ngày. File này do tools/pho-bien.js ghi ra, đừng sửa tay.\nconst PHO = {\n${C.map(([w,n])=>JSON.stringify(w)+':'+n).reduce((a,x)=>{ const l=a.at(-1); if(l&&l.length+x.length<150) a[a.length-1]=l+','+x; else a.push(x); return a },[]).join(',\n')}\n};\n`);
 console.log(`${C.length} cụm; không gặp lần nào: ${C.filter(x=>!x[1]).map(x=>x[0]).join(' | ')||'không có'}`);
