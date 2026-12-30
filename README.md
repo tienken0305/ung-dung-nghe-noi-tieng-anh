@@ -104,6 +104,18 @@ Vào **Nói**, thẻ **Phản xạ**. Hơn 1.000 câu trong phim người thật
 
 Đúng và mở miệng trong 4 giây là nhanh. Câu nào đúng và nhanh trong ba ngày khác nhau thì tính là **tự bật ra**, và trang Phản xạ đếm số câu ấy theo từng tháng. Câu đã học quay lại sau 1, 3, 7, 16, 35 rồi 60 ngày; câu sai được hỏi lại cuối buổi và hỏi lại hôm sau. Máy không nghe được giọng thì bạn tự bấm giờ và tự chấm.
 
+## Phòng xem phim
+
+Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đều mở trong cùng một phòng nền than, chữ Anh và chữ Việt nằm ngay dưới hình.
+
+- **Ba lần xem:** vạch mỏng **Lần 1, Lần 2, Lần 3** nằm sát video, chạm là sang lần khác, không phải cuộn xuống cuối trang. Vạch đỏ dài ra theo phần đã xem.
+- **Lặp câu:** một nút, bấm để xoay vòng: lặp mãi (∞), lặp 3 lần rồi tự sang câu sau (×3), lặp 5 lần (×5), tắt. Đang bật thì nút sáng lên và ghi đang tới lần thứ mấy.
+- **Từng câu:** phim tự dừng khi dứt mỗi câu. App xem giờ của video liên tục, và nhớ máy của bạn dừng trễ bao nhiêu để lần sau bấm dừng sớm lên bấy nhiêu.
+- **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
+- **Xoay ngang:** nút ở góc trên bên phải, dùng được cả khi iPhone đang khoá xoay dọc. Xem ngang thì phim, chữ và thanh tua nằm gọn trong một màn hình, các nút xếp thành hai cột hai bên.
+
+Phụ đề làm từ trước cũng được nắn lại cho câu này không lấn sang câu kia. Muốn mốc giờ khít hơn nữa thì mở **Cả lời thoại**, bấm **Làm lại phụ đề**.
+
 ## Video của bạn: YouTube, TikTok, Facebook
 
 Vào **Nghe**, mục **Video của bạn**. Trên bản GitHub Pages, video nào mang vào đây cũng có chữ Anh, chữ Việt, lặp một câu, dừng sau mỗi câu, nói theo từng câu.
@@ -161,6 +173,14 @@ Nhiều iPhone đời iOS 26 và 27 có lỗi ở bộ nhận giọng có sẵn:
 - Tiếng nói chỉ được gửi cho Google trong lúc micro đang mở. Bản miễn phí cho phép Google nghe và dùng lại, nên đừng kể chuyện riêng tư. Tắt trong Cài đặt, mục **Micro**.
 - Google hết lượt miễn phí trong ngày thì app quay về bộ nhận giọng của máy.
 
+## Gạt ngang để chuyển mục
+
+Ở năm trang chính, gạt ngang bằng một ngón là chuyển mục: gạt sang phải thì đi từ Hôm nay tới Nghe, Trò chuyện, Nói, Đọc viết; gạt sang trái thì quay lại. Thấy ngược tay thì vào **Cài đặt**, mục **Gạt để chuyển mục**, chọn chiều kia hoặc tắt hẳn.
+
+## Nhắc sao lưu
+
+Sổ học nằm trong trình duyệt của máy, xoá dữ liệu trang web là mất. Đã 7 ngày kể từ lần xuất file gần nhất thì trang Hôm nay hiện một thẻ nhỏ: bấm **Xuất file** là có bản dự phòng, bấm × thì 3 ngày nữa mới nhắc lại. Trang trên claude.ai lưu trong tài khoản nên không nhắc.
+
 ## Lịch nhắc học
 
 Trong Cài đặt, mục **Giờ học và lịch nhắc**: chọn giờ, tải file `.ics`, mở file rồi bấm **Thêm vào lịch** (hoặc **Thêm tất cả**). Lịch lặp mỗi ngày từ 1/1 đến 31/12/2027 và báo đúng giờ đã chọn.
@@ -176,6 +196,10 @@ node build.js
 ```
 
 Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `canh/`, `may/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
+
+## Khi Google đổi tên các bản Gemini
+
+Tên các bản Gemini mà app gọi nằm trong đúng một bảng, `gemini.js`: hàng `chu` cho phụ đề, trò chuyện, chữa bài và giải thích câu; hàng `song` cho gọi bằng giọng thật; hàng `tai` cho nghe giúp. Bản đứng trước được dùng trước. Thêm, bớt hay đổi thứ tự ở đó là xong: máy nào đã nối khoá thì tự hỏi lại Google một lần rồi theo bảng mới, không phải dán lại khoá. Bản chưa ghi trong bảng mà hợp khuôn tên thì app tự xếp vào sau.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
@@ -214,7 +238,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `index.html`, `style.css` | Khung trang và giao diện |
 | `goiy.js` | Câu hỏi và mẫu câu để mượn cho 48 chủ đề nói ba lượt |
 | `data.js`, `voa.js`, `videos.js`, `plan.js`, `ipa.js` | Nội dung: chủ đề, 82 bài VOA, video, âm khó, bài đo, phiên âm |
-| `core.js` | Lưu tiến độ, sao lưu và khôi phục |
+| `core.js` | Lưu tiến độ, sao lưu, khôi phục và tính ngày nhắc sao lưu |
 | `calendar.js`, `lich/` | Lịch nhắc học: cách tạo file `.ics`, và file tạo sẵn cho từng giờ |
 | `manifest.json`, `icons/`, `.nojekyll` | Để ghim ra màn hình chính và để GitHub Pages mở thẳng ứng dụng |
 | `coach.js` | Xếp buổi học mỗi ngày, tính điểm tiến bộ |
@@ -242,7 +266,8 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
 | `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
-| `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages). Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
+| `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages): lặp câu, dừng từng câu, bù độ trễ của máy, nút Xoay ngang. Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
+| `gemini.js` | Bảng tên các bản Google Gemini, một chỗ duy nhất để đổi |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, gói `b-…` là bài nói từng ngày, các gói khác là giọng thu sẵn |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
@@ -251,7 +276,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
 | `canhphim.js` | Mục Phim ảnh: cảnh phim chính hãng trên YouTube xếp theo 12 chủ đề và theo từng bộ phim; danh sách nằm ở `FILMS` trong `videos.js` |
 | `kenh.js`, `kenhxem.js` | Kênh của bạn: 13 kênh YouTube hay xem, mỗi kênh hơn chục video đã thử chạy trong app, xếp từ dễ tới khó; trang kênh lấy video mới nhất thẳng từ YouTube |
-| `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Hai tay cùng làm: bản nhẹ viết từng đoạn ngắn để có chữ sớm, bản giỏi nghe cả khúc dài rồi thay bằng bản dịch kỹ. Đang xem danh sách nào thì app làm sẵn 40 giây đầu cho mấy video đang hiện. Kho này không chứa lời thoại phim |
+| `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Hai tay cùng làm: bản nhẹ viết từng đoạn ngắn để có chữ sớm, bản giỏi nghe cả khúc dài rồi thay bằng bản dịch kỹ. Đang xem danh sách nào thì app làm sẵn 40 giây đầu cho mấy video đang hiện. Nắn mốc giờ cho câu này không lấn sang câu kia, và giải thích câu đang phát. Kho này không chứa lời thoại phim |
 | `tepmay.js` | Trang Video của bạn, video chọn từ máy: cất, làm ảnh bìa, nhặt phần tiếng để làm phụ đề, chỉ cách lưu video TikTok và Facebook |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
@@ -286,15 +311,16 @@ node lotrinh.js dulieu trang chude ke goiy claude  # Lộ trình 36 chủ đề:
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
-node phude.js khoa lam nhanh cau loi dai san trang nhin co ngang   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
+node phude.js khoa lam nhanh cau khit loi dai san trang nhin co   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
+node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node rooms3.js khen                                # điểm thấp thì động viên, sticker ló lên không che nút
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
-node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
-node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang gap   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng
+node backup.js backup replace merge solo nhac      # sao lưu, khôi phục, bản chạy riêng, thẻ nhắc sau 7 ngày (chạy node build.js trước)
+node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang gap gat   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng, gạt ngang để chuyển mục
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm
