@@ -23,7 +23,7 @@ function route(){
   if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
   if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
+  const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); if(root.vao) root.vao(); else main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;
 // Bấm vào đường dẫn trong app thì mở trang mới ngay trong lúc bấm, không đợi trình duyệt báo sau: iPhone chỉ cho phim có tiếng tự chạy khi lệnh phát nằm trong cú bấm đó

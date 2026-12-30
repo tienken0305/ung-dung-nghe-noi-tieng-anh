@@ -53,6 +53,15 @@ Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên 
 
 Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 giây, chậm lại, bật chữ Anh và chữ Việt.
 
+## Tìm: gõ một câu, nghe người thật nói
+
+Ô tìm nằm trên cùng trang **Nghe**. Gõ một từ hay một cụm tiếng Anh (hoặc tiếng Việt, có dấu hay không dấu) thì ra hai thứ:
+
+- **Người thật nói:** mọi câu trong 82 phim có đúng chữ đó. Bấm phát là phim chạy đúng câu ấy, bấm Sau là sang người khác nói; có Chậm, Nghe liền các câu, và đường sang Shadowing của đúng cảnh.
+- **Video:** cảnh phim, video của các kênh, video theo chủ đề, phim VOA, video Shadowing và video bạn tự thêm, lọc được theo loại, giọng và độ khó.
+
+Chạm vào một từ ở bất cứ đâu trong app cũng có nút **Nghe trong phim**.
+
 ## Lộ trình 36 chủ đề
 
 Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đề ở trang Hôm nay. Mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày. Trang của từng chủ đề gom đủ năm phần, phần nào cũng đếm số đã làm:
@@ -222,6 +231,7 @@ node phimanh.js                                   # mục Phim ảnh: chủ đ�
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
+node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học

@@ -40,7 +40,7 @@ ROOMS['phan-xa']={open(root,arg){
   // pha: '' chưa bắt đầu; nghe: người trong phim đang nói; san: chờ bạn bấm micro; noi: máy đang nghe bạn; tay: máy không nghe được giọng, bạn tự bấm; phim: phim nói câu thật; xong: chờ sang câu
   let i=-1, pha='', t1=0, dong=0, lan=0, ses=null, kq=null, goi=false, tay=earKind()==='type'; const A=[], song=()=>el.isConnected, sang=()=>ls.get('px-tu',1)&&!tay;
   el.innerHTML=`<ol class="pxc" aria-hidden="true"></ol>${phimBox(Q[0].k,'dinh')}<div class="duoi"></div>`; const box=$('.phim',el), d=$('.duoi',el), nen=document.createElement('span'); nen.className='pxn'; box.prepend(nen);
-  const dat=(x,t)=>{ box.style.setProperty('--h',CANH[x.k].c||.73); nen.innerHTML=hinhCanh(`${x.k}.${x.c+1}`); canh.open(box,x.k,t,true); canh.toi(t) }, giua=x=>(x.a+x.b)/2;
+  const dat=(x,t)=>{ box.style.setProperty('--h',CANH[x.k].c||.73); nen.innerHTML=nenCanh(`${x.k}.${x.c+1}`); canh.open(box,x.k,t,true); canh.toi(t) }, giua=x=>(x.a+x.b)/2;
   const cham=()=>{ $('.pxc',el).innerHTML=Q.map((_,k)=>`<li class="${A[k]?['sai','vua','tot'][A[k].muc]:k===i?'nay':''}"></li>`).join('') };
   // đồng hồ chạy từ lúc người ta nói xong, hoặc từ lúc câu tiếng Việt hiện ra, tới lúc bạn mở miệng. Ba giây chưa nghĩ ra thì hiện gợi ý
   const giay=()=>(performance.now()-t1)/1000, bam=()=>{ clearInterval(dong); dong=setInterval(()=>{ const s=giay(), e=$('.pxs',d); if(e) e.textContent=num1(s)+' giây'; if(s>3&&!goi){ goi=true; const g=$('.pxg',d); if(g) g.hidden=false } },100) };

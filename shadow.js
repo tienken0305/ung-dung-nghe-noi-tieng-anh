@@ -19,6 +19,8 @@ const chayChu = (o,x)=>{ const B=$$('.w',o); let i=-2; return t=>{ const s=t-x.a
 const bongLine = ()=>{ const n=sum(Object.values(doc('prog','bong')||{}).map(x=>x?.c?Object.keys(x.c).length:0)); return n?`Đã nói theo ${n} cảnh`:'Nói theo người thật, có phim' };
 const loiGiong = p=>p>=85?'Giống lắm':p>=70?'Khá giống':p>=50?'Được một nửa':'Còn khác nhiều';
 
+// cùng tấm hình đó nhưng nằm sau khung phim, chờ phim tải: khung phim dẹt hơn hình nên giữ đúng dáng, cắt bớt trên dưới cho vừa
+const nenCanh = ma=>{ const [k,c]=catKhoa(ma), n=canhCua(k).length, y=9*(CANH[k]?.c||.73)/16; return `<span class="kh" style="background-image:url(${FILE1?WEB:''}video/${k}.webp);background-size:100% auto;background-position:0 ${((-.625*c+(y-.625)/2)/(y-.625*n)*100).toFixed(2)}%"></span>` };
 const canhThe = ma=>{ const [k]=catKhoa(ma), L=motCanh(ma), d=diemBong(ma); return `<li class="cd ${d!==undefined?'done':''}"><a href="#shadowing-${ma}"><span class="im">${hinhCanh(ma)}<i>${daiCanh(L)} giây</i>${d!==undefined?`<u>${ico('check')}</u>`:''}</span><b lang="en">${esc(cauDau(L))}</b><span class="ft"><span>${d?`Giống ${d}%`:esc(tenTap(k))}</span></span></a></li>` };
 // câu làm tên cho một cảnh: câu dài đầu tiên
 const cauDau = L=>(cumBong(L)[0]||L[0]).t;

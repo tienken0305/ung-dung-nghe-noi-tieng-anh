@@ -1,11 +1,15 @@
 // Phim người thật: mỗi bài là một tập phim ngắn của VOA (thuộc phạm vi công cộng), nằm sẵn trong thư mục video/ nên chạy thẳng trong trang, không qua YouTube.
 // CANH (phim.js): khoá bài -> {d: độ dài, l: [[người nói, câu, nghĩa, giây bắt đầu, giây kết thúc, mốc từng từ], …]}
-const canh = (()=>{
-  const BASE=(FILE1?WEB:'')+'video/', kho=new Map(); let v=null, xong=null, raf=0, hen=0, khoa='', cam0=[];
+const canhNguon = (()=>{
+  const BASE=(FILE1?WEB:'')+'video/', kho=new Map();
   // trang trên claude.ai không chứa hết phim, nên phim nằm trong kho riêng của trang; video/kho.json (chỉ có ở đó) ghi mã của từng tập
   let ma=null; const duong=k=>(ma??=fetch(BASE+'kho.json').then(r=>r.ok?r.json():{}).catch(()=>{ ma=null; return {} })).then(m=>m[k]?'/_blob/'+m[k]:BASE+k+'.mp4');
   // ở đó cũng không xin được từng khúc của file, nên tải cả tập một lần rồi giữ lại
-  const nguon=k=>SOLO?BASE+k+'.mp4':kho.get(k)||(()=>{ const p=duong(k).then(u=>fetch(u)).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))); p.then(u=>kho.set(k,u),()=>kho.delete(k)); kho.set(k,p); if(kho.size>5){ const [o,x]=kho.entries().next().value; kho.delete(o); Promise.resolve(x).then(u=>URL.revokeObjectURL(u)).catch(()=>{}) } return p })();
+  return k=>SOLO?BASE+k+'.mp4':kho.get(k)||(()=>{ const p=duong(k).then(u=>fetch(u)).then(r=>{ if(!r.ok) throw 0; return r.blob() }).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))); p.then(u=>kho.set(k,u),()=>kho.delete(k)); kho.set(k,p); if(kho.size>5){ const [o,x]=kho.entries().next().value; kho.delete(o); Promise.resolve(x).then(u=>URL.revokeObjectURL(u)).catch(()=>{}) } return p })();
+})();
+// một máy chiếu phim, mỗi máy giữ một khung hình. canh: máy của các phòng luyện; canhNho: máy riêng của tờ xem từ, không đụng tới phim đang mở trong phòng
+const mayChieu = ()=>{
+  const nguon=canhNguon; let v=null, xong=null, raf=0, hen=0, khoa='', cam0=[];
   const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); if(cam0.length&&v) v.muted=false; cam0=[]; v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
   const stop=()=>het(false), toi=t=>{ if(v&&!xong) try{ v.currentTime=t }catch{} };
   function close(){ stop(); if(v){ v.removeAttribute('src'); v.load(); v.remove(); v=null } khoa='' }
@@ -26,7 +30,8 @@ const canh = (()=>{
   }
   hearBus('talk',()=>{ if(talking) stop() });
   return {open,cam,play,stop,toi,close,on:()=>!!xong,san:k=>{ if(!navigator.connection?.saveData) nguon(k) }};
-})();
+};
+const canh = mayChieu(), canhNho = mayChieu();
 // các câu của một tập. a, b: giây bắt đầu, kết thúc trong phim; w: giây của từng từ tính từ a
 const mocTu = w=>w?(w.match(/../g)||[]).map(x=>parseInt(x,36)/50):null;
 const cauThat = k=>(CANH[k]?.l||[]).map(([who,t,vi,a,b,w],i)=>({who,t,vi,a,b,w:mocTu(w),i,key:k,pack:k,v:'w1'}));
