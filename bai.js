@@ -1006,7 +1006,258 @@ What did your parents eat as children?|Hồi nhỏ bố mẹ bạn ăn gì?|They
 What didn't they have?|Hồi đó không có gì?|They didn't have any fast food or cold drinks.|Không có đồ ăn nhanh hay nước lạnh.
 What was better in the old days?|Ngày xưa có gì hơn?|Everyone ate slowly together, without any screens.|Cả nhà cùng ăn chậm rãi, không màn hình nào.
 Which would you choose?|Bạn chọn thời nào?|I'd like today's food and yesterday's dinner table.|Tôi muốn đồ ăn bây giờ và bàn ăn ngày xưa.
-=choice:lựa chọn|fast food:đồ ăn nhanh|in the old days:ngày xưa|salt:muối|grocery store:tiệm tạp hóa|hunger:cơn đói`
+=choice:lựa chọn|fast food:đồ ăn nhanh|in the old days:ngày xưa|salt:muối|grocery store:tiệm tạp hóa|hunger:cơn đói`,
+5:`@Công việc|Work|cong-viec
+#Việc tôi làm|What I do at work
+>Let's talk about your work. What do you have to do first every morning?|Mình nói về công việc nhé. Sáng ra bạn phải làm gì đầu tiên?|I have to answer all my messages first.|Đầu tiên tôi phải trả lời hết tin nhắn.
+What do you do for a living?|Bạn làm nghề gì?|I sell shoes online, and I answer messages all day.|Tôi bán giày trên mạng, cả ngày trả lời tin nhắn.
+What do you have to do every day?|Mỗi ngày bạn phải làm gì?|I have to pack orders and take photos of new shoes.|Tôi phải đóng hàng và chụp ảnh giày mới.
+What is the best part of your job?|Phần nào của công việc hay nhất?|I can work in my slippers, and nobody ever sees them.|Tôi được đi dép lê làm việc mà chẳng ai thấy.
+And what is the hardest part?|Còn phần nào khó nhất?|Some people ask twenty questions and then buy nothing.|Có người hỏi hai mươi câu rồi không mua gì.
+Are you happy with your job?|Bạn có vui với công việc không?|Yes, I'm learning something new almost every week.|Có, gần như tuần nào tôi cũng học được điều mới.
+=for a living:để kiếm sống|slippers:dép lê|sell:bán|job:công việc|almost every week:gần như mỗi tuần|earn:kiếm (tiền)
+#Công ty tôi|My company
+>Tell me about the place where you work. What does your company do?|Kể tôi nghe về chỗ bạn làm đi. Công ty bạn làm gì?|We make school bags for young children.|Chúng tôi làm cặp cho trẻ nhỏ.
+Where do you work?|Bạn làm ở đâu?|I work for a small company that makes school bags.|Tôi làm cho một công ty nhỏ sản xuất cặp học sinh.
+How many people work there?|Ở đó có bao nhiêu người?|Around thirty people, and we all know each other's birthdays.|Chừng ba mươi người, ai cũng nhớ sinh nhật nhau.
+What is the office like?|Văn phòng thế nào?|It's noisy but friendly, and somebody is always laughing.|Ồn nhưng thân thiện, lúc nào cũng có người cười.
+Is the company growing?|Công ty có đang lớn lên không?|Yes, we're opening a second shop next to the station.|Có, chúng tôi đang mở cửa hàng thứ hai cạnh nhà ga.
+Do you want to stay there?|Bạn có muốn gắn bó không?|I do. They pay on time, and they listen to us.|Có. Họ trả lương đúng hạn và biết lắng nghe.
+=station:nhà ga|second:thứ hai|make bags:làm túi, cặp|grow bigger:lớn hơn lên|for a small company:cho một công ty nhỏ|staff:nhân viên
+#Đồng nghiệp|My coworkers
+>Let's talk about your coworkers. Who makes you laugh the most?|Mình nói về đồng nghiệp nhé. Ai làm bạn cười nhiều nhất?|Tuan does. He's always telling silly jokes.|Tuấn. Cậu ấy lúc nào cũng kể chuyện ngớ ngẩn.
+Who do you sit next to at work?|Ở chỗ làm bạn ngồi cạnh ai?|I sit next to Tuan. He's always eating something.|Tôi ngồi cạnh Tuấn. Lúc nào cậu ấy cũng đang ăn gì đó.
+Do you get along?|Hai người có hợp nhau không?|We get along well, but he plays music too loud.|Hợp chứ, nhưng cậu ấy mở nhạc to quá.
+Do you have lunch together?|Các bạn có ăn trưa cùng nhau không?|Every day. We take turns choosing the place.|Ngày nào cũng ăn. Chúng tôi thay phiên chọn chỗ.
+What do you do when you disagree?|Khi bất đồng thì bạn làm sao?|We talk about it over coffee, not over email.|Chúng tôi nói chuyện bên ly cà phê, không nói qua email.
+Who helps you the most?|Ai giúp bạn nhiều nhất?|Tuan does. He's covering my shift right now, in fact.|Tuấn. Thật ra ngay lúc này cậu ấy đang làm thay ca cho tôi.
+=get along:hợp nhau|take turns:thay phiên|disagree:bất đồng|shift:ca làm|cover for someone:làm thay ai|in fact:thật ra
+#Sếp của tôi|My boss
+>Let's talk about bosses. What makes a good boss?|Mình nói về sếp nhé. Thế nào là một người sếp tốt?|A good boss listens and says thank you.|Sếp tốt thì biết nghe và biết cảm ơn.
+What kind of boss do you have?|Sếp bạn là người thế nào?|She's fair, but she doesn't like people being late.|Chị ấy công bằng, nhưng không thích ai đi trễ.
+How does she talk to you?|Chị ấy nói chuyện với bạn thế nào?|She says what she needs, and then she trusts me.|Chị ấy nói điều chị cần, rồi tin tôi.
+What do you do when you make a mistake?|Khi làm sai bạn làm gì?|I have to tell her first, before she finds out.|Tôi phải báo chị ấy trước khi chị tự phát hiện.
+Can you say no to her?|Bạn có dám từ chối chị ấy không?|I can, but I need to have a good reason.|Được, nhưng tôi phải có lý do chính đáng.
+Would you like to be a boss one day?|Bạn có muốn làm sếp một ngày nào đó không?|I'm not sure. She's working right now, and I'm at lunch!|Chưa chắc. Giờ chị ấy đang làm, còn tôi đang ăn trưa!
+=find out:phát hiện ra|reason:lý do|say no to:từ chối|be late:đi trễ|manager:quản lý|respect:tôn trọng
+#Dạo này bận gì|What I'm working on
+>You look busy these days! What are you working on?|Dạo này trông bạn bận nhỉ! Bạn đang làm gì thế?|I'm working on a new website for our shop.|Tôi đang làm trang web mới cho cửa hàng.
+What are you working on these days?|Dạo này bạn đang làm gì?|I'm working on a new website for our shop.|Tôi đang làm trang web mới cho cửa hàng.
+Is it going well?|Có thuận lợi không?|It's going slowly because we're changing the design again.|Hơi chậm vì chúng tôi lại đang đổi thiết kế.
+When do you have to finish?|Khi nào bạn phải xong?|We have to finish it by the end of May.|Chúng tôi phải xong trước cuối tháng Năm.
+Are you doing it alone?|Bạn làm một mình à?|No, two friends are helping me with the pictures.|Không, hai người bạn đang giúp tôi phần hình ảnh.
+Can you still sleep at night?|Tối vẫn ngủ được chứ?|I'm sleeping fine, but I'm dreaming about buttons.|Ngủ ngon, nhưng toàn mơ thấy mấy cái nút bấm.
+=website:trang web|design:thiết kế|by the end of:trước cuối|go well:thuận lợi|button:nút bấm|project:dự án
+#Nhờ đồng nghiệp giúp|Asking a coworker for help
+>Hey, you look worried. Can I help you with something?|Này, trông bạn lo lắng. Tôi giúp gì được không?|Yes, please. I can't open this file.|Có, giúp tôi với. Tôi không mở được tệp này.
+Hey, you look worried. What's wrong?|Này, trông bạn lo lắng. Có chuyện gì?|Could you help me for a minute? My screen is frozen.|Giúp tôi một phút được không? Màn hình tôi bị đơ.
+Sure. What were you doing?|Được. Lúc nãy bạn làm gì?|I need to send this file before four o'clock.|Tôi cần gửi tệp này trước bốn giờ.
+Did you save it?|Bạn lưu chưa?|I think so, but I can't open the folder.|Chắc rồi, nhưng tôi không mở được thư mục.
+Try this. Is it working now?|Thử thế này. Giờ được chưa?|Yes, it's opening now! You're a real lifesaver.|Được rồi, đang mở! Bạn cứu tôi thật rồi.
+No problem. Do you need anything else?|Có gì đâu. Cần gì nữa không?|No, but I have to buy you a coffee now.|Không, nhưng giờ tôi phải mời bạn cà phê rồi.
+=file:tệp|folder:thư mục|frozen:bị đơ, đông cứng|You're a lifesaver:bạn cứu tôi rồi|send:gửi|save:lưu, cứu
+#Đi họp|In a meeting
+>Okay everyone, let's start. What do we need to talk about today?|Nào mọi người, mình bắt đầu. Hôm nay cần nói chuyện gì?|We need to talk about the new prices.|Mình cần nói về bảng giá mới.
+Can everybody see my screen?|Mọi người thấy màn hình của tôi chưa?|Yes, we can see it. Please go ahead.|Thấy rồi. Mời bạn bắt đầu.
+What do you think about this plan?|Bạn nghĩ sao về kế hoạch này?|I like it, but I'm worried about the time.|Tôi thích, nhưng tôi lo về thời gian.
+How much time do we need?|Mình cần bao nhiêu thời gian?|I think we need two more weeks to do it well.|Tôi nghĩ cần thêm hai tuần để làm cho tốt.
+Can I say something?|Cho tôi nói một chút được không?|Of course. Sorry, I was talking too much.|Tất nhiên. Xin lỗi, nãy giờ tôi nói nhiều quá.
+So what do we have to do next?|Vậy tiếp theo mình phải làm gì?|I have to call the printer, and you check the prices.|Tôi phải gọi nhà in, còn bạn kiểm tra giá.
+=go ahead:cứ làm đi, mời bạn|plan:kế hoạch|price:giá|worried about:lo về|next week:tuần sau|agenda:nội dung cuộc họp
+#Gọi điện công việc|A work phone call
+>Good afternoon, this is Blue Sky Travel. Who is calling, please?|Chào buổi chiều, công ty du lịch Blue Sky đây ạ. Ai gọi đấy ạ?|Hello, this is Nam. Can I speak to Mr. Brown?|A lô, tôi là Nam. Cho tôi gặp anh Brown được không?
+Good morning, Blue Sky Travel.|Chào buổi sáng, công ty du lịch Blue Sky xin nghe.|Hello, this is Mai. Can I speak to Mr. Brown, please?|A lô, tôi là Mai. Cho tôi gặp anh Brown được không?
+I'm afraid he's in a meeting.|Tôi e là anh ấy đang họp.|That's all right. Could I leave a message for him?|Không sao. Tôi nhắn lại cho anh ấy được không?
+Of course. What is it about?|Được chứ. Về việc gì ạ?|I'm calling about the tour on the tenth of June.|Tôi gọi về chuyến đi ngày mười tháng Sáu.
+Does he have your number?|Anh ấy có số của bạn chưa?|I think so, but let me give it to you again.|Chắc có rồi, nhưng để tôi đọc lại cho bạn.
+Is there a good time to call you?|Gọi lại lúc nào thì tiện?|Any time after two. Thank you for your help.|Sau hai giờ lúc nào cũng được. Cảm ơn bạn.
+=leave a message:để lại lời nhắn|speak to:nói chuyện với|tour:chuyến tham quan|any time:lúc nào cũng được|hold on:chờ máy|call back:gọi lại
+#Viết email|Writing emails
+>Let's talk about emails. How many did you write today?|Mình nói về email nhé. Hôm nay bạn viết bao nhiêu cái?|I wrote three, and I still have to write two more.|Tôi viết ba cái rồi, và còn phải viết hai cái nữa.
+Do you write many emails?|Bạn có viết nhiều email không?|I write about ten a day, and most are short.|Mỗi ngày chừng mười cái, phần lớn đều ngắn.
+Is it hard to write in English?|Viết bằng tiếng Anh có khó không?|I'm still slow, so I need to read them twice.|Tôi vẫn chậm nên phải đọc lại hai lần.
+How do you start an email?|Bạn mở đầu email thế nào?|I say hi, say why I'm writing, and then stop.|Tôi chào, nói lý do viết, rồi dừng.
+What was your worst email mistake?|Lỗi email tệ nhất của bạn là gì?|I sent a love letter to my whole team by accident.|Tôi lỡ gửi thư tình cho cả nhóm.
+What did they say?|Mọi người nói sao?|They said my spelling is getting better. How embarrassing!|Họ bảo tôi viết ít sai chính tả hơn rồi. Ngượng ghê!
+=spelling:chính tả|by accident:do lỡ tay|embarrassing:ngượng, xấu hổ|get better:tốt lên|attach:đính kèm|reply:trả lời
+#Xin nghỉ|Asking for time off
+>Hi, come in! You wanted to talk to me?|Chào bạn, vào đi! Bạn muốn gặp tôi à?|Yes. Could I take next Friday off, please?|Vâng. Cho tôi xin nghỉ thứ Sáu tuần tới được không ạ?
+Hi! Come in. What can I do for you?|Chào bạn! Vào đi. Có việc gì thế?|Hi, could I take Friday off, please?|Chào chị, cho tôi xin nghỉ thứ Sáu được không?
+Is everything okay?|Mọi chuyện ổn chứ?|Yes, but my sister is getting married in Hue.|Ổn ạ, nhưng em gái tôi sắp cưới ở Huế.
+That's great news! Who will do your work?|Tin vui quá! Ai làm việc của bạn?|I'm finishing the report today, and Tuan can answer calls.|Hôm nay tôi làm xong báo cáo, còn Tuấn sẽ nghe điện thoại.
+When will you be back?|Bao giờ bạn quay lại?|I'll be back on Monday morning at eight.|Tám giờ sáng thứ Hai tôi có mặt.
+All right. Have fun, and send us a photo!|Được rồi. Đi vui nhé, gửi ảnh cho mọi người!|Thank you so much. I'll bring some cake back, too.|Cảm ơn chị nhiều. Tôi sẽ mang ít bánh về nữa.
+=time off:thời gian nghỉ|report:báo cáo|great news:tin vui|be back:quay lại|sick day:ngày nghỉ ốm|have fun:chơi vui nhé
+#Phỏng vấn xin việc|A job interview
+>Good morning, and thank you for coming. Please tell me about yourself.|Chào bạn, cảm ơn bạn đã tới. Bạn giới thiệu về mình nhé.|Good morning. I'm Mai, and I'm a careful person.|Chào anh chị. Tôi là Mai, tôi là người cẩn thận.
+Please tell me about yourself.|Bạn giới thiệu về mình đi.|I'm a careful person, and I'm good with numbers.|Tôi cẩn thận và giỏi con số.
+Why do you want this job?|Sao bạn muốn công việc này?|I want to use my English and learn from your team.|Tôi muốn dùng tiếng Anh và học hỏi nhóm của các bạn.
+Where are you working at the moment?|Hiện giờ bạn làm ở đâu?|I'm working in a bank, but I need a change.|Tôi đang làm ở ngân hàng, nhưng tôi cần thay đổi.
+What is your weak point?|Điểm yếu của bạn là gì?|I sometimes work too slowly because I check everything twice.|Đôi khi tôi làm chậm vì cái gì cũng xem lại hai lần.
+Do you have any questions for us?|Bạn có câu hỏi nào cho chúng tôi không?|Yes. What does a normal day look like here?|Có. Một ngày bình thường ở đây thế nào ạ?
+=interview:phỏng vấn|careful:cẩn thận|good with numbers:giỏi con số|bank:ngân hàng|weak point:điểm yếu|experience:kinh nghiệm
+@Học hành|Learning|hoc-hanh
+#Trường cũ của tôi|My old school
+>Let's go back to your first school. What can you see there?|Mình quay lại ngôi trường đầu tiên của bạn nhé. Bạn thấy gì ở đó?|I can see a big tree and a yellow wall.|Tôi thấy một cái cây to và bức tường vàng.
+Where did you go to school?|Hồi trước bạn học ở đâu?|I went to a small school behind the market.|Tôi học ở một ngôi trường nhỏ sau chợ.
+What do you remember about it?|Bạn nhớ gì về nó?|I remember the drum, the big tree, and the hot roof.|Tôi nhớ tiếng trống, cái cây to và mái nhà nóng hầm hập.
+Were you a good student?|Bạn có học giỏi không?|I was good at drawing, but math scared me.|Tôi vẽ giỏi, nhưng sợ môn toán.
+Is the school still there?|Trường còn đó không?|Yes, and my son is studying in my old classroom.|Còn, và con trai tôi đang học đúng lớp cũ của tôi.
+How does that make you feel?|Bạn thấy thế nào?|Old and proud at the same time, to be honest.|Thật lòng là vừa thấy già vừa thấy tự hào.
+=drum:cái trống|behind:phía sau|classroom:lớp học|math:môn toán|at the same time:cùng lúc|to be honest:thật lòng mà nói
+#Môn tôi thích|My favorite subject
+>Let's talk about school subjects. Which one did you wait for all week?|Mình nói về các môn học nhé. Cả tuần bạn chỉ mong tới môn nào?|I waited for history because the stories were great.|Tôi mong giờ sử vì chuyện rất hay.
+What was your favorite subject at school?|Hồi đi học bạn thích môn nào nhất?|My favorite was history because our teacher told great stories.|Tôi thích môn sử nhất vì thầy kể chuyện rất hay.
+Which subject did you hate?|Môn nào bạn ghét?|I hated chemistry. I'm still scared of small bottles.|Tôi ghét môn hóa. Tới giờ vẫn sợ mấy cái lọ nhỏ.
+Do you use what you learned?|Bạn có dùng những gì đã học không?|I use math every day when I'm shopping.|Ngày nào đi mua đồ tôi cũng dùng toán.
+What do schools need to teach now?|Giờ trường học cần dạy gì?|They need to teach cooking, money, and how to listen.|Cần dạy nấu ăn, tiền bạc và cách lắng nghe.
+If you could take one class today, what would it be?|Nếu hôm nay được học một lớp, bạn chọn gì?|Music, for sure. I'm always tapping on my desk.|Chắc chắn là nhạc. Tôi cứ gõ nhịp lên bàn suốt.
+=subject:môn học|history:lịch sử|chemistry:môn hóa|for sure:chắc chắn|tap:gõ nhẹ|science class:giờ khoa học
+#Thầy cô|A teacher I remember
+>Let's talk about teachers. Who was the best teacher you ever had?|Mình nói về thầy cô nhé. Ai là người dạy hay nhất bạn từng học?|My best teacher was a quiet man who loved math.|Thầy hay nhất của tôi là một người ít nói, mê toán.
+Is there a teacher you still remember?|Có thầy cô nào bạn vẫn nhớ không?|Yes, Mrs. Hoa. She wore the same green sweater every winter.|Có, cô Hoa. Mùa đông nào cô cũng mặc cái áo len xanh ấy.
+What was special about her?|Cô có gì đặc biệt?|She never shouted, but we always stopped talking.|Cô không bao giờ quát, vậy mà cả lớp luôn im.
+What did she say to you?|Cô từng nói gì với bạn?|She said, you can be slow, but you can't give up.|Cô nói, em chậm cũng được, nhưng không được bỏ cuộc.
+Do you still use that advice?|Bạn còn dùng lời khuyên ấy không?|I'm using it right now, with my English.|Tôi đang dùng ngay lúc này, với tiếng Anh.
+What would you like to tell her?|Bạn muốn nói gì với cô?|I'd like to say thank you, in English this time.|Tôi muốn nói cảm ơn, lần này bằng tiếng Anh.
+=shout:quát, hét|sweater:áo len|give up:bỏ cuộc|advice:lời khuyên|remember:nhớ|encourage:khích lệ
+#Thi cử|Exams
+>Let's talk about exams. How do you feel the night before a big test?|Mình nói về thi cử nhé. Đêm trước hôm thi quan trọng bạn thấy thế nào?|I feel nervous, and I can't sleep.|Tôi hồi hộp và không ngủ được.
+Do you get nervous before exams?|Trước khi thi bạn có hồi hộp không?|Yes, my hands get cold, and I forget my own name.|Có, tay tôi lạnh ngắt và quên cả tên mình.
+How do you prepare?|Bạn chuẩn bị thế nào?|I study a little every day and sleep well before the test.|Mỗi ngày học một ít và ngủ đủ trước hôm thi.
+Do you study with music on?|Bạn học có mở nhạc không?|No, I can't. I need to have complete silence.|Không, tôi chịu. Tôi cần im lặng hoàn toàn.
+Did you ever fail an exam?|Bạn từng thi rớt chưa?|I failed my driving test twice because of one tree.|Tôi rớt thi lái xe hai lần vì một cái cây.
+What did you do after that?|Sau đó bạn làm gì?|I tried again, and now I say hello to that tree.|Tôi thi lại, và giờ đi qua là tôi chào cái cây đó.
+=exam:kỳ thi|nervous:hồi hộp|prepare:chuẩn bị|fail:trượt, thất bại|silence:sự im lặng|pass a test:thi đậu
+#Học trên mạng|Learning online
+>Let's talk about online classes. What are you learning right now?|Mình nói về học trên mạng nhé. Bạn đang học gì?|I'm learning about photography from a free course.|Tôi đang học chụp ảnh từ một khóa miễn phí.
+Are you taking any online classes?|Bạn có đang học lớp nào trên mạng không?|Yes, I'm taking a free course about photography.|Có, tôi đang học một khóa miễn phí về chụp ảnh.
+Is it better than a real classroom?|Có tốt hơn lớp thật không?|It's cheaper, but nobody can see me falling asleep.|Rẻ hơn, nhưng ngủ gật cũng chẳng ai thấy.
+How do you stay focused?|Làm sao để tập trung?|I have to put my phone in another room.|Tôi phải cất điện thoại sang phòng khác.
+What do you do when you don't understand?|Không hiểu thì bạn làm gì?|I can stop the video and play it again.|Tôi dừng video rồi xem lại được.
+Will you finish the course?|Bạn có học hết khóa không?|I hope so. I'm watching lesson six of twenty.|Mong là vậy. Tôi đang xem bài sáu trên hai mươi.
+=course:khóa học|stay focused:giữ tập trung|another room:phòng khác|understand:hiểu|lesson:bài học|certificate:chứng chỉ
+#Học một kỹ năng mới|Learning a new skill
+>Let's talk about new skills. What would you like to be able to do?|Mình nói về kỹ năng mới nhé. Bạn muốn làm được việc gì?|I'd like to be able to cut hair.|Tôi muốn biết cắt tóc.
+What new skill are you learning?|Bạn đang học kỹ năng gì mới?|I'm learning to cut hair, and my brother is my model.|Tôi đang học cắt tóc, và em trai là người mẫu của tôi.
+How is he feeling about it?|Cậu ấy thấy sao?|He's wearing a hat this week, so not great.|Tuần này cậu ấy đội mũ, nên chắc không ổn lắm.
+Why did you choose that skill?|Sao bạn chọn kỹ năng đó?|I can do it at home and save money.|Tôi làm ở nhà được mà lại tiết kiệm.
+What do you find difficult?|Bạn thấy chỗ nào khó?|I have to keep both sides the same length.|Phải giữ cho hai bên dài bằng nhau.
+How long does it take to get good?|Mất bao lâu thì giỏi?|My teacher says a hundred heads. Do you want to be next?|Thầy tôi bảo cắt đủ trăm cái đầu. Bạn muốn làm người tiếp theo không?
+=skill:kỹ năng|cut hair:cắt tóc|model:người mẫu|both sides:cả hai bên|length:chiều dài|difficult:khó
+#Cách tôi học tiếng Anh|How I learn English
+>Your English is getting better! What are you doing every day?|Tiếng Anh của bạn khá lên đấy! Mỗi ngày bạn làm gì?|I'm listening to short films and copying the sentences.|Tôi nghe phim ngắn rồi nói theo từng câu.
+Why are you learning English?|Sao bạn học tiếng Anh?|I want to talk to people without looking at my phone.|Tôi muốn nói chuyện với người ta mà không phải nhìn điện thoại.
+How do you practice speaking?|Bạn luyện nói thế nào?|I listen to one short film and copy every sentence.|Tôi nghe một đoạn phim ngắn rồi nói theo từng câu.
+How many minutes do you do a day?|Mỗi ngày bạn học bao nhiêu phút?|About forty-five, but I never skip two days in a row.|Chừng bốn mươi lăm, nhưng không bao giờ nghỉ hai ngày liền.
+What is getting easier?|Cái gì đang dễ hơn?|I'm starting to hear the small words between the big ones.|Tôi bắt đầu nghe ra mấy từ nhỏ giữa những từ lớn.
+What do you still need to work on?|Bạn còn cần luyện gì?|I need to answer faster. Ask me something else!|Tôi cần trả lời nhanh hơn. Hỏi tôi câu khác đi!
+=in a row:liên tiếp|copy:bắt chước, chép|sentence:câu|work on:luyện, cải thiện|speak up:nói to lên|fluent:trôi chảy
+#Nói sai thì sao|Making mistakes in English
+>Let's talk about mistakes. What do you do when you say something wrong?|Mình nói về chuyện nói sai nhé. Lỡ nói sai thì bạn làm gì?|I laugh, and then I say it again.|Tôi cười, rồi nói lại.
+Are you afraid of making mistakes?|Bạn có sợ nói sai không?|I was, but now I'm more afraid of staying quiet.|Trước thì sợ, nhưng giờ tôi sợ im lặng hơn.
+What was your funniest mistake?|Lỗi buồn cười nhất của bạn là gì?|I said I was cooking in the chicken, not the kitchen.|Tôi định nói đang nấu trong bếp, lại nói thành nấu trong con gà.
+What did people do?|Mọi người làm gì?|They laughed for a minute, and then they helped me.|Họ cười một phút, rồi sửa giúp tôi.
+Do people correct you often?|Mọi người có hay sửa cho bạn không?|Not often, so I have to ask them to do it.|Không hay, nên tôi phải nhờ họ sửa.
+What do you say to someone who is scared?|Bạn nói gì với người đang sợ?|I say, people can understand you before you're perfect.|Tôi nói, chưa cần hoàn hảo thì người ta đã hiểu bạn rồi.
+=make a mistake:mắc lỗi|correct:sửa lại; đúng|be afraid of:sợ|scared:hoảng sợ|stay quiet:im lặng|accent:giọng, chất giọng
+#Học cả đời|Never too old to learn
+>Let's talk about learning at any age. Who is the oldest student you know?|Mình nói về chuyện học ở mọi tuổi nhé. Người học lớn tuổi nhất bạn biết là ai?|My uncle is seventy, and he's learning to swim.|Chú tôi bảy mươi, đang học bơi.
+Is anyone old in your class?|Lớp bạn có ai lớn tuổi không?|Yes, a man of seventy-two sits in the front row.|Có, một bác bảy mươi hai tuổi ngồi bàn đầu.
+Why is he learning English?|Sao bác ấy học tiếng Anh?|His grandson lives in Canada and doesn't speak Vietnamese.|Cháu nội bác ở Canada và không nói tiếng Việt.
+How is he doing?|Bác ấy học thế nào?|He's doing better than me because he never skips homework.|Giỏi hơn tôi, vì bác không bao giờ bỏ bài tập.
+What are you learning from him?|Bạn học được gì từ bác?|I'm learning that you can start at any age.|Tôi học được rằng bắt đầu ở tuổi nào cũng được.
+What do you want to learn at seventy?|Bảy mươi tuổi bạn muốn học gì?|I want to learn to dance. And you?|Tôi muốn học khiêu vũ. Còn bạn?
+=front row:hàng đầu|grandson:cháu trai|at any age:ở bất cứ tuổi nào|dance:nhảy, khiêu vũ|homework:bài tập về nhà|never too late:không bao giờ quá muộn
+#Con đi học|Kids at school
+>Let's talk about children and school. What do kids have to carry every day?|Mình nói về trẻ con và trường học nhé. Mỗi ngày bọn trẻ phải mang gì?|They have to carry very heavy bags.|Chúng phải đeo cặp rất nặng.
+What grade is your child in?|Con bạn học lớp mấy?|My daughter is in second grade, and she loves reading.|Con gái tôi học lớp hai và mê đọc sách.
+Who takes her to school?|Ai đưa cháu đi học?|I do, and we're practicing English on the way.|Tôi đưa, và trên đường tôi với con luyện tiếng Anh.
+Does she have a lot of homework?|Cháu có nhiều bài tập không?|She has to do about thirty minutes a night.|Mỗi tối cháu phải làm chừng ba mươi phút.
+Do you help her?|Bạn có kèm cháu không?|I can help with reading, but not with new math.|Tôi kèm đọc được, chứ toán kiểu mới thì chịu.
+What do you want school to give her?|Bạn mong trường cho cháu điều gì?|I want her to stay curious. Good grades can wait.|Tôi mong cháu luôn tò mò. Điểm cao từ từ cũng được.
+=grade:lớp; điểm số|curious:tò mò|second grade:lớp hai|pick someone up:đón ai|a night:mỗi tối|school bus:xe đưa đón học sinh
+@Công nghệ|Technology|cong-nghe
+#Máy tính của tôi|My computer
+>Let's talk about computers. Is yours fast or slow?|Mình nói về máy tính nhé. Máy của bạn nhanh hay chậm?|It's slow, so I need to buy a new one.|Máy chậm nên tôi cần mua cái mới.
+What do you use your computer for?|Bạn dùng máy tính làm gì?|I use it for work, movies, and talking to my family.|Tôi dùng để làm việc, xem phim và gọi cho gia đình.
+How old is it?|Máy mấy tuổi rồi?|It's seven years old and sounds like a hair dryer.|Bảy năm rồi, kêu như máy sấy tóc.
+Is it getting slower?|Nó có chậm đi không?|Yes, I can make coffee while it's starting.|Có, trong lúc nó khởi động tôi pha xong cà phê.
+Do you need to buy a new one?|Bạn có cần mua máy mới không?|I need one, but I have to save for a few months.|Cần, nhưng tôi phải để dành vài tháng.
+What will you do with the old one?|Máy cũ bạn sẽ làm gì?|I'm giving it to my nephew. He likes taking things apart.|Tôi cho cháu trai. Nó thích tháo tung đồ ra.
+=hair dryer:máy sấy tóc|slower:chậm hơn|nephew:cháu trai (con anh chị em)|take something apart:tháo rời|laptop:máy tính xách tay|keyboard:bàn phím
+#Quên mật khẩu|I forgot my password
+>Oh no, I can't log in! Do you ever forget your passwords?|Chết rồi, tôi không đăng nhập được! Bạn có hay quên mật khẩu không?|All the time. I have to write them down.|Suốt ngày. Tôi phải ghi lại.
+Why are you making that face?|Sao mặt bạn nhăn thế?|I can't log in. I forgot my password again.|Tôi không đăng nhập được. Lại quên mật khẩu rồi.
+How many passwords do you have?|Bạn có bao nhiêu mật khẩu?|About forty, and they're all named after my cat.|Chừng bốn mươi, cái nào cũng đặt theo tên con mèo.
+Isn't that dangerous?|Thế không nguy hiểm à?|It is. Everyone in this office knows my cat.|Nguy hiểm chứ. Cả văn phòng này biết con mèo của tôi.
+Did you click on forgot password?|Bạn bấm quên mật khẩu chưa?|Yes, I'm waiting for the code on my phone.|Rồi, tôi đang chờ mã gửi về điện thoại.
+Did it come?|Có chưa?|It's here! Now I have to think of a new cat.|Có rồi! Giờ tôi phải nghĩ ra một con mèo mới.
+=password:mật khẩu|log in:đăng nhập|code:mã|dangerous:nguy hiểm|click:bấm chuột|be named after:được đặt theo tên
+#Mạng chậm|Slow internet
+>Hello? Hello? Your face isn't moving. Can you hear me?|A lô? A lô? Mặt bạn đứng hình rồi. Nghe tôi không?|I can hear you. My internet is very slow today.|Tôi nghe được. Hôm nay mạng nhà tôi chậm lắm.
+Can you hear me?|Bạn nghe tôi nói không?|I can hear you, but your face isn't moving.|Nghe được, nhưng mặt bạn đứng hình rồi.
+Is it your internet or mine?|Mạng nhà bạn hay nhà tôi?|It's mine. My son is playing games upstairs.|Mạng nhà tôi. Con trai tôi đang chơi game trên lầu.
+Can you move closer to the router?|Bạn lại gần cục phát mạng được không?|I'm almost sitting on it! It doesn't help.|Tôi gần như ngồi lên nó rồi! Chẳng ăn thua.
+Should we turn off the video?|Hay mình tắt hình đi?|Good idea. Voice only is much faster.|Ý hay đấy. Chỉ tiếng thôi thì nhanh hơn nhiều.
+How often does this happen?|Có hay bị thế không?|Every time it rains. I need to call the company.|Cứ mưa là bị. Tôi phải gọi cho nhà mạng.
+=internet:mạng|router:bộ phát mạng|upstairs:trên lầu|good idea:ý hay đấy|signal:tín hiệu|connection:kết nối
+#Ứng dụng tôi hay dùng|Apps I use
+>Let's talk about your phone. Which app do you open first in the morning?|Mình nói về điện thoại của bạn nhé. Sáng ra bạn mở ứng dụng nào trước?|I open the weather app first.|Tôi mở ứng dụng thời tiết trước.
+What app are you using the most right now?|Dạo này bạn dùng ứng dụng nào nhiều nhất?|I'm using a map app because I get lost easily.|Tôi dùng bản đồ vì hay lạc đường.
+What was the first app you opened today?|Hôm nay bạn mở ứng dụng nào đầu tiên?|The weather. I have to dry clothes outside.|Thời tiết. Tôi phải phơi quần áo ngoài trời.
+How many apps do you really need?|Bạn thật sự cần bao nhiêu ứng dụng?|I need about six, but my phone has ninety.|Tôi cần chừng sáu cái, mà điện thoại có tới chín mươi.
+Is there an app you want to delete?|Có ứng dụng nào bạn muốn xóa không?|Yes, the shopping one. It's eating my salary.|Có, cái mua sắm. Nó đang ăn hết lương tôi.
+Which one can't you live without?|Thiếu cái nào thì bạn không sống nổi?|The camera. My whole family is in there.|Máy ảnh. Cả gia đình tôi nằm trong đó.
+=get lost:bị lạc|easily:một cách dễ dàng|install:cài đặt|update:cập nhật|live without:sống thiếu|shopping app:ứng dụng mua sắm
+#Trí tuệ nhân tạo|Artificial intelligence
+>Here's a fun one. You're talking to an AI right now! How do you feel about that?|Câu này vui nè. Bạn đang nói chuyện với AI đấy! Bạn thấy sao?|It feels strange, but I can practice any time.|Thấy lạ lạ, nhưng tôi luyện lúc nào cũng được.
+Do you use any AI tools?|Bạn có dùng công cụ AI nào không?|Yes, I'm talking to one in English every night.|Có, tối nào tôi cũng nói tiếng Anh với nó.
+What do you like about it?|Bạn thích gì ở nó?|It never gets tired, and it doesn't laugh at me.|Nó không biết mệt, và không cười tôi.
+Is it always right?|Nó có luôn đúng không?|No, so I have to check important things myself.|Không, nên chuyện quan trọng tôi phải tự kiểm tra.
+Are you worried about your job?|Bạn có lo mất việc không?|A little, but I'm learning to use it well.|Hơi hơi, nhưng tôi đang học dùng nó cho giỏi.
+What can people do better?|Con người làm gì tốt hơn?|People can sit with you when you're sad.|Con người có thể ngồi bên bạn lúc bạn buồn.
+=tool:công cụ|laugh at:cười nhạo|artificial:nhân tạo|check:kiểm tra|sad:buồn|robot voice:giọng máy
+#Làm việc ở nhà|Working from home
+>Let's talk about working from home. Where do you sit when you work?|Mình nói về làm việc ở nhà nhé. Bạn ngồi làm ở đâu?|I sit at the kitchen table with my tea.|Tôi ngồi ở bàn bếp với ly trà.
+Are you working from home today?|Hôm nay bạn làm ở nhà à?|Yes, I'm working at the kitchen table in shorts.|Ừ, tôi đang mặc quần đùi ngồi làm ở bàn bếp.
+Do you get more done?|Có làm được nhiều hơn không?|In the morning, yes. After lunch, the bed is calling me.|Buổi sáng thì có. Ăn trưa xong là cái giường gọi tôi.
+What do you miss about the office?|Bạn nhớ gì ở văn phòng?|I miss the gossip and the free cookies.|Tôi nhớ chuyện phiếm và bánh quy miễn phí.
+What do you have to be careful about?|Bạn phải để ý điều gì?|I have to stop working at six, or I never stop.|Tôi phải nghỉ lúc sáu giờ, không thì chẳng bao giờ dừng.
+Is your family quiet when you work?|Lúc bạn làm nhà có yên không?|Listen. That's my son, and he's learning the drums.|Nghe đi. Đấy là con trai tôi, nó đang học trống.
+=work from home:làm việc tại nhà|get more done:làm được nhiều việc hơn|gossip:chuyện phiếm|shorts:quần đùi|distraction:điều gây xao nhãng|remote:từ xa
+#Họp qua video|A video meeting
+>Hi! I can see you, but I can't hear you. Are you on mute?|Chào bạn! Tôi thấy bạn mà không nghe gì. Bạn đang tắt tiếng à?|Sorry! Can you hear me now?|Xin lỗi! Giờ nghe được chưa?
+Hi everyone! Can you hear me all right?|Chào mọi người! Nghe rõ tôi không?|You're on mute. Please turn on your microphone.|Bạn đang tắt tiếng. Bật micro lên nhé.
+Sorry! Is that better?|Xin lỗi! Thế này được chưa?|Much better. We're waiting for one more person.|Tốt hơn nhiều. Mình đang chờ một người nữa.
+Whose dog is that?|Chó của ai thế?|It's mine. He's saying good morning to everybody.|Của tôi. Nó đang chào buổi sáng mọi người.
+Can you share your screen, please?|Bạn chia sẻ màn hình được không?|Sure. Can you see the blue page now?|Được. Mọi người thấy trang màu xanh chưa?
+Yes, we can. Let's start.|Thấy rồi. Mình bắt đầu nhé.|Great. I need to leave at ten, so let's be quick.|Tốt. Mười giờ tôi phải đi, nên mình nhanh nhé.
+=on mute:đang tắt tiếng|microphone:micro|share your screen:chia sẻ màn hình|be quick:nhanh lên|join a call:vào cuộc gọi|background:nền phía sau
+#Điện thoại hỏng|My phone is broken
+>Hello, welcome to the phone shop. What's wrong with your phone?|Chào bạn, mời vào tiệm điện thoại. Máy bạn bị sao?|It isn't charging, and I need it for work.|Nó không sạc được, mà tôi cần máy để đi làm.
+Hi, how can I help you?|Chào bạn, tôi giúp gì được?|My phone isn't charging. I'm trying three different chargers.|Điện thoại tôi không sạc được. Tôi đang thử ba cục sạc rồi.
+When did it start?|Bị từ khi nào?|Yesterday, after it fell into a bowl of soup.|Hôm qua, sau khi nó rơi vào tô canh.
+I see. What kind of soup?|À. Canh gì thế?|Chicken soup. Does that make a difference?|Canh gà. Có khác gì không bạn?
+Not really. Can you leave it here?|Không hẳn. Bạn để máy lại đây được không?|I can, but I need it back by Friday.|Được, nhưng tôi cần lấy lại trước thứ Sáu.
+No problem. It'll be about thirty dollars.|Không vấn đề gì. Chừng ba mươi đô.|Okay. Please save my photos. That's all I need.|Được. Làm ơn giữ lại ảnh giúp tôi. Tôi chỉ cần thế.
+=charger:cục sạc|repair:sửa chữa|fall into:rơi vào|make a difference:tạo khác biệt|by Friday:trước thứ Sáu|spare phone:điện thoại dự phòng
+#Mất dữ liệu|I lost my files
+>Let's talk about a bad day with computers. Did you ever lose something important?|Mình nói về một ngày tệ với máy tính nhé. Bạn từng mất gì quan trọng chưa?|Yes, I lost all my photos from last year.|Rồi, tôi mất hết ảnh của năm ngoái.
+You look terrible. What happened?|Trông bạn tệ quá. Có chuyện gì vậy?|My computer died, and I lost two years of work.|Máy tính tôi chết, mất hai năm công việc.
+Didn't you have a copy?|Bạn không có bản sao à?|I have one, but it's from last summer.|Có một bản, nhưng từ mùa hè năm ngoái.
+Can anyone get the files back?|Có ai cứu dữ liệu được không?|A man at the shop is trying right now.|Anh ở tiệm đang cố ngay lúc này.
+What are you doing while you wait?|Trong lúc chờ bạn làm gì?|I'm writing the report again, and it's better this time.|Tôi viết lại báo cáo, mà lần này còn hay hơn.
+What do you have to do from now on?|Từ giờ bạn phải làm gì?|I have to back up everything on Fridays. Do you do that?|Thứ Sáu nào tôi cũng phải sao lưu hết. Bạn có làm vậy không?
+=back up:sao lưu|from now on:từ giờ trở đi|a copy:một bản sao|get something back:lấy lại|hard drive:ổ cứng|data:dữ liệu
+#Một ngày không điện thoại|A day without my phone
+>Imagine a whole day without your phone. What would you do?|Hãy tưởng tượng cả ngày không có điện thoại. Bạn sẽ làm gì?|I would read a book and visit a friend.|Tôi sẽ đọc sách và ghé thăm bạn.
+Can you spend a day without your phone?|Bạn sống một ngày không điện thoại được không?|I tried it last Sunday, and I'm still alive.|Chủ nhật trước tôi thử rồi, và vẫn còn sống.
+What was the hardest moment?|Lúc nào khó nhất?|Waiting for the bus. I didn't know where to look.|Lúc chờ xe buýt. Tôi chẳng biết nhìn vào đâu.
+What did you do instead?|Bạn làm gì thay vào đó?|I talked to a stranger about her umbrella.|Tôi bắt chuyện với một người lạ về cái ô của bà ấy.
+How did you feel that night?|Tối đó bạn thấy thế nào?|My head was quiet, and the day felt longer.|Đầu óc yên tĩnh, và ngày như dài hơn.
+Are you doing it again?|Bạn có làm lại không?|Yes, I'm doing it on the first Sunday of every month.|Có, tôi làm vào Chủ nhật đầu mỗi tháng.
+=stranger:người lạ|umbrella:cái ô|spend a day:trải qua một ngày|moment:khoảnh khắc|a day without:một ngày không có|longer:dài hơn, lâu hơn`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
