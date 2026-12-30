@@ -70,7 +70,7 @@ Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đ
 2. **Nghe rồi chép:** ba cảnh phim ngắn.
 3. **Shadowing:** bốn cảnh.
 4. **Phản xạ:** hai mươi câu.
-5. **Nói ba lượt:** cùng một ý, 60, 45 rồi 30 giây.
+5. **Nói ba lượt:** cùng một ý, 60, 45 rồi 30 giây. Lượt đầu có bốn câu hỏi kèm nghĩa và mẫu câu để mượn, lượt sau chỉ còn tiếng Anh.
 6. **Trò chuyện** về đúng chủ đề đó.
 
 Dưới sáu phần là danh sách bài nói từng ngày, cảnh phim người thật, video YouTube và cảnh phim cùng chủ đề.
@@ -199,6 +199,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | File | Việc |
 |---|---|
 | `index.html`, `style.css` | Khung trang và giao diện |
+| `goiy.js` | Câu hỏi và mẫu câu để mượn cho 48 chủ đề nói ba lượt |
 | `data.js`, `voa.js`, `videos.js`, `plan.js`, `ipa.js` | Nội dung: chủ đề, 82 bài VOA, video, âm khó, bài đo, phiên âm |
 | `core.js` | Lưu tiến độ, sao lưu và khôi phục |
 | `calendar.js`, `lich/` | Lịch nhắc học: cách tạo file `.ics`, và file tạo sẵn cho từng giờ |
@@ -267,7 +268,7 @@ node phimanh.js                                   # mục Phim ảnh: chủ đ�
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node bong.js trang cau long im chan yt             # Shadowing với phim thật và micro giả biết nói: chấm từng câu, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
-node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
+node lotrinh.js dulieu trang chude ke goiy claude  # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
