@@ -204,7 +204,7 @@ function pdGan(el,xong,kieu){
   el.oninput=e=>{ const v=e.target.value.trim(); if(v.length>=35&&/^[\w.-]+$/.test(v)) thu(v) }; el.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('input')){ e.preventDefault(); thu(e.target.value.trim()) } };
   if(!pdBox.ban&&!pdBox.tot) pdBox.msg=''; ve(); pdBox.msg='';
 }
-const pdMo = (ten='Phụ đề Anh và Việt')=>sheet(`<div class="wsheet"><h2>${esc(ten)}</h2><div class="pdb"></div></div>`,d=>pdGan($('.pdb',d),()=>setTimeout(shut,1400)));
+const pdMo = (ten='Phụ đề Anh và Việt')=>xoay.tat()||sheet(`<div class="wsheet"><h2>${esc(ten)}</h2><div class="pdb"></div></div>`,d=>pdGan($('.pdb',d),()=>setTimeout(shut,1400)));
 // nói theo một câu trong video: nghe đúng câu đó, nói lại, máy chấm từng từ
 const pdNoi = (x,nghe)=>sheet('<div class="wsheet"><h2>Nói theo câu này</h2><div class="sb" data-live></div></div>',d=>{ sayBox($('.sb',d),x.t,{vi:x.vi,mau:nghe,dung:()=>tube.pause()}); nghe(); d.onclose=()=>{ silence(); tube.pause(); d.onclose=null } });
 
