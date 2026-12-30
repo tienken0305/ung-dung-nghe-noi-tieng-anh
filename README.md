@@ -132,6 +132,8 @@ Mở từ trang Hôm nay, trang Nói hoặc từ Sổ từ vựng. Có 446 cụm
 2. Ở **Source** chọn **Deploy from a branch**. Ở **Branch** chọn `main`, thư mục `/ (root)`, bấm **Save**.
 3. Đợi vài phút rồi mở `https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/`. Trang vào thẳng ứng dụng.
 
+Một trang trên GitHub Pages chỉ chứa [tối đa 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Kho đang khoảng 620 MB (30/12/2026), phần lớn là phim và giọng đọc. Trước khi thêm nhiều phim, xem lại con số bằng `git ls-files -z | xargs -0 du -cb | tail -1`.
+
 ## Ghim ra màn hình chính iPhone
 
 1. Mở địa chỉ trên bằng **Safari**, bấm **Chia sẻ** (không thấy thì bấm dấu ba chấm trước).
@@ -166,7 +168,7 @@ Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claud
 
 ## Thu lại giọng đọc sau khi sửa câu
 
-Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học. Giọng Mỹ có hai bản: `audio/tn/` là bản mới, lên xuống giọng gần như người nói chuyện, app dùng trước; `audio/us/` là bản cũ, dùng cho từ lẻ và những bài chưa thu lại. Giọng Anh ở `audio/uk/`. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
+Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học. Giọng Mỹ có hai bản: `audio/tn/` là bản mới, lên xuống giọng gần như người nói chuyện, app dùng trước, có đủ mọi câu trong bài; `audio/us/` giữ từ lẻ, tiếng thật của diễn viên VOA và bản cũ để dự phòng. Giọng Anh ở `audio/uk/`. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
 
 ```
 node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
@@ -300,7 +302,7 @@ Khoá Claude API, khoá Azure, khoá Gemini, video người học chọn từ m�
 - Phiên âm: CMU Pronouncing Dictionary (giấy phép ở đầu `ipa.js`). Danh sách từ thông dụng: wordfreq, CC BY-SA 4.0.
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
 - Giọng Mỹ mới cho câu mẫu (`audio/tn/`): tạo bằng [Supertonic 3](https://github.com/supertone-inc/supertonic), gói chạy trên [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), giấy phép MIT. Cũng là giọng máy học, không phải người thật đọc.
-- Giọng thu sẵn cho từ lẻ, giọng Anh và những bài chưa thu lại: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
+- Giọng thu sẵn cho từ lẻ và giọng Anh: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
 - Độ phổ biến của cụm từ: đếm trên [Cornell Movie-Dialogs](https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html), lời thoại Friends trong [character-mining](https://github.com/emorynlp/character-mining), The Office trong [schrute](https://github.com/bradlindblad/schrute), và [DailyDialog](http://yanran.li/dailydialog). Ở đây chỉ có con số đếm được.
 - Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
 - Bara và các bạn: vẽ riêng cho app này bằng mã trong `ban.js`. Phông chữ: Google Sans Flex và Shantell Sans, giấy phép OFL, lấy từ Google Fonts.
