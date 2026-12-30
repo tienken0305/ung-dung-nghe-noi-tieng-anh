@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Fluentia">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* mở bằng đường dẫn ghim ?claude=… thì không đưa manifest ra, để iPhone ghim đúng đường dẫn đang mở */if(!/[?&]claude=[\w-]{10,64}(&|$)/.test(location.search))document.write('<link rel="manifest" href="manifest.json">')</script>
+<script>/* mạng yếu làm rớt một file thì app chạy thiếu: tự tải lại một lần, vẫn rớt thì nói rõ và cho bấm tải lại */window.fileRot=0;addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='SCRIPT'&&t.src||t.tagName==='LINK'&&/style\.css/.test(t.href)))fileRot++},true);addEventListener('DOMContentLoaded',function(){var n=0;try{n=+sessionStorage.getItem('mm-rot')||0;if(!fileRot)return sessionStorage.removeItem('mm-rot');sessionStorage.setItem('mm-rot',n+1)}catch(e){n=1}if(!fileRot)return;if(n%2===0)return setTimeout(function(){location.reload()},700);document.getElementById('main').innerHTML='<div class="splash"><img src="icons/bara-192.png" alt="" width="112" height="112"><div><h1>Mạng đang yếu</h1><p>App chưa tải đủ nên chưa mở được. Sổ học của bạn vẫn còn nguyên trong máy.</p><p><button type="button" class="btn big" onclick="location.reload()">Tải lại</button></p></div></div>'})</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/bara-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/bara-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

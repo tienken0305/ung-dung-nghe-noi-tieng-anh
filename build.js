@@ -11,7 +11,7 @@ const b64=f=>fs.readFileSync(path.join(D,f)).toString('base64'), pics={icon:'dat
 h=h.replace(/<script src="[\w.-]+"><\/script>\n?/g,'');
 h=h.replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+rd('style.css')+'</style>');
 h=h.replace(/<meta name="claude:search"[^>]*>\n/,()=>'<meta name="description" content="Người thầy tiếng Anh kèm riêng cho năm 2027: mỗi ngày giao đúng một buổi nghe, nói, đọc, viết.">\n');
-h=h.replace(/<script>\/\* mở bằng đường dẫn ghim[^\n]*\n|<link rel="apple-touch-icon"[^>]*>\n/g,'').replace(/(href|src)="icons\/bara-192\.png"/g,(_,a)=>`${a}="${pics.icon}"`); // bản một file thì không ghim được, chỉ giữ biểu tượng của thẻ
+h=h.replace(/<script>\/\* (?:mở bằng đường dẫn ghim|mạng yếu)[^\n]*\n|<link rel="apple-touch-icon"[^>]*>\n/g,'').replace(/(href|src)="icons\/bara-192\.png"/g,(_,a)=>`${a}="${pics.icon}"`); // bản một file thì không ghim được, chỉ giữ biểu tượng của thẻ
 const sdk=safe(rd('vendor/speechsdk-1.53.0.min.js').replace(/\n?\/\/# sourceMappingURL=.*$/m,''),'speechsdk');
 const lic=safe(rd('vendor/speechsdk-LICENSE.txt'),'license').trim(), csdk=safe(rd('vendor/anthropic-sdk-1.21.0.min.js'),'anthropic-sdk'), clic=safe(rd('vendor/anthropic-sdk-LICENSE.txt'),'license').trim();
 h=h.replace('</body>',()=>`<script type="text/plain" id="azsdk">/*\nMicrosoft Cognitive Services Speech SDK for JavaScript 1.53.0\n${lic.replace(/\*\//g,'* /')}\n*/\n${sdk}\n</script>\n<script type="text/plain" id="claudesdk">/*\nAnthropic SDK for TypeScript 1.21.0\n${clic.replace(/\*\//g,'* /')}\n*/\n${csdk}\n</script>\n<script>window.MO_MIENG_SOLO=true;window.MO_MIENG_PIC=${JSON.stringify(pics)}</script>\n${js.map(f=>`<script>\n${safe(rd(f),f)}</script>`).join('\n')}\n</body>`);
