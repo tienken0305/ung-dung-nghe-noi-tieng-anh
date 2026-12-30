@@ -9,10 +9,10 @@ const dauCum = (en,w)=>{ const at=khop(chiaTu(en),cumTu(w)); return at?en.split(
 // Số trong PHO là số lần cụm đó được nói trong một triệu từ. Nghe tiếng Anh chừng hai tiếng là 15 nghìn từ, nên từ 40 lần trở lên thì gần như ngày nào cũng gặp, từ 10 lần thì tuần nào cũng gặp.
 const CAP = [[40,'Ngày nào cũng gặp'],[10,'Tuần nào cũng gặp'],[0,'Thỉnh thoảng gặp']];
 const phoBien = x=>PHO[x.w]||0, capKho = x=>x.w?CAP.findIndex(c=>phoBien(x)>=c[0])+1:0, xepKho = (L,soan)=>L.sort((a,b)=>capKho(a)-capKho(b)||(soan?a.stt-b.stt:phoBien(b)-phoBien(a)));
-const KHOC = KHO.map(g=>({...g,L:xepKho(g.L.map(([w,m,en,vi,gi,,x],stt)=>{ const h=Object.hasOwn(KHOH,w)?KHOH[w]:null; return {id:wid(w),g:g.id,stt,pack:'k-'+g.id,w,m,en,vi,gi,...x,...(h?{khi:h[2],q:h[3],qv:h[4],...(h[0]?{p:'v'+h[0],ke:h[1]}:{})}:{})} }),g.id==='noi')}));
+const KHOC = KHO.map(g=>({...g,L:xepKho(g.L.map(([w,m,en,vi,gi,,x],stt)=>{ const h=Object.hasOwn(KHOH,w)?KHOH[w]:null; return {id:wid(w),g:g.id,stt,pack:'k-'+g.id,w,m,en,vi,gi,...x,...(h?{khi:h[2],q:h[3],qv:h[4],...(h[0]?{p:'v'+h[0],ke:h[1]}:{}),...h[5]}:{})} }),g.id==='noi')}));
 // nhóm có cảnh phim. Nhóm của một động từ gom luôn những cụm cùng động từ ở các nhóm việc, để mở "take" là thấy đủ mọi cụm đi với take
 const KHOF = KHOP.map(g=>({...g,ic:'film',L:g.L.map(([w,m,p,ke,khi,q,qv,en,vi,x],stt)=>({id:wid(w),g:g.id,stt,pack:'k-'+g.id,w,m,en,vi,gi:dauCum(en,w),q,qv,p:'v'+p,ke,khi,...x}))}));
-KHOF.forEach(g=>{ g.L=xepKho([...g.L,...(g.w?KHOC.flatMap(h=>h.L).filter(x=>goc(x.w.split(' ')[0])===g.w):[])]) });
+KHOF.forEach(g=>{ g.L=xepKho([...g.L,...KHOC.flatMap(h=>h.L).filter(x=>(g.dt||[g.w]).includes(goc(x.w.split(' ')[0])))]) });
 // 96 mẫu câu theo tháng vốn có trong app: giữ nguyên mã thẻ cũ (c-…) để không ai phải học lại
 const KHOT = THEMES.map((t,i)=>({id:'thang-'+t.id,ngan:`Tháng ${i+1}: ${t.vi}`,n:`Mẫu câu tháng ${i+1}: ${t.vi.toLowerCase()}`,ic:'cal',L:t.chunks.map(([vi,en],k)=>({id:`c-${t.id}-${k}`,g:'thang-'+t.id,pack:'t-'+t.id,w:'',m:'',en,vi,gi:''}))}));
 const KHOA = [...new Map([...KHOF,...KHOC,...KHOT].flatMap(g=>g.L).map(x=>[x.id,x])).values()];
@@ -21,7 +21,7 @@ const NHOMK = [...KHOF,...KHOC,...KHOT,...KHOCAP], nhomKho = id=>NHOMK.find(g=>g
 // tháng nào học nhóm nào trước
 const KHO_THANG = {daily:['sang','nha'],hobby:['ban','mang'],family:['nha','ban'],food:['an','khach'],work:['viec','giay'],shop:['tien','an'],travel:['di','khach'],health:['khoe','sang'],story:['ban','di'],media:['mang','y'],plans:['y','viec'],opinion:['y','giay']};
 // mỗi tuần một động từ đi trước, hết một vòng thì quay lại
-const dongTuTuan = ()=>{ const G=KHOF.filter(g=>g.w), n=Math.abs(Math.floor(ddiff(YEAR0,TODAY)/7))%G.length; return [...G.slice(n),...G.slice(0,n)] };
+const dongTuTuan = ()=>{ const G=KHOF.filter(g=>!g.loai), n=Math.abs(Math.floor(ddiff(YEAR0,TODAY)/7))%G.length; return [...G.slice(n),...G.slice(0,n)] };
 // cụm mới cho buổi này: ba cụm có cảnh phim và một từ nối, cấp 1 trước, cùng cấp thì động từ của tuần đi trước. Hết thì tới chủ đề của tháng, rồi các nhóm khác
 function khoMoi(n=KHO_MOI,nhom=''){
   const F=id=>nhomKho(id).L.filter(x=>!daGap(x)); if(nhom) return F(nhom).slice(0,n); const th=themeOf(TODAY).id, out=[], cap=L=>L.sort((a,b)=>capKho(a)-capKho(b));
@@ -149,8 +149,8 @@ ROOMS['kho-nhom']={open(root,id){
 const KHOANH = {sang:'bed',nha:'house',an:'noodles',viec:'desk',tien:'market',di:'plane',khoe:'shoes',ban:'cups',mang:'phone',y:'signs',khach:'welcome',giay:'meeting',noi:'train'};
 const anhKho = id=>{ const t=id.slice(6); return photo(KHOANH[id]||THPIC[t][{work:2,shop:1,health:1}[t]||0]) };
 // ô của một động từ: một cảnh phim, chữ to nằm trên hình
-const KHOBIA = {take:'take a break',get:'get coffee',noi:'for example','cap-1':'sound good','cap-2':'take the bus','cap-3':'get dinner'};
-const theDongTu = g=>{ const n=g.L.filter(daGap).length, t=g.cap?`Cấp ${g.cap}`:g.w||'từ nối', x=cumKho(wid(KHOBIA[g.id]||''))||g.L.find(y=>y.p); return `<li class="cd kdt ${n===g.L.length?'done':''}"><a href="#kho-nhom-${g.id}"><span class="im kim">${anhCum(x)}<strong class="kvt" lang="${g.w?'en':'vi'}">${esc(t)}</strong></span><b>${g.cap?g.t:`${g.L.length} cụm`}</b><span class="ft">${g.cap?`${n}/${g.L.length} cụm`:n?`Đã học ${n}`:'Chưa học cụm nào'}</span></a></li>` };
+const KHOBIA = {take:'take a break',get:'get coffee',have:'have friends over',make:'make it work',do:'do the shopping',go:'go get',come:'come to the right place',look:'look out',gtp:'give … a tip',noi:'for example','cap-1':'sound good','cap-2':'take the bus','cap-3':'get dinner'};
+const theDongTu = g=>{ const n=g.L.filter(daGap).length, t=g.cap?`Cấp ${g.cap}`:g.nhan||g.w||'từ nối', x=cumKho(wid(KHOBIA[g.id]||''))||g.L.find(y=>y.p); return `<li class="cd kdt ${n===g.L.length?'done':''}"><a href="#kho-nhom-${g.id}"><span class="im kim">${anhCum(x)}<strong class="kvt${t.length>10?' dai':''}" lang="${g.w||g.dt?'en':'vi'}">${esc(t)}</strong></span><b>${g.cap?g.t:`${g.L.length} cụm`}</b><span class="ft">${g.cap?`${n}/${g.L.length} cụm`:n?`Đã học ${n}`:'Chưa học cụm nào'}</span></a></li>` };
 VIEWS.kho={open(root){
   let q=''; const chu=t=>khongDau(t).replace(/[^a-z0-9' ]/g,' ');
   const tim=()=>{ const k=chu(q).trim(); if(k.length<2) return ''; const L=KHOA.filter(x=>chu([x.w,x.m,x.en,x.vi].join(' ')).includes(k)).slice(0,20); return L.length?`<div class="card"><ul class="phr khol">${L.map(dongKho).join('')}</ul></div>`:'<p class="tip">Kho chưa có cụm này. Gõ thử ở <a href="#so-tu">Sổ từ vựng</a>, ở đó tìm được nhiều từ hơn.</p>' };
