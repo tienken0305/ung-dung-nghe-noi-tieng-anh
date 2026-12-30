@@ -204,7 +204,7 @@ node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude
 node audio.js file cau gop                         # câu nào trong bài cũng có bản thu, file khớp mục lục, bản gộp cho claude.ai
 node backup.js backup replace merge solo           # sao lưu, khôi phục, bản chạy riêng (chạy node build.js trước)
-node pages.js safari pinned oldios desktop claude onefile insets capnhat   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới
+node pages.js safari pinned oldios desktop claude onefile insets capnhat rot sang   # GitHub Pages, app ghim, lịch nhắc, tự lấy bản mới, giữ màn hình sáng
 node azure-phone-offline.js azure realsdk phone offline fail noai
 node schedule.js choi seg midnight sunday fresh    # xếp lịch, đổi số phút, qua nửa đêm
 node cache.js cache cacheNew mixed retry           # mạng chậm

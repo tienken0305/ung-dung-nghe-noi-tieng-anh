@@ -10,12 +10,19 @@ tabs.innerHTML = TABS.map(h=>{ const [,t,i]=NAV.find(x=>x[0]===h), mid=h==='tro-
 function door(){ const pg=aiOn()?'':pageTalk(); for(const a of $$('nav [data-h="tro-chuyen"]')){ a.href=pg||(!SOLO||aiOn()?'#chat-free':'#tro-chuyen'); if(pg){ a.target='_blank'; a.rel='noopener' } else { a.removeAttribute('target'); a.removeAttribute('rel') } } }
 const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>6); addEventListener('scroll',onScroll,{passive:true});
 
+// Trong phòng học thì giữ màn hình sáng. iPhone hay tự khoá sau 30 giây không chạm, mà khoá là micro tắt, nói dở câu nào mất câu đó.
+// Bốn phút không bấm, không nói, không nghe đọc thì thả ra cho đỡ tốn pin. Bài Nghe lặp thì không giữ: khoá màn hình vẫn nghe được.
+let khoaMan=null, hanMan=0, xinMan=false; const canSang=()=>document.body.classList.contains('inroom')&&!/^#lap\b/.test(cur.hash||''), thaMan=()=>{ const k=khoaMan; khoaMan=null; try{ k?.release()?.catch?.(()=>{}) }catch{} };
+function giuMan(){ if(!canSang()) return thaMan(); hanMan=Date.now()+24e4; if(khoaMan||xinMan||document.hidden||!navigator.wakeLock) return; xinMan=true; navigator.wakeLock.request('screen').then(k=>{ xinMan=false; khoaMan=k; k.addEventListener?.('release',()=>{ if(khoaMan===k) khoaMan=null }); if(!canSang()) thaMan() },()=>{ xinMan=false }) }
+document.addEventListener('click',()=>{ if(ready) giuMan() },true); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()<hanMan) giuMan() }); // xin ngay trong cú bấm, vì Safari chỉ nhận lời xin lúc đó
+setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Date.now()+24e4; if(!canSang()||Date.now()>hanMan) thaMan() },5000);
+
 function route(){
   if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
   const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
-  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;
