@@ -19,10 +19,10 @@ setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Dat
 
 function route(){
   if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
-  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
-  if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
+  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&(name===k||!!VIEWS[k].con); if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
+  if(isView) view=VIEWS[k].open(root,name.slice(k.length+1))||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
-  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); const now=k==='chat'||k==='goi'?'tro-chuyen':isView?k:name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); if(root.vao) root.vao(); else main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
 }
 route.n=0;
@@ -37,15 +37,15 @@ function strip(){
   if(store.fail) h=`<p>${esc(store.fail)}</p><button type="button" data-b="again">Lưu lại</button>`;
   else if(store.old) h='<p>Mạng chậm, đang hiện bản lưu gần nhất. Cứ học tiếp, app tự nối lại khi có mạng.</p>';
   else if(store.left) h=`<p>Có phần học tạm lưu trên máy này (${Object.keys(store.left.D.days).length} ngày).</p><button type="button" data-b="left">Gộp vào sổ học</button>`;
-  else if(store.mode==='local'&&n>=7&&(!lb||ddiff(lb,TODAY)>=14)&&ls.get('nag','')!==TODAY) h=`<p>${lb?'Đã hơn hai tuần chưa sao lưu.':'Tiến độ chỉ nằm trên máy này.'} Xuất một file để khỏi mất.</p><a href="#cai-dat">Mở Cài đặt</a><button type="button" data-b="nag" aria-label="Để sau">${ico('x')}</button>`;
+  else if(store.mode==='local'&&n>=7&&(!lb||ddiff(lb,TODAY)>=14)&&ls.get('nag','')!==TODAY) h=`<p>${lb?'Đã hơn hai tuần chưa sao lưu.':'Tiến độ chỉ nằm trên máy này.'} Xuất một file để khỏi mất.</p><a href="#cai-dat-luu">Sao lưu</a><button type="button" data-b="nag" aria-label="Để sau">${ico('x')}</button>`;
   if(!h&&banMoi.co&&!document.body.classList.contains('inroom')) h='<p>Có bản mới của app.</p><button type="button" data-b="ban">Cập nhật</button>';
   bar.innerHTML=h; bar.hidden=!h; document.body.classList.toggle('cobar',!!h);
 }
 bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='ban') banMoi.mo(); if(b==='nag'){ ls.set('nag',TODAY); strip() } if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
 hearBus('save',strip);
 let red=0; hearBus('data',d=>{ if(d.far&&view?.redraw){ clearTimeout(red); red=setTimeout(()=>view?.redraw?.(),200) } });
-hearBus('cap',()=>{ door(); if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(cur.hash==='#cai-dat'||cur.hash==='#tro-chuyen') view?.redraw?.() });
-hearBus('voices',()=>{ if(cur.hash==='#cai-dat') view?.redraw?.() });
+hearBus('cap',()=>{ door(); if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(/^#cai-dat/.test(cur.hash)||cur.hash==='#tro-chuyen') view?.redraw?.() });
+hearBus('voices',()=>{ if(/^#cai-dat/.test(cur.hash)) view?.redraw?.() });
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-copy]'); if(c) copyText(c.dataset.copy); const s=e.target.closest('[data-sheet-close]'); if(s) shut() });
 $('#sheet').addEventListener('click',e=>{ if(e.target===e.currentTarget) shut() });
 // sang ngày mới khi trang vẫn mở
