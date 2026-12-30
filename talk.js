@@ -128,9 +128,9 @@ function talkRoom(root,arg,byPhone){
 
   // nói và nghe. Lúc gọi điện thì nghe xong máy tự bật micro; iPhone chỉ cho làm vậy sau khi bạn đã tự bấm micro một lần
   async function speak(x,o={}){ const n=++spk, was=phase; phase='talk'; paint(); const ok=await say(x.t,{v:p.v,pid:id,pack,live:!script,rate:o.rate}); if(dead||off||n!==spk||phase!=='talk') return; phase=was==='over'||x.end?'over':'you'; tHet=ok&&!o.old&&phase==='you'?performance.now():0; paint();
-    if(ok&&call&&phase==='you'&&!o.old&&!typing&&tuBat&&earKind()==='web'&&(isIOS?micOk:SOLO||ls.get('srok',0))) setTimeout(()=>{ if(!dead&&!off&&n===spk&&phase==='you'&&call&&!typing) mic({auto:1}) },isIOS?350:0) }
+    if(ok&&call&&phase==='you'&&!o.old&&!typing&&tuBat&&/web|gem/.test(earKind())&&(isIOS?micOk:SOLO||ls.get('srok',0))) setTimeout(()=>{ if(!dead&&!off&&n===spk&&phase==='you'&&call&&!typing) mic({auto:1}) },isIOS?350:0) }
   async function mic(o={}){
-    if(phase==='hear'&&!o.auto&&!!o.vi===viet) return ses?.stop(); if(phase==='think'||phase==='idle') return; spk++; hush(); tin=''; const kind=o.vi&&SR&&!earBad.web?'web':earKind();
+    if(phase==='hear'&&!o.auto&&!!o.vi===viet) return ses?.stop(); if(phase==='think'||phase==='idle') return; spk++; hush(); tin=''; const kind=earFor(o.vi?'vi-VN':'');
     if(kind==='type'){ typing=true; phase='you'; if(o.vi) tin=`Gõ câu tiếng Việt bạn muốn nói, ${tenThay()} chỉ cách nói tiếng Anh.`; paint(); return q('textarea')?.focus() }
     if(!SOLO&&!ls.get('srok',0)) giu({mic:1}); const t0=tHet; tHet=0; phase='hear'; viet=!!o.vi; warn=heard=''; err=false;
     const S=ses=hear({wait:call?25000:15000,quiet:+ls.get('chat-cho',0)||3200,max:60000,auto:!!o.auto,...(o.vi?{lang:'vi-VN'}:{}),onStart:()=>{ const x=t0?(performance.now()-t0)/1000:0; if(x>0&&x<60&&!o.vi) nhanh.push(Math.round(x*10)/10) },onText:t=>{ heard=t; const h=q('.hear1'); if(h) h.textContent=t; down() }}); paint();

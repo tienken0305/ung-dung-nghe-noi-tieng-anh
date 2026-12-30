@@ -95,6 +95,15 @@ Mở từ trang Nói hoặc từ Sổ từ vựng. Có 184 cụm người bản 
 
 App ghim có sổ học riêng, không chung với Safari, nên hãy ghim trước rồi mới học. Trên iOS cũ, app ghim có thể chưa chấm được từng từ bằng micro; khi đó hãy cập nhật iOS hoặc mở trang bằng Safari.
 
+### iPhone nghe được giọng nói ở mọi bài
+
+Nhiều iPhone đời iOS 26 và 27 có lỗi ở bộ nhận giọng có sẵn: lần đầu nghe được, những lần sau micro vẫn sáng mà không ra chữ nào ([lỗi WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)). App có cách khác: nhờ **Google Gemini** nghe giúp, miễn phí, chung khoá với phần phụ đề.
+
+- Lần đầu vào một bài nói, app hỏi ý trước. Đồng ý rồi thì cứ bấm micro là nói, chữ hiện ra ngay trong lúc nói, từ đúng xanh, từ sai hoặc thiếu đỏ, và nghe lại được giọng mình cạnh giọng mẫu.
+- Bài **Phản xạ** hỏi xong là micro tự mở, không phải bấm.
+- Tiếng nói chỉ được gửi cho Google trong lúc micro đang mở. Bản miễn phí cho phép Google nghe và dùng lại, nên đừng kể chuyện riêng tư. Tắt trong Cài đặt, mục **Micro**.
+- Google hết lượt miễn phí trong ngày thì app quay về bộ nhận giọng của máy.
+
 ## Lịch nhắc học
 
 Trong Cài đặt, mục **Giờ học và lịch nhắc**: chọn giờ, tải file `.ics`, mở file rồi bấm **Thêm vào lịch** (hoặc **Thêm tất cả**). Lịch lặp mỗi ngày từ 1/1 đến 31/12/2027 và báo đúng giờ đã chọn.
@@ -151,6 +160,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
 | `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
+| `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
@@ -182,6 +192,7 @@ node chat.js mo viet giu app                       # lời mở đầu, nói ti�
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
 node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật, đọc mẫu bằng giọng tự nhiên, với máy chủ Gemini Live giả
+node tainghe.js nghe xin loi rot may phong noitheo tat diec   # iPhone nghe bằng Gemini, với máy chủ Gemini Live giả
 node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch

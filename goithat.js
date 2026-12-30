@@ -15,13 +15,18 @@ const goiThat = (()=>{
   // mở một đường dây: gửi lời dặn, đợi Google báo sẵn sàng. muc 0: đủ mục, 1: bớt các mục tinh chỉnh, 2: bỏ cả giọng chọn sẵn
   const noi=(model,o,muc)=>new Promise((ok,no)=>{
     let san=false, minhDong=false; const ws=new WebSocket(WS+'?key='+encodeURIComponent(gem.get().key||'')), hen=setTimeout(()=>hong(gem.oops('song_dut','qua lau')),12000), hong=e=>{ clearTimeout(hen); minhDong=true; try{ ws.close() }catch{} if(!san){ san=true; no(e) } }; ws.binaryType='arraybuffer';
-    ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/'+model,generationConfig:{responseModalities:['AUDIO'],...(muc<2&&o.giong?{speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:o.giong}}}}:{})},systemInstruction:{parts:[{text:o.sys}]},inputAudioTranscription:muc<1?{languageCodes:['en-US','vi-VN']}:{},outputAudioTranscription:{},...(muc<1?{realtimeInputConfig:{automaticActivityDetection:{prefixPaddingMs:300,silenceDurationMs:o.cho}}}:{})}}));
-    ws.onmessage=e=>{ let j; try{ j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data)) }catch{ return } if(j.setupComplete&&!san){ san=true; clearTimeout(hen); ok({gui:x=>{ if(ws.readyState===1) ws.send(JSON.stringify(x)) },thoi:()=>{ minhDong=true; try{ ws.close(1000) }catch{} }}) } o.tin(j) };
+    ws.onopen=()=>ws.send(JSON.stringify({setup:o.dat?o.dat(model,muc):{model:'models/'+model,generationConfig:{responseModalities:['AUDIO'],...(muc<2&&o.giong?{speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:o.giong}}}}:{})},systemInstruction:{parts:[{text:o.sys}]},inputAudioTranscription:muc<1?{languageCodes:['en-US','vi-VN']}:{},outputAudioTranscription:{},...(muc<1?{realtimeInputConfig:{automaticActivityDetection:{prefixPaddingMs:300,silenceDurationMs:o.cho}}}:{})}}));
+    ws.onmessage=e=>{ let j; try{ j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data)) }catch{ return } if(j.setupComplete&&!san){ san=true; clearTimeout(hen); ok({ban:model,muc,dem:()=>ws.bufferedAmount,gui:x=>{ if(ws.readyState===1) ws.send(JSON.stringify(x)) },thoi:()=>{ minhDong=true; try{ ws.close(1000) }catch{} }}) } o.tin(j) };
     ws.onclose=e=>{ const l=loiDong(e); if(!san) hong(l); else if(!minhDong) o.dong(l) };
   });
+  // o.ds: danh sách bản riêng, o.dat: lời mở đầu riêng (tainghe.js)
   // thử lần lượt các bản gọi được; bản nào chê một mục cài đặt thì bớt mục đó rồi thử lại, và nhớ cho lần sau
-  async function goi(o){ let loi=gem.oops('model_gone'); for(const m of await gem.song()){ for(let muc=gem.get().smuc?.[m]||0;muc<3;muc++){ try{ const d=await noi(m,o,muc); if(muc&&gem.get().smuc?.[m]!==muc) gem.nho(m,{smuc:muc}); return d }catch(e){ loi=e; if(e.code!=='gem_400') break } } if(!['model_gone','gem_400','gem_het'].includes(loi.code)) break } throw loi }
+  async function goi(o){ let loi=gem.oops('model_gone'); for(const m of o.ds||await gem.song()){ for(let muc=gem.get().smuc?.[m]||0;muc<3;muc++){ try{ const d=await noi(m,o,muc); if(muc&&gem.get().smuc?.[m]!==muc) gem.nho(m,{smuc:muc}); return d }catch(e){ loi=e; if(e.code!=='gem_400') break } } if(!['model_gone','gem_400','gem_het'].includes(loi.code)) break } throw loi }
   const TAI=`registerProcessor('fl-mic',class extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=sampleRate/20){const o=new Float32Array(this.n);let k=0;for(const x of this.b){o.set(x,k);k+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}})`;
+  // lấy tiếng micro ra từng mẩu 50 phần nghìn giây: f(tiếng 16 kHz, độ to). Máy cũ chưa có bộ xử lý mới thì dùng cách cũ
+  async function hut(cx,nguon,f){ const xuong=giam(cx.sampleRate), cam0=cx.createGain(), nhan=a=>{ let t=0; for(let i=0;i<a.length;i++) t+=a[i]*a[i]; f(xuong(a),Math.sqrt(t/a.length)) }; let n; cam0.gain.value=0; cam0.connect(cx.destination);
+    try{ const u=URL.createObjectURL(new Blob([TAI],{type:'text/javascript'})); await cx.audioWorklet.addModule(u); URL.revokeObjectURL(u); n=new AudioWorkletNode(cx,'fl-mic'); n.port.onmessage=e=>nhan(e.data) }
+    catch{ if(cx.state==='closed') return null; n=cx.createScriptProcessor(2048,1,1); n.onaudioprocess=e=>nhan(e.inputBuffer.getChannelData(0).slice()) } nguon.connect(n); n.connect(cam0); return n }
   const phien=t=>{ try{ if(navigator.audioSession) navigator.audioSession.type=t }catch{} };
 
   // Một cuộc gọi. Phải gọi ngay trong cú bấm thì iPhone mới cho mở loa.
@@ -59,11 +64,9 @@ const goiThat = (()=>{
     // nhắn cho Bara bằng chữ rồi đợi đáp. Lâu quá không thấy gì thì nhắn lại bằng đường khác, vẫn không được thì thôi
     const bao=t=>{ cho1=true; day?.gui({clientContent:{turns:[{role:'user',parts:[{text:t}]}],turnComplete:true}}); trang('nghi'); clearTimeout(td); td=setTimeout(()=>{ if(xong||tt!=='nghi') return; day?.gui({realtimeInput:{text:t}}); td=setTimeout(()=>{ if(!xong&&tt==='nghi') hong(gem.oops('song_dut','khong dap')) },9000) },8000) }, dua=t=>{ if(day&&!sapDut) bao(t); else noiLai(t) };
     // ---- micro ----
-    async function moMic(){ if(luong) return; const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); if(xong) return st.getTracks().forEach(t=>t.stop()); luong=st; const vao=cx.createMediaStreamSource(st), cam0=cx.createGain(), xuong=giam(cx.sampleRate); cam0.gain.value=0; cam0.connect(cx.destination);
-      try{ const u=URL.createObjectURL(new Blob([TAI],{type:'text/javascript'})); await cx.audioWorklet.addModule(u); URL.revokeObjectURL(u); nut=new AudioWorkletNode(cx,'fl-mic'); nut.port.onmessage=e=>mau(e.data,xuong) }
-      catch{ nut=cx.createScriptProcessor(2048,1,1); nut.onaudioprocess=e=>mau(e.inputBuffer.getChannelData(0).slice(),xuong) } vao.connect(nut); nut.connect(cam0) }
-    function mau(f,xuong){
-      if(xong) return; let t=0; for(let i=0;i<f.length;i++) t+=f[i]*f[i]; const to=Math.sqrt(t/f.length), n=performance.now(), mo1=!!day&&!cam&&!cho1&&(tt==='nghe'||tt==='nghi')&&!talking&&!$('#sheet')?.open&&!document.hidden, p=xuong(f); o.muc(mo1?Math.min(1,to*8):0); if(!mo1) return;
+    async function moMic(){ if(luong) return; const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); if(xong) return st.getTracks().forEach(t=>t.stop()); luong=st; nut=await hut(cx,cx.createMediaStreamSource(st),mau) }
+    function mau(p,to){
+      if(xong) return; const n=performance.now(), mo1=!!day&&!cam&&!cho1&&(tt==='nghe'||tt==='nghi')&&!talking&&!$('#sheet')?.open&&!document.hidden; o.muc(mo1?Math.min(1,to*8):0); if(!mo1) return;
       // đoán bạn còn nói hay đã ngừng, chỉ để đổi chữ trên màn hình. Lúc nào bạn nói xong là do Google quyết định
       nen=to<nen?to*.25+nen*.75:Math.min(nen*1.004,.05); if(to>Math.max(.012,nen*3.2)){ cuoi=n; if(++noiN>=3){ coTieng=true; if(tt==='nghi') trang('nghe') } } else noiN=Math.max(0,noiN-.5);
       if(tt==='nghe'&&coTieng&&n-cuoi>o.cho+300) trang('nghi'); if(tt==='nghi'){ if(!giuc&&n-nghiTu>7000){ giuc=true; day.gui({realtimeInput:{audioStreamEnd:true}}) } else if(n-nghiTu>15000){ coTieng=false; trang('nghe'); o.lang() } }
@@ -107,7 +110,7 @@ const goiThat = (()=>{
       const u=URL.createObjectURL(new Blob([b],{type:'audio/wav'})), r=await clips.run(u,rate,ms=>{ if(alive()) lipSync(P[i],lipMs(P[i])/Math.max(300,ms-140),true) }); URL.revokeObjectURL(u); if(!r) return r===null&&!i?null:false }
     return true;
   }
-  return {may,co,duoc,het,mo,doc,giong,GIONG};
+  return {may,co,duoc,het,mo,doc,giong,GIONG,goi,hut,b64};
 })();
 const songLoi = e=>({gem_het:'Google báo hết lượt gọi miễn phí lúc này. Mình nói tiếp bằng giọng của máy, lát nữa gọi lại nhé.',model_gone:'Khoá này chưa gọi được bằng giọng thật. Mình nói tiếp bằng giọng của máy nhé.',song_an:'Cuộc gọi đã dừng vì bạn rời app. Bấm nút để gọi tiếp.',song_im:'Im lặng hơi lâu nên máy tự cúp cho khỏi tốn lượt. Bấm nút để gọi tiếp.',offline:'Mất mạng. Có mạng lại thì bấm Gọi lại.'})[e?.code]||(['key_bad','gem_vung'].includes(e?.code)?thayLoi(e):'Cuộc gọi bị ngắt. Bấm Gọi lại, hoặc nói tiếp bằng giọng của máy.');
 

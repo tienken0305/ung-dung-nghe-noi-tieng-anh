@@ -26,10 +26,13 @@ const gem = (()=>{
   const US=['gemini-4-live','gemini-3.8-live','gemini-live-1'], locSong=A=>{ const S=A.filter(m=>m.cach.includes('bidiGenerateContent')).map(m=>m.ten); return [...US.filter(x=>S.includes(x)),...S.filter(x=>!US.includes(x)&&/live|native-audio/.test(x)&&!/translate|transcribe|duplex|lyria|music|genie|tts/.test(x)).sort().reverse()].slice(0,4) };
   // các bản gọi được bằng giọng (goithat.js). Khoá nối từ trước chưa có danh sách này thì hỏi một lần rồi nhớ
   async function song(){ const c=get(); if(c.song?.length) return c.song; try{ const L=locSong(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),song:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return US.slice(0,1) }
+  // các bản chuyên chép lời nói ra chữ (tainghe.js)
+  const TAIS=['gemini-transcribe-live-1','gemini-3.5-transcribe-live'], locTai=A=>{ const S=A.map(m=>m.ten).filter(x=>/transcribe/.test(x)&&/live/.test(x)); return [...TAIS.filter(x=>S.includes(x)),...S.filter(x=>!TAIS.includes(x)).sort().reverse()].slice(0,3) };
+  async function tai(){ const c=get(); if(c.tai?.length) return c.tai; try{ const L=locTai(await cacBan(c.key)); if(L.length){ ls.set('gemini',{...get(),tai:L}); return L } }catch(e){ if(e.code==='key_bad') throw e } return TAIS }
   async function connect(key){
     key=String(key||'').trim(); if(!/^[\w.-]{20,200}$/.test(key)) throw oops('key_la');
     const A=await cacBan(key), M=A.filter(m=>m.cach.includes('generateContent')).map(m=>m.ten);
-    const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A)}); ls.set('gem-songhet',null); return L;
+    const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A),tai:locTai(A)}); for(const k of ['gem-songhet','gt-day','gt-ghi']) ls.set(k,null); return L;
   }
   // gọi một bản Gemini, chữ về tới đâu đưa ra tới đó. Trả về {text, het: lý do dừng}
   async function goi(model,body,{onText,signal,cho=180000}={}){
@@ -41,7 +44,7 @@ const gem = (()=>{
     catch(e){ throw hong(e) } finally{ clearTimeout(hen); signal?.removeEventListener('abort',bo) }
     if(/SAFETY|RECITATION|PROHIBITED|BLOCKLIST|SPII/.test(het)) throw oops('gem_chan',het); return {text,het};
   }
-  return {get,set,on,nho,connect,song,goi,oops};
+  return {get,set,on,nho,connect,song,tai,goi,oops};
 })();
 const gemFail = e=>({tep_mat:'Không thấy video này trong máy nữa. Chọn lại video nhé.',tep_cam:'Video này không có tiếng, hoặc máy không đọc được phần tiếng.',key_la:'Khoá này chưa đúng dạng. Chép lại cả khoá rồi dán vào ô trên.',key_bad:'Google không nhận khoá này. Có thể chép thiếu, hoặc khoá đã bị xoá.',key_denied:'Khoá này chưa được dùng Gemini. Tạo khoá mới trong Google AI Studio rồi dán lại.',gem_vung:'Google chưa mở Gemini ở nơi bạn đang nối mạng. Nếu đang bật VPN thì tắt đi rồi thử lại.',
   gem_cho:'Google đang nhận quá nhiều yêu cầu. Đợi một phút rồi thử lại.',gem_het:`Hết lượt miễn phí của Google rồi, ${gioLai()} lại có. Giờ xem tạm bằng chữ của YouTube.`,model_gone:'Khoá này không có bản Gemini nào dùng được. Bấm Kiểm tra lại trong Cài đặt.',gem_ban:'Máy chủ của Google đang quá tải. Lát nữa thử lại.',gem_video:'Google không mở được video này. Xem tạm bằng chữ của YouTube.',
