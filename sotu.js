@@ -22,14 +22,14 @@ const dueVi = c=>{ const n=ddiff(TODAY,c.due||TODAY); return n<=0?'ôn hôm nay'
 // ---- câu có sẵn trong bài: nghĩa cả câu, và câu ví dụ cho một từ ----
 let SENT = null;
 function sents(){ if(SENT) return SENT; SENT=new Map(); const put=(en,vi)=>{ const k=bare1(en); if(en&&vi&&!SENT.has(k)) SENT.set(k,{en,vi}) };
-  THEMES.forEach(t=>t.chunks.forEach(([vi,en])=>put(en,vi))); Object.values(COLLO).flat().forEach(([,,en,vi])=>put(en,vi)); KHO.forEach(g=>g.L.forEach(([,,en,vi])=>put(en,vi))); LESSONS.forEach(l=>l.lines.forEach(([,en,vi])=>put(en,vi))); VOA.forEach(v=>v.l.forEach(([,en,vi])=>put(en,vi))); Object.values(PLAYS).forEach(L=>L.forEach(x=>{ put(x[0],x[1]); put(x[2],x[3]) })); return SENT }
+  THEMES.forEach(t=>t.chunks.forEach(([vi,en])=>put(en,vi))); Object.values(COLLO).flat().forEach(([,,en,vi])=>put(en,vi)); KHOA.forEach(x=>{ put(x.en,x.vi); if(x.q) put(x.q,x.qv) }); LESSONS.forEach(l=>l.lines.forEach(([,en,vi])=>put(en,vi))); VOA.forEach(v=>v.l.forEach(([,en,vi])=>put(en,vi))); Object.values(PLAYS).forEach(L=>L.forEach(x=>{ put(x[0],x[1]); put(x[2],x[3]) })); return SENT }
 const viOf = en=>sents().get(bare1(en))?.vi||'';
 function cauCo(w){ const p=cumTu(w); let best=null, bn=99; for(const s of sents().values()){ const n=s.en.split(' ').length; if(n<4||n>11||/[.!?] /.test(s.en)) continue; const d=Math.abs(n-7); if(d<bn&&khop(chiaTu(s.en),p)){ best=s; bn=d; if(!d) break } } return best }
 // tra ngược từ tiếng Việt: "mượn" ra borrow
 const khongDau = t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const laViet = t=>/[à-ỹđ]/i.test(t);
 function timVi(q,max=8){
-  q=q.toLowerCase().trim(); if(q.length<2) return []; const f=laViet(q)?x=>x.toLowerCase():khongDau, Q=f(q), out=[]; const L=[...Object.entries(NGHIA),...Object.entries(CUM),...Object.values(COLLO).flat().filter(x=>!CUM[x[0]]),...KHO.flatMap(g=>g.L).filter(x=>!CUM[x[0]]&&!Object.values(COLLO).flat().some(y=>y[0]===x[0]))];
+  q=q.toLowerCase().trim(); if(q.length<2) return []; const f=laViet(q)?x=>x.toLowerCase():khongDau, Q=f(q), out=[]; const L=[...Object.entries(NGHIA),...Object.entries(CUM),...Object.values(COLLO).flat().filter(x=>!CUM[x[0]]),...KHOA.filter(x=>x.w&&!CUM[x.w]&&!Object.values(COLLO).flat().some(y=>y[0]===x.w)).map(x=>[x.w,x.m])];
   for(const [w,vi] of L){ const V=f(vi).replace(/\([^)]*\)/g,' '), seg=V.split(/[;,]/).map(x=>x.trim()); const r=seg.includes(Q)?0:seg.some(s=>s.startsWith(Q+' ')||s.endsWith(' '+Q))?1:(' '+V.replace(/[;,]/g,' ')+' ').includes(' '+Q+' ')?2:9; if(r<9) out.push({w,vi,r}) }
   return out.sort((a,b)=>a.r-b.r).slice(0,max);
 }

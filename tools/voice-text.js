@@ -2,8 +2,8 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','nghia.js','bai.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot,baiThang,bnDoi})';
-const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot,baiThang,bnDoi}=vm.runInNewContext(src);
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi})';
+const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi}=vm.runInNewContext(src);
 const packs=[], P=(id,L)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
 THEMES.forEach(t=>P('t-'+t.id,[...t.chunks.map(c=>[c[1],'w1']),...t.q.map(q=>[q,askVoice(q)])]));
@@ -24,4 +24,7 @@ const hid=s=>{ let h=5381; for(const c of s) h=((h*33)^c.codePointAt(0))>>>0; re
 const co=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))); KHO.forEach(g=>P('k-'+g.id,g.L.flatMap(([w,,en])=>[[w.replace(/\s*…\s*/g,' '),'w1'],[en,'w1']]).filter(x=>!co.has(x[0]))));
 // bài nói từng ngày: mỗi bài một gói b-<tháng>-<ngày>, có câu hỏi, câu trả lời mẫu, lời mở đầu và các cụm từ mới. Một người hỏi, một người trả lời, đổi giọng theo bài. Để cuối cùng để các gói cũ không đổi.
 for(let m=0;m<=12;m++) baiThang(m).forEach(b=>{ const [h,d]=bnDoi(b); P('b-'+b.id,[...b.q.flatMap(x=>[[x.q,h],[x.a,d]]),...(b.mo?[[b.mo[0],'w1'],[b.mo[2],d]]:[]),...b.w.filter(x=>/[\s-]/.test(x.en)).map(x=>[x.en,'w1'])].map(x=>[...x,'bai'])) });
+// kho cụm từ, phần học qua phim (cumphim.js): cụm, câu hỏi và câu đáp mẫu của từng nhóm; rồi câu hỏi cho những cụm cũ ở cum.js. Chỉ có giọng mới (tools/giong-moi.py).
+const cu=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))), them=(id,L)=>P(id,L.filter(x=>!cu.has(x[0])).map(x=>[...x,'bai'])); KHOP.forEach(g=>them('k-'+g.id,g.L.flatMap(([w,,,,,q,,en])=>{ const [h,d]=khoGiong(w); return [[w.replace(/\s*…\s*/g,' '),'w1'],[q,h],[en,d]] })));
+KHO.forEach(g=>them('kh-'+g.id,g.L.filter(([w])=>KHOH[w]).map(([w])=>[KHOH[w][3],khoGiong(w)[0]])));
 process.stdout.write(JSON.stringify(packs));

@@ -115,11 +115,13 @@ Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp c
 
 ## Kho cụm từ
 
-Mở từ trang Nói hoặc từ Sổ từ vựng. Có 184 cụm người bản xứ dùng hằng ngày, xếp theo 13 nhóm việc (ở nhà, quán xá, công việc, đón khách, giấy tờ, từ nối…), cộng 96 mẫu câu theo tháng, thành 280 câu. Cụm nào cũng nằm sẵn trong một câu nói được ngay, không học từ lẻ.
+Mở từ trang Nói hoặc từ Sổ từ vựng. Có 226 cụm người bản xứ dùng hằng ngày và 96 mẫu câu theo tháng. Không học thuộc danh sách: vào kho là luyện luôn, mỗi cụm nằm trong một cảnh có đầu có đuôi.
 
-- **Mỗi buổi 4 cụm mới:** gặp cụm trong câu và đoán nghĩa, chọn từ đi với nhau, nói cả câu, rồi nói một câu thật của mình. Có thẻ đến hạn thì ôn trước. Chỗ nào người Việt hay dịch từng chữ thì có nhắc, ví dụ đừng nói “open the light”.
-- **Người thật nói:** 46 cụm có sẵn trong phim VOA thì xem được đúng đoạn diễn viên nói cụm đó.
-- **Vào thẳng Sổ từ vựng:** học xong thì cụm thành thẻ trong sổ, tự quay lại lúc sắp quên, và Claude gợi để dùng lại khi trò chuyện.
+- **Cảnh thật:** 88 cụm có đúng đoạn diễn viên VOA nói cụm đó, kèm lời thoại, nghĩa và một dòng kể chuyện gì đang xảy ra. Mở `take` hay `get` là thấy mọi cụm đi với từ đó.
+- **Mỗi cụm ba bước:** xem người thật nói, nói theo đúng câu đó, rồi có người hỏi và bạn trả lời bằng chuyện của mình, máy xem câu của bạn có dùng cụm vừa học không. Chỗ nào người Việt hay dịch từng chữ thì có nhắc.
+- **Cuối buổi:** đáp nhanh không nhìn chữ, rồi chọn một cụm mang ra đời thực trong ngày. Dùng ngoài đời rồi thì bấm “Tôi vừa dùng rồi”, app đếm số lần.
+- **Ba cấp phổ biến:** cấp 1 là cụm gần như ngày nào cũng gặp, cấp 2 tuần nào cũng gặp, cấp 3 thỉnh thoảng gặp. Buổi học hằng ngày lấy cấp 1 trước. Cách đếm nằm ở mục [Xếp cấp phổ biến](#xếp-cấp-phổ-biến).
+- **Vào thẳng Sổ từ vựng:** học xong thì cụm thành thẻ trong sổ, giữ cả câu bạn vừa nói, tự quay lại lúc sắp quên, và Bara gợi để dùng lại khi trò chuyện.
 - **Trong lịch học:** ngày nào có ít hơn 8 thẻ đến hạn thì bước ôn cụm từ thành bước học cụm mới; nhiều thẻ thì hôm đó chỉ ôn.
 
 ## Bật GitHub Pages
@@ -177,6 +179,19 @@ Cách cài và các bước nằm ở đầu hai file đó. Chạy lại thì ch
 
 `tools/phim/` giữ các bước đã dùng để cắt phim VOA thành từng cảnh, từng câu, cùng nghĩa tiếng Việt của mọi câu. Thứ tự và cách chạy nằm trong `tools/phim/README.md`.
 
+## Thêm cụm vào kho
+
+Cụm mới viết vào `cumphim.js`, cách viết một dòng nằm ở đầu file đó. Viết xong thì chạy:
+
+```
+node tools/anh-cum.js                       # cắt cho mỗi cụm một tấm hình đúng lúc diễn viên nói cụm đó
+node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, ghi vào phobien.js
+```
+
+### Xếp cấp phổ biến
+
+`tools/pho-bien.js` đếm mỗi cụm được nói bao nhiêu lần trong một triệu từ, lấy trung bình của hai phần: lời thoại phim và phim bộ (4,4 triệu từ), và chuyện hằng ngày (1,1 triệu từ). Nghe tiếng Anh chừng hai tiếng là khoảng 15 nghìn từ, nên cụm từ 40 lần trở lên thì gần như ngày nào cũng gặp (cấp 1), từ 10 lần thì tuần nào cũng gặp (cấp 2), còn lại là cấp 3. App chỉ giữ con số, không chép câu nào của các bộ lời thoại đó.
+
 ## File nào làm gì
 
 | File | Việc |
@@ -201,7 +216,8 @@ Cách cài và các bước nằm ở đầu hai file đó. Chạy lại thì ch
 | `phim.js`, `video/` | Phim người thật: lời, nghĩa, mốc giây từng câu và lượt chép chính tả; mỗi tập một file `.mp4` và một ảnh |
 | `canh.js` | Chạy phim tại chỗ theo từng câu, từng cảnh; phòng Chép chính tả |
 | `tai.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp |
-| `cum.js`, `kho.js` | Kho cụm từ: nội dung, và trang kho cùng buổi học cụm mới |
+| `cum.js`, `cumphim.js`, `phobien.js` | Nội dung kho cụm từ: cụm theo nhóm việc, cụm có cảnh phim, và số lần mỗi cụm được nói |
+| `kho.js` | Kho cụm từ: trang kho, trang một nhóm, và buổi luyện |
 | `skills.js` | Câu để thay phần giữa, cụm từ theo tháng, nghĩa của bài đọc |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
@@ -244,7 +260,7 @@ node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật
 node tainghe.js nghe xin loi rot may phong noitheo tat diec thu   # iPhone nghe bằng Gemini, với máy chủ Gemini Live giả
 node moc.js bang moi bam gap khoe                  # huy hiệu cột mốc, các dòng gấp mở, ảnh để khoe
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
-node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
+node kho.js nd cap page hoc mot dolai on lich phim thang noai iphone    # kho cụm từ: nội dung khớp câu và cảnh phim, cấp phổ biến, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node bong.js trang cau long im chan yt             # Shadowing với phim thật và micro giả biết nói: chấm từng câu, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
@@ -282,6 +298,7 @@ Khoá Claude API, khoá Azure, khoá Gemini, video người học chọn từ m�
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
 - Giọng Mỹ mới cho câu mẫu (`audio/tn/`): tạo bằng [Supertonic 3](https://github.com/supertone-inc/supertonic), gói chạy trên [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), giấy phép MIT. Cũng là giọng máy học, không phải người thật đọc.
 - Giọng thu sẵn cho từ lẻ, giọng Anh và những bài chưa thu lại: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
+- Độ phổ biến của cụm từ: đếm trên [Cornell Movie-Dialogs](https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html), lời thoại Friends trong [character-mining](https://github.com/emorynlp/character-mining), The Office trong [schrute](https://github.com/bradlindblad/schrute), và [DailyDialog](http://yanran.li/dailydialog). Ở đây chỉ có con số đếm được.
 - Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
 - Bara và các bạn: vẽ riêng cho app này bằng mã trong `ban.js`. Phông chữ: Google Sans Flex và Shantell Sans, giấy phép OFL, lấy từ Google Fonts.
 - Nối với Claude: Anthropic SDK for TypeScript 1.21.0, giấy phép Apache 2.0. Giấy phép của các gói đi kèm nằm trong `vendor/anthropic-sdk-LICENSE.txt`. Bản trong `vendor/` được đóng gói bằng esbuild 0.28.2 từ mã gốc, không sửa gì: `esbuild --bundle --minify --format=iife --platform=browser`, gán vào `globalThis.AnthropicSDK`.
