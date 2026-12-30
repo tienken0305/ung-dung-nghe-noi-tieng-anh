@@ -1257,7 +1257,250 @@ What was the hardest moment?|Lúc nào khó nhất?|Waiting for the bus. I didn'
 What did you do instead?|Bạn làm gì thay vào đó?|I talked to a stranger about her umbrella.|Tôi bắt chuyện với một người lạ về cái ô của bà ấy.
 How did you feel that night?|Tối đó bạn thấy thế nào?|My head was quiet, and the day felt longer.|Đầu óc yên tĩnh, và ngày như dài hơn.
 Are you doing it again?|Bạn có làm lại không?|Yes, I'm doing it on the first Sunday of every month.|Có, tôi làm vào Chủ nhật đầu mỗi tháng.
-=stranger:người lạ|umbrella:cái ô|spend a day:trải qua một ngày|moment:khoảnh khắc|a day without:một ngày không có|longer:dài hơn, lâu hơn`
+=stranger:người lạ|umbrella:cái ô|spend a day:trải qua một ngày|moment:khoảnh khắc|a day without:một ngày không có|longer:dài hơn, lâu hơn`,
+6:`@Mua sắm|Shopping|mua-sam
+#Hỏi giá|Asking the price
+>Hello! Welcome to our shop. Can I help you find something?|Xin chào! Mời bạn vào xem. Tôi giúp bạn tìm gì nhé?|Yes, how much is this shirt?|Vâng, cái áo này bao nhiêu?
+Hi! Are you looking for anything special?|Chào bạn! Bạn tìm gì ạ?|Yes, how much is this blue shirt?|Vâng, cái áo sơ mi xanh này bao nhiêu?
+It's twenty-five dollars.|Hai mươi lăm đô ạ.|That's more expensive than I thought. Is there a cheaper one?|Đắt hơn tôi nghĩ. Có cái nào rẻ hơn không?
+This gray one is only fifteen.|Cái xám này chỉ mười lăm thôi.|It's cheaper, but the blue one is softer.|Cái đó rẻ hơn, nhưng cái xanh mềm hơn.
+The blue one is our most popular shirt.|Cái xanh bán chạy nhất đấy ạ.|I can see why. Do you have it in a smaller size?|Tôi hiểu vì sao. Có cỡ nhỏ hơn không bạn?
+Yes, here you go. Would you like it?|Có, đây ạ. Bạn lấy nhé?|Yes, I'll take it. It's the best one here.|Vâng, tôi lấy. Nó đẹp nhất ở đây.
+=shirt:áo sơ mi|the most popular:được chuộng nhất|I'll take it:tôi lấy cái này|smaller size:cỡ nhỏ hơn|price tag:nhãn giá|afford:đủ tiền mua
+#Thử đồ|Trying clothes on
+>Those jeans are nice! Would you like to try them on?|Quần bò đó đẹp đấy! Bạn muốn mặc thử không?|Yes, please. Do you have a bigger size?|Có chứ. Có cỡ lớn hơn không bạn?
+Would you like to try them on?|Bạn muốn mặc thử không?|Yes, please. Where is the fitting room?|Có chứ. Phòng thử đồ ở đâu vậy?
+Behind the red curtain. How do they fit?|Sau tấm rèm đỏ ạ. Có vừa không?|The jeans are too tight, and they aren't long enough.|Quần bò chật quá, mà cũng không đủ dài.
+Let me bring you a bigger size.|Để tôi lấy cỡ lớn hơn.|Thanks. Could I try the black ones, too?|Cảm ơn. Cho tôi thử cả cái màu đen nhé?
+How are these?|Mấy cái này thì sao?|These are much more comfortable. I can even sit down!|Cái này thoải mái hơn nhiều. Tôi ngồi xuống được luôn!
+They look great on you.|Bạn mặc đẹp lắm.|Thank you. I think my old jeans just got smaller.|Cảm ơn bạn. Chắc tại quần cũ của tôi bị bé lại thôi.
+=try on:mặc thử|fitting room:phòng thử đồ|tight:chật|fit:vừa vặn|curtain:tấm rèm|loose:rộng
+#So sánh hai món|Choosing between two things
+>I can't choose between these two phones. What is more important to you, the price or the camera?|Tôi không chọn được giữa hai cái điện thoại này. Với bạn cái gì quan trọng hơn, giá hay máy ảnh?|The camera is more important to me.|Với tôi máy ảnh quan trọng hơn.
+Which bag should I buy?|Tôi nên mua cái túi nào?|The brown one is stronger, but the green one is prettier.|Cái nâu chắc hơn, còn cái xanh lá đẹp hơn.
+Which one is lighter?|Cái nào nhẹ hơn?|The green one is lighter than your phone, I think.|Cái xanh lá còn nhẹ hơn điện thoại của bạn ấy chứ.
+Is the brown one big enough for my laptop?|Cái nâu có đủ to để đựng máy tính không?|It's big enough for a laptop and a small dog.|Đủ đựng máy tính và một con chó nhỏ.
+And the prices?|Còn giá thì sao?|The brown one costs more, but it will last longer.|Cái nâu đắt hơn, nhưng dùng bền hơn.
+You're not helping!|Bạn chẳng giúp được gì!|Fine. Buy the brown one, and I'll buy the green one.|Thôi được. Bạn mua cái nâu, tôi mua cái xanh lá.
+=prettier:đẹp hơn|lighter:nhẹ hơn|last longer:dùng bền hơn|zipper:khóa kéo|pocket:cái túi áo, ngăn túi|leather:da thuộc
+#Mặc cả|Bargaining
+>Hello, my friend! Beautiful lamps today. Which one do you like?|Chào bạn! Hôm nay đèn đẹp lắm. Bạn thích cái nào?|I like this one, but it's too expensive.|Tôi thích cái này, nhưng đắt quá.
+How much is this lamp?|Cái đèn này bao nhiêu?|It's three hundred thousand. It's the nicest one in the market.|Ba trăm nghìn. Đẹp nhất chợ này đấy.
+That's too much. Can you go lower?|Đắt quá. Bớt được không?|For you, two hundred and eighty. My best price.|Lấy bạn hai trăm tám. Giá tốt nhất rồi.
+The shop over there is cheaper.|Tiệm đằng kia rẻ hơn.|Cheaper, yes, but their lamps are older than my grandmother.|Rẻ hơn thật, nhưng đèn của họ còn già hơn bà tôi.
+What about two hundred?|Hai trăm được không?|Two hundred isn't enough for my lunch. Two fifty?|Hai trăm không đủ tiền ăn trưa. Hai trăm rưỡi nhé?
+Okay, deal!|Được, chốt!|Deal! You're the toughest customer I've met today.|Chốt! Bạn là vị khách khó nhất tôi gặp hôm nay.
+=bargain:mặc cả|deal:chốt; thỏa thuận|tough:khó nhằn, cứng rắn|go lower:hạ giá xuống|over there:đằng kia|best price:giá tốt nhất
+#Mua hàng trên mạng|Shopping online
+>Let's talk about shopping online. What was the best thing you ever ordered?|Mình nói về mua đồ trên mạng nhé. Món ưng nhất bạn từng đặt là gì?|I ordered a small lamp, and I use it every night.|Tôi đặt một cái đèn nhỏ, tối nào cũng dùng.
+Do you like shopping online or in stores?|Bạn thích mua trên mạng hay ở tiệm?|Online is easier, but stores are more fun.|Trên mạng dễ hơn, nhưng ra tiệm vui hơn.
+What was the last thing you ordered?|Món gần nhất bạn đặt là gì?|I ordered a chair, and it was the size of my hand.|Tôi đặt một cái ghế, và nó bé bằng bàn tay tôi.
+How is that possible?|Sao lại thế được?|I didn't read the size. It was a chair for a doll.|Tôi không đọc kích cỡ. Đó là ghế cho búp bê.
+Do you read the comments now?|Giờ bạn có đọc bình luận không?|Yes, the bad ones are more useful than the good ones.|Có, bình luận chê còn có ích hơn bình luận khen.
+Do you still shop online?|Bạn vẫn mua trên mạng chứ?|Of course. But I measure everything twice now.|Tất nhiên. Nhưng giờ cái gì tôi cũng đo hai lần.
+=doll:búp bê|useful:có ích|comment:bình luận|the size of:to bằng|shipping:phí giao hàng|star rating:số sao đánh giá
+#Đổi trả hàng|Returning something
+>Hi there! Is there a problem with your order?|Chào bạn! Hàng của bạn có vấn đề gì không?|Yes, these shoes are too small for me.|Có, đôi giày này nhỏ quá so với tôi.
+Hi, how can I help?|Chào bạn, tôi giúp gì được?|I'd like to return these shoes, please.|Tôi muốn trả lại đôi giày này.
+Is there something wrong with them?|Giày có vấn đề gì ạ?|The left one is bigger than the right one.|Chiếc bên trái to hơn chiếc bên phải.
+Oh, I see. Do you have the receipt?|À vâng. Bạn có hóa đơn không?|Yes, I bought them here two days ago.|Có, tôi mua ở đây hai hôm trước.
+Would you like a new pair or your money back?|Bạn muốn đổi đôi mới hay lấy lại tiền?|A new pair, please. Same size, but both feet this time.|Cho tôi đôi mới. Cùng cỡ, nhưng lần này cả hai chân nhé.
+Here you are. I'm so sorry about that.|Đây ạ. Tôi thật sự xin lỗi.|No problem. You're more helpful than most shops.|Không sao. Bạn nhiệt tình hơn phần lớn cửa hàng đấy.
+=return:trả lại; quay về|a pair of:một đôi|money back:hoàn tiền|left:bên trái|right side:bên phải|helpful:nhiệt tình, hay giúp
+#Giảm giá|A big sale
+>There's a big sale today! Everything is half price. What do you want to look at first?|Hôm nay giảm giá lớn! Món gì cũng nửa giá. Bạn muốn xem gì trước?|I want to look at the shoes first.|Tôi muốn xem giày trước.
+Why is there such a long line outside?|Sao bên ngoài xếp hàng dài thế?|It's the biggest sale of the year. Everything is half price.|Đợt giảm giá lớn nhất năm. Món gì cũng nửa giá.
+Do you need anything?|Bạn có cần mua gì không?|No, but it's hard to say no to half price.|Không, nhưng nửa giá thì khó mà từ chối.
+What did you buy at the last sale?|Đợt giảm giá trước bạn mua gì?|I bought three winter coats, and I live in Saigon!|Tôi mua ba cái áo khoác mùa đông, mà tôi sống ở Sài Gòn!
+Are sale prices really lower?|Giá giảm có thật sự rẻ hơn không?|Not always. Some shops raise the price first.|Không phải lúc nào cũng vậy. Có nơi nâng giá lên trước.
+What is your advice?|Bạn khuyên thế nào?|Make a list, eat something, and stay for twenty minutes.|Lập danh sách, ăn chút gì, và chỉ ở lại hai mươi phút.
+=sale:đợt giảm giá|half price:nửa giá|coat:áo khoác dày|raise:nâng lên|stand in line:xếp hàng|discount:khoản giảm giá
+#Hàng hiệu|Famous brands
+>Let's talk about brands. Is an expensive bag better than a cheap one?|Mình nói về hàng hiệu nhé. Túi đắt có tốt hơn túi rẻ không?|Sometimes, but a cheap one is good enough for me.|Đôi khi, nhưng với tôi túi rẻ là đủ tốt.
+Do you care about brands?|Bạn có quan tâm thương hiệu không?|Less than before. I care more about comfort.|Ít hơn trước. Tôi quan tâm sự thoải mái hơn.
+What is the most expensive thing you own?|Món đắt nhất bạn có là gì?|My motorbike. It's worth more than all my clothes together.|Cái xe máy. Nó đắt hơn hết quần áo của tôi cộng lại.
+Are famous brands better?|Hàng hiệu có tốt hơn không?|Some are better made, but you also pay for the name.|Có món làm kỹ hơn, nhưng mình cũng trả tiền cho cái tên.
+Would you buy a fake bag?|Bạn có mua túi giả không?|No, I'd be more nervous than proud with it.|Không, đeo nó tôi lo hơn là hãnh diện.
+What do you spend money on, then?|Vậy bạn tiêu tiền vào đâu?|Good shoes and a good bed. I'm always in one of them.|Giày tốt và giường tốt. Lúc nào tôi cũng ở trong một trong hai.
+=brand:thương hiệu|fake:giả|comfort:sự thoải mái|spend money on:tiêu tiền vào|well made:làm kỹ, bền|luxury:sang trọng, xa xỉ
+#Đồ cũ|Secondhand things
+>I love old things. Do you ever buy secondhand clothes?|Tôi mê đồ cũ. Bạn có khi nào mua quần áo cũ không?|Yes, they're cheaper and often better made.|Có, rẻ hơn mà thường may kỹ hơn.
+Is that jacket new?|Cái áo khoác đó mới à?|No, it's secondhand. It's older and cooler than me.|Không, đồ cũ đấy. Nó già hơn mà còn ngầu hơn tôi.
+Where did you find it?|Bạn tìm được ở đâu?|There's a small shop near the canal, the cheapest in town.|Có tiệm nhỏ gần con kênh, rẻ nhất thành phố.
+Isn't it strange to wear someone's old clothes?|Mặc đồ cũ của người khác không thấy lạ à?|Not at all. I just wash them two or three times.|Không hề. Tôi chỉ giặt hai ba lần thôi.
+What was your best find?|Món hời nhất bạn từng tìm được?|I found a coat with fifty dollars in the pocket.|Tôi tìm được cái áo có năm mươi đô trong túi.
+Wow! Can I come with you next time?|Ôi! Lần sau cho tôi đi với nhé?|Sure, but the jackets with money are mine.|Được, nhưng áo nào có tiền là của tôi.
+=secondhand:đồ cũ, đã qua tay|jacket:áo khoác|canal:con kênh|find:tìm thấy; món tìm được|not at all:không hề|in town:trong thành phố
+#Mua rồi hối hận|Something I regret buying
+>Tell me the truth. What is the silliest thing you ever bought?|Nói thật tôi nghe. Món ngớ ngẩn nhất bạn từng mua là gì?|I bought a running machine, and I never use it.|Tôi mua máy chạy bộ mà chẳng bao giờ dùng.
+What is the worst thing you ever bought?|Món tệ nhất bạn từng mua là gì?|A running machine. It's the most expensive coat rack in Vietnam.|Cái máy chạy bộ. Giá treo áo đắt nhất Việt Nam.
+Why did you buy it?|Sao bạn mua nó?|I bought it at midnight, after a very big dinner.|Tôi mua lúc nửa đêm, sau một bữa tối no căng.
+How many times did you use it?|Bạn dùng bao nhiêu lần?|Twice. My cat uses it more often than I do.|Hai lần. Con mèo dùng còn nhiều hơn tôi.
+Did you try to sell it?|Bạn có thử bán không?|Yes, but it's too heavy, and nobody wants to carry it.|Có, nhưng nó nặng quá, chẳng ai muốn khiêng.
+What do you do before you buy now?|Giờ trước khi mua bạn làm gì?|I wait three days. What do you regret buying?|Tôi chờ ba ngày. Còn bạn hối hận vì mua gì?
+=regret:hối hận|machine:cái máy|rack:giá treo|get rid of:tống khứ|impulse:sự bốc đồng|three days later:ba ngày sau
+@Tiền bạc|Money|tien-bac
+#Chi tiêu mỗi tháng|Monthly spending
+>Let's talk about money. What do you spend too much on?|Mình nói về tiền nhé. Bạn tiêu quá tay vào khoản nào?|I spend too much on coffee.|Tôi tiêu quá nhiều vào cà phê.
+Where does most of your money go?|Tiền của bạn đi đâu nhiều nhất?|Most of it goes to rent and food.|Phần lớn đi vào tiền nhà và ăn uống.
+What costs more, food or gas?|Cái gì tốn hơn, ăn hay xăng?|Food costs more, and my coffee is the worst part.|Ăn tốn hơn, mà tệ nhất là khoản cà phê.
+Do you write down what you spend?|Bạn có ghi lại chi tiêu không?|I tried, but the notebook cost more than my dinner.|Tôi thử rồi, mà cuốn sổ còn đắt hơn bữa tối của tôi.
+Is one month harder than the others?|Có tháng nào khó hơn không?|The month before Tết is always the most expensive.|Tháng trước Tết lúc nào cũng tốn nhất.
+What is your simplest rule?|Quy tắc đơn giản nhất của bạn là gì?|If it isn't useful enough for a year, I don't buy it.|Không dùng đủ một năm thì tôi không mua.
+=gas:xăng; khí đốt|notebook:cuốn sổ|spend:tiêu tiền|expense:khoản chi|budget:ngân sách|cost more than:tốn hơn
+#Tiết kiệm|Saving money
+>Let's talk about saving. Is it easier to save money or to earn more?|Mình nói về tiết kiệm nhé. Để dành dễ hơn hay kiếm thêm dễ hơn?|It's easier to save a little every day.|Mỗi ngày để dành một ít thì dễ hơn.
+Are you good at saving money?|Bạn có giỏi tiết kiệm không?|I'm better than I was, but my sister is the best.|Khá hơn hồi trước, nhưng chị tôi mới là giỏi nhất.
+How do you save?|Bạn để dành thế nào?|I put ten percent away on the day I get paid.|Tôi cất mười phần trăm ngay ngày lĩnh lương.
+What is it for?|Để dành làm gì?|It's for a small trip, and for bad days.|Để đi chơi một chuyến nhỏ, và phòng ngày khó khăn.
+What is the easiest way to save?|Cách dễ nhất để tiết kiệm là gì?|Cooking at home is easier than earning more.|Nấu ăn ở nhà dễ hơn là kiếm thêm tiền.
+Did saving ever help you?|Tiền để dành từng cứu bạn chưa?|Yes, when my father was sick. We had enough, just enough.|Có, lúc bố tôi ốm. Chúng tôi đủ tiền, vừa đủ.
+=percent:phần trăm|put away:cất đi|get paid:lĩnh lương|just enough:vừa đủ|savings:tiền tiết kiệm|emergency:lúc khẩn cấp
+#Tiền mặt hay thẻ|Cash or card
+>How do you pay for things these days? Cash, card, or phone?|Dạo này bạn trả tiền bằng gì? Tiền mặt, thẻ hay điện thoại?|I use my phone because it's faster.|Tôi dùng điện thoại vì nhanh hơn.
+Do you pay with cash or your phone?|Bạn trả tiền mặt hay bằng điện thoại?|My phone is faster, and I always have it with me.|Điện thoại nhanh hơn, mà lúc nào tôi cũng mang theo.
+Is it safer than cash?|Có an toàn hơn tiền mặt không?|I think so, but only if your password is strong enough.|Tôi nghĩ vậy, miễn là mật khẩu đủ mạnh.
+Do you still carry cash?|Bạn còn mang tiền mặt không?|A little, because the best noodle lady doesn't take cards.|Một ít, vì cô bán mì ngon nhất không nhận thẻ.
+What is bad about paying by phone?|Trả bằng điện thoại có gì dở?|It's too easy. The money doesn't feel real.|Dễ quá. Tiền cứ như không phải thật.
+What happens when your battery dies?|Điện thoại hết pin thì sao?|Then I'm the poorest person in the restaurant.|Thì tôi là người nghèo nhất quán.
+=pay by phone:trả bằng điện thoại|feel real:thấy như thật|take cards:nhận thẻ|scan:quét|the poorest:nghèo nhất|bank account:tài khoản ngân hàng
+#Cho bạn mượn tiền|Lending money to a friend
+>Hey, I need a favor. Could you lend me some money until Friday?|Này, tôi nhờ chút việc. Cho tôi mượn ít tiền tới thứ Sáu được không?|I'm sorry, I can't. But I can buy you lunch.|Xin lỗi, tôi không cho mượn được. Nhưng tôi mời bạn ăn trưa nhé.
+A friend wants to borrow money from me. What should I say?|Có người bạn muốn mượn tiền tôi. Tôi nên nói gì?|Only lend what you can lose. That's the safest way.|Chỉ cho mượn số tiền mình mất được. Thế là an toàn nhất.
+Did you learn that the hard way?|Bạn rút ra từ kinh nghiệm đau thương à?|Yes. My old roommate still owes me two million.|Ừ. Bạn cùng phòng cũ còn nợ tôi hai triệu.
+Did you ask him for it?|Bạn có đòi không?|I asked once. It was more embarrassing for me than for him.|Tôi đòi một lần. Tôi còn ngượng hơn cả cậu ấy.
+How do you say no nicely?|Từ chối sao cho khéo?|I say, I can't lend money, but I can buy you dinner.|Tôi nói, mình không cho mượn được, nhưng mời cậu ăn tối thì được.
+That's a good line.|Câu đó hay đấy.|It's cheaper, too. Dinner is much less than two million.|Lại còn rẻ hơn. Bữa tối ít hơn hai triệu nhiều.
+=borrow:mượn|the hard way:từ kinh nghiệm đau thương|the safest way:cách an toàn nhất|pay back:trả lại tiền|million:triệu|favor:sự giúp đỡ, ân huệ
+#Hóa đơn hằng tháng|Monthly bills
+>Let's talk about bills. Which month is the most expensive for you?|Mình nói về hóa đơn nhé. Tháng nào bạn tốn nhất?|June is the most expensive because of the air conditioner.|Tháng Sáu tốn nhất vì máy lạnh.
+What bills do you have to pay every month?|Mỗi tháng bạn phải trả những hóa đơn gì?|I pay for electricity, water, internet, and my phone.|Tôi trả tiền điện, nước, mạng và điện thoại.
+Which one is the biggest?|Cái nào cao nhất?|Electricity is the biggest, especially in the hottest months.|Tiền điện cao nhất, nhất là mấy tháng nóng nhất.
+How high did it get last summer?|Hè năm ngoái lên tới bao nhiêu?|It was twice as high as in winter. I nearly cried.|Gấp đôi mùa đông. Tôi suýt khóc.
+What did you do about it?|Bạn làm gì với chuyện đó?|I bought a bigger fan and thinner blankets.|Tôi mua cái quạt to hơn và chăn mỏng hơn.
+Do you ever pay late?|Bạn có khi nào trả trễ không?|Once, and we had the darkest dinner of our lives.|Một lần, và cả nhà ăn bữa tối tối nhất đời.
+=electricity:điện|blanket:cái chăn|twice as high:cao gấp đôi|pay late:trả trễ|nearly:suýt, gần như|electric bill:hóa đơn tiền điện
+#Tháng lương đầu tiên|My first paycheck
+>Think about your very first job. How much money did you make?|Nhớ lại công việc đầu tiên của bạn nhé. Hồi đó bạn kiếm được bao nhiêu?|I made very little, but I felt rich.|Tôi kiếm được rất ít, mà thấy mình giàu.
+Do you remember your first paycheck?|Bạn còn nhớ tháng lương đầu tiên không?|Of course. It was small, but I felt like the richest person alive.|Nhớ chứ. Ít thôi, mà tôi thấy mình giàu nhất đời.
+What job was it?|Đó là việc gì?|I washed dishes in a hotel. My hands were always wet.|Tôi rửa bát ở khách sạn. Tay lúc nào cũng ướt.
+What did you buy with it?|Bạn mua gì với số tiền đó?|I bought my mother the softest blanket in the shop.|Tôi mua cho mẹ cái chăn mềm nhất tiệm.
+Did she use it?|Mẹ có dùng không?|No, she said it was too beautiful to use.|Không, mẹ bảo đẹp quá không nỡ dùng.
+Where is it now?|Giờ nó ở đâu?|It's still in her closet, newer than anything I own.|Vẫn trong tủ của mẹ, còn mới hơn mọi thứ tôi có.
+=paycheck:tiền lương (một kỳ)|hotel:khách sạn|wet:ướt|the richest:giàu nhất|too beautiful to use:đẹp quá không nỡ dùng|part-time job:việc làm thêm
+#Mua trả góp|Buying in installments
+>Let's talk about big purchases. Would you pay slowly or all at once?|Mình nói về chuyện mua món lớn nhé. Bạn trả từ từ hay trả một lần?|I'd pay all at once because it's cheaper.|Tôi trả một lần vì rẻ hơn.
+How did you pay for your motorbike?|Bạn mua xe máy bằng cách nào?|I paid a little every month for eighteen months.|Mỗi tháng tôi trả một ít, trong mười tám tháng.
+Was it more expensive that way?|Trả kiểu đó có đắt hơn không?|Yes, about ten percent more than paying at once.|Có, đắt hơn trả một lần chừng mười phần trăm.
+So why did you do it?|Vậy sao bạn vẫn làm?|I needed it for work, and I wasn't rich enough to wait.|Tôi cần xe đi làm, mà tôi không đủ giàu để chờ.
+How did it feel to make the last payment?|Trả xong kỳ cuối thấy thế nào?|It was the happiest Tuesday of my year.|Đó là thứ Ba hạnh phúc nhất năm của tôi.
+Would you buy a phone that way?|Bạn có mua điện thoại kiểu đó không?|No, a phone gets old faster than the payments.|Không, điện thoại cũ đi còn nhanh hơn mình trả tiền.
+=payment:lần trả tiền|installment:kỳ trả góp|loan:khoản vay|interest:tiền lãi; sự quan tâm|rich:giàu|the last payment:kỳ trả cuối
+#Bị lừa|I got tricked
+>There are more and more scams online. Has anyone ever tried to trick you?|Trên mạng ngày càng nhiều trò lừa. Có ai từng thử lừa bạn chưa?|Yes, someone called and said I won a car.|Có, có người gọi bảo tôi trúng ô tô.
+You look angry. What happened?|Trông bạn bực quá. Có chuyện gì?|I paid for a phone online, and I got a brick.|Tôi mua điện thoại trên mạng, mà nhận được cục gạch.
+A real brick?|Gạch thật á?|A real one. It's heavier than a phone and less useful.|Thật. Nặng hơn điện thoại mà vô dụng hơn.
+Why did you trust them?|Sao bạn lại tin họ?|The price was too good, and their page looked nicer than ours.|Giá rẻ quá, mà trang của họ còn đẹp hơn trang mình.
+Can you get your money back?|Bạn có lấy lại tiền được không?|I called the bank quickly enough, so maybe.|Tôi gọi ngân hàng kịp lúc, nên có thể được.
+What should I look for?|Tôi nên để ý điều gì?|Be careful when they say hurry. That's the clearest sign.|Hễ họ giục là phải cẩn thận. Đó là dấu hiệu rõ nhất.
+=trick someone:lừa ai|too good to be true:tốt quá khó tin|sign:dấu hiệu; biển báo|hurry:vội, nhanh lên|scam:trò lừa đảo|report it:báo lại
+#Nếu có nhiều tiền|If I were rich
+>Let's imagine. You wake up tomorrow with a million dollars. What do you do first?|Mình tưởng tượng nhé. Mai bạn thức dậy với một triệu đô. Bạn làm gì trước?|First, I'd call my mother. Then I'd go back to sleep.|Đầu tiên tôi gọi cho mẹ. Rồi tôi ngủ tiếp.
+If you had a lot of money, what would you do first?|Nếu có nhiều tiền, bạn làm gì trước tiên?|I'd pay all my parents' bills for ever.|Tôi sẽ trả hết hóa đơn của bố mẹ, mãi mãi.
+Would you still work?|Bạn vẫn đi làm chứ?|Yes, but I'd work fewer days and take longer lunches.|Có, nhưng làm ít ngày hơn và ăn trưa lâu hơn.
+What would be your biggest change?|Thay đổi lớn nhất là gì?|I'd live somewhere quieter, with more trees than cars.|Tôi sẽ sống nơi yên tĩnh hơn, nhiều cây hơn xe.
+Does money make people happier?|Tiền có làm người ta hạnh phúc hơn không?|Enough money does. Too much money makes more work.|Đủ tiền thì có. Nhiều quá thì chỉ thêm việc.
+What can't money buy for you?|Với bạn, tiền không mua được gì?|My grandmother's laugh. It's the best sound I know.|Tiếng cười của bà tôi. Âm thanh hay nhất tôi biết.
+=for ever:mãi mãi|fewer:ít hơn|somewhere quieter:nơi nào yên hơn|make people happy:làm người ta hạnh phúc|sound:âm thanh|freedom:sự tự do
+#Dạy con về tiền|Teaching kids about money
+>Let's talk about kids and money. How old should a child be to get pocket money?|Mình nói về trẻ con và tiền nhé. Mấy tuổi thì nên cho tiền tiêu vặt?|I think seven is old enough.|Tôi nghĩ bảy tuổi là đủ lớn.
+Do your kids get pocket money?|Con bạn có tiền tiêu vặt không?|They get a little every Sunday, but they have to help first.|Chủ nhật nào cũng có một ít, nhưng phải phụ việc trước.
+What do they do with it?|Chúng làm gì với tiền đó?|My son saves it, and my daughter spends it even faster than me.|Con trai để dành, con gái thì tiêu còn nhanh hơn tôi.
+What do you want them to understand?|Bạn muốn con hiểu điều gì?|Money is easier to spend than to earn.|Tiền tiêu thì dễ hơn kiếm.
+How do you teach that?|Bạn dạy điều đó thế nào?|I take them to the market with a list and very little cash.|Tôi cho chúng đi chợ với một danh sách và rất ít tiền.
+What was the funniest result?|Kết quả buồn cười nhất là gì?|They bought a fish, one onion, and the biggest balloon there.|Chúng mua một con cá, một củ hành và quả bóng bay to nhất.
+=pocket money:tiền tiêu vặt|result:kết quả|balloon:bóng bay|the funniest:buồn cười nhất|piggy bank:heo đất|reward:phần thưởng
+@Buôn bán và thế giới|Business and trade|buon-ban
+#Hàng này làm ở đâu|Where things are made
+>Look at your shoes for a second. Where were they made?|Nhìn đôi giày của bạn một chút nhé. Nó làm ở đâu?|They were made in Vietnam, like most of my clothes.|Làm ở Việt Nam, như phần lớn quần áo của tôi.
+Where is your phone from?|Điện thoại của bạn làm ở đâu?|It was designed in one country and made in another.|Thiết kế ở một nước, sản xuất ở một nước khác.
+And your shirt?|Còn áo của bạn?|This one was made here, twenty minutes from my house.|Cái này làm ngay đây, cách nhà tôi hai mươi phút.
+Does it matter to you?|Với bạn chuyện đó có quan trọng không?|A little. I feel better when I know who made it.|Hơi hơi. Biết ai làm ra thì tôi thấy yên tâm hơn.
+What does Vietnam make well?|Việt Nam làm tốt mặt hàng gì?|We make great shoes, coffee, and wooden furniture.|Mình làm giày, cà phê và đồ gỗ rất tốt.
+What is the farthest thing in your kitchen from?|Món đến từ xa nhất trong bếp bạn là gì?|The cheese. It flew farther than I ever have.|Phô mai. Nó bay xa hơn tôi từng bay.
+=be made in:được làm ở|country:đất nước|matter:quan trọng, có ý nghĩa|cheese:phô mai|farther:xa hơn|label:nhãn mác
+#Hàng Việt|Local products
+>Let's talk about things made in your country. What are you proud of?|Mình nói về hàng làm ở nước bạn nhé. Bạn tự hào về món gì?|I'm proud of our coffee. It's the strongest one I know.|Tôi tự hào về cà phê. Đậm nhất tôi từng biết.
+Do you buy local products?|Bạn có mua hàng trong nước không?|More than before, because the quality is getting better.|Nhiều hơn trước, vì chất lượng ngày càng tốt.
+What local thing do you love most?|Bạn mê món hàng nội nào nhất?|I love our chocolate. It's darker and less sweet.|Tôi mê sô-cô-la của mình. Đậm hơn mà ít ngọt hơn.
+Do your parents like local things?|Bố mẹ bạn có thích hàng nội không?|My father thinks anything from Japan is the best in the world.|Bố tôi cho rằng hàng Nhật là nhất thế giới.
+How do you change his mind?|Bạn làm sao để bố đổi ý?|I took the label off a local fan. He loved it!|Tôi bóc nhãn một cái quạt nội. Bố mê luôn!
+Did you tell him the truth?|Bạn có nói thật với bố không?|Not yet. It's the quietest fan he's ever had.|Chưa. Đó là cái quạt êm nhất bố từng có.
+=local:trong vùng, nội địa|product:sản phẩm|change someone's mind:làm ai đổi ý|in the world:trên thế giới|japan:Nhật Bản|support:ủng hộ
+#Hàng nhập|Imported goods
+>I'm at the supermarket. Should I buy the local apples or the imported ones?|Tôi đang ở siêu thị. Nên mua táo trong nước hay táo nhập?|The local ones are fresher and cheaper.|Táo trong nước tươi hơn và rẻ hơn.
+What imported food do you buy?|Bạn mua đồ ăn nhập khẩu nào?|I buy apples and beef, but only for special days.|Tôi mua táo và thịt bò, nhưng chỉ dịp đặc biệt.
+Are they better than ours?|Có ngon hơn hàng mình không?|The apples are, but our mangoes are the sweetest anywhere.|Táo thì có, nhưng xoài mình ngọt nhất rồi.
+Why are they so expensive?|Sao lại đắt thế?|They travel a long way, and everyone on the way gets paid.|Chúng đi xa lắm, và ai trên đường cũng được trả tiền.
+Do you check the date?|Bạn có xem hạn không?|Always. Cheap imported milk is often too old.|Luôn luôn. Sữa ngoại rẻ thường quá cũ.
+What would you send to a friend abroad?|Bạn sẽ gửi gì cho bạn ở nước ngoài?|I'd send dried mango. It's lighter than fruit and lasts longer.|Tôi gửi xoài sấy. Nhẹ hơn trái cây mà để được lâu.
+=import:nhập khẩu|abroad:ở nước ngoài|dried:sấy khô|expired:hết hạn|a long way:một quãng đường dài|goods:hàng hóa
+#Tiệm nhỏ và siêu thị|Small shops and supermarkets
+>I need milk and eggs. Should I go to the small shop or the supermarket?|Tôi cần sữa và trứng. Nên ra tiệm nhỏ hay siêu thị?|The small shop is closer, and the lady is nicer.|Tiệm nhỏ gần hơn, mà cô bán hàng dễ thương hơn.
+Where do you shop more, small shops or supermarkets?|Bạn mua ở tiệm nhỏ hay siêu thị nhiều hơn?|Small shops, because they're closer and friendlier.|Tiệm nhỏ, vì gần hơn và thân thiện hơn.
+What is better at the supermarket?|Siêu thị có gì hơn?|It's cooler and cleaner, and nobody asks when I'm getting married.|Mát hơn, sạch hơn, mà không ai hỏi bao giờ tôi cưới.
+Do small shops know you?|Tiệm nhỏ có quen bạn không?|Mrs. Tam knows my eggs, my coffee, and my secrets.|Bà Tám biết tôi mua trứng gì, cà phê gì, và cả bí mật của tôi.
+Are small shops disappearing?|Tiệm nhỏ có đang mất dần không?|Some are, but the smartest ones deliver by motorbike now.|Có tiệm mất, nhưng tiệm khôn nhất giờ giao hàng bằng xe máy.
+What would we lose without them?|Không có họ thì mình mất gì?|We'd lose the best news service on the street.|Mình sẽ mất kênh tin tức nhanh nhất phố.
+=disappear:biến mất|deliver:giao hàng|closer:gần hơn|shopkeeper:chủ tiệm|convenient:tiện lợi|chain store:cửa hàng chuỗi
+#Bán hàng trên mạng|Selling online
+>I want to sell something online. What should I sell?|Tôi muốn bán gì đó trên mạng. Tôi nên bán gì?|Sell something small. It's easier to send.|Bán món gì nhỏ thôi. Gửi dễ hơn.
+What do you sell online?|Bạn bán gì trên mạng?|I sell homemade soap, and lemon is the best seller.|Tôi bán xà phòng tự làm, bán chạy nhất là mùi chanh.
+Was it hard to start?|Lúc mới bán có khó không?|My first customer was my aunt, and so was my second.|Khách đầu tiên là cô tôi, khách thứ hai cũng là cô tôi.
+How did you find real customers?|Bạn tìm khách thật thế nào?|I made short videos. The worst one was the most popular!|Tôi làm video ngắn. Cái dở nhất lại nhiều người xem nhất!
+Is it better than a normal job?|Có tốt hơn đi làm bình thường không?|I'm freer, but I work later than I used to.|Tự do hơn, nhưng tôi làm khuya hơn hồi trước.
+What is the most important thing?|Điều quan trọng nhất là gì?|Answer quickly, and be nicer than the other shops.|Trả lời nhanh, và dễ thương hơn các tiệm khác.
+=homemade:tự làm tại nhà|soap:xà phòng|best seller:món bán chạy nhất|used to:từng (trước kia)|profit:tiền lời|order number:mã đơn hàng
+#Khách khó tính|A difficult customer
+>I'm not happy! This cake is too small and too sweet!|Tôi không hài lòng! Cái bánh này nhỏ quá mà ngọt quá!|I'm so sorry about that. Let me help you.|Tôi thật sự xin lỗi. Để tôi giúp quý khách.
+What was your hardest customer like?|Vị khách khó nhất của bạn thế nào?|He said the cake was too sweet, after he ate it.|Ông chê cái bánh ngọt quá, sau khi đã ăn hết.
+What did you say to him?|Bạn nói gì với ông ấy?|I said I was sorry and gave him a smaller one.|Tôi xin lỗi rồi biếu ông cái nhỏ hơn.
+Were you angry?|Bạn có bực không?|I was, but a calm voice is stronger than an angry one.|Có, nhưng giọng bình tĩnh mạnh hơn giọng tức giận.
+Did he come back?|Ông ấy có quay lại không?|Yes, every Friday. Now he's our most loyal customer.|Có, thứ Sáu nào cũng tới. Giờ ông là khách ruột.
+What did that teach you?|Chuyện đó dạy bạn điều gì?|Difficult people are often just hungrier or lonelier than us.|Người khó tính nhiều khi chỉ đói hơn hoặc cô đơn hơn mình.
+=loyal:trung thành|complaint:lời phàn nàn|lonely:cô đơn|apologize:xin lỗi|refund:hoàn tiền|in a calm voice:bằng giọng bình tĩnh
+#Cà phê Việt đi xa|Vietnamese coffee in the world
+>I've heard that Vietnamese coffee is the strongest in the world. Is it true?|Tôi nghe nói cà phê Việt Nam đậm nhất thế giới. Có đúng không?|I think so! One small cup is enough for me.|Tôi nghĩ vậy! Một tách nhỏ là đủ với tôi.
+Is Vietnamese coffee famous?|Cà phê Việt Nam có nổi tiếng không?|Yes, we're one of the biggest coffee growers in the world.|Có, mình là một trong những nước trồng cà phê lớn nhất thế giới.
+What makes it different?|Nó khác ở chỗ nào?|It's stronger and darker, so a small cup is enough.|Đậm hơn, đen hơn, nên một tách nhỏ là đủ.
+How do you drink it?|Bạn uống thế nào?|I drink it with sweet milk and a lot of ice.|Tôi uống với sữa đặc và nhiều đá.
+Did you ever see it in another country?|Bạn từng thấy nó ở nước khác chưa?|I saw it in Paris, five times more expensive than at home.|Tôi thấy ở Paris, đắt gấp năm lần ở nhà.
+Did you buy one?|Bạn có mua không?|I did. It tasted like home, only smaller.|Có. Uống thấy như ở nhà, chỉ có điều ít hơn.
+=grower:người trồng, nước trồng|one of the biggest:một trong những... lớn nhất|taste like home:có vị quê nhà|export:xuất khẩu|coffee filter:phin cà phê|cup:cái tách
+#Thương hiệu nước ngoài|Foreign brands here
+>Let's talk about foreign brands. Which one do you see the most in your city?|Mình nói về hãng nước ngoài nhé. Ở thành phố bạn thấy hãng nào nhiều nhất?|I see a lot of foreign coffee shops.|Tôi thấy nhiều quán cà phê nước ngoài.
+Which foreign brands are popular in your city?|Ở thành phố bạn thương hiệu nước ngoài nào được chuộng?|Fast food and coffee brands are the most popular with teenagers.|Đồ ăn nhanh và cà phê được giới trẻ thích nhất.
+Do you like them?|Bạn có thích không?|The chairs are nicer, but our street coffee is better.|Ghế thì đẹp hơn, nhưng cà phê vỉa hè mình ngon hơn.
+Why do people go there?|Sao người ta tới đó?|It's cool inside, and you can sit for hours.|Bên trong mát, mà ngồi mấy tiếng cũng được.
+Are they bad for small shops?|Có hại cho tiệm nhỏ không?|They make life harder, but also push small shops to improve.|Có làm khó hơn, nhưng cũng ép tiệm nhỏ phải khá lên.
+What foreign shop would you like to have here?|Bạn muốn có tiệm nước ngoài nào ở đây?|A bigger bookstore, with softer chairs and free water.|Một nhà sách lớn hơn, ghế êm hơn và nước miễn phí.
+=foreign:nước ngoài|teenager:thiếu niên|bookstore:nhà sách|push:đẩy, ép|for hours:hàng mấy tiếng|logo:biểu tượng hãng
+#Làm cho công ty nước ngoài|Working for a foreign company
+>Imagine you work for a foreign company. What would be the hardest thing for you?|Hãy tưởng tượng bạn làm cho công ty nước ngoài. Điều gì khó nhất với bạn?|The meetings would be the hardest because people speak fast.|Họp là khó nhất vì người ta nói nhanh.
+Would you like to work for a foreign company?|Bạn có muốn làm cho công ty nước ngoài không?|Yes, the pay is higher, and I'd use English every day.|Có, lương cao hơn, mà ngày nào cũng dùng tiếng Anh.
+What is harder there?|Ở đó có gì khó hơn?|The meetings are earlier, and people speak faster than on TV.|Họp sớm hơn, và người ta nói nhanh hơn trên ti vi.
+What is different about the culture?|Văn hóa làm việc có gì khác?|People say no more easily, and nobody gets hurt.|Người ta từ chối dễ hơn, mà chẳng ai tự ái.
+What do your friends there say?|Bạn bè làm ở đó nói sao?|They say the coffee is worse, but the holidays are longer.|Họ bảo cà phê dở hơn, nhưng nghỉ lễ dài hơn.
+Is your English good enough now?|Tiếng Anh của bạn giờ đủ tốt chưa?|It's good enough to start. Do you think I'm ready?|Đủ để bắt đầu. Bạn thấy tôi sẵn sàng chưa?
+=the pay:tiền công|culture:văn hóa|get hurt:bị tổn thương, tự ái|holiday:ngày lễ, kỳ nghỉ|good enough:đủ tốt|overseas:ở hải ngoại
+#Tiếng Anh khi buôn bán|English for business
+>Hello, I'm calling from Australia. I'd like to order two hundred bags. How much is that?|Xin chào, tôi gọi từ Úc. Tôi muốn đặt hai trăm cái túi. Hết bao nhiêu?|Thank you! Let me check the price and call you back.|Cảm ơn bạn! Để tôi xem giá rồi gọi lại nhé.
+Do you use English at work?|Bạn có dùng tiếng Anh khi làm việc không?|Yes, some of my customers are from Korea and Australia.|Có, vài khách của tôi từ Hàn Quốc và Úc.
+What do you say when you don't understand a number?|Không nghe rõ con số thì bạn nói gì?|I say, sorry, could you write that down for me?|Tôi nói, xin lỗi, bạn viết ra giúp tôi được không?
+What is harder, writing or speaking?|Viết với nói, cái nào khó hơn?|Speaking is harder because numbers go by so quickly.|Nói khó hơn, vì con số trôi qua nhanh quá.
+What is the most useful sentence you know?|Câu có ích nhất bạn biết là gì?|Let me check and call you back. It saves me every time.|Để tôi kiểm tra rồi gọi lại. Câu đó lần nào cũng cứu tôi.
+And the most difficult customer in English?|Còn vị khách khó nhất bằng tiếng Anh?|A man from Scotland. I said yes to everything!|Một ông người Scotland. Ông nói gì tôi cũng ừ!
+=australia:nước Úc|korea:Hàn Quốc|go by:trôi qua|write that down:viết cái đó ra|let me check:để tôi kiểm tra|contract:hợp đồng`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
