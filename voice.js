@@ -149,7 +149,8 @@ function sayBox(el,text,o={}){
   const st={busy:'',res:null,az:null,url:'',blob:null,msg:'',live:'',typed:false,ses:null}; el.classList.add('saybox');
   const draw=()=>{
     if(!el.isConnected&&st.res) return; const az=azure.on(), h=st.busy==='hear', t=st.busy==='tape', kind=az?'azure':earKind();
-    el.innerHTML=`<p class="en ${text.length>70?'long':''}">${o.hide&&!st.res?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res):plainWords(text)}</p>${o.vi?`<p class="vi">${esc(o.vi)}</p>`:''}
+    const giau=o.hide&&!st.res; // đang giấu câu mẫu: câu tiếng Việt là đề bài, đứng trên, chữ đậm
+    el.innerHTML=`${giau&&o.vi?`<p class="vi debai">${esc(o.vi)}</p>`:''}<p class="en ${text.length>70?'long':''}">${giau?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res):plainWords(text)}</p>${o.vi&&!giau?`<p class="vi">${esc(o.vi)}</p>`:''}
     <div class="pair"><button type="button" class="btn soft" data-model>${ico('play')}<span>${o.mau?'Nghe câu này':'Giọng mẫu'}</span></button><button type="button" class="btn soft" data-mine ${st.url?'':'disabled'}>${ico('play')}<span>Giọng của tôi</span></button>${st.url?`<button type="button" class="btn soft wide" data-both>${ico('redo')}<span>Nghe hai giọng liền nhau</span></button>`:''}</div>
     <div class="mics"><button type="button" class="btn big mic ${h?'on':''}" data-mic aria-pressed="${h}">${ico(h?'stop':'mic')}<span>${h?'Đang nghe, bấm để dừng':st.res?'Nói lại':'Nói để chấm'}</span></button>${kind==='azure'||kind==='gem'||!hasTape?'':`<button type="button" class="btn line ${t?'on':''}" data-tape aria-pressed="${t}">${ico(t?'stop':'rec')}<span>${t?'Đang ghi, bấm để dừng':st.url?'Ghi lại':'Ghi âm giọng tôi'}</span></button>`}</div>
     <p class="live" aria-live="polite">${esc(st.live)}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}

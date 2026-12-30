@@ -47,7 +47,7 @@ const ico = (n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true
 const COLS = ['days','cards','mist','journal','videos','lessons','prog','tests','reviews','talks','recs'];
 const COLVI = {days:'ngày học',cards:'cụm từ',mist:'lỗi đã ghi',journal:'bài viết',videos:'video',lessons:'bài nghe',prog:'chỉ số',tests:'lần đo trình độ',reviews:'nhận xét tuần',talks:'cuộc nói chuyện',recs:'bản ghi giọng'};
 const DB = {conf:{}}; COLS.forEach(c=>DB[c]={});
-const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00'};
+const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00',cpd:1};
 const conf = k=>DB.conf[k]??CONF0[k];
 const doc = (c,id)=>DB[c][id], docs = c=>Object.entries(DB[c]).map(([id,d])=>({id,...d}));
 const store = {mode:'',uid:'',back:null,dirty:new Map(),busy:new Set(),wrote:new Map(),fail:'',tmr:0,left:false,old:false};

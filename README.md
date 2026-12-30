@@ -197,7 +197,7 @@ node moc.js bang moi bam gap                       # huy hiệu cột mốc, cá
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
-node phude.js khoa lam cau loi dai san nhin       # phụ đề Anh + Việt và nghe lại từng câu, với máy chủ Google giả
+node phude.js khoa lam cau loi dai san nhin co    # phụ đề Anh + Việt, cỡ chữ và nghe lại từng câu, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai

@@ -11,7 +11,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) clockSave
 
 function frame(root,{title,lead='',sk,back,tem=''}){
   const s=cur.step, P=planOf(TODAY), i=s?P.findIndex(x=>x.id===s.id):-1; clock.sk=sk||'';
-  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${back?back[0]:'#hom-nay'}">${ico('back')}<span>${back?back[1]:'Hôm nay'}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${tem||(BAN[sk]?temSVG(BAN[sk]):'')}</div></div></header><div class="wrap rb"></div></section>`;
+  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${back?back[0]:'#hom-nay'}">${ico('back')}<span>${back?back[1]:'Hôm nay'}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1${title.length>34?' class="tendai"':''}>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${tem||(BAN[sk]?temSVG(BAN[sk]):'')}</div></div></header><div class="wrap rb"></div></section>`;
   return $('.rb',root);
 }
 function acts(root,map){ root.onclick=e=>{ if(cur.step&&e.target.closest('button,a')) lockPlan(); const b=e.target.closest('[data-act]'); if(!b||b.disabled) return; const f=map[b.dataset.act]; if(f) f(b,e) } }
