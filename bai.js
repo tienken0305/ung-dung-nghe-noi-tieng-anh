@@ -2496,7 +2496,250 @@ Why do onions make us cry?|Sao hành làm mình chảy nước mắt?|They let o
 How do you stop the tears?|Làm sao để khỏi cay mắt?|I put the onion in the fridge first. I found that it really helps.|Tôi bỏ hành vào tủ lạnh trước. Tôi thấy có tác dụng thật.
 What was your best kitchen experiment?|Thí nghiệm bếp núc thành công nhất của bạn?|I put coffee in my beef stew. My family thought I was a genius.|Tôi cho cà phê vào món bò hầm. Cả nhà tưởng tôi là thiên tài.
 And your worst one?|Còn lần dở nhất?|I baked a cake without eggs, sugar, or luck. Now it holds the door open.|Tôi nướng cái bánh không trứng, không đường, không may mắn. Giờ nó dùng để chặn cửa.
-=let out:thoát ra|genius:thiên tài|stew:món hầm|chemical reaction:phản ứng hóa học|temperature:nhiệt độ|hold the door open:giữ cửa mở`
+=let out:thoát ra|genius:thiên tài|stew:món hầm|chemical reaction:phản ứng hóa học|temperature:nhiệt độ|hold the door open:giữ cửa mở`,
+11:`@Kế hoạch và ước mơ|Plans and dreams|uoc-mo
+#Cuối tuần này|This weekend
+>It's almost the weekend! What are you going to do?|Sắp cuối tuần rồi! Bạn định làm gì?|I'm going to paint a room with my brother.|Tôi sẽ sơn phòng cùng anh trai.
+What are you going to do this weekend?|Cuối tuần này bạn định làm gì?|I'm going to paint my daughter's room, and she's going to give the orders.|Tôi sẽ sơn phòng cho con gái, còn nó sẽ ra lệnh.
+What color did she choose?|Cô bé chọn màu gì?|She wants one green wall, one yellow wall, and a big purple door.|Nó muốn một bức tường xanh lá, một bức vàng, và cánh cửa to màu tím.
+Will you do it all by yourself?|Bạn làm hết một mình à?|My brother is going to help me if I make my famous chicken curry.|Anh trai sẽ giúp nếu tôi nấu món cà ri gà trứ danh.
+What if it rains all weekend?|Nhỡ mưa cả cuối tuần thì sao?|If it rains, the paint won't dry, and we'll just play cards on the floor.|Nếu mưa thì sơn không khô, và chúng tôi ngồi dưới sàn chơi bài thôi.
+Can I come and help?|Tôi tới giúp được không?|Of course! Wear old clothes, because you're going to go home green and yellow.|Được chứ! Mặc đồ cũ nhé, vì lúc về bạn sẽ xanh xanh vàng vàng.
+=give orders:ra lệnh|purple:màu tím|paint a room:sơn phòng|brush:cây cọ; chải|by yourself:một mình bạn|a busy weekend:cuối tuần bận rộn
+#Tháng tới|Next month
+>Let's look at next month. What are you going to do first?|Mình xem tháng tới nhé. Đầu tiên bạn sẽ làm gì?|First, I'm going to visit my grandmother.|Đầu tiên tôi sẽ về thăm bà.
+Do you have any plans for next month?|Tháng tới bạn có kế hoạch gì không?|Yes, I'm going to visit my grandmother and help her sell her oranges.|Có, tôi sẽ về thăm bà và giúp bà bán cam.
+How long are you going to stay?|Bạn định ở bao lâu?|I hope to stay for a week, if my boss doesn't need me here.|Tôi mong ở được một tuần, nếu sếp không cần tôi ở đây.
+What else is going to happen?|Còn chuyện gì sắp tới nữa?|My sister is going to have a baby, so my phone will always be on.|Chị tôi sắp sinh em bé, nên điện thoại tôi lúc nào cũng mở.
+Are you going to save any money?|Bạn có định để dành tiền không?|I want to, but if the baby is cute, I'll buy too many tiny shoes.|Muốn chứ, nhưng nếu em bé dễ thương thì tôi sẽ mua quá nhiều giày tí hon.
+What are you looking forward to the most?|Bạn mong chờ điều gì nhất?|The first morning there. My grandmother will wake me up at five, and I won't complain.|Buổi sáng đầu tiên ở đó. Năm giờ bà sẽ gọi tôi dậy, và tôi sẽ không kêu ca.
+=cute:dễ thương|hope to:hy vọng sẽ|orange:quả cam; màu cam|calendar:cuốn lịch|plan ahead:tính trước|due date:ngày dự sinh; hạn nộp
+#Năm tới của tôi|My plans for next year
+>A new year is coming soon. What is one thing you want to change?|Sắp sang năm mới rồi. Có điều gì bạn muốn thay đổi?|I want to sleep more and speak English every day.|Tôi muốn ngủ nhiều hơn và ngày nào cũng nói tiếng Anh.
+What do you want to change next year?|Năm tới bạn muốn thay đổi điều gì?|I want to read more, sleep more, and say sorry a lot faster.|Tôi muốn đọc nhiều hơn, ngủ nhiều hơn, và xin lỗi nhanh hơn hẳn.
+How are you going to do that?|Bạn sẽ làm thế nào?|I'm going to leave my phone in the kitchen at ten every night.|Mười giờ mỗi tối tôi sẽ để điện thoại trong bếp.
+What is your biggest goal?|Mục tiêu lớn nhất của bạn là gì?|I hope to speak English for thirty minutes without looking up a single word.|Tôi mong nói tiếng Anh ba mươi phút mà không phải tra chữ nào.
+What will you do if you get tired in March?|Nếu tới tháng Ba bạn nản thì sao?|If I get tired, I'll do five minutes a day, but I won't stop.|Nếu nản, tôi sẽ học năm phút mỗi ngày, nhưng không dừng.
+Who is going to remind you?|Ai sẽ nhắc bạn?|You are! If I disappear for a week, please send me an angry message.|Bạn chứ ai! Nếu tôi biến mất một tuần, hãy gửi tôi một tin nhắn giận dữ.
+=look up:tra cứu|resolution:quyết tâm đầu năm|remind:nhắc nhở|single:duy nhất; độc thân|step by step:từng bước một|stay motivated:giữ động lực
+#Học thêm một thứ mới|Taking a new class
+>It's never too late to learn. What do you want to learn next?|Học thì không bao giờ muộn. Sắp tới bạn muốn học gì?|I want to learn photography.|Tôi muốn học chụp ảnh.
+Are you going to study anything new?|Bạn có định học gì mới không?|Yes, I'm going to take a photography class on Tuesday evenings.|Có, tối thứ Ba tôi sẽ đi học lớp chụp ảnh.
+Why photography?|Sao lại là chụp ảnh?|My parents are getting older, and I want to take good pictures of them laughing.|Bố mẹ tôi ngày một già, và tôi muốn chụp đẹp những lúc bố mẹ cười.
+How much will it cost?|Hết bao nhiêu tiền?|About a hundred dollars, so I'm going to skip coffee for two months.|Chừng một trăm đô, nên tôi sẽ nhịn cà phê hai tháng.
+What if you're the oldest one in the class?|Nhỡ bạn lớn tuổi nhất lớp thì sao?|If I'm the oldest, I'll bring the snacks, and everyone will love me.|Nếu lớn tuổi nhất, tôi sẽ mang đồ ăn vặt, và ai cũng quý tôi.
+What do you hope to do after the class?|Học xong bạn mong làm được gì?|I hope to make one small book of pictures and give it to my mother.|Tôi mong làm một cuốn ảnh nhỏ và tặng mẹ.
+=photography:việc chụp ảnh|take a class:theo học một lớp|the oldest one:người lớn tuổi nhất|degree:bằng cấp; độ|beginner:người mới học|sign up for:đăng ký
+#Đổi việc|Changing jobs
+>Let's talk about your job. Do you want to stay, or do you want to change?|Mình nói về công việc của bạn nhé. Bạn muốn ở lại hay muốn đổi?|I want to stay for now, but I hope to learn more.|Tạm thời tôi muốn ở lại, nhưng mong học được nhiều hơn.
+Are you going to change jobs?|Bạn định đổi việc à?|I think so. If nothing changes by June, I'm going to start looking.|Chắc vậy. Nếu tới tháng Sáu không có gì khác, tôi sẽ bắt đầu tìm.
+What do you want from a new job?|Bạn muốn gì ở công việc mới?|I want to learn something every week, and I want to eat dinner at home.|Tôi muốn tuần nào cũng học được điều gì đó, và muốn ăn tối ở nhà.
+Will you tell your boss first?|Bạn có nói với sếp trước không?|Yes, I'll tell her in person. She won't hear it from anyone else.|Có, tôi sẽ gặp và nói trực tiếp. Sếp sẽ không phải nghe từ người khác.
+What if the new job is worse?|Nhỡ chỗ mới tệ hơn thì sao?|If it's worse, I'll learn what I really need, and then I'll try again.|Nếu tệ hơn, tôi sẽ hiểu mình thật sự cần gì, rồi thử lại.
+When are you going to decide?|Khi nào bạn quyết định?|I'm going to decide on Sunday, after a long walk and a big bowl of noodles.|Chủ nhật tôi sẽ quyết, sau một cuộc đi bộ dài và một bát mì to.
+=in person:gặp trực tiếp|opportunity:cơ hội|change jobs:đổi việc|worse:tệ hơn|apply for:nộp đơn xin|promotion:sự thăng chức
+#Mở một quán nhỏ|Opening a small cafe
+>Imagine you have your own small shop. What are you going to sell?|Thử tưởng tượng bạn có một quán nhỏ. Bạn sẽ bán gì?|I'm going to sell coffee and banana cake.|Tôi sẽ bán cà phê và bánh chuối.
+What is your dream business?|Bạn mơ mở quán gì?|I want to open a tiny cafe where every table has a different lamp.|Tôi muốn mở một quán cà phê tí hon, mỗi bàn một cái đèn khác nhau.
+Where are you going to open it?|Bạn định mở ở đâu?|I hope to find a quiet street near a school, because parents need coffee.|Tôi mong tìm được con phố yên tĩnh gần trường, vì phụ huynh cần cà phê.
+What will you serve?|Quán sẽ bán gì?|I'll serve coffee, banana cake, and hot soup, but the soup is only for rainy days.|Cà phê, bánh chuối và canh nóng, nhưng canh chỉ bán ngày mưa.
+What if nobody comes?|Nhỡ không ai tới thì sao?|If nobody comes on the first day, I'll invite every neighbor and call it a party.|Nếu ngày đầu không ai tới, tôi sẽ mời hết hàng xóm và gọi đó là bữa tiệc.
+What are you going to call it?|Bạn sẽ đặt tên quán là gì?|I'm going to call it Five More Minutes. Will you stop by one day?|Tôi sẽ đặt là Năm Phút Nữa Thôi. Hôm nào bạn ghé nhé?
+=serve:phục vụ|stop by:ghé qua|banana:quả chuối|be my own boss:tự làm chủ|opening day:ngày khai trương|decorate:trang trí
+#Nếu thế này thì sao|What if
+>Let's play a game called What If. What will you do if it rains tomorrow?|Mình chơi trò Nếu Thì nhé. Nếu mai mưa bạn sẽ làm gì?|If it rains, I'll stay home and make soup.|Nếu mưa, tôi sẽ ở nhà nấu canh.
+What will you do if you finish work early today?|Nếu hôm nay xong việc sớm, bạn sẽ làm gì?|If I finish early, I'll pick up my son and surprise him with ice cream.|Nếu xong sớm, tôi sẽ đón con trai và cho nó bất ngờ với cây kem.
+And if the ice cream shop is closed?|Nếu tiệm kem đóng cửa?|If it's closed, we'll make our own with bananas and a lot of hope.|Nếu đóng cửa, tôi với nó sẽ tự làm bằng chuối và thật nhiều hy vọng.
+What if he wants to stay with his friends?|Nhỡ cậu bé muốn ở lại chơi với bạn?|If he wants to stay, I'll sit under a tree and wait like a good parent.|Nếu nó muốn ở lại, tôi sẽ ngồi dưới gốc cây chờ, như phụ huynh gương mẫu.
+What will happen if you don't practice English for a month?|Nếu một tháng bạn không luyện tiếng Anh thì sao?|If I stop for a month, the words will hide, but I'll find them again.|Nếu nghỉ một tháng, chữ sẽ trốn mất, nhưng tôi sẽ tìm lại được.
+What if I call you at midnight?|Nếu nửa đêm tôi gọi thì sao?|If you call me at midnight, I'll answer, but my English will still be asleep.|Nếu nửa đêm bạn gọi, tôi sẽ nghe máy, nhưng tiếng Anh của tôi vẫn còn ngủ.
+=unless:trừ khi|otherwise:nếu không thì|depend on:tùy vào|make our own:tự làm lấy|possible:có thể xảy ra|just in case:phòng khi
+#Ước mơ lớn|My big dream
+>Close your eyes and think big. What is your dream?|Nhắm mắt lại và nghĩ thật lớn nhé. Ước mơ của bạn là gì?|I want to build a library in my village.|Tôi muốn xây một thư viện ở làng.
+What is your big dream?|Ước mơ lớn của bạn là gì?|I want to build a small library in my village, with a bright red roof.|Tôi muốn xây một thư viện nhỏ ở làng, mái đỏ tươi.
+Why a library?|Sao lại là thư viện?|When I was a child, we had only one book, and eleven of us shared it.|Hồi nhỏ chúng tôi chỉ có một cuốn sách, mười một đứa đọc chung.
+How are you going to start?|Bạn sẽ bắt đầu thế nào?|I'm going to collect a hundred books, and my old school will lend me a room.|Tôi sẽ gom một trăm cuốn sách, và trường cũ sẽ cho tôi mượn một phòng.
+Is it going to be difficult?|Có khó không?|It will be, but if a hundred people each give one book, that's a beginning.|Khó chứ, nhưng nếu một trăm người mỗi người cho một cuốn, thế là có khởi đầu.
+What do you hope to see there one day?|Bạn mong một ngày thấy gì ở đó?|I hope to see a child who forgets to go home for dinner.|Tôi mong thấy một đứa trẻ mải đọc quên cả về ăn cơm.
+=collect:gom, sưu tầm|dream big:mơ lớn|come true:thành sự thật|each:mỗi|donate:quyên tặng|one day:một ngày nào đó
+#Khi về già|When I'm old
+>Let's go forty years into the future. Where are you living?|Mình đi tới bốn mươi năm sau nhé. Bạn đang sống ở đâu?|I hope I'll be in a small house by the sea.|Tôi mong mình ở trong căn nhà nhỏ bên bờ biển.
+What do you want to do when you're old?|Khi về già bạn muốn làm gì?|I want to live near the sea and grow the biggest tomatoes in town.|Tôi muốn sống gần biển và trồng cà chua to nhất vùng.
+Who will you live near?|Bạn sẽ sống gần ai?|I hope my best friend will live next door, so we can argue every morning.|Tôi mong bạn thân sống sát vách, để sáng nào hai người cũng cãi nhau.
+What will you wear?|Bạn sẽ mặc gì?|I'll wear big hats and bright shirts, and I won't ask for anyone's opinion.|Tôi sẽ đội mũ to, mặc áo sặc sỡ, và chẳng hỏi ý kiến ai.
+What are you going to do if you're bored?|Nếu buồn chán bạn sẽ làm gì?|If I'm bored, I'll learn the guitar and play it badly for the whole street.|Nếu chán, tôi sẽ học ghi-ta và đàn dở cho cả phố nghe.
+What should you do now to get there?|Giờ bạn nên làm gì để được như thế?|I'm going to save a little, walk a lot, and keep my friends close.|Tôi sẽ để dành một ít, đi bộ thật nhiều, và giữ bạn bè bên mình.
+=retirement:tuổi nghỉ hưu|keep someone close:giữ ai bên mình|wrinkle:nếp nhăn|old age:tuổi già|by the sea:bên bờ biển|pension:lương hưu
+#Nếu trúng số|If I win the lottery
+>I bought a lottery ticket for you! What will you do if you win?|Tôi mua cho bạn một tờ vé số! Trúng thì bạn làm gì?|If I win, I'll buy my parents a new roof.|Nếu trúng, tôi sẽ làm mái nhà mới cho bố mẹ.
+What will you do if you win the lottery?|Nếu trúng số bạn sẽ làm gì?|If I win, I'll sit down first, and then I'll check the numbers nine times.|Nếu trúng, tôi sẽ ngồi xuống đã, rồi dò lại số chín lần.
+And when you're sure about it?|Rồi khi đã chắc chắn?|I'll pay my parents' bills, and I'm going to fix the bridge in our village.|Tôi sẽ trả hết hóa đơn cho bố mẹ, và sửa cây cầu trong làng.
+Will you quit your job?|Bạn có nghỉ việc không?|Not right away. I want to see my boss's face for one more day.|Chưa nghỉ ngay. Tôi muốn nhìn mặt sếp thêm một ngày nữa.
+Who are you going to tell?|Bạn sẽ kể cho ai?|I'll tell only one person, and by dinner, the whole street will know.|Tôi chỉ kể cho một người thôi, và tới bữa tối cả phố đều biết.
+Do you often buy tickets?|Bạn có hay mua vé số không?|I've never bought one, so if I win, it's going to be a real miracle.|Tôi chưa mua bao giờ, nên nếu trúng thì đúng là phép màu.
+=win the lottery:trúng số|miracle:phép màu|lottery ticket:tờ vé số|by dinner:tới bữa tối|millionaire:triệu phú|luck:vận may
+@Môi trường|Nature and weather|moi-truong
+#Đồ nhựa mỗi ngày|Plastic every day
+>I'm trying to use less plastic this week. Do you want to try with me?|Tuần này tôi đang cố dùng bớt đồ nhựa. Bạn thử cùng tôi không?|Yes! I'm going to bring my own cup.|Có! Tôi sẽ mang ly riêng.
+How much plastic do you throw away in a day?|Mỗi ngày bạn vứt bao nhiêu đồ nhựa?|I counted yesterday. It was eleven pieces, and nine of them were from lunch.|Hôm qua tôi đếm rồi. Mười một món, trong đó chín món từ bữa trưa.
+How are you going to use less?|Bạn sẽ dùng bớt bằng cách nào?|I'm going to carry my own cup, and I'll say no to straws.|Tôi sẽ mang ly riêng, và không lấy ống hút.
+What if the shop gives you a bag anyway?|Nhỡ cửa hàng vẫn đưa túi thì sao?|If they give me one, I'll smile, hand it back, and use my pockets.|Nếu họ đưa, tôi sẽ cười, trả lại, và nhét vào túi quần.
+Is it going to be hard to change?|Thay đổi có khó không?|The first week will be hard, but after that, my hands will do it for me.|Tuần đầu sẽ khó, nhưng sau đó tay tôi sẽ tự làm theo quen.
+What does your family think about it?|Cả nhà nghĩ sao?|My mother washes every plastic bag and hangs them like laundry. She's my hero.|Mẹ tôi rửa từng cái túi nhựa rồi phơi như phơi đồ. Mẹ là người hùng của tôi.
+=laundry:đồ giặt|hero:người hùng|hand it back:đưa trả lại|single-use:dùng một lần|anyway:dù vậy, vẫn cứ|refill:rót đầy lại
+#Phân loại rác|Sorting the trash
+>Quick question! Which bin does a coffee cup go in?|Hỏi nhanh nhé! Ly cà phê bỏ vào thùng nào?|I think the paper cup goes in one bin and the lid in another.|Tôi nghĩ ly giấy vào một thùng, còn nắp vào thùng khác.
+Why do you have three trash cans?|Sao nhà bạn có ba thùng rác?|One is for food, one is for paper, and one is for everything I regret buying.|Một cho thức ăn, một cho giấy, và một cho những thứ tôi hối hận vì đã mua.
+Is it a lot of work?|Có mất công lắm không?|Not really. If you rinse things first, it'll only take two minutes a day.|Không hẳn. Nếu tráng qua trước thì mỗi ngày chỉ mất hai phút.
+What happens to the old food?|Đồ ăn thừa thì sao?|I'm going to turn it into soil for my tomatoes. The worms are helping me.|Tôi sẽ biến nó thành đất trồng cà chua. Mấy con giun đang giúp tôi.
+Worms? In your apartment?|Giun á? Trong căn hộ của bạn?|Yes, on the balcony. If you visit on Sunday, I'll introduce you to them.|Ừ, ngoài ban công. Chủ nhật bạn tới, tôi sẽ giới thiệu bạn với chúng.
+Do your neighbors sort their trash, too?|Hàng xóm có phân loại rác không?|Some of them do. I hope to get the whole building to try it next year.|Vài nhà có. Tôi mong năm tới cả tòa nhà cùng thử.
+=worm:con giun|rinse:tráng qua nước|soil:đất trồng|food waste:rác thức ăn|turn into:biến thành|bin:thùng rác
+#Không khí hôm nay|The air today
+>The sky looks gray today. How is the air where you live?|Hôm nay trời xám xịt. Chỗ bạn không khí thế nào?|It's not good. I'm going to wear a mask.|Không tốt lắm. Tôi sẽ đeo khẩu trang.
+Why are you wearing a mask?|Sao bạn đeo khẩu trang thế?|The air is bad today. I can't even see the tall building near the river.|Hôm nay không khí xấu. Tôi còn không thấy tòa nhà cao gần sông.
+How do you know it's bad?|Sao bạn biết là xấu?|My phone shows a big purple number, and my nose agrees with it.|Điện thoại hiện con số to màu tím, và cái mũi tôi cũng đồng ý.
+Are you going to go running this evening?|Chiều nay bạn có chạy bộ không?|No. If the number stays this high, I'm going to exercise in my living room.|Không. Nếu số vẫn cao thế này, tôi sẽ tập trong phòng khách.
+What makes the air so dirty?|Cái gì làm không khí bẩn thế?|It's the traffic, the dust, and the smoke when people burn their trash.|Do xe cộ, bụi, và khói khi người ta đốt rác.
+Will it get better soon?|Sắp tới có đỡ không?|I hope so. If it rains tonight, we'll see the mountains again tomorrow.|Tôi mong vậy. Nếu tối nay mưa, mai mình lại thấy núi.
+=mask:khẩu trang; mặt nạ|dust:bụi|air quality:chất lượng không khí|lung:lá phổi|visible:nhìn thấy được|breathe in:hít vào
+#Trời ngày càng nóng|Hotter every year
+>Phew, it's so hot today! How are you going to stay cool?|Phù, hôm nay nóng quá! Bạn sẽ làm gì cho mát?|I'm going to stay indoors and drink a lot of water.|Tôi sẽ ở trong nhà và uống thật nhiều nước.
+Is it just me, or is it hotter this year?|Mình tôi thấy năm nay nóng hơn, hay ai cũng thế?|It's not just you. I think I could fry an egg on my motorbike seat.|Không phải mình bạn đâu. Chắc tôi rán được trứng trên yên xe máy.
+What was summer like when you were young?|Hồi bạn nhỏ mùa hè thế nào?|We slept on the roof with one fan, and we needed a blanket at dawn.|Chúng tôi ngủ trên sân thượng với một cái quạt, và gần sáng phải đắp chăn.
+What are you going to do this summer?|Hè này bạn sẽ làm gì?|I'm going to start work at six and stay indoors from noon to three.|Tôi sẽ bắt đầu làm lúc sáu giờ, và ở trong nhà từ trưa tới ba giờ.
+What will happen if it keeps getting hotter?|Nếu cứ nóng lên mãi thì sao?|If it does, my father won't be able to grow rice the way he does now.|Nếu thế, bố tôi sẽ không trồng lúa được như bây giờ nữa.
+What can people like us do?|Người như mình làm được gì?|We can plant trees for shade, use less, and talk about it before it's too late.|Mình có thể trồng cây lấy bóng mát, dùng ít đi, và nói về chuyện này trước khi quá muộn.
+=shade:bóng râm|indoors:trong nhà|climate:khí hậu|be able to:có thể|heat wave:đợt nắng nóng|melting ice:băng tan
+#Cây xanh trong phố|Trees in the city
+>Let's talk about the trees on your street. Is there one that you love?|Mình nói về cây trên phố nhà bạn nhé. Có cây nào bạn yêu quý không?|Yes, there's a very old one next to the school.|Có, cạnh trường có một cây già lắm.
+They're going to cut down that old tree. Did you hear?|Người ta sắp chặt cái cây già kia. Bạn nghe chưa?|Yes, and I'm going to talk to them. That tree is older than the street.|Rồi, và tôi sẽ nói chuyện với họ. Cái cây đó còn già hơn con phố.
+Why does that tree matter to you?|Sao cái cây đó quan trọng với bạn?|My grandparents met under it, and now an old man cuts hair in its shade.|Ông bà tôi gặp nhau dưới gốc cây, và giờ có ông cụ cắt tóc dưới bóng nó.
+What if they don't listen?|Nhỡ họ không nghe thì sao?|If they don't listen, I'll bring my grandmother. Everybody listens to her.|Nếu họ không nghe, tôi sẽ đưa bà tôi tới. Ai cũng phải nghe bà.
+Are you going to plant new ones, too?|Bạn có trồng thêm cây mới không?|Yes, the school is going to plant forty this Sunday. Do you own a shovel?|Có, Chủ nhật này trường sẽ trồng bốn mươi cây. Bạn có xẻng không?
+How long will they take to grow?|Bao lâu thì cây lớn?|About twenty years. If we plant them now, our kids will sit in the shade.|Chừng hai mươi năm. Nếu trồng bây giờ, con mình sẽ được ngồi mát.
+=plant a tree:trồng một cái cây|cut down:chặt đi|shovel:cái xẻng|root:rễ cây|leaf:chiếc lá|older than:già hơn
+#Đi vào rừng|A walk in the forest
+>I'm going to walk in the forest on Saturday. Will you come with me?|Thứ Bảy này tôi sẽ đi bộ trong rừng. Bạn đi cùng không?|Yes! What should I bring?|Có! Tôi nên mang gì?
+Are you going to the forest again?|Bạn lại đi rừng à?|Yes, on Saturday. I'm going to sleep in a tent and talk to no one.|Ừ, thứ Bảy. Tôi sẽ ngủ trong lều và không nói chuyện với ai.
+What will you do in there all day?|Cả ngày trong đó bạn làm gì?|I'll walk and listen, and if I'm lucky, I'll see a family of monkeys.|Tôi sẽ đi và lắng nghe, và nếu may mắn thì thấy cả một gia đình khỉ.
+Aren't you afraid of getting lost?|Bạn không sợ lạc à?|A little. If I get lost, I'll follow the stream down to the village.|Hơi sợ. Nếu lạc, tôi sẽ đi men theo con suối xuống làng.
+What does the forest sound like at night?|Ban đêm trong rừng nghe thế nào?|It's louder than my street! I think a million insects are having a meeting.|Còn ồn hơn phố nhà tôi! Chắc cả triệu con côn trùng đang họp.
+What are you going to bring back?|Bạn sẽ mang gì về?|Only photos, some mud, and a very quiet head. Will you come with me?|Chỉ có ảnh, ít bùn, và một cái đầu thật yên. Bạn đi cùng tôi không?
+=forest:khu rừng|tent:cái lều|monkey:con khỉ|mud:bùn|camp:cắm trại|bring back:mang về
+#Động vật hoang dã|Wild animals
+>Let's talk about wild animals. Which one do you hope to see one day?|Mình nói về động vật hoang dã nhé. Bạn mong một ngày được thấy con gì?|I hope to see an elephant in the forest.|Tôi mong thấy một con voi trong rừng.
+Which wild animal do you want to see one day?|Bạn mong một ngày được thấy con vật hoang dã nào?|I hope to see an elephant in the forest, not in a zoo or a show.|Tôi mong thấy một con voi trong rừng, chứ không phải trong sở thú hay rạp xiếc.
+Why not in a zoo?|Sao không phải trong sở thú?|I saw one there when I was a child, and its eyes looked so tired.|Hồi nhỏ tôi thấy một con ở đó, và mắt nó trông mệt mỏi lắm.
+Are there still elephants in our forests?|Rừng mình còn voi không?|Yes, but only a few. If we lose the forest, we'll lose them, too.|Còn, nhưng ít lắm. Nếu mất rừng, mình cũng mất luôn chúng.
+What should tourists do?|Khách du lịch nên làm gì?|If someone offers you an elephant ride, say no, and visit a place that protects them.|Nếu có người mời cưỡi voi, hãy từ chối, và tới nơi bảo vệ voi.
+What are you going to teach your kids?|Bạn sẽ dạy con điều gì?|I'm going to teach them that a photo is enough. The animal isn't ours.|Tôi sẽ dạy con rằng một tấm ảnh là đủ. Con vật đâu phải của mình.
+=wild:hoang dã|zoo:sở thú|protect:bảo vệ|tiger:con hổ|endangered:có nguy cơ tuyệt chủng|belong to:thuộc về
+#Khi bão tới|When a storm is coming
+>The radio says a big storm is coming tonight. What are you going to do?|Đài báo tối nay có bão lớn. Bạn sẽ làm gì?|I'm going to buy water and candles right now.|Tôi đi mua nước và nến ngay đây.
+The storm is going to arrive tonight. Are you ready?|Tối nay bão vào. Bạn chuẩn bị xong chưa?|Almost. I'm going to tape the windows and bring all my plants inside.|Gần xong. Tôi sẽ dán băng dính cửa sổ và mang hết cây vào nhà.
+What did you buy for tonight?|Bạn mua gì cho tối nay?|I bought water, candles, instant noodles, and, for some reason, a birthday cake.|Tôi mua nước, nến, mì gói, và không hiểu sao cả một cái bánh sinh nhật.
+What will you do if the power goes out?|Nếu mất điện bạn sẽ làm gì?|If it goes out, we'll light the candles and eat the ice cream first.|Nếu mất điện, cả nhà sẽ thắp nến và ăn kem trước.
+Is your grandfather going to stay with you?|Ông bạn có ở cùng không?|Yes. He says he's seen bigger ones, but he's holding his radio tightly.|Có. Ông bảo ông từng thấy bão to hơn, nhưng ông đang ôm chặt cái đài.
+When will it be over?|Khi nào bão qua?|It should pass by morning. Then everyone is going to come out with brooms.|Chắc tới sáng là qua. Rồi ai cũng cầm chổi đi ra.
+=tightly:chặt|for some reason:không hiểu vì sao|radio:cái đài|be over:kết thúc|shelter:chỗ trú|typhoon:bão nhiệt đới
+#Sống xanh|Living green
+>Let's do one small green thing this week. What are you going to do?|Tuần này mình làm một việc nhỏ cho môi trường nhé. Bạn sẽ làm gì?|I'm going to leave my motorbike at home on Monday.|Thứ Hai tôi sẽ để xe máy ở nhà.
+What does living green mean to you?|Với bạn sống xanh nghĩa là gì?|It means I buy less, fix more, and walk whenever I can.|Nghĩa là tôi mua ít đi, sửa nhiều hơn, và đi bộ khi nào có thể.
+What are you going to change first?|Đầu tiên bạn sẽ thay đổi gì?|I'm going to eat vegetables on Mondays and leave my motorbike at home.|Thứ Hai tôi sẽ ăn rau và để xe máy ở nhà.
+Is it expensive to live green?|Sống xanh có tốn kém không?|No, it's cheaper! If I repair my old shoes, I'll save fifty dollars.|Không, rẻ hơn ấy chứ! Nếu sửa đôi giày cũ, tôi đỡ được năm mươi đô.
+What is going to be the hardest thing?|Điều gì sẽ khó nhất?|Short showers. If a good song comes on, I'll stay until the last note.|Tắm nhanh. Nếu có bài hay, tôi sẽ đứng tới nốt cuối cùng.
+How will you get your friends to join?|Làm sao để bạn bè làm theo?|I won't talk about it too much. I'll just bring good food in nice old boxes.|Tôi sẽ không nói nhiều. Tôi chỉ mang đồ ăn ngon trong mấy cái hộp cũ xinh xinh.
+=whenever:bất cứ khi nào|last note:nốt cuối|eco-friendly:thân thiện với môi trường|reduce:giảm bớt|come on:bật lên, phát lên|on Mondays:vào các thứ Hai
+#Cùng nhau dọn rác|Cleaning up together
+>We need more hands on Sunday! Will you help us clean the river?|Chủ nhật này đang cần thêm người! Bạn giúp dọn con sông nhé?|Sure! What time are we going to start?|Được chứ! Mình bắt đầu lúc mấy giờ?
+We're going to clean the river on Sunday. Will you come?|Chủ nhật này nhóm mình dọn con sông. Bạn đi không?|I'll come if you have gloves that fit very big hands.|Tôi sẽ đi nếu bạn có găng cho bàn tay thật to.
+We have plenty! Can you bring anyone?|Có đầy! Bạn rủ thêm ai được không?|I'm going to bring my two kids. They love mud more than breakfast.|Tôi sẽ đưa hai đứa con đi. Chúng mê bùn hơn cả bữa sáng.
+Great. What if it's really hot?|Hay quá. Nhỡ trời nóng lắm thì sao?|If it's hot, we'll start at six and finish with cold sugarcane juice.|Nếu nóng, mình bắt đầu lúc sáu giờ và kết thúc bằng nước mía lạnh.
+What was the strangest thing you found last time?|Lần trước bạn nhặt được thứ gì lạ nhất?|We found a wedding shoe. I still hope to meet the bride one day.|Chúng tôi nhặt được một chiếc giày cưới. Tôi vẫn mong có ngày gặp cô dâu.
+Do you think it really helps?|Bạn nghĩ làm vậy có ích thật không?|It does. If people see us cleaning, they'll think twice before they throw things.|Có chứ. Nếu người ta thấy mình dọn, họ sẽ nghĩ lại trước khi vứt.
+=glove:găng tay|think twice:nghĩ kỹ lại|throw:ném, vứt|community:cộng đồng|pitch in:góp một tay|set an example:làm gương
+@Năng lượng|Energy|nang-luong
+#Tiết kiệm điện|Saving electricity
+>My electric bill is so high this month! How do you save power at home?|Tháng này hóa đơn điện của tôi cao quá! Ở nhà bạn tiết kiệm điện thế nào?|I turn off the lights and wash in cold water.|Tôi tắt đèn và giặt bằng nước lạnh.
+Why is it so dark in your house?|Sao nhà bạn tối thế?|I'm saving electricity! If I use less this month, I'll buy us dinner.|Tôi đang tiết kiệm điện! Nếu tháng này dùng ít đi, tôi mời bạn ăn tối.
+How much was your last bill?|Hóa đơn vừa rồi bao nhiêu?|It was so high that I'm going to put it on the wall like a painting.|Cao tới mức tôi định treo nó lên tường như bức tranh.
+What uses the most power?|Cái gì tốn điện nhất?|The old fridge does. It's going to retire as soon as I can afford a new one.|Cái tủ lạnh cũ. Nó sẽ được nghỉ hưu ngay khi tôi mua nổi cái mới.
+What are you going to do differently?|Bạn sẽ làm gì khác đi?|I'm going to wash our clothes in cold water and dry them in the sun.|Tôi sẽ giặt đồ bằng nước lạnh và phơi ngoài nắng.
+Does your family agree with you?|Cả nhà có đồng ý không?|They will if I stop turning off the lights while they're still in the room.|Sẽ đồng ý, nếu tôi thôi tắt đèn khi họ còn trong phòng.
+=power:điện; sức mạnh|differently:khác đi|in the sun:ngoài nắng|unplug:rút phích cắm|as soon as:ngay khi|retire:nghỉ hưu
+#Mất điện|A power cut
+>Oh no, the lights just went out! Are you okay over there?|Ôi, mất điện rồi! Bạn ở đằng đó có sao không?|I'm fine. I'm going to find a flashlight.|Tôi không sao. Tôi đi tìm đèn pin đây.
+What was that? Everything just went black!|Gì thế? Tối om hết rồi!|It's a power cut. Don't move. I'm going to find a flashlight.|Mất điện đấy. Đứng yên nhé. Tôi đi tìm đèn pin.
+How long will it last?|Bao lâu thì có lại?|If it's only our street, it'll be an hour. If it's the whole city, get comfortable.|Nếu chỉ phố mình thì một tiếng. Nếu cả thành phố thì cứ ngồi cho thoải mái.
+What are we going to do without the internet?|Không có mạng thì mình làm gì?|We're going to talk, like people did a hundred years ago. I'll start.|Mình sẽ nói chuyện, như người ta một trăm năm trước. Tôi bắt đầu nhé.
+Oh no! The ice cream is going to melt!|Ôi không! Kem chảy mất!|Then we have a job to do. Bring some spoons, and I'll call the neighbors.|Vậy là mình có việc rồi. Lấy mấy cái thìa đi, tôi gọi hàng xóm.
+Look! The lights are back.|Nhìn kìa! Có điện rồi.|Already? Turn them off again. I want to finish my story in the dark.|Có rồi á? Tắt lại đi. Tôi muốn kể nốt chuyện trong bóng tối.
+=power cut:mất điện|get comfortable:ngồi cho thoải mái|go black:tối om|generator:máy phát điện|candlelight:ánh nến|switch:công tắc; chuyển
+#Điện mặt trời|Power from the sun
+>I'm thinking about solar panels for my roof. Do you think it's a good idea?|Tôi đang nghĩ tới chuyện lắp pin mặt trời trên mái. Bạn thấy có nên không?|Yes, if your roof gets a lot of sun.|Nên, nếu mái nhà bạn nhiều nắng.
+What are those blue things on your roof?|Mấy tấm xanh trên mái nhà bạn là gì?|They're solar panels. They drink the sunlight and give me hot showers.|Tấm pin mặt trời đấy. Chúng uống nắng và cho tôi nước nóng để tắm.
+Were they expensive?|Có đắt không?|Yes, but if the sun keeps working, they'll pay for themselves in six years.|Đắt, nhưng nếu mặt trời cứ làm việc đều thì sáu năm là hoàn vốn.
+What happens on cloudy days?|Ngày nhiều mây thì sao?|They make less power, so on those days, I'm going to cook simple food.|Chúng cho ít điện hơn, nên hôm đó tôi sẽ nấu món đơn giản.
+Do you sell any of the power?|Bạn có bán điện dư không?|Not yet. I hope to trade some with my neighbor for fresh eggs.|Chưa. Tôi mong đổi được một ít lấy trứng tươi của hàng xóm.
+Would you tell a friend to buy them?|Bạn có khuyên bạn bè mua không?|Yes, if they have a strong roof, a little money, and a lot of patience.|Có, nếu họ có mái nhà chắc, một ít tiền và thật nhiều kiên nhẫn.
+=solar panel:tấm pin mặt trời|solar energy:năng lượng mặt trời|trade:trao đổi|pay for itself:tự hoàn vốn|sunlight:ánh nắng|on cloudy days:vào ngày nhiều mây
+#Điện gió|Power from the wind
+>It's very windy today! What can we do with all this wind?|Hôm nay gió to quá! Mình làm gì được với chỗ gió này?|We can make power, and we can fly a kite.|Mình có thể làm ra điện, và thả diều.
+Have you seen the wind farm by the sea?|Bạn thấy cánh đồng quạt gió ven biển chưa?|Not yet. We're going to drive there next month because my son loves giants.|Chưa. Tháng sau cả nhà sẽ lái xe tới, vì con trai tôi mê người khổng lồ.
+How tall are they?|Chúng cao bao nhiêu?|They're as tall as a forty-floor building, but from far away, they look like toys.|Cao bằng tòa nhà bốn mươi tầng, nhưng nhìn từ xa thì như đồ chơi.
+Do they work all the time?|Chúng chạy suốt à?|Only when the wind blows. If it's too strong, they'll stop to stay safe.|Chỉ khi có gió. Nếu gió mạnh quá, chúng dừng lại cho an toàn.
+What do the local farmers say?|Nông dân ở đó nói gì?|One man told me that his goats sleep in the shade of the tall towers.|Có bác kể với tôi là đàn dê của bác ngủ dưới bóng mấy cột cao đó.
+Would you like one near your house?|Bạn có muốn một cái gần nhà không?|If it lights up my village, I'll wave to it every single morning.|Nếu nó thắp sáng làng tôi, sáng nào tôi cũng vẫy tay chào nó.
+=wind farm:trang trại điện gió|blow:thổi|turbine:tua-bin|blade:cánh quạt; lưỡi dao|from far away:từ xa|tower:cái tháp
+#Xe điện|Electric vehicles
+>I just rode an electric motorbike! Are you going to buy one?|Tôi vừa chạy thử xe máy điện! Bạn có định mua một chiếc không?|Maybe. If the price comes down, I'll buy one.|Có thể. Nếu giá hạ, tôi sẽ mua.
+Are you going to buy an electric motorbike?|Bạn định mua xe máy điện à?|Yes. If the price comes down a little, I'll buy a white one.|Ừ. Nếu giá hạ chút nữa, tôi sẽ mua một chiếc màu trắng.
+Why do you want an electric one?|Sao bạn muốn xe điện?|It's quiet and clean. I want to hear the birds on my way to work.|Nó êm và sạch. Tôi muốn nghe tiếng chim trên đường đi làm.
+How far can it go?|Nó đi được bao xa?|About a hundred kilometers. If I forget to charge it, I'll get some exercise.|Chừng một trăm cây số. Nếu quên sạc thì tôi được tập thể dục.
+What do your friends say about it?|Bạn bè bạn nói gì?|They say it sounds like a big toothbrush, and they're not wrong.|Họ bảo nghe như cái bàn chải điện khổng lồ, và họ nói không sai.
+Will everyone drive electric one day?|Sau này ai cũng đi xe điện chứ?|I think so. If there are enough places to charge, people will change fast.|Tôi nghĩ vậy. Nếu có đủ chỗ sạc, mọi người sẽ đổi rất nhanh.
+=electric:chạy bằng điện|charging station:trạm sạc|come down:hạ xuống|vehicle:xe cộ|run on:chạy bằng|how far:bao xa
+#Giá xăng|The price of gas
+>Gas went up again this morning! What are you going to do?|Sáng nay xăng lại tăng! Bạn sẽ làm gì?|I'm going to share a ride with my coworker.|Tôi sẽ đi chung xe với đồng nghiệp.
+Did you hear? Gas is going up again tomorrow.|Nghe chưa? Mai xăng lại tăng.|I did. That's why there's a line of two hundred motorbikes outside.|Nghe rồi. Vì thế ngoài kia mới có hai trăm chiếc xe máy xếp hàng.
+Are you going to wait in that line?|Bạn có vào xếp hàng không?|No. If I wait there, I'm going to burn more than I save.|Không. Nếu chờ ở đó, tôi đốt xăng còn nhiều hơn tiền đỡ được.
+How will it change your week?|Tuần này của bạn sẽ khác thế nào?|I'm going to share a ride with a coworker, so I'll have to like her music.|Tôi sẽ đi chung xe với đồng nghiệp, nên phải tập thích nhạc của cô ấy.
+Will food cost more, too?|Đồ ăn có đắt lên không?|It will. If the trucks pay more, my tomatoes are going to cost more.|Có. Nếu xe tải trả nhiều hơn, cà chua của tôi cũng đắt lên.
+What is your plan B?|Phương án dự phòng của bạn là gì?|My old bicycle. It runs on rice, and rice is still pretty cheap.|Chiếc xe đạp cũ. Nó chạy bằng cơm, mà gạo thì vẫn khá rẻ.
+=go up:tăng lên|plan B:phương án dự phòng|share a ride:đi chung xe|gas station:trạm xăng|fuel:nhiên liệu|full tank:đầy bình
+#Máy lạnh, bật hay tắt|The air conditioner war
+>I'm freezing in here! Is the air conditioner yours or mine?|Tôi lạnh cóng rồi! Máy lạnh này bạn bật hay tôi bật?|It's mine. I'll turn it down for you.|Tôi bật. Để tôi chỉnh bớt cho bạn.
+Why is it so cold in this office?|Sao văn phòng lạnh thế?|Because our boss is always hot. If I turn it off, he'll turn it on again.|Vì sếp lúc nào cũng nóng. Nếu tôi tắt, sếp lại bật lên.
+So what's your next move?|Thế bước tiếp theo của bạn là gì?|I'm going to wear a blanket to the next meeting and say nothing.|Tôi sẽ quấn chăn đi họp lần tới và không nói gì.
+What temperature would be fair?|Để bao nhiêu độ thì công bằng?|If we set it at twenty-six, everyone will complain a little. That's fair.|Nếu để hai mươi sáu, ai cũng kêu một chút. Thế là công bằng.
+Do you use one at home?|Ở nhà bạn có dùng không?|Only at night. This week, I'm going to try a fan and an open window.|Chỉ ban đêm. Tuần này tôi sẽ thử dùng quạt và mở cửa sổ.
+And if it's still too hot?|Nếu vẫn nóng quá thì sao?|If I can't sleep, I'll put my pillow in the fridge for ten minutes.|Nếu không ngủ được, tôi sẽ bỏ gối vào tủ lạnh mười phút.
+=air conditioner:máy lạnh|pillow:cái gối|next move:bước tiếp theo|set it at:để ở mức|electric fan:quạt điện|freezing:lạnh cóng
+#Tắt đèn một giờ|One hour without lights
+>We're turning off all the lights at eight thirty tonight. Will you join us?|Tám rưỡi tối nay cả nhóm tắt hết đèn. Bạn tham gia không?|Yes! I'm going to sit on the roof and look at the stars.|Có! Tôi sẽ lên sân thượng ngồi ngắm sao.
+Are you going to turn off the lights tonight?|Tối nay bạn có tắt đèn không?|Yes, our whole building is going to do it for one hour, from eight thirty.|Có, cả tòa nhà sẽ tắt một tiếng, từ tám rưỡi.
+What will you do in the dark?|Trong bóng tối bạn làm gì?|We're going to carry some chairs up to the roof and look for stars.|Chúng tôi sẽ mang ghế lên sân thượng và tìm sao.
+Will one hour really save much?|Một tiếng có tiết kiệm được bao nhiêu đâu?|Not much. But if millions of people do it, everyone will talk about it.|Không nhiều. Nhưng nếu hàng triệu người cùng làm, ai cũng sẽ nói về chuyện này.
+What if the kids get scared?|Nhỡ bọn trẻ sợ thì sao?|If they get scared, my father will tell them a story. Then I'll be scared.|Nếu chúng sợ, bố tôi sẽ kể chuyện. Rồi tới lượt tôi sợ.
+Are you going to do it again?|Bạn có làm lại nữa không?|I hope to do it every month. My electric bill hopes so, too.|Tôi mong tháng nào cũng làm. Hóa đơn điện của tôi cũng mong thế.
+=chair:cái ghế|that's the point:đó mới là ý chính|millions of:hàng triệu|event:sự kiện|go dark:chìm vào bóng tối|rooftop:sân thượng
+#Đời mới cho đồ cũ|A second life for old things
+>I have a box of old things. What can we make with them?|Tôi có một hộp đồ cũ. Mình làm được gì với chúng?|We can turn the jars into lamps!|Mình có thể biến mấy cái hũ thành đèn!
+What are you going to do with those old jeans?|Bạn định làm gì với mấy cái quần jean cũ?|I'm going to cut them up and make a bag with six pockets.|Tôi sẽ cắt ra và may một cái túi có sáu ngăn.
+Can you really sew?|Bạn biết may thật à?|A little. If it looks terrible, I'll tell everyone that it's modern art.|Một chút. Nếu trông tệ quá, tôi sẽ bảo đó là nghệ thuật hiện đại.
+What else do you use again at home?|Ở nhà bạn còn dùng lại thứ gì?|Glass jars, gift boxes, and my brother's jokes. Nothing goes to waste here.|Hũ thủy tinh, hộp quà, và mấy câu đùa của anh tôi. Ở đây không gì bị bỏ phí.
+Don't you ever want new things?|Bạn không bao giờ muốn đồ mới à?|Sometimes. If I still want it after thirty days, I'm going to buy it.|Đôi khi. Nếu ba mươi ngày sau vẫn muốn, tôi sẽ mua.
+What was your best idea so far?|Ý tưởng hay nhất của bạn tới giờ là gì?|I turned an old ladder into a bookshelf. Next, it's going to hold my plants.|Tôi biến cái thang cũ thành kệ sách. Sắp tới nó sẽ đỡ mấy chậu cây.
+=jar:cái hũ|ladder:cái thang|bookshelf:kệ sách|go to waste:bị bỏ phí|cut up:cắt nhỏ ra|modern art:nghệ thuật hiện đại
+#Tương lai không than|A future without coal
+>Let's talk about the future of energy. What do you hope for?|Mình nói về tương lai của năng lượng nhé. Bạn mong điều gì?|I hope we'll have clean air and cheap power.|Tôi mong có không khí sạch và điện rẻ.
+Where does most of our power come from today?|Giờ điện của mình chủ yếu từ đâu?|A lot of it still comes from coal, and my uncle has worked with it for years.|Nhiều phần vẫn từ than, và chú tôi làm nghề than bao năm nay.
+What does he think about the change?|Chú nghĩ gì về sự thay đổi?|He says that if the mine closes, he wants to learn to fix solar panels.|Chú bảo nếu mỏ đóng cửa, chú muốn học sửa tấm pin mặt trời.
+Will it happen quickly?|Chuyện đó có xảy ra nhanh không?|No, it's going to take years. If we rush, some people will lose their jobs.|Không, sẽ mất nhiều năm. Nếu vội, có người sẽ mất việc.
+What do you hope your kids will have?|Bạn mong con mình sẽ có gì?|I hope they'll have clean air, cheap power, and a sky full of stars.|Tôi mong chúng có không khí sạch, điện rẻ, và bầu trời đầy sao.
+What can you do today?|Hôm nay bạn làm được gì?|I can use a little less and learn a little more. What are you going to do?|Tôi có thể dùng ít đi một chút và học thêm một chút. Còn bạn sẽ làm gì?
+=coal:than đá|mine:mỏ; của tôi|future:tương lai|renewable:tái tạo được|power plant:nhà máy điện|quickly:nhanh chóng`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
