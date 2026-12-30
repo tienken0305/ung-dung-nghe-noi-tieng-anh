@@ -17,18 +17,26 @@ function giuMan(){ if(!canSang()) return thaMan(); hanMan=Date.now()+24e4; if(kh
 document.addEventListener('click',()=>{ if(ready) giuMan() },true); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()<hanMan) giuMan() }); // xin ngay trong cú bấm, vì Safari chỉ nhận lời xin lúc đó
 setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Date.now()+24e4; if(!canSang()||Date.now()>hanMan) thaMan() },5000);
 
-function route(){
-  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} tube.close(); cur.off=null; view=null;
+// Quay lại đúng chỗ: bài này mở ra từ trang nào (GOC), trang đó đang cuộn tới đâu và hàng ngang đang ở thẻ mấy (NOI). lui: vừa bấm nút quay lại, vuốt lui của máy, hoặc từ một bài về lại trang đã mở ra nó
+const NOI=new Map(), GOC=new Map(), DSACH=/^#(canh-phim-|bo-phim|kenh-|lo-trinh-|tim\b|video-cua-toi|clip-goi-y|kho-nhom|tai$|shadowing-(?!v\d|yt-|nay$))/; let laDs=false, tenTr='', henVe=0;
+try{ history.scrollRestoration='manual' }catch{}
+function nhoCho(h){ const cu=cur.hash, goc=$('.page',main); if(!cu||!goc) return; NOI.set(cu,{y:scrollY,x:$$('.rail',goc).map(r=>r.scrollLeft),nho:cur.nho}); if(cu===h) return;
+  for(let x=cu,i=0;x&&i<40;x=GOC.get(x)?.[0],i++) if(x===h) return; // đang đi ngược về trang đã qua: giữ nguyên đường cũ
+  const g=laDs?[cu,tenTr]:GOC.get(cu); if(g&&g[0]!==h) GOC.set(h,g); else GOC.delete(h) }
+function veCho(root,s){ clearTimeout(henVe); let n=0; $$('.rail',root).forEach((r,i)=>{ if(s.x[i]) r.scrollLeft=s.x[i] }); const di=()=>{ if(!root.isConnected) return; scrollTo(0,s.y); if(scrollY<s.y-4&&n++<6) henVe=setTimeout(di,70) }; di() }
+function route(lui){
+  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); lui??=history.state?.mm===1||!laDs&&GOC.get(cur.hash)?.[0]===h; nhoCho(h); const cho0=lui?NOI.get(h):null; cur.tu=GOC.get(h)||null; cur.nho=cho0?.nho||{}; silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} tube.close(); cur.off=null; view=null;
   const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&(name===k||!!VIEWS[k].con); if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root,name.slice(k.length+1))||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
   if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); tube.nap(root); const now=k==='chat'||k==='goi'?'tro-chuyen':isView?k:name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  const t=$('h1',root)?.textContent; if(route.n++){ scrollTo(0,0); if(root.vao) root.vao(); else main.focus({preventScroll:true}) } main.setAttribute('aria-label',t||'');
+  const t=$('h1',root)?.textContent.trim()||''; laDs=!!isView||DSACH.test(h); tenTr=NAV.find(x=>x[0]===name)?.[1]||(t.length>26?t.slice(0,24).trimEnd()+'…':t)||'Quay lại';
+  if(route.n++){ if(!cho0) scrollTo(0,0); if(root.vao&&!cho0) root.vao(); else main.focus({preventScroll:true}); if(cho0) veCho(root,cho0) } main.setAttribute('aria-label',t); try{ history.replaceState({mm:1},'') }catch{}
 }
 route.n=0;
 // Bấm vào đường dẫn trong app thì mở trang mới ngay trong lúc bấm, không đợi trình duyệt báo sau: iPhone chỉ cho phim có tiếng tự chạy khi lệnh phát nằm trong cú bấm đó
 let cho=0; addEventListener('hashchange',()=>{ if(cho>0){ cho--; return } route() });
-document.addEventListener('click',e=>{ if(!ready||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const a=e.target.closest?.('a[href^="#"]'); if(!a||a.id==='skip'||a.target==='_blank') return; const h=a.getAttribute('href'), cu=location.href; if(h.length<2) return; e.preventDefault(); location.hash=h; if(location.href===cu) return; cho++; route() });
+document.addEventListener('click',e=>{ if(!ready||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const a=e.target.closest?.('a[href^="#"]'); if(!a||a.id==='skip'||a.target==='_blank') return; const h=a.getAttribute('href'), cu=location.href; if(h.length<2) return; e.preventDefault(); location.hash=h; if(location.href===cu) return; cho++; route(a.matches('.back,[data-ve]')||undefined) });
 $('#skip').onclick=()=>main.focus();
 
 // dải báo: lưu lỗi, học tạm trên máy, nhắc sao lưu

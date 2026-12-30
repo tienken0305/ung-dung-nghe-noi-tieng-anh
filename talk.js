@@ -40,6 +40,8 @@ function keyActs(root,redraw){
 const ngoai = h=>/^https:/.test(h)?' target="_blank" rel="noopener"':'';
 // cửa vào nói chuyện: có Claude ở đây thì vào phòng, có trang Claude thì mở thẳng phòng bên đó
 const cuaNoi = (h='#chat-free')=>aiOn()||!SOLO?h:pageTalk(h)||(h==='#chat-free'?'#tro-chuyen':h);
+// nút quay lại của phòng nói chuyện: về trang chọn tình huống, trừ khi mở từ trang riêng của một chủ đề
+const veNoi = ()=>cur.tu&&!/^#(hom-nay|nghe|noi|doc-viet|tien-bo|nam-2027|cai-dat|tro-chuyen)$/.test(cur.tu[0])?cur.tu[0]:'#tro-chuyen';
 const vaoNoi = h=>{ const u=cuaNoi(h); return `href="${esc(u)}"${ngoai(u)}` };
 const tenCuoc = t=>{ const w=talkWho(t); return (w==='free'&&t.topic)||scene(w).vi };
 // Chữa một cuộc đã nói: lỗi, câu hay hơn, lời mở đầu lần sau, điều Claude nhớ về bạn. Dùng khi bấm Xong và khi mở lại một cuộc chưa chữa
@@ -120,7 +122,7 @@ function talkRoom(root,arg,byPhone){
   const grow=t=>{ t.style.height='auto'; t.style.height=Math.min(130,Math.max(54,t.scrollHeight+4))+'px' };
   const tick=()=>{ if(document.hidden||off) return; sec++; const e=q('#ths'); if(e) e.textContent=mmss(sec)+(want?` / ${mmss(want)}`:''); if(want&&!told&&sec>=want){ told=true; toast('Đủ giờ rồi. Nói nốt rồi bấm Xong để thầy chữa.') } };
   function open(){
-    off=false; clock.sk='noi'; root.innerHTML=`<section class="talk"><header class="th0"><a class="back" href="${cur.step?'#hom-nay':'#tro-chuyen'}" aria-label="Quay lại">${ico('back')}</a><button type="button" class="who" data-act="who" data-live aria-label="Đổi giọng và tốc độ của ${esc(p.n)}">${face(id)}</button><div><h1>${esc(p.n)}</h1><small id="ths">${esc(p.r)}</small></div><span class="snd" hidden></span><button type="button" class="ib" data-act="mode"></button><button type="button" class="btn sm soft" data-act="bye">Xong</button></header><p class="loa1" hidden>Bấm nút loa này để nghe ${esc(p.n)} nói</p>
+    off=false; clock.sk='noi'; root.innerHTML=`<section class="talk"><header class="th0"><a class="back" href="${cur.step?'#hom-nay':esc(veNoi())}" aria-label="Quay lại">${ico('back')}</a><button type="button" class="who" data-act="who" data-live aria-label="Đổi giọng và tốc độ của ${esc(p.n)}">${face(id)}</button><div><h1>${esc(p.n)}</h1><small id="ths">${esc(p.r)}</small></div><span class="snd" hidden></span><button type="button" class="ib" data-act="mode"></button><button type="button" class="btn sm soft" data-act="bye">Xong</button></header><p class="loa1" hidden>Bấm nút loa này để nghe ${esc(p.n)} nói</p>
       <div class="log" role="log" aria-label="Cuộc trò chuyện" tabindex="0"></div><div class="callf"><div class="khung" data-live>${thay&&M?anhChuyen(M):photo(SCPIC[id])}${temSVG(p.b)}<span class="minh">${toi('ua')}</span></div><p class="st" aria-live="polite"></p><p class="sub">Tập nghe bằng tai. Bí quá thì bấm biểu tượng chữ ở góc trên để xem lời.</p></div>
       <div class="dock"><div class="nt"></div><div class="sug" hidden></div><p class="hear1" aria-live="polite" hidden></p><div class="ctl"></div><p class="hintl"></p></div></section>`; putLog(); paint(); acts(root,map); if(!tk) tk=setInterval(tick,1000); loa(true);
   }
@@ -186,7 +188,7 @@ function talkRoom(root,arg,byPhone){
   const quiet=()=>{ off=true; loa(false); song?.thoi(); song=null; soGoi++; spk++; ac?.abort(); ac=null; ses=null; silence(); clearInterval(tk); clearTimeout(tl); tk=0 };
   // hết cuộc: thầy đọc lại cả cuộc rồi chữa vài lỗi đáng chữa nhất
   function bye(){
-    ls.set(GIU,null); quiet(); const x=log.at(-1); if(x&&!x.me&&x.run) log.pop(); const me=log.filter(y=>y.me), w=words(), n1=nhanh.length?avg(nhanh):0; if(!me.length) return location.hash=cur.step?'#hom-nay':'#tro-chuyen'; if(['hear','talk','think','noi'].includes(phase)) phase='you'; save();
+    ls.set(GIU,null); quiet(); const x=log.at(-1); if(x&&!x.me&&x.run) log.pop(); const me=log.filter(y=>y.me), w=words(), n1=nhanh.length?avg(nhanh):0; if(!me.length) return location.hash=cur.step?'#hom-nay':veNoi(); if(['hear','talk','think','noi'].includes(phase)) phase='you'; save();
     const el=frame(root,{title:`Xong cuộc trò chuyện với ${esc(p.n)}`,sk:'noi',lead:`${mmss(sec)} phút, ${me.length} lượt nói, ${w} từ.${n1?` Nghe xong, trung bình ${num1(n1)} giây là bạn mở miệng.`:''}${usedW.size?` Dùng được ${usedW.size} từ trong sổ: ${esc([...usedW].map(k=>DB.cards[k]?.w).filter(Boolean).join(', '))}.`:''}`,back:cur.step?null:['#tro-chuyen','Trò chuyện']}); el.innerHTML=`<div id="fx"></div><details class="hop"><summary>Xem lại lời hai bên</summary>${talkLines(log,p.n)}</details><div class="btns"><button type="button" class="btn big" data-act="end">${ico('check')}<span>Xong</span></button>${phase==='over'?'':`<button type="button" class="btn soft" data-act="more">${ico('chat')}<span>Nói tiếp</span></button>`}</div>`;
     const fx=$('#fx',el); if(w>=6) chuaCuoc(fx,s,log,key); else fx.innerHTML='<p class="tip">Cuộc này còn ngắn. Lần tới nói thêm vài câu, thầy sẽ có nhiều thứ để chữa hơn.</p>';
     acts(root,{end:()=>finish(el,{title:'Nói chuyện xong',line:esc(`${me.length} lượt nói, ${w} từ, ${mmss(sec)} phút trò chuyện bằng tiếng Anh.`)}),more:()=>{ silence(); if(phase==='idle'||goiDuoc()) phase=goiDuoc()?'idle':'you'; open(); giu() }});

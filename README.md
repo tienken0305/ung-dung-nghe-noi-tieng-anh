@@ -217,7 +217,7 @@ Cần Playwright. Chạy trong thư mục `tests`, mỗi lệnh in `ok` hoặc `
 node smoke.js                                      # mở mọi trang, tìm lỗi và tràn khung
 node rooms.js firstday                             # học trọn buổi đầu tiên
 node rooms.js sound think write resume saybox denied
-node rooms.js tube tubes cham rap                  # video YouTube và phim VOA chạy ngay trong trang
+node rooms.js tube tubes cham ve rap               # video YouTube và phim VOA chạy ngay trong trang, nút quay lại về đúng chỗ
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js mo le viet giu app                    # lời mở đầu, ngày lễ, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn

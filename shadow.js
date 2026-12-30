@@ -38,10 +38,10 @@ VIEWS.shadowing={open(root){
 }};
 
 // ---- một chủ đề: các cảnh phim, rồi tới video YouTube ----
-function bongCd(root,x,n=12){
+function bongCd(root,x,n=cur.nho.n||12){
   const C=canhCd(x[0]).sort((a,b)=>(diemBong(a)!==undefined)-(diemBong(b)!==undefined)), Y=ytCd(x[0]), el=frame(root,{title:x[2],sk:'noi',lead:`Shadowing với ${C.length} cảnh phim người thật${Y.length?` và ${Y.length} video YouTube`:''}.`,back:['#shadowing','Shadowing']});
   const draw=()=>{ el.innerHTML=`<ul class="grid hai">${C.slice(0,n).map(canhThe).join('')}</ul>${C.length>n?`<div class="btns"><button type="button" class="btn soft" data-act="them">Xem thêm ${Math.min(12,C.length-n)} cảnh</button></div>`:''}${Y.length?`<h2>Video YouTube</h2><ul class="grid hai">${Y.map(ytThe).join('')}</ul>`:''}` };
-  acts(root,{them:()=>{ n+=12; draw() }}); draw();
+  acts(root,{them:()=>{ cur.nho.n=n+=12; draw() }}); draw();
 }
 
 // ---- một cảnh phim, ba lượt ----

@@ -1,5 +1,5 @@
 // Các phòng luyện (phần 1): nghe video, kể lại, phản xạ. Chép chính tả nằm ở canh.js, shadowing ở shadow.js, trò chuyện ở talk.js.
-const ROOMS = {}, cur = {step:null,hash:'',off:null};
+const ROOMS = {}, cur = {step:null,hash:'',off:null,tu:null,nho:{}}; // tu: trang đã mở ra bài này [địa chỉ, tên]. nho: điều phòng muốn nhớ khi quay lại
 const SKVI = {nghe:'Nghe',noi:'Nói',doc:'Đọc',viet:'Viết'};
 
 // đồng hồ học: chỉ tính lúc trang đang mở và bạn đang thật sự làm
@@ -10,8 +10,8 @@ setInterval(()=>{ if(!clock.sk||document.hidden) return; if(Date.now()-clock.act
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) clockSave() });
 
 function frame(root,{title,lead='',sk,back,tem=''}){
-  const s=cur.step, P=planOf(TODAY), i=s?P.findIndex(x=>x.id===s.id):-1; clock.sk=sk||'';
-  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${back?back[0]:'#hom-nay'}">${ico('back')}<span>${back?back[1]:'Hôm nay'}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1${title.length>34?' class="tendai"':''}>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${tem||(BAN[sk]?temSVG(BAN[sk]):'')}</div></div></header><div class="wrap rb"></div></section>`;
+  const s=cur.step, P=planOf(TODAY), i=s?P.findIndex(x=>x.id===s.id):-1, ve=cur.tu||back||['#hom-nay','Hôm nay']; clock.sk=sk||'';
+  root.innerHTML=`<section class="room"><header class="rhead"><div class="wrap"><p class="rtop"><a class="back" href="${esc(ve[0])}">${ico('back')}<span>${esc(ve[1])}</span></a>${i>=0?`<span class="stp">Bước ${i+1} trong ${P.length}</span>`:''}</p><div class="rh1"><div><h1${title.length>34?' class="tendai"':''}>${esc(title)}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${tem||(BAN[sk]?temSVG(BAN[sk]):'')}</div></div></header><div class="wrap rb"></div></section>`;
   return $('.rb',root);
 }
 function acts(root,map){ root.onclick=e=>{ if(cur.step&&e.target.closest('button,a')) lockPlan(); const b=e.target.closest('[data-act]'); if(!b||b.disabled) return; const f=map[b.dataset.act]; if(f) f(b,e) } }
@@ -21,8 +21,8 @@ const LAUGH = [['Làm tốt lắm.','Bạn vừa làm việc mà hôm qua còn n
 // diem: làm được bao nhiêu phần trăm, nếu phòng có chấm. Dưới một nửa thì động viên, không khen quá lời
 function finish(el,{title,line='',extra='',diem=100}){
   silence(); loCat(); clockSave(); const s=cur.step; if(s){ lockPlan(); if(!isDone(s)) mut('days',TODAY,d=>{ d.done??={}; d.done[s.id]=Date.now() }) }
-  const nx=nextStep(), P=planOf(TODAY), all=!nx&&P.length, kem=!all&&diem<50, mi=newMiles(), cam=camMoi();
-  el.innerHTML=`<div class="end"><div class="em">${bara(all?'ngam':kem?'nghi':'mung',{chu:all?'Phê quá~':kem?'Cố lên nè~':'Đỉnh nóc!'})}${toi(kem?'ua':'mlem')}</div>${goldWeeks().length?starRow():''}<h2 tabindex="-1">${esc(title)}</h2>${line?`<p>${line}</p>`:''}${cam}${mocKhoe(mi)}${extra}<div class="btns">${all?'<a class="btn big" href="#xong">Nhận phiếu cuối ngày</a>':nx?`<a class="btn big" href="${stepText(nx).go}">${ico('next')}<span>Tiếp: ${esc(stepText(nx).t)}</span></a>`:''}<a class="btn soft" href="#hom-nay">Về hôm nay</a></div></div>`;
+  const nx=nextStep(), P=planOf(TODAY), all=!nx&&P.length, kem=!all&&diem<50, mi=newMiles(), cam=camMoi(), ve=!all&&cur.tu&&cur.tu[0]!=='#hom-nay'&&!extra.includes(`"${cur.tu[0]}"`)?cur.tu:null;
+  el.innerHTML=`<div class="end"><div class="em">${bara(all?'ngam':kem?'nghi':'mung',{chu:all?'Phê quá~':kem?'Cố lên nè~':'Đỉnh nóc!'})}${toi(kem?'ua':'mlem')}</div>${goldWeeks().length?starRow():''}<h2 tabindex="-1">${esc(title)}</h2>${line?`<p>${line}</p>`:''}${cam}${mocKhoe(mi)}${extra}<div class="btns">${all?'<a class="btn big" href="#xong">Nhận phiếu cuối ngày</a>':nx?`<a class="btn big" href="${stepText(nx).go}">${ico('next')}<span>Tiếp: ${esc(stepText(nx).t)}</span></a>`:''}${ve?`<a class="btn soft" data-ve href="${esc(ve[0])}">${ico('back')}<span>${esc(ve[1])}</span></a>`:'<a class="btn soft" href="#hom-nay">Về hôm nay</a>'}</div></div>`;
   $('h2',el).focus({preventScroll:true}); el.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
 }
 const vs = (now,k,unit='%',low=false)=>{ const L=allPts(k); const p=L.length>1?L.at(-2):null; if(p===null) return ''; const d=Math.round((now-p)*10)/10; return !d?` Bằng lần trước.`:` Lần trước ${num1(p)}${unit}, ${(d>0)!==low?'tốt hơn':'thấp hơn'} ${num1(Math.abs(d))}${unit==='%'?' điểm':unit}.` };
