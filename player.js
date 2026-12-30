@@ -39,13 +39,13 @@ const tube = (()=>{
   const chu=()=>{ if(!me?.ds) return; const co=l=>me.ds.find(x=>x.toLowerCase().startsWith(l)), en=co('en')||'en';
     lenh('setOption','captions','track',me.r||!me.en&&!me.vi?{}:me.en?{languageCode:en}:co('vi')?{languageCode:co('vi')}:{languageCode:en,translationLanguage:{languageCode:'vi',languageName:'Vietnamese'}}) };
   // chữ riêng của app: dòng chữ dưới khung, và dòng báo đang làm tới đâu
-  const veChu=()=>{ const p=$('.phude',me.box); p.hidden=!me.r||!me.en&&!me.vi; p.parentElement.classList.toggle('cochu',!p.hidden); p.innerHTML=''; me.dong=p.hidden?null:phuDe(p,me.s.L,me.vi,me.en); me.dong?.(nay()) };
+  const veChu=()=>{ const p=$('.phude',me.box); me.doi=!me.r&&phu.cho(me.s); p.hidden=!me.r&&!me.doi||!me.en&&!me.vi; p.parentElement.classList.toggle('cochu',!p.hidden); p.innerHTML=me.doi?'<small class="phcho">Đang nghe video, chữ sắp hiện ở đây</small>':''; if(me.doi){ p.dataset.co=conf('cpd'); p.classList.toggle('hai',me.hai) } me.dong=!me.r||p.hidden?null:phuDe(p,me.s.L,me.vi,me.en); me.dong?.(nay()) };
   const veTin=()=>{ const o=$('.pdn',me.box), h=pdTin(me.s); if(me.tin!==h) o.innerHTML=me.tin=h };
   const doiChu=x=>{ me.hai=x==='hai'; me.en=x==='en'||me.hai&&me.r; me.vi=x==='vi'||me.hai; if(!me.ds) lenh('loadModule','captions'); chu(); veChu(); nut() };
   // bấm một nút chữ: có chữ riêng thì bật tắt từng thứ tiếng, còn chữ của YouTube thì thứ này thay thứ kia
   const batChu=y=>{ if(!me.r) return doiChu(me[y]?'':y); me[y]=!me[y]; me.hai=false; veChu(); nut(); me.on({chu:me.en&&me.vi?'hai':me.en?'en':me.vi?'vi':''}) };
   // chữ riêng đã viết tới giây đang xem thì dùng, xem vượt quá chỗ đã viết thì tạm quay về chữ của YouTube
-  const chonChu=t=>{ const s=me.s, r=!!s?.L.length&&(s.xong||(me.r?t<=s.den+1:t+8<=s.den)); if(r===me.r) return; me.r=r; if(!r&&me.en&&me.vi){ me.en=false; me.hai=true } else if(r&&me.hai) me.en=me.vi=true; if(me.lc||me.A!==null) thoiLap(); me.box.classList.toggle('rieng',r); chu(); veChu(); nut() };
+  const chonChu=t=>{ const s=me.s, r=!!s?.L.length&&(s.xong||(me.r?phu.lien(s,Math.max(0,t-1))>Math.max(0,t-1):phu.lien(s,t)>=Math.min(t+5,(me.dur||1e9)-1))); if(r===me.r){ if(!r&&me.doi!==phu.cho(s)) veChu(); return } me.r=r; if(!r&&me.en&&me.vi){ me.en=false; me.hai=true } else if(r&&me.hai) me.en=me.vi=true; if(me.lc||me.A!==null) thoiLap(); me.box.classList.toggle('rieng',r); chu(); veChu(); nut() };
   // từng câu, khi đã có chữ riêng. soCau: câu đang nói, hoặc câu vừa nói xong
   const soCau=t=>{ const L=me.s?.L||[]; let j=-1; for(let k=0;k<L.length&&L[k].a-.2<=t;k++) j=k; return j };
   const dau=k=>Math.max(0,me.s.L[k].a-.15), duoi=k=>{ const x=me.s.L[k], y=me.s.L[k+1]; return y?Math.min(x.b+.3,Math.max(x.b,y.a-.05)):x.b+.3 };
@@ -54,7 +54,7 @@ const tube = (()=>{
   // phát đúng một câu rồi dừng, trả về true khi đã nói hết câu
   const motCau=k=>new Promise(ok=>{ if(!me?.r) return ok(false); thoiMot(); const m=me.mot={b:duoi(k),ok}; toi(dau(k)); phat(); setTimeout(()=>{ if(me?.mot===m) thoiMot() },(m.b-dau(k))*1500+7000) });
   // cả lời thoại: bấm nút là nghe từ câu đó, bấm từ là xem nghĩa. Mở ra thì video dính trên đầu màn hình
-  const veLoi=()=>{ const o=$('.loit',me.box), L=me.s?.L||[]; o.hidden=!L.length; if(o.hidden){ me.nL=0; return } $('summary span',o).textContent=`Cả lời thoại: ${L.length} câu`; if(!o.open||me.nL===L.length) return; me.nL=L.length; $('.chinh',o).hidden=!me.s.xong; me.hk=-1; $('ol',o).dataset.co=conf('cpd'); $('ol',o).innerHTML=L.map((x,k)=>`<li><button type="button" class="ib" data-c="${k}" aria-label="Nghe từ câu ${k+1}">${ico('play')}</button><div><p class="en" lang="en">${plainWords(x.t)}</p><p class="vi">${esc(x.vi)}</p>${x.n?`<p class="gi">${esc(x.n)}</p>`:''}</div></li>`).join('') };
+  const veLoi=()=>{ const o=$('.loit',me.box), L=me.s?.L||[]; o.hidden=!L.length; if(o.hidden){ me.nL=0; return } $('summary span',o).textContent=`Cả lời thoại: ${L.length} câu`; if(!o.open||me.nL===me.s.v) return; me.nL=me.s.v; $('.chinh',o).hidden=!me.s.xong; me.hk=-1; $('ol',o).dataset.co=conf('cpd'); $('ol',o).innerHTML=L.map((x,k)=>`<li><button type="button" class="ib" data-c="${k}" aria-label="Nghe từ câu ${k+1}">${ico('play')}</button><div><p class="en" lang="en">${plainWords(x.t)}</p><p class="vi">${esc(x.vi)}</p>${x.n?`<p class="gi">${esc(x.n)}</p>`:''}</div></li>`).join('') };
   const sangCau=t=>{ const o=$('.loit',me.box); if(!o.open) return; const k=soCau(t); if(k===me.hk) return; const M=$$('li',o), c=M[me.hk]?.getBoundingClientRect(); me.hk=k; M.forEach((x,i)=>x.classList.toggle('on',i===k)); if(me.st===1&&M[k]&&(!c||c.bottom>0&&c.top<innerHeight)) M[k].scrollIntoView({block:'center',behavior:still?'auto':'smooth'}) }; // tự cuộn theo câu đang nói, trừ khi bạn đã kéo đi xem chỗ khác
   // gọi ngay trong lúc bấm thì iPhone mới cho video có tiếng chạy. Quá 2,5 giây chưa chạy mà cũng không báo bị chặn thì có thể đang là quảng cáo của YouTube: mở khung ra cho thấy
   const choChay=()=>{ che(true); clearTimeout(me.ho); me.ho=setTimeout(()=>{ if(me?.live) mo() },2500) };
@@ -67,10 +67,10 @@ const tube = (()=>{
   const ke=(lui=false)=>{ if(!me) return; me.muon=true; lenh(lui?'previousVideo':'nextVideo') }; // sang video khác trong danh sách, chạy luôn
   const begin=()=>{ if(me.begun) return; me.begun=true; if(talking) hush(); vaoNgang(); me.on({play:true}) };
   // ds: id là mã một danh sách phát, chẳng hạn video mới nhất của một kênh. Sang video khác thì ảnh, giờ và phụ đề đổi theo video đó, và on nhận vid, name
-  const noiChu=(my,id,title)=>{ my.boChu?.(); my.boChu=phu.theo(id,title,s=>{ if(my!==me||my.ds2&&my.vid!==id) return; const moi=!my.s; my.s=s; if(moi||my.r&&!s.L.length) chonChu(nay()); veTin(); veLoi() }) };
+  const noiChu=(my,id,title)=>{ my.boChu?.(); my.boChu=phu.theo(id,title,s=>{ if(my!==me||my.ds2&&my.vid!==id) return; const moi=!my.s; my.s=s; if(moi||my.r!==!!s.L.length) chonChu(nay()); veTin(); veLoi() }) };
   const doiVid=(id,ten)=>{ if(id!==me.vid){ me.vid=id; thoiMot(); thoiLap(); if(me.en&&me.vi){ me.en=false; me.hai=true } Object.assign(me,{dur:0,at:0,got:0,told:0,begun:false,s:null,r:false}); me.box.classList.remove('rieng'); me.p.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`; veChu(); veTin(); veLoi(); giay(); nut(); noiChu(me,id,ten) } me.ten=ten; me.on({vid:id,name:ten}) };
   // cc: chữ bật sẵn, '' là không chữ, 'en' chữ Anh, 'vi' chữ Việt, 'hai' cả hai (chữ của YouTube thì chỉ được chữ Việt). on nhận: play (bắt đầu chạy), got (thêm vài giây đã xem), end (hết video), err (chủ video không cho xem ngoài YouTube), chu (bạn vừa đổi chữ)
-  function open(box,id,{title='',cc='',auto=false,tep='',ds=false,on=()=>{}}={}){
+  function open(box,id,{title='',cc='',auto=false,tep='',ds=false,sec=0,on=()=>{}}={}){
     if(me?.box===box&&me.id===id&&me.p.isConnected&&me.f.isConnected){ // nghe thêm lượt nữa: giữ khung cũ, tua về đầu, đổi chữ
       const my=me; Object.assign(me,{on,got:0,told:0,begun:false,A:null,B:null,lc:false}); toi(0); doiChu(cc); if(!auto) return lenh('pauseVideo'); phat(); if(me.st===1) setTimeout(()=>{ if(me===my) begin() },0); return }
     close(); const k=!!kho?.san&&!tep&&!ds, nhanh=auto&&!isIOS&&(navigator.userActivation?.hasBeenActive??true); let f; if(tep){ f=document.createElement('video'); f.playsInline=true; f.setAttribute('playsinline',''); f.preload='auto'; f.setAttribute('aria-label',title||'Video') } else if(k){ f=kho.f; f.title=title||'Video YouTube' } else {
@@ -82,7 +82,7 @@ const tube = (()=>{
     me.tk=setInterval(()=>{ if(!(k?my.p:my.f).isConnected) return me===my?close():clearInterval(my.tk); n++; if(k&&me===my) dau2(); if(!my.v&&!my.dur&&n<200&&n%3===1) send({event:'listening'}); // gõ cửa cho tới khi khung kể đủ về video
       if(!my.live&&n===60) mo(); // 6 giây khung không trả lời: để lộ khung ra cho bạn bấm thẳng vào
       if(my!==me) return; const t=nay(); if(Math.abs(t-my.truoc)>1.7) my.nk=Math.max(0,soCau(t)); my.truoc=t; if(my.mot){ if(my.st===1&&t>=my.mot.b){ const f=my.mot.ok; my.mot=null; lenh('pauseVideo'); f(true) } } else if(my.B!==null&&my.st===1&&(t>=my.B||t<my.A-1.5)) toi(my.A); else if(my.ng&&my.r&&my.st===1&&my.nk<my.s.L.length&&t>=duoi(my.nk)){ my.nk++; lenh('pauseVideo') }
-      if(n%10===0&&my.dur&&(ds?my.got>6:auto||my.begun)) phu.can(my.s,t,my.dur); chonChu(t); my.dong?.(t); sangCau(t) },100);
+      if(n%10===1&&(my.dur||sec)) phu.can(my.s,t,my.dur||sec,!!my.dur&&(ds?my.got>6:auto||my.begun)); chonChu(t); my.dong?.(t); sangCau(t) },100);
   }
   // video trong máy: các báo hiệu của thẻ video đưa về cùng một nhịp với khung YouTube
   const nhip=t=>{ const x=t-me.at; if(x>0&&x<3) me.got+=x; me.at=t; giay(); if(me.got-me.told>=5){ me.told=me.got; me.on({got:me.got}) } };

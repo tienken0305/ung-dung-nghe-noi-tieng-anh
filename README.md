@@ -216,7 +216,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
 | `canhphim.js` | Mục Phim ảnh: cảnh phim chính hãng trên YouTube xếp theo 12 chủ đề và theo từng bộ phim; danh sách nằm ở `FILMS` trong `videos.js` |
 | `kenh.js`, `kenhxem.js` | Kênh của bạn: 13 kênh YouTube hay xem, mỗi kênh hơn chục video đã thử chạy trong app, xếp từ dễ tới khó; trang kênh lấy video mới nhất thẳng từ YouTube |
-| `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Kho này không chứa lời thoại phim |
+| `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Hai tay cùng làm: bản nhẹ viết từng đoạn ngắn để có chữ sớm, bản giỏi nghe cả khúc dài rồi thay bằng bản dịch kỹ. Đang xem danh sách nào thì app làm sẵn 40 giây đầu cho mấy video đang hiện. Kho này không chứa lời thoại phim |
 | `tepmay.js` | Trang Video của bạn, video chọn từ máy: cất, làm ảnh bìa, nhặt phần tiếng để làm phụ đề, chỉ cách lưu video TikTok và Facebook |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
@@ -251,7 +251,7 @@ node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề:
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
-node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
+node phude.js khoa lam nhanh cau loi dai san trang nhin co ngang   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
