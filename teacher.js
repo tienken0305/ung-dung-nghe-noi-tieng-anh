@@ -61,7 +61,7 @@ const DONGSUA = "###FIX the learner's last message rewritten as correct, natural
 const DONGTRY = '###TRY a short answer the learner could really give to that line, first person, 4 to 10 words = nghĩa tiếng Việt | a different one = nghĩa tiếng Việt. When the learner was stuck, the first one is the English sentence just given.';
 const rolePrompt = (s,bare)=>{ const thay=s.id==='free', [lv,cau,dai]=mucNoi(); return `${thay?'':'Role-play for English speaking practice. '}${s.who}
 ${pupil()}${s.before?'\n'+s.before:''}
-${thay?nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
+${thay?ngayPrompt()+nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
 How to talk
 - ${thay?'Be yourself: warm, curious, a little playful. You are an AI: say so if asked, and never claim a body, a family or a past of your own.':'Stay in character.'}
 - Natural spoken English at level ${lv}: ${cau}, then at most one easy question. ${dai}.

@@ -188,7 +188,7 @@ node rooms.js firstday                             # học trọn buổi đầu 
 node rooms.js sound think write resume saybox denied
 node rooms.js tube tubes rap                       # video YouTube và phim VOA chạy ngay trong trang
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
-node chat.js mo viet giu app                       # lời mở đầu, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
+node chat.js mo le viet giu app                    # lời mở đầu, ngày lễ, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
 node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật, đọc mẫu bằng giọng tự nhiên, với máy chủ Gemini Live giả
@@ -212,6 +212,8 @@ node cache.js cache cacheNew mixed retry           # mạng chậm
 node contrast.js 390 0 '#hom-nay' '#tro-chuyen'    # độ rõ của chữ trên nền; thêm MUA=tet ở đầu để thử giao diện Tết
 node year.js                                       # cả năm 2027, chạy lâu
 ```
+
+Muốn thử app vào một ngày khác thì đặt giờ ở đầu lệnh, ví dụ mùng 1 Tết: `NGAY=2027-02-06T08:00:00+07:00 node rooms.js firstday`. Lời chào và lời mở đầu của các ngày lễ nằm trong bảng `LE` ở `chuyen.js`.
 
 ## Không đưa lên đây
 

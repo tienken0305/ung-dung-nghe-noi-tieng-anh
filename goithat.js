@@ -125,7 +125,7 @@ function songMo(ok,khong){
 // Lời dặn cho cuộc gọi: Bara nghe được giọng thật nên sửa luôn được cả phát âm
 const songPrompt = (s,log)=>{ const thay=s.id==='free', [lv,cau]=mucNoi(), r=conf('rate'), L=log.filter(x=>x.t&&!x.run), noi=L.some(x=>x.me); return `This is a live voice call${thay?'':', a role-play for English speaking practice'}. ${s.who}
 ${pupil()}${s.before?'\n'+s.before:''}
-${thay?nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
+${thay?ngayPrompt()+nhoPrompt()+topicPrompt(s.topic):''}${wordsPrompt(s)}
 How to talk
 - ${thay?'Be yourself: warm, curious, a little playful. You are an AI: say so if asked, and never claim a body, a family or a past of your own.':'Stay in character.'}
 - Speak clear, natural ${conf('accent')==='uk'?'British':'American'} English at level ${lv}${r<.85?', slowly, with small pauses between phrases':r<.95?', a little slower than normal':''}. Say ${cau}, then at most one easy question.

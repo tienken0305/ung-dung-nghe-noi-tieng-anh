@@ -29,6 +29,7 @@ function coachLine(){
   if(P.length&&n===P.length) return 'Đủ bài rồi đó! Ngâm mình nghỉ đi, mai thầy giao bài mới.';
   if(!s.n&&!n) return 'Chào bạn, mình là Bara! Bấm Bắt đầu học, mình dẫn bạn đi từng bước.';
   if(n) return `Xong ${n}/${P.length} bước rồi. Đang đà, làm luôn bước sau nha!`;
+  if(leNay()) return leNay()[0];
   if(left>=3) return `Nghỉ ${left-1} ngày rồi đó. Khỏi học bù, làm một bước thôi cũng được.`;
   if(left===2) return 'Hôm qua nghỉ, không sao. Hôm nay học là chuỗi ngày vẫn còn.';
   if(dow(TODAY)===0&&goldWeeks().includes(dadd(TODAY,-7))) return 'Tuần trước đủ 5 ngày, bạn có thêm một sao vàng. Tuần mới, bài mới!';
