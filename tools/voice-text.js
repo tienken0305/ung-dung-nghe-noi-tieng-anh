@@ -2,8 +2,8 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','nghia.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot})';
-const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot}=vm.runInNewContext(src);
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','nghia.js','bai.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot,baiThang,bnDoi})';
+const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,CUM,slot,baiThang,bnDoi}=vm.runInNewContext(src);
 const packs=[], P=(id,L)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
 THEMES.forEach(t=>P('t-'+t.id,[...t.chunks.map(c=>[c[1],'w1']),...t.q.map(q=>[q,askVoice(q)])]));
@@ -16,6 +16,8 @@ P('say',SPOKEN.map(x=>[x,'w1'])); Object.entries(PLAYS).forEach(([id,L])=>P('c-'
 const docw=k=>k.replace(/\s*\.\.+\s*/g,' ').replace(/\bone's\b/g,'my').trim();
 THEMES.forEach(t=>P('x-'+t.id,[...SWAP[t.id].flatMap(([s,alt])=>[slot(s),...alt.map(a=>slot(s,a))].map(x=>[x,'w1'])),...COLLO[t.id].flatMap(([p,,en])=>[[docw(p),'w1'],[en,'w1']])]));
 Object.keys(CUM).map(docw).forEach((k,i,L)=>{ if(i%62===0) P('cum-'+i/62,L.slice(i,i+62).map(x=>[x,'w1'])) });
+// bài nói từng ngày: mỗi bài một gói b-<tháng>-<ngày>, có câu hỏi, câu trả lời mẫu, lời mở đầu và các cụm từ mới. Một người hỏi, một người trả lời, đổi giọng theo bài.
+for(let m=0;m<=12;m++) baiThang(m).forEach(b=>{ const [h,d]=bnDoi(b); P('b-'+b.id,[...b.q.flatMap(x=>[[x.q,h],[x.a,d]]),...(b.mo?[[b.mo[0],'w1'],[b.mo[2],d]]:[]),...b.w.filter(x=>/[\s-]/.test(x.en)).map(x=>[x.en,'w1'])].map(x=>[...x,'bai'])) });
 // từ lẻ: mọi từ có phiên âm sẵn, chia vào 48 gói nhỏ để bấm từ nào cũng tải nhanh
 // từ nào cũng thu cả giọng Mỹ và giọng Anh; từ không có trong bài nào thì có dấu 1 ở cuối, thu và gói sau cùng
 const used=new Set(packs.flatMap(p=>p.items.flatMap(x=>x[0].toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])));

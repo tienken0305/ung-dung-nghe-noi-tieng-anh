@@ -22,7 +22,7 @@ CAST = {
  'uk': {'w1':({'bf_emma':1},.78),'w2':({'bf_isabella':.7,'bf_emma':.3},.86),'w3':({'bf_alice':.45,'bf_emma':.55},.88),'w4':({'bf_lily':.45,'bf_emma':.55},.84),'w5':({'bf_isabella':.4,'bf_alice':.3,'bf_emma':.3},.8),
         'm1':({'bm_george':.7,'bm_fable':.3},.86),'m2':({'bm_fable':1},.96),'m3':({'bm_lewis':.4,'bm_fable':.6},.84)},
 }
-KBPS = {'': 48, 'word': 40}
+KBPS = {'': 48, 'word': 40, 'bai': 32} # bài nói từng ngày có hơn bốn nghìn câu, thu gọn hơn cho nhẹ
 # từ điển đọc sai hoặc có hai cách đọc: ghi rõ cách đọc (giọng Mỹ, giọng Anh)
 WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
         'close':('klˈOs','klˈQs'),'houses':('hˈWzᵻz','hˈWzɪz'),'lives':('lˈɪvz','lˈɪvz'),'catch':('kˈæʧ','kˈaʧ'),'august':('ˈɔɡəst','ˈɔːɡəst'),'anna':('ˈænə','ˈanə'),"anna's":('ˈænəz','ˈanəz'),'hanoi':('hænˈY','hanˈY')}
@@ -158,7 +158,7 @@ def mp3(a, kbps):
 def jobs(texts):
     """mọi việc cần thu: (giọng nước nào, chữ, vai, loại)"""
     out = {}; extra = {(it[0], 'word') for p in texts for it in p['items'] if len(it) > 3}
-    for acc in CAST:
+    for acc in os.environ.get('ACC', ' '.join(CAST)).split(): # ACC=us: chỉ thu giọng Mỹ
         for p in texts:
             for it in p['items']:
                 t, v = it[0], it[1]; k = it[2] if len(it) > 2 else ''

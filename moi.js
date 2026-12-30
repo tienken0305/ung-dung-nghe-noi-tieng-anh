@@ -24,11 +24,12 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['bai-365','2026-12-30','Đủ 365 bài nói, mỗi ngày một bài: nói theo rồi tự đáp','#noi'],
  ...(isIOS?[['tai-gem','2026-12-30','iPhone nghe được giọng bạn ở mọi bài nói','#noi']]:[]),
  ...(isIOS&&!CLAPP&&SOLO?[['mot-cham','2026-12-30','Video YouTube: bấm một lần là chạy ngay','#nghe']]:[]),
  ['tim','2026-12-30','Gõ một câu tiếng Anh, nghe người trong phim nói','#tim'],
  ['canh-moi','2026-12-30','46 cảnh phim mới, bấm là chạy, có phụ đề','#phim-anh'],
- ['lotrinh','2026-12-30','Lộ trình 36 chủ đề, mỗi chủ đề đủ năm phần','#lo-trinh'],
+ ['lotrinh','2026-12-30','Lộ trình 36 chủ đề, mỗi chủ đề đủ sáu phần','#lo-trinh'],
  ['phanxa','2026-12-30','Phản xạ với phim: nghe là đáp, máy bấm giờ','#phan-xa'],
  ['kenh','2026-12-30','13 kênh YouTube của bạn, có video mới nhất','#kenh'],
  ['bara-goi','2026-12-30','Gọi cho Bara: nói thật, nghe giọng tự nhiên','#tro-chuyen'],

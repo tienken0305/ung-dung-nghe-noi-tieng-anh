@@ -64,15 +64,25 @@ Chạm vào một từ ở bất cứ đâu trong app cũng có nút **Nghe tron
 
 ## Lộ trình 36 chủ đề
 
-Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đề ở trang Hôm nay. Mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày. Trang của từng chủ đề gom đủ năm phần, phần nào cũng đếm số đã làm:
+Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đề ở trang Hôm nay. Mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày. Trang của từng chủ đề gom đủ sáu phần, phần nào cũng đếm số đã làm:
 
-1. **Nghe rồi chép:** ba cảnh phim ngắn.
-2. **Shadowing:** bốn cảnh.
-3. **Phản xạ:** hai mươi câu.
-4. **Nói ba lượt:** cùng một ý, 60, 45 rồi 30 giây.
-5. **Trò chuyện** về đúng chủ đề đó.
+1. **Bài nói từng ngày:** mỗi ngày một bài, xem mục dưới.
+2. **Nghe rồi chép:** ba cảnh phim ngắn.
+3. **Shadowing:** bốn cảnh.
+4. **Phản xạ:** hai mươi câu.
+5. **Nói ba lượt:** cùng một ý, 60, 45 rồi 30 giây.
+6. **Trò chuyện** về đúng chủ đề đó.
 
-Dưới năm phần là bài nói từng ngày (năm câu hỏi, câu trả lời mẫu, sáu từ mới; hiện có cho tháng 1), cảnh phim người thật, video YouTube và cảnh phim cùng chủ đề.
+Dưới sáu phần là danh sách bài nói từng ngày, cảnh phim người thật, video YouTube và cảnh phim cùng chủ đề.
+
+## 365 bài nói, mỗi ngày một bài
+
+Cả năm 2027 ngày nào cũng có bài riêng: năm câu hỏi, năm câu trả lời mẫu, sáu từ mới (2.190 từ, không từ nào lặp lại), thêm bốn bài khởi động cho những ngày trước năm mới. Ngày nào trong lịch cũng có bài của ngày đó, mở nhanh thì vào **Nói**, thẻ **Bài nói hôm nay**. Mỗi bài chừng bảy phút, hai lượt:
+
+- **Nói theo:** một bạn hỏi, một bạn trả lời mẫu, rồi bạn nói lại câu trả lời. Từ nào đúng thì xanh, sai thì đỏ.
+- **Tự đáp:** chữ được giấu đi, chỉ còn câu hỏi. Bạn trả lời bằng chuyện của mình, máy bấm giờ từ lúc hỏi xong tới lúc bạn mở miệng. Bí quá bốn giây thì hiện gợi ý.
+
+Câu nào đáp ngay thì vài hôm sau mới hỏi lại, rồi một tuần, hai tuần, một tháng. Câu nào chưa ra thì mai hỏi lại. Mỗi bài trộn tối đa ba câu cũ vào cuối lượt tự đáp, nên câu hỏi quay lại tới khi bạn đáp được mà không phải nghĩ. Xong bài thì nhờ thầy chữa năm câu vừa nói, cất sáu từ vào sổ, hoặc nói chuyện tiếp về đúng chuyện đó.
 
 ## Phản xạ: nghe là đáp, thấy là bật ra
 
@@ -99,7 +109,7 @@ Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp c
 ## Sổ từ vựng
 
 - **Lưu từ:** bấm một từ trong bất kỳ câu nào, xem nghĩa và cách đọc, rồi bấm Lưu. Từ vào sổ kèm cả câu đang học và cả cụm đi liền với nó, ví dụ bấm `off` thì lưu `turn … off`.
-- **Claude ghi thêm** nghĩa trong đúng câu đó, ba cụm hay đi cùng và lưu ý. Không nối với Claude thì nghĩa lấy trong bảng có sẵn (`nghia.js`, khoảng 2.000 từ và 480 cụm).
+- **Claude ghi thêm** nghĩa trong đúng câu đó, ba cụm hay đi cùng và lưu ý. Không nối với Claude thì nghĩa lấy trong bảng có sẵn (`nghia.js`, khoảng 2.600 từ và 490 cụm, thêm 2.190 từ của các bài nói).
 - **Ôn:** thẻ nào nhớ thì thưa dần, thẻ nào quên thì mai gặp lại. Mặt trước là nghĩa và câu có chỗ trống, nói to cả câu rồi mới lật.
 - **Trò chuyện:** Claude biết các từ đang học và gợi để người học dùng lại. Dùng được từ nào thì từ đó được ghi nhận ngay.
 
@@ -177,10 +187,15 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `coach.js` | Xếp buổi học mỗi ngày, tính điểm tiến bộ |
 | `talk.js`, `lines.js` | Trang và phòng Trò chuyện, gọi điện, kịch bản của 15 tình huống |
 | `chuyen.js` | Claude mở lời bằng chuyện gì, nhớ gì về bạn, tờ chọn chủ đề |
-| `chude.js`, `bai.js` | 36 chủ đề của năm và bài của từng ngày: 5 câu hỏi kèm câu trả lời mẫu, 6 từ mới, lời mở đầu. Hiện có tuần khởi động và tháng 1 |
+| `chude.js`, `bai.js` | 36 chủ đề của năm và bài của từng ngày: 5 câu hỏi kèm câu trả lời mẫu, 6 từ mới, lời mở đầu. Đủ 365 ngày của năm 2027 và bốn bài khởi động |
+| `bainoi.js` | Phòng luyện của từng bài (`#bai-<tháng>-<ngày>`): nói theo, tự đáp, hỏi lại câu cũ |
+| `lotrinh.js` | Lộ trình 36 chủ đề và trang của từng chủ đề |
+| `shadow.js`, `nhip.js` | Mục Shadowing: chấm từng câu, vẽ lên xuống giọng, lồng tiếng vào phim |
+| `phanxa.js` | Mục Phản xạ: nghe là đáp, máy bấm giờ |
+| `tim.js` | Ô tìm chung: câu trong phim và mọi video |
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
 | `sotu.js` | Sổ từ vựng: lưu từ, Claude ghi thêm, trang sổ từ, nối với phần ôn và trò chuyện |
-| `nghia.js` | Nghĩa tiếng Việt của khoảng 2.000 từ và 480 cụm, tìm từ gốc, tìm cụm trong một câu |
+| `nghia.js` | Nghĩa tiếng Việt của khoảng 2.600 từ và 490 cụm, tìm từ gốc, tìm cụm trong một câu |
 | `phim.js`, `video/` | Phim người thật: lời, nghĩa, mốc giây từng câu và lượt chép chính tả; mỗi tập một file `.mp4` và một ảnh |
 | `canh.js` | Chạy phim tại chỗ theo từng câu, từng cảnh; phòng Chép chính tả |
 | `tai.js` | Luyện tai từng kỹ năng, nghe ngược, nghe lặp |
@@ -193,7 +208,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages). Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
-| `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
+| `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, gói `b-…` là bài nói từng ngày, các gói khác là giọng thu sẵn |
 | `rooms1.js`, `rooms2.js` | Các phòng luyện nghe, nói, đọc, viết |
 | `rooms3.js` | Soi chỗ nối âm trong một câu, phòng đổi câu |
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
@@ -232,6 +247,7 @@ node kenh.js                                      # Kênh của bạn: danh sác
 node bong.js trang cau long im chan yt             # Shadowing với phim thật và micro giả biết nói: chấm từng câu, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
+node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
 node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
