@@ -26,7 +26,7 @@ function nhoCho(h){ const cu=cur.hash, goc=$('.page',main); if(!cu||!goc) return
 function veCho(root,s){ clearTimeout(henVe); let n=0; $$('.rail',root).forEach((r,i)=>{ if(s.x[i]) r.scrollLeft=s.x[i] }); const di=()=>{ if(!root.isConnected) return; scrollTo(0,s.y); if(scrollY<s.y-4&&n++<6) henVe=setTimeout(di,70) }; di() }
 function route(lui){
   if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); lui??=history.state?.mm===1||!laDs&&GOC.get(cur.hash)?.[0]===h; const cu=cur.hash; nhoCho(h); const cho0=lui?NOI.get(h):null; cur.tu=GOC.get(h)||null; cur.nho=cho0?.nho||{}; silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} tube.close(); cur.off=null; view=null;
-  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&(name===k||!!VIEWS[k].con); if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none')+(!route.n||cu===h?'':lui?' tr-lui':isView&&laDs&&!DSACH.test(cu)?' tr-tab':' tr-toi'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
+  const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&(name===k||!!VIEWS[k].con); if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none')+(!route.n||cu===h?'':lui?' tr-lui':isView&&laDs&&!DSACH.test(cu)?route.gat?' tr-gat':' tr-tab':' tr-toi'); if(route.gat) root.style.setProperty('--tu',-44*route.gat+'px'); route.gat=0; main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root,name.slice(k.length+1))||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(!isView&&!route.tai&&/^(am|ke|phan-xa|cum-tu|doi|nghi|do-trinh-do|shadowing|nhai|kho-hoc)$/.test(k)&&!(mayNghe.duoc()&&/^(shadowing|nhai)$/.test(k))&&taiGem.hoi()){ route.tai=1; taiGem.xin(v=>{ if(v!==null&&cur.hash===h) route() }) }
   if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); giuMan(); xoay.moi(); xoay.roi(); tube.nap(root); const now=k==='chat'||k==='goi'?'tro-chuyen':isView?k:name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
@@ -38,6 +38,21 @@ route.n=0;
 let cho=0; addEventListener('hashchange',()=>{ if(cho>0){ cho--; return } route() });
 document.addEventListener('click',e=>{ if(!ready||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const a=e.target.closest?.('a[href^="#"]'); if(!a||a.id==='skip'||a.target==='_blank') return; const h=a.getAttribute('href'), cu=location.href; if(h.length<2) return; e.preventDefault(); location.hash=h; if(location.href===cu) return; cho++; route(a.matches('.back,[data-ve]')||undefined) });
 $('#skip').onclick=()=>main.focus();
+
+// Gạt ngang bằng một ngón ở năm mục chính để sang mục bên cạnh, khỏi phải với xuống hàng nút. Gạt phải là sang mục bên phải; đổi chiều hoặc tắt trong Cài đặt.
+// Hàng thẻ còn kéo được về phía đó thì để hàng thẻ chạy. Hai mép màn hình chừa cho cú vuốt lui của máy. Trong bài học thì không gạt, để khỏi lỡ tay thoát bài.
+{ let g=null; const muc=()=>TABS.indexOf((cur.hash||'').slice(1)), sap=h=>{ for(const a of $$('a',tabs)) a.classList.toggle('sap',a.dataset.h===h) };
+  const keoDuoc=(t,dx)=>{ for(let e=t;e&&e!==main;e=e.parentElement) if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX)&&(dx>0?e.scrollLeft>8:e.scrollLeft<e.scrollWidth-e.clientWidth-8)) return true; return false };
+  const tha=()=>{ if(!g) return; const s=g.p.style; g=null; sap(''); if(!s.transform) return; s.transition='transform .2s ease-out,opacity .2s'; s.transform=s.opacity=''; setTimeout(()=>{ s.transition='' },220) };
+  const di=(h,d)=>{ route.gat=d; location.hash='#'+h };
+  // hai lần đầu thì nhắc chiều gạt, thấy ngược tay thì bấm một cái là đổi và sang luôn mục đang muốn tới
+  const nhac=(i,d)=>{ const n=ls.get('gat-lan',0); if(n>1) return; ls.set('gat-lan',n+1); const ten=()=>conf('gat')>0?'phải':'trái'; setTimeout(()=>toast(`Gạt ${ten()} thì sang mục bên phải.`,'Đổi chiều',()=>{ ls.set('gat-lan',9); setConf('gat',-conf('gat')); toast(`Đã đổi: gạt ${ten()} thì sang mục bên phải.`); const h=TABS[i+d*conf('gat')]; if(h&&muc()>=0) di(h,d) }),320) };
+  main.addEventListener('touchstart',e=>{ tha(); const t=e.touches[0], i=muc(); if(!ready||e.touches.length>1||i<0||!conf('gat')||!tabs.offsetWidth||$('#sheet').open||t.clientX<26||t.clientX>innerWidth-26||e.target.closest('input,textarea,select,video,iframe')) return; g={x:t.clientX,y:t.clientY,luc:e.timeStamp,el:e.target,p:$('.page',main),i,d:0} },{passive:true});
+  main.addEventListener('touchmove',e=>{ if(!g) return; if(e.touches.length>1) return tha(); const t=e.touches[0], dx=t.clientX-g.x, dy=t.clientY-g.y;
+    if(!g.d){ if(Math.hypot(dx,dy)<12) return; if(Math.abs(dx)<Math.abs(dy)*1.7||keoDuoc(g.el,dx)){ g=null; return } g.d=dx>0?1:-1; g.h=TABS[g.i+g.d*conf('gat')] }
+    const xa=Math.max(0,dx*g.d), s=g.p.style; s.transform=`translate3d(${Math.min(70,xa*(g.h?.34:.12))*g.d}px,0,0)`; s.opacity=g.h?1-Math.min(.4,xa/600):1; sap(g.h&&xa>=72?g.h:'') },{passive:true});
+  main.addEventListener('touchend',e=>{ if(!g?.d) return tha(); const {x,luc,d,h,i}=g, xa=(e.changedTouches[0].clientX-x)*d, nhanh=xa/Math.max(1,e.timeStamp-luc)>.45; if(!h||xa<(nhanh?34:72)) return tha(); g=null; sap(''); di(h,d); nhac(i,d) },{passive:true});
+  main.addEventListener('touchcancel',tha,{passive:true}) }
 
 // dải báo: lưu lỗi, học tạm trên máy, nhắc sao lưu
 function strip(){
