@@ -16,8 +16,8 @@ const readCard = (t,i)=>{ const x=READS[t.id], d=doc('prog','reads')?.[t.id]; re
 const pplCard = id=>{ const p=person(id); return `<li class="cd pp"><a href="#chat-${id}"><span class="im">${photo(SCPIC[id])}</span><span class="av">${face(id)}</span><b>${esc(p.n)}</b><p>${esc(scene(id).vi)}</p></a></li>` };
 const talkOrder = th=>[...new Set(['free',...SCENE_OF[th],...SCENES.map(s=>s[0])])];
 // ảnh nhỏ của một bước trong bài: ảnh video, ảnh bài đọc, bạn trò chuyện; không có thì là bạn phụ trách việc đó
-const BUOC = {do:'cu',tai:'tho',cum:'vit',loi:'nhim',nghi:'truc',nhat:'mui',tuan:'gau',am:'en',choi:'fio'};
-function stepPic(s,x){ const v=vid(s.k==='nguoc'?catKhoa(s.a)[0]:s.a), m=s.a.match(/^tp-([a-z]+)-(\d)$/); const b=s.k==='bai'&&cdTheo(baiTheo(s.a)?.cd); return v?vidPhoto(v):b?anhCd(b):m?photo(THPIC[m[1]][m[2]]):s.k==='doi'?photo((THPIC[s.a]||THPIC.daily)[2]):s.k==='phan'?photo((THPIC[s.a]||THPIC.daily)[1]):s.k==='doc'?photo(RDPIC[s.a]||'openbook'):s.k==='goi'?face(s.a):thuSVG(BUOC[s.k]||BAN[x.sk]||'bara') }
+const BUOC = {do:'cu',tai:'tho',cum:'vit',kho:'chuot',loi:'nhim',nghi:'truc',nhat:'mui',tuan:'gau',am:'en',choi:'fio'};
+function stepPic(s,x){ const v=vid(s.k==='nguoc'?catKhoa(s.a)[0]:s.a), m=s.a.match(/^tp-([a-z]+)-(\d)$/); const b=s.k==='bai'&&cdTheo(baiTheo(s.a)?.cd); return v?vidPhoto(v):b?anhCd(b):m?photo(THPIC[m[1]][m[2]]):s.k==='doi'?photo((THPIC[s.a]||THPIC.daily)[2]):s.k==='phan'?photo((THPIC[s.a]||THPIC.daily)[1]):s.k==='doc'?photo(RDPIC[s.a]||'openbook'):s.k==='goi'?face(s.a):(s.k==='kho'&&anhCum(khoHomNay().find(y=>y.p)||{}))||thuSVG(BUOC[s.k]||BAN[x.sk]||'bara') }
 const stepRow = (s,i,now)=>{ const x=stepText(s), d=isDone(s), im=stepPic(s,x); return `<li class="${d?'done':now?'now':''}"><a href="${x.go}"><span class="ic sk-${x.sk}">${im||ico(x.ic)}${im||d?`<span class="bd">${ico(d?'check':x.ic)}</span>`:''}</span><span class="tx1"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><span class="mn">${d?'xong':s.min+' phút'}</span></a>${now?`<a class="btn" href="${x.go}">${ico('next')}<span>Làm bước này</span></a>${toi('ua')}`:''}</li>` };
 
 // lời thầy đầu ngày: chọn theo số liệu thật

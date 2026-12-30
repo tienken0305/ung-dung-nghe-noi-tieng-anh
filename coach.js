@@ -73,7 +73,7 @@ function stepText(s){
     case 'nghi': return f('Nghĩ bằng tiếng Anh','Tả một vật cho thầy đoán, rồi tự nói một mình 60 giây. Không dịch trong đầu.','noi','brain','#nghi');
     case 'doc': return f(`Đọc: ${READS[s.a]?.t||''}`,'Đọc thầm có bấm giờ, trả lời 3 câu, rồi đọc to một đoạn.','doc','book','#doc-'+s.a);
     case 'nhat': return f('Viết nhật ký 5 câu','Viết 5 câu về ngày hôm nay, thầy chữa, rồi đọc to bản đã sửa.','viet','pen','#nhat-ky');
-    case 'kho': return f('Cụm từ trong phim',`${KHO_MOI} cụm mới, mỗi cụm một cảnh phim: xem người thật nói, nói theo, rồi dùng luôn cho chuyện của bạn.`,'noi','cards','#kho-hoc');
+    case 'kho': return f('Cụm từ trong phim',`${khoHomNay().map(x=>(x.w||x.en).replace(/[.?!]$/,'')).join(', ')}. Xem người thật nói, nói theo, rồi dùng luôn.`,'noi','cards','#kho-hoc');
     case 'cum': return f('Ôn từ và cụm từ','Nhìn nghĩa tiếng Việt, nói to cả câu tiếng Anh, rồi mới lật xem.','noi','cards','#cum-tu');
     case 'loi': return f('Sửa lỗi cũ','Nói lại cho đúng những câu bạn từng sai.','viet','redo','#so-loi');
     case 'tuan': return f('Thầy nhận xét tuần này','Xem mình tiến bộ gì, lỗi nào còn lặp, tuần sau tập trung vào đâu.','doc','chart','#tuan');
