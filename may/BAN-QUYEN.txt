@@ -1,0 +1,5 @@
+nghe.bin  Mô hình nhận giọng nói tiếng Anh: NVIDIA NeMo stt_en_conformer_ctc_small, giấy phép CC BY 4.0.
+          Bản ONNX do k2-fsa/sherpa-onnx chuyển (Apache 2.0). Ở đây đã bỏ hai bảng chỉ dùng cho tiếng dài hơn 20 giây,
+          kết quả không đổi (tools/may-nghe.py), rồi nén gzip.
+ort.js, chay.bin  onnxruntime-web 1.18.0, Copyright (c) Microsoft Corporation, giấy phép MIT.
+          https://github.com/microsoft/onnxruntime/blob/main/LICENSE

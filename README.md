@@ -62,6 +62,17 @@ Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 gi
 
 Chạm vào một từ ở bất cứ đâu trong app cũng có nút **Nghe trong phim**.
 
+## Shadowing: máy tự dẫn, tự thu
+
+Vào **Nói**, mục **Shadowing**. Bấm **Bắt đầu** một lần rồi để máy dẫn:
+
+1. **Nghe:** xem cả cảnh phim cho hiểu chuyện.
+2. **Nói theo:** mỗi câu đi bốn bước. Nghe họ nói, nói cùng họ chậm và nhỏ, nói cùng họ to như thật, rồi tới bạn: máy tự thu ngay, nói xong tự dừng và chấm. Từ 50% là qua câu. Chưa tới thì máy cho nghe lại rồi thu lại; ba lần chưa qua thì hỏi bạn muốn nói tiếp hay để lại sau.
+3. **Phản xạ:** giấu chữ Anh, chỉ còn nghĩa tiếng Việt. Người trong phim vừa dứt lời là bạn nói, máy đếm bạn mở miệng sau mấy giây.
+4. **Lồng tiếng:** phim im tiếng ở câu của bạn, bạn nói thay diễn viên, rồi xem lại phim với giọng của mình.
+
+Điểm một câu gồm đúng chữ (6 phần) và nhịp, lên xuống giọng (4 phần). Chưa đúng được nửa số chữ thì chưa qua, dù giọng giống tới đâu. Phần nghe chữ chạy ngay trong máy: lần đầu tải 16 MB, không cần khoá, tiếng của bạn không gửi đi đâu. Cần iPhone từ iOS 16.4, hoặc Chrome, Edge, Firefox mấy năm gần đây; máy cũ hơn thì chỉ chấm nhịp và giọng.
+
 ## Lộ trình 36 chủ đề
 
 Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đề ở trang Hôm nay. Mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày. Trang của từng chủ đề gom đủ sáu phần, phần nào cũng đếm số đã làm:
@@ -164,7 +175,7 @@ Cần Node.js, không phải cài thêm gì:
 node build.js
 ```
 
-Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `canh/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
+Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claude.ai gồm `index.html`, `style.css`, các file `.js` có tên trong `index.html`, `manifest.json`, `icons/`, `img/`, `canh/`, `may/`, `audio/` và các ảnh trong `video/`. Một trang trên claude.ai chỉ chứa tối đa 512 file và 256 MB, nên phim nằm trong kho riêng của trang (mục `assets`, tối đa 1 GB), còn `video/kho.json`, chỉ có ở đó, ghi tập nào có mã nào: `{"v1-1":"mã 32 ký tự",…}`. Giọng Anh cần gộp bớt bằng `node tools/gop.js uk <thư mục ra>` trước khi đưa lên. Trang đó khai báo dùng `sample` (có `webSearch`), `tts`, `dictation`, `speech`, `microphone`, `db`, `assets`, `user`, `downloads` và `ui`.
 
 ## Thu lại giọng đọc sau khi sửa câu
 
@@ -212,7 +223,8 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `chude.js`, `bai.js` | 36 chủ đề của năm và bài của từng ngày: 5 câu hỏi kèm câu trả lời mẫu, 6 từ mới, lời mở đầu. Đủ 365 ngày của năm 2027 và bốn bài khởi động |
 | `bainoi.js` | Phòng luyện của từng bài (`#bai-<tháng>-<ngày>`): nói theo, tự đáp, hỏi lại câu cũ |
 | `lotrinh.js` | Lộ trình 36 chủ đề và trang của từng chủ đề |
-| `shadow.js`, `nhip.js` | Mục Shadowing: chấm từng câu, vẽ lên xuống giọng, lồng tiếng vào phim |
+| `shadow.js`, `nhip.js` | Mục Shadowing: máy tự dẫn bốn bước, chấm từng câu, vẽ lên xuống giọng, phản xạ, lồng tiếng vào phim |
+| `maynghe.js`, `may/` | Tai nghe trong máy: nghe câu bạn nói và chấm từng chữ, không cần khoá. Làm lại các file này bằng `tools/may-nghe.py`, giấy phép ở `may/BAN-QUYEN.txt` |
 | `phanxa.js` | Mục Phản xạ: nghe là đáp, máy bấm giờ |
 | `tim.js` | Ô tìm chung: câu trong phim và mọi video |
 | `teacher.js` | Lời nhờ Claude chữa bài, đóng vai, nhận xét |
@@ -268,7 +280,7 @@ node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd cap page hoc mot dolai on lich phim thang noai iphone    # kho cụm từ: nội dung khớp câu và cảnh phim, cấp phổ biến, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
-node bong.js trang cau long im chan yt             # Shadowing với phim thật và micro giả biết nói: chấm từng câu, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
+node bong.js trang cau kho px long im chan yt      # Shadowing với phim thật, tai nghe thật và micro giả biết nói: tự thu, mốc 50%, phản xạ, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node lotrinh.js dulieu trang chude ke goiy claude  # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm

@@ -28,8 +28,10 @@ const mayChieu = ()=>{
       const di=()=>{ if(!cua()) return; my.playbackRate=rate; if(Math.abs(my.currentTime-a)>.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(e?.name==='NotAllowedError'?false:null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-.03) het(true) }; xem(); tell('phim') } };
       my.onerror=()=>{ if(cua()) het(null) }; if(my.readyState>=1) di(); else { my.addEventListener('loadedmetadata',di,{once:true}); my.play()?.catch?.(()=>{}) } });
   }
+  // gọi ngay trong cú bấm: iPhone chỉ cho khung phim nào đã được bấm phát một lần tự chạy tiếp về sau, kể cả sau khi hỏi xin micro
+  const khoi=()=>{ if(!v||xong) return; const m=v.muted; v.muted=true; v.play()?.catch?.(()=>{}); v.pause(); v.muted=m };
   hearBus('talk',()=>{ if(talking) stop() });
-  return {open,cam,play,stop,toi,close,on:()=>!!xong,san:k=>{ if(!navigator.connection?.saveData) nguon(k) }};
+  return {open,cam,play,stop,toi,close,khoi,on:()=>!!xong,san:k=>{ if(!navigator.connection?.saveData) nguon(k) }};
 };
 const canh = mayChieu(), canhNho = mayChieu();
 // các câu của một tập. a, b: giây bắt đầu, kết thúc trong phim; w: giây của từng từ tính từ a

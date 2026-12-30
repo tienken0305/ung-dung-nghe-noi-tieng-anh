@@ -64,7 +64,7 @@ function stepText(s){
     case 'tai': return f(`Luyện tai: ${(taiOf(s.a)||TAI[0])[1].toLowerCase()}`,'8 câu người thật nói trong phim. Nghe rồi chọn hoặc gõ, sai thì thầy chỉ đúng chỗ tai bỏ sót.','nghe','ear','#tai-'+s.a);
     case 'nguoc': return f(`Nghe ngược: ${tenDoan(s.a)}`,'Một cảnh phim, 3 lượt: hiểu ý bằng tiếng Việt trước, rồi nhìn chữ tiếng Anh, cuối cùng chỉ còn hình và tiếng.','nghe','head','#nguoc-'+s.a);
     case 'doi': return f('Đổi câu mẫu thành câu của bạn','5 câu mẫu. Nghe cách thay một phần, rồi nói bằng chuyện thật của bạn.','noi','talk','#doi-'+s.a);
-    case 'nhai': return f(`Shadowing: ${tenTap(s.a)}`,'Một cảnh phim người thật: nghe, nói theo từng câu, rồi lồng tiếng cho nhân vật. Thu giọng để xem mình giống họ bao nhiêu.','noi','mic','#shadowing-'+s.a);
+    case 'nhai': return f(`Shadowing: ${tenTap(s.a)}`,'Một cảnh phim người thật: nghe, nói theo, tới lượt bạn là máy tự thu. Từ 50% là qua câu, rồi tập phản xạ và lồng tiếng cho nhân vật.','noi','mic','#shadowing-'+s.a);
     case 'ke':{ const m=s.a.match(/^tp-([a-z]+)-(\d)$/); return m?f(`Nói về: ${themeBy(m[1]).weeks[m[2]]}`,'Nói 3 lượt liền: 60 giây, 45 giây, 30 giây. Cùng một ý, mỗi lượt nhanh và gọn hơn.','noi','talk','#ke-'+s.a):f(v?.kind==='film'?'Kể lại cảnh phim':'Kể lại bài vừa nghe','3 lượt: 60 giây, 45 giây, 30 giây. Sai cứ nói tiếp, thầy chữa sau.','noi','talk','#ke-'+s.a) }
     case 'bai': return f(`Bài nói: ${baiTheo(s.a)?.vi||''}`,'Năm câu hỏi. Nghe câu mẫu rồi nói theo, sau đó không nhìn chữ, nghe hỏi là đáp ngay.','noi','talk','#bai-'+s.a);
     case 'phan': return f('Phản xạ với phim',`${PXSO} câu. Người trong phim nói thì đáp ngay, thấy câu tiếng Việt thì bật ra tiếng Anh. Máy bấm giờ.`,'noi','bolt','#phan-xa-'+s.a);

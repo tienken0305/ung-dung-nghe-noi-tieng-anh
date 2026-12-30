@@ -114,32 +114,47 @@ function hear(o={}){
   } return S;
 }
 
+// ---- micro mở sẵn ----
+// Gần tới lượt bạn thì mở micro trước: tới lượt là thu được ngay, không mất nửa giây chờ máy mở. duoc: lần gần nhất máy cho dùng micro
+const MICO={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}, micSan={s:null,hua:null,hen:0,lan:0,duoc:0}, maMic=e=>/NotFound|Overconstrained/.test(e?.name)?'nomic':'denied';
+const micSong=()=>!!micSan.s?.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted);
+function boSan(){ clearTimeout(micSan.hen); micSan.lan++; micSan.s?.getTracks().forEach(t=>t.stop()); micSan.s=null }
+// trả 'ok' hoặc mã lỗi. giu: mở mà không dùng tới thì sau chừng này tự tắt
+function moSan(giu=15000){
+  if(!hasTape) return Promise.resolve('none'); clearTimeout(micSan.hen); if(micSong()){ micSan.hen=setTimeout(boSan,giu); return Promise.resolve('ok') } if(micSan.hua) return micSan.hua; boSan(); const n=micSan.lan;
+  return micSan.hua=navigator.mediaDevices.getUserMedia(MICO).then(s=>{ micSan.hua=null; micSan.duoc=Date.now(); ls.set('micok',1); if(n!==micSan.lan){ s.getTracks().forEach(t=>t.stop()); return 'cancel' } micSan.s=s; micSan.hen=setTimeout(boSan,giu); return 'ok' },e=>{ micSan.hua=null; return maMic(e) });
+}
+// lấy micro để thu: có sẵn thì dùng luôn
+async function layMic(){ if(micSan.hua) await micSan.hua; if(micSong()){ clearTimeout(micSan.hen); const s=micSan.s; micSan.s=null; return s } boSan(); return navigator.mediaDevices.getUserMedia(MICO) }
+
 // ---- máy ghi âm ----
 const tape = {cur:null};
 const tapeType = ()=>(isIOS?['audio/mp4','audio/webm;codecs=opus']:['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']).find(t=>MediaRecorder.isTypeSupported?.(t))||'';
-// o: {auto tự dừng khi im lặng, max, onLevel, bits, onPcm(tiếng 16 kHz, độ to) từng mẩu một}
+// o: {auto tự dừng khi im lặng, quiet im bao lâu thì dừng (số, hoặc hàm nhận độ dài đã nói), im chưa nói gì thì đợi bao lâu, du máy không đo được độ to thì thu chừng này, max, onLevel, onStart(lúc mở miệng), bits, onPcm(tiếng 16 kHz, độ to) từng mẩu một}
+// trả về {code, blob, ms, url, noi: có nghe thấy giọng người không, để trống nếu máy không đo được}
 function record(o={}){
-  tape.cur?.cancel(); hush(); let fin, over=false, stream=null, mr=null, ctx=null, raf=0, t0=0, tm=0, cancelled=false; const chunks=[], S={on:true,done:new Promise(r=>fin=r)}; tape.cur=S; tell('ear');
+  tape.cur?.cancel(); hush(); let fin, over=false, stream=null, mr=null, ctx=null, raf=0, t0=0, tm=0, cancelled=false, noi; const chunks=[], S={on:true,done:new Promise(r=>fin=r)}; tape.cur=S; tell('ear');
   const close=()=>{ cancelAnimationFrame(raf); clearTimeout(tm); stream?.getTracks().forEach(t=>t.stop()); try{ ctx?.close() }catch{} if(tape.cur===S) tape.cur=null; S.on=false; lipStop(); tell('ear') };
   const end=r=>{ if(over) return; over=true; close(); fin(r) };
   S.stop=()=>{ if(mr&&mr.state!=='inactive') mr.stop(); else if(!mr){ cancelled=true; end({code:'cancel'}) } }; S.cancel=()=>{ cancelled=true; if(mr&&mr.state!=='inactive') mr.stop(); else end({code:'cancel'}) };
   if(!hasTape){ end({code:'none'}); return S }
   try{ const AC=window.AudioContext||window.webkitAudioContext; ctx=AC?new AC():null }catch{}
-  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(s=>{
-    stream=s; if(cancelled) return end({code:'cancel'}); ls.set('micok',1); const type=tapeType(); mr=new MediaRecorder(s,{...(type?{mimeType:type}:{}),audioBitsPerSecond:o.bits||48000}); mr.ondataavailable=e=>{ if(e.data?.size) chunks.push(e.data) };
-    mr.onstop=()=>{ if(cancelled) return end({code:'cancel'}); const blob=new Blob(chunks,{type:mr.mimeType||type||'audio/webm'}); end(blob.size>600?{code:'ok',blob,ms:performance.now()-t0,url:URL.createObjectURL(blob)}:{code:'no-speech'}) };
+  layMic().then(s=>{
+    stream=s; if(cancelled) return end({code:'cancel'}); micSan.duoc=Date.now(); ls.set('micok',1); const type=tapeType(); mr=new MediaRecorder(s,{...(type?{mimeType:type}:{}),audioBitsPerSecond:o.bits||48000}); mr.ondataavailable=e=>{ if(e.data?.size) chunks.push(e.data) };
+    mr.onstop=()=>{ if(cancelled) return end({code:'cancel'}); const blob=new Blob(chunks,{type:mr.mimeType||type||'audio/webm'}); end(blob.size>600?{code:'ok',blob,ms:performance.now()-t0,url:URL.createObjectURL(blob),noi}:{code:'no-speech'}) };
     mr.start(); t0=performance.now(); o.onGo?.(); tm=setTimeout(()=>S.stop(),o.max||30000);
-    if(ctx) try{ ctx.resume?.()?.catch?.(()=>{}); const an=ctx.createAnalyser(), nguon=ctx.createMediaStreamSource(s); an.fftSize=1024; nguon.connect(an); if(o.onPcm) goiThat.hut(ctx,nguon,o.onPcm).catch(()=>{}); const buf=new Uint8Array(an.fftSize); let floor=.02, voice=0, last=0;
-      const loop=()=>{ if(over) return; an.getByteTimeDomainData(buf); let q=0; for(const b of buf) q+=((b-128)/128)**2; const lv=Math.sqrt(q/buf.length), now=performance.now(); if(now-t0<350) floor=Math.max(.008,floor*.7+lv*.3); const hit=lv>Math.max(.018,floor*2.2); if(hit){ voice||=now; last=now }
-        o.onLevel?.(lv); $$('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,{o:clamp(lv*7,.04,1),w:.2},.5)); if(o.auto&&voice&&last-voice>250&&now-last>(o.quiet||1700)) return S.stop(); if(o.auto&&!voice&&now-t0>9000){ cancelled=false; return S.stop() } raf=requestAnimationFrame(loop) }; loop() }catch{}
-  }).catch(e=>end({code:/NotFound|Overconstrained/.test(e?.name)?'nomic':'denied'}));
+    if(ctx) try{ ctx.resume?.()?.catch?.(()=>{}); const an=ctx.createAnalyser(), nguon=ctx.createMediaStreamSource(s); an.fftSize=1024; nguon.connect(an); if(o.onPcm) goiThat.hut(ctx,nguon,o.onPcm).catch(()=>{}); const buf=new Uint8Array(an.fftSize); let nen=.006, dinh=0, voice=0, last=0, to=0, cu=t0; const Q=typeof o.quiet==='function'?o.quiet:()=>o.quiet||1700; // nen: tiếng ồn của phòng, dinh: lúc bạn nói to nhất, to: đã nghe thấy tiếng liền nhau bao lâu; một tiếng cạch thì chưa tính là mở miệng
+      const loop=()=>{ if(over) return; an.getByteTimeDomainData(buf); let q=0; for(const b of buf) q+=((b-128)/128)**2; const lv=Math.sqrt(q/buf.length), now=performance.now(), dt=Math.min(60,now-cu); cu=now; if(ctx.state==='running') noi??=false; nen=lv<nen?nen*.6+lv*.4:Math.min(nen*1.003,.04); dinh=Math.max(dinh*.9985,lv); const hit=lv>Math.max(.012,nen*3,dinh*.16);
+        if(hit){ to+=dt; if(voice) last=now; else if(to>=70){ voice=now-to; last=now; noi=true; o.onStart?.(Math.max(0,voice-t0)) } } else if(!voice) to=Math.max(0,to-dt/2);
+        o.onLevel?.(lv); $$('[data-live] .mouth,.mouth[data-live]').forEach(e=>mouthTo(e,{o:clamp(lv*7,.04,1),w:.2},.5)); if(o.auto&&voice&&last-voice>120&&now-last>Q(last-voice)) return S.stop(); if(o.auto&&!voice&&now-t0>(ctx.state!=='running'&&o.du||o.im||9000)) return S.stop(); raf=requestAnimationFrame(loop) }; loop() }catch{}
+  }).catch(e=>end({code:maMic(e)}));
   return S;
 }
-const silence = ()=>{ ear.cur?.cancel(); tape.cur?.cancel(); hush() };
+const silence = ()=>{ ear.cur?.cancel(); tape.cur?.cancel(); boSan(); hush() };
 
 // ---- một câu mẫu: nghe, nói, chấm từng từ, nghe lại giọng mình ----
 const stText = {ok:'đúng',bad:'sai',miss:'thiếu',near:'sai chính tả',skip:'tên riêng, không chấm'};
-const wordsHTML = (res,cls='')=>res.words.map((x,i)=>`<button type="button" class="w ${x.st} ${cls}" data-w="${i}" aria-label="${esc(x.w)}: ${stText[x.st]}">${esc(x.w)}</button>`).join(' ');
+const wordsHTML = (res,cls='',ten={})=>res.words.map((x,i)=>`<button type="button" class="w ${x.st} ${cls}" data-w="${i}" aria-label="${esc(x.w)}: ${ten[x.st]||stText[x.st]}">${esc(x.w)}</button>`).join(' '); // ten: đổi tên gọi của một loại, ví dụ {near:'chưa rõ'}
 const plainWords = t=>String(t).split(/\s+/).map(w=>`<button type="button" class="w" data-pw="${esc(w)}">${esc(w)}</button>`).join(' ');
 function faults(res,max=3){ const seen=new Set(), L=res.words.filter(x=>(x.st==='bad'||x.st==='miss')&&!seen.has(clean(x.w))&&seen.add(clean(x.w))); return L.sort((a,b)=>clean(b.w).length-clean(a.w).length).slice(0,max).map(x=>({...x,why:whyWord(x.w,x.h)})).filter(x=>!x.why.ok) }
 const faultHTML = L=>L.length?`<ul class="faults">${L.map(x=>`<li><button type="button" class="w ${x.st}" data-pw="${esc(x.w)}" data-h="${esc(x.h||'')}">${esc(x.w)}</button><span>${esc(x.why.t)}</span></li>`).join('')}</ul>`:'';

@@ -141,7 +141,7 @@ VIEWS['tien-bo']={open(root){
     [has('dict'),{n:'nghe',t:'Chép chính tả',sub:'% từ nghe đúng, tuần này '+(P('dict').at(-1).v===null?'chưa có':num1(P('dict').at(-1).v)+'%'),max:100,u:'%',pts:P('dict')}],
     [has('tai'),{n:'nghe',t:'Luyện tai',sub:'% câu nghe đúng khi luyện từng kỹ năng',max:100,u:'%',pts:P('tai')}],
     [has('say'),{n:'noi',t:'Nói rõ',sub:'% từ máy nghe ra đúng',max:100,u:'%',pts:P('say')}],
-    [has('bong'),{n:'noi',t:'Giống người bản xứ',sub:'% giống về nhịp và lên xuống giọng khi Shadowing',max:100,u:'%',pts:P('bong')}],
+    [has('bong'),{n:'noi',t:'Giống người bản xứ',sub:'% đúng chữ, đúng nhịp và lên xuống giọng khi Shadowing',max:100,u:'%',pts:P('bong')}],
     [has('react'),{n:'noi',t:'Phản xạ',sub:'giây để mở miệng, càng thấp càng tốt',u:' giây',goal:3,pts:P('react')}],
     [has('wpm'),{n:'noi',t:'Tốc độ nói',sub:'từ mỗi phút khi nói một mình',u:' từ',pts:P('wpm')}],
     [has('read'),{n:'doc',t:'Tốc độ đọc',sub:'từ mỗi phút',u:' từ',pts:P('read')}]].filter(x=>x[0]).map(x=>x[1]), NBD=[['gio','Thời gian'],['nghe','Nghe'],['noi','Nói'],['doc','Đọc']].filter(([k])=>BD.some(c=>c.n===k)), gomBd=innerWidth<700&&BD.length>3&&NBD.length>1;
