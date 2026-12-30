@@ -151,11 +151,11 @@ Rules:
   const lai=s=>{ if(s&&!s.ac){ s.loi=null; s.hong2=0; bao(s); lam(s) } };
   // video trong máy là của riêng bạn: chỉ gửi tiếng đi khi bạn bấm, mỗi video hỏi một lần
   const dongY=(s,dur)=>{ if(!s) return; s.duoc=true; if(dur) s.dur=dur; bao(s); if(gem.on()){ s.hong2=0; nhanh(s,0); lai(s) } };
-  const quen=async id=>{ const p=S.get(id); S.delete(id); if(p){ const s=await p; s.ac?.abort(); thoi2(s) } await khoChu.bo(id); ls.set('phude',ls.get('phude',[]).filter(x=>x!==id)) };
+  const quen=async id=>{ const p=S.get(id); S.delete(id); if(p){ const s=await p; s.ac?.abort(); thoi2(s) } await khoChu.bo(id); await khoChu.bo('gt:'+id); ls.set('phude',ls.get('phude',[]).filter(x=>x!==id)) };
   const go=f=>{ for(const p of S.values()) p.then(s=>{ s.hong2=0; if(s.loi&&f(s.loi.code)){ s.loi=null; bao(s) } else if(f('')) bao(s) }) };
   // chữ lệch tiếng thì dịch cả bài sớm hơn hoặc muộn hơn một chút; làm lại từ đầu khi cần
   const dich=(s,x)=>{ for(const o of s.L){ o.a=Math.max(0,+(o.a+x).toFixed(2)); o.b=Math.max(.4,+(o.b+x).toFixed(2)) } luu(s); s.v++; bao(s) };
-  const lamLai=s=>{ if(s.ac) return; thoi2(s); Object.assign(s,{K:[],T:[],P:[],kd:0,xong:false,loi:null,hong2:0}); gop(s); ls.set('phude',ls.get('phude',[]).filter(x=>x!==s.id)); bao(s); lam(s) };
+  const lamLai=s=>{ if(s.ac) return; thoi2(s); khoChu.bo('gt:'+s.id); Object.assign(s,{K:[],T:[],P:[],kd:0,xong:false,loi:null,hong2:0}); gop(s); ls.set('phude',ls.get('phude',[]).filter(x=>x!==s.id)); bao(s); lam(s) };
   // ---- làm sẵn trước, để mở ra là có chữ
   const ranh=()=>tube.co&&gem.on()&&!document.hidden&&!navigator.connection?.saveData, dem=(k,max)=>{ const d=ls.get('phude-san',{}), n=d.d===TODAY?d:{d:TODAY}; if((n[k]||0)>=max) return false; ls.set('phude-san',{...n,[k]:(n[k]||0)+1}); return true };
   // 40 giây đầu của một video: nhiều nhất 8 video một phút và 80 video một ngày, để dành lượt cho video bạn mở ra xem. Trả về false khi nên dừng lại
@@ -189,7 +189,7 @@ const pdTin = s=>{
 // ---- ô dán khoá: dùng trong tờ giấy nổi dưới video, trang #phu-de và Cài đặt ----
 const pdBox = {msg:'',tot:false,ban:false,hien:false};
 const pdHTML = kieu=>{ const noi=kieu==='noi'; // noi: ô này nằm trong tờ bật trò chuyện (mienphi.js), nên không kể chuyện phụ đề
-  const m=pdBox.msg?`<p class="note ${pdBox.tot?'good':''}" role="status">${esc(pdBox.msg)}</p>`:'', giu=noi?'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. Đừng gửi khoá cho ai.</p>':'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Đừng gửi khoá cho ai.</p>';
+  const m=pdBox.msg?`<p class="note ${pdBox.tot?'good':''}" role="status">${esc(pdBox.msg)}</p>`:'', giu=noi?'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. Đừng gửi khoá cho ai.</p>':'<p class="tip">Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Bấm Giải thích thì gửi câu đó và hai câu ngay trước. Đừng gửi khoá cho ai.</p>';
   if(gem.on()) return `<p class="state on"><b>Đang bật.</b> Video YouTube nào trong app cũng có phụ đề Anh và Việt, video bạn chọn từ máy cũng vậy.</p><p>${phu.dem()?`Đã có phụ đề cho ${phu.dem()} video, cất trên máy này.`:'Bản dịch nhanh hiện trước, bản dịch kỹ thay vào sau. Làm xong thì cất trên máy này, lần sau hiện ngay.'}</p>${m}<div class="btns"><button type="button" class="btn line" data-g="thu" ${pdBox.ban?'disabled':''}>${ico('redo')}<span>${pdBox.ban?'Đang thử khoá…':'Kiểm tra lại'}</span></button><button type="button" class="btn line" data-g="xoa">Xoá khoá khỏi máy này</button></div>${giu}`;
   return `<p>${noi?'':'Google Gemini nghe video, chép lời tiếng Anh từng câu rồi dịch sang tiếng Việt. '}Miễn phí, không cần thẻ ngân hàng. Làm ba bước này một lần thôi:</p><ol class="tips"><li>Bấm <b>Lấy khoá miễn phí</b>, đăng nhập Google.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), rồi bấm <b>Copy</b>.</li><li>Quay lại đây, bấm <b>Dán khoá</b>.</li></ol>
     <div class="btns"><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">${ico('out')}<span>Lấy khoá miễn phí</span></a><button type="button" class="btn" data-g="dan" ${pdBox.ban?'disabled':''}>${ico('key')}<span>${pdBox.ban?'Đang thử khoá…':'Dán khoá'}</span></button></div>
@@ -204,9 +204,39 @@ function pdGan(el,xong,kieu){
   el.oninput=e=>{ const v=e.target.value.trim(); if(v.length>=35&&/^[\w.-]+$/.test(v)) thu(v) }; el.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('input')){ e.preventDefault(); thu(e.target.value.trim()) } };
   if(!pdBox.ban&&!pdBox.tot) pdBox.msg=''; ve(); pdBox.msg='';
 }
-const pdMo = ()=>sheet('<div class="wsheet"><h2>Phụ đề Anh và Việt</h2><div class="pdb"></div></div>',d=>pdGan($('.pdb',d),()=>setTimeout(shut,1400)));
+const pdMo = (ten='Phụ đề Anh và Việt')=>sheet(`<div class="wsheet"><h2>${esc(ten)}</h2><div class="pdb"></div></div>`,d=>pdGan($('.pdb',d),()=>setTimeout(shut,1400)));
 // nói theo một câu trong video: nghe đúng câu đó, nói lại, máy chấm từng từ
 const pdNoi = (x,nghe)=>sheet('<div class="wsheet"><h2>Nói theo câu này</h2><div class="sb" data-live></div></div>',d=>{ sayBox($('.sb',d),x.t,{vi:x.vi,mau:nghe,dung:()=>tube.pause()}); nghe(); d.onclose=()=>{ silence(); tube.pause(); d.onclose=null } });
+
+// ---- giải thích nhanh câu đang nghe ----
+// Chỉ gửi ba thứ: tên video, câu đó và hai câu ngay trước (video trong máy thì không gửi tên). Không gửi gì về người học. Câu nào hỏi rồi thì cất trên máy này, cạnh phụ đề, nên bấm lại là có ngay, không tốn thêm lượt.
+const giaiCau = (()=>{
+  const LOI=`A Vietnamese learner of English, around level A2, is watching a short clip and wants one line explained quickly.
+Answer in natural Vietnamese with full diacritics: 3 or 4 short lines, at most 70 words in all.
+- First, the one or two most useful things in THE LINE for real conversation, one per line. Idioms, phrasal verbs, slang, spoken forms such as gonna, and set phrases come first; if there are none, take the phrase the learner can reuse most. Write each as **the English words**: what they mean here, then when people say it.
+- The last line starts with "Sắc thái:" and says how the line sounds in this scene (polite, teasing, worried, sarcastic…) and what the speaker really wants.
+The learner already sees a translation, so do not translate the whole line. Use the earlier lines only to understand the scene, and never make up facts about the story. No greeting, no heading, no numbering.`;
+  const dang=new Map(); let hang=Promise.resolve(); // dang: câu đang hỏi dở, để bấm hai lần cũng chỉ hỏi một lần
+  const khoa=(L,k)=>hid([k-2,k-1,k].map(i=>L[i]?.t||'').join('|')), gon=t=>String(t||'').split('\n').map(x=>x.replace(/^\s*(?:[-•*]\s+|\d+[.)]\s+|#+\s*)/,'').trim()).filter(Boolean).slice(0,5).join('\n');
+  const cat=(id,kh,t)=>hang=hang.then(async()=>{ const r=await khoChu.lay('gt:'+id); await khoChu.cat({id:'gt:'+id,m:{...r?.m,[kh]:t},d:Date.now()}) }).catch(()=>{});
+  async function hoi({id,ten,L,k},onText){
+    const kh=khoa(L,k), cu=(await khoChu.lay('gt:'+id))?.m?.[kh]; if(cu) return cu; const x=dang.get(id+kh); if(x){ x.nghe=onText; if(x.t) onText?.(x.t); return x.p }
+    if(!gem.on()&&!aiOn()) throw gem.oops('gt_khoa'); const y={t:'',nghe:onText,p:null}; dang.set(id+kh,y);
+    const nhan=r=>{ y.t=gon(r.text); if(y.t) y.nghe?.(y.t) }, truoc=[k-2,k-1].map(i=>L[i]?.t).filter(Boolean), cau=`${LOI}\n\n${ten?`Clip: "${ten}"\n`:''}${truoc.length?`Earlier lines:\n${truoc.map(t=>'"'+t+'"').join('\n')}\n`:''}THE LINE: "${L[k].t}"`;
+    y.p=(async()=>{ try{ const r=await (gem.on()?thayG.hoi(cau,{tai:true,onText:nhan}):ask(cau,{onText:nhan})), t=gon(r.text); if(!t) throw gem.oops('gem_chan'); await cat(id,kh,t); return t } finally{ dang.delete(id+kh) } })(); return y.p }
+  return {hoi,bo:id=>khoChu.bo('gt:'+id)};
+})();
+const giaiLoi = e=>e?.code==='gt_khoa'?'Cần khoá Gemini miễn phí để giải thích câu này. Dán một lần là dùng được mãi.':e?.code==='gem_chan'?'Google không giải thích câu này. Bấm vào từng từ trên dòng chữ để xem nghĩa nhé.':aiFail(e)||'Chưa hỏi được. Bấm Thử lại.';
+// tờ giải thích. o: id (mã video), ten, L (các câu), k (câu thứ mấy), nghe (phát lại câu đó), dung (dừng phim)
+function giaiMo(o){ const x=o.L[o.k];
+  sheet(`<div class="wsheet gtk"><p class="gtd">${ico('brain')}<span>Giải thích</span></p><h2 class="sen" lang="en">${esc(x.t)}</h2>${x.vi?`<p class="gtv">${esc(x.vi)}</p>`:''}<div class="gtb" aria-live="polite"></div><div class="btns"><button type="button" class="btn soft" data-gt="nghe">${ico('redo')}<span>Nghe lại câu này</span></button></div></div>`,d=>{ const b=$('.gtb',d);
+    const ve=(t,xong)=>{ if(b.isConnected) b.innerHTML=md(t).replace('<p>Sắc thái:','<p class="gts"><b>Sắc thái:</b>')+(xong?'<p class="tip">Máy giải thích, có thể sai vài chỗ.</p>':'') };
+    const hoi=async()=>{ b.innerHTML='<p class="wait">Đang xem câu này…</p>'; try{ ve(await giaiCau.hoi(o,t=>ve(t)),true) }catch(e){ if(b.isConnected) b.innerHTML=`<p class="note">${esc(giaiLoi(e))}</p><button type="button" class="btn sm" data-gt="${/^(gt_khoa|key_)/.test(e?.code||'')?'khoa':'lai'}">${/^(gt_khoa|key_)/.test(e?.code||'')?`${ico('key')}<span>Dán khoá</span>`:`${ico('redo')}<span>Thử lại</span>`}</button>` } };
+    $('.gtk',d).onclick=e=>{ const v=e.target.closest('[data-gt]')?.dataset.gt; if(v==='nghe') o.nghe(); if(v==='lai') hoi(); if(v==='khoa') pdMo('Khoá Gemini miễn phí') }; d.onclose=()=>{ o.dung(); d.onclose=null }; hoi() });
+}
+// nút nhỏ ngay dưới dòng chữ, chung cho video YouTube (d: y) và phim có sẵn (d: r)
+const nutGiai = d=>`<button type="button" class="gtn" data-${d}="giai" aria-label="Giải thích câu này">${ico('brain')}<span>Giải thích</span></button>`;
+
 ROOMS['phu-de']={open(root){
   const el=frame(root,{title:'Phụ đề Anh và Việt',sk:'nghe',lead:'Mọi video YouTube trong app có chữ Anh to, chữ Việt nhỏ ở dưới, khớp từng câu. Bấm vào từ nào là xem nghĩa từ đó.',back:['#nghe','Nghe']});
   el.innerHTML='<div class="card pdb pdt"></div><div class="btns"></div>'; const nut=()=>{ $('.btns:last-child',el).innerHTML=gem.on()?`<a class="btn big" href="#phim-${nextFilm()}">${ico('film')}<span>Mở một cảnh phim</span></a>`:'' }; pdGan($('.pdb',el),nut); nut();

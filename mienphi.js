@@ -8,7 +8,7 @@ const thayG = (()=>{
   const doi=x=>(typeof x==='string'?[{role:'user',content:x}]:x).map(m=>({role:m.role==='assistant'?'model':'user',parts:m.parts||[{text:String(m.content)}]}));
   // lượt miễn phí của Google tính lại lúc nửa đêm giờ California
   const lucLai=()=>{ const d=new Date(), p=new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'})); return +d+864e5-((p.getHours()*60+p.getMinutes())*60+p.getSeconds())*1e3 };
-  // o.tai: nhờ nghe một đoạn thu, việc này đã xin phép riêng
+  // o.tai: việc không cần bật trò chuyện, chỉ cần có khoá: nghe giúp một đoạn thu (đã xin phép riêng), giải thích một câu phim (không kèm gì về bạn)
   async function hoi(input,o={},lan=0){
     if(!(o.tai?gem.on():on())) throw gem.oops('key_bad','',{gem:1}); const c=gem.get(), ky=o.effort==='medium', M=xep(c.list,ky).filter(m=>!(c.het?.[m]>Date.now())); let loi=gem.oops('gem_het'), chan=0;
     for(const m of M){ let ban=0; for(;;){ const kn=!gem.get().nghi?.[m];
