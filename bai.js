@@ -285,7 +285,234 @@ What do you do next?|Rồi bạn làm gì?|Then I ride my motorbike to work.|R�
 What happens in the afternoon?|Buổi chiều thì sao?|I work until five thirty, and then I go home.|Tôi làm tới năm rưỡi rồi về nhà.
 What do you do at night?|Buổi tối bạn làm gì?|At night, I cook, study, and relax.|Buổi tối tôi nấu ăn, học bài và nghỉ ngơi.
 What is the best part of your day?|Lúc nào trong ngày là vui nhất?|The best part of my day is dinner with my family.|Vui nhất trong ngày là bữa tối với gia đình.
-=the best part:phần hay nhất|ride my motorbike:chạy xe máy|and then:rồi sau đó|study:học bài|family:gia đình|go home:về nhà`
+=the best part:phần hay nhất|ride my motorbike:chạy xe máy|and then:rồi sau đó|study:học bài|family:gia đình|go home:về nhà`,
+2:`@Sở thích|Hobbies|so-thich
+#Lúc rảnh tôi làm gì|My free time
+>Let's talk about free time. What do you like doing when you have an hour to yourself?|Mình nói về lúc rảnh nhé. Có một tiếng cho riêng mình thì bạn thích làm gì?|I like cooking something new.|Tôi thích nấu món gì đó mới.
+What do you do in your free time?|Lúc rảnh bạn làm gì?|I like cooking and watching short videos.|Tôi thích nấu ăn và xem video ngắn.
+How much free time do you have?|Bạn có bao nhiêu thời gian rảnh?|I only have about two hours a day.|Mỗi ngày tôi chỉ có chừng hai tiếng.
+What do you like best?|Bạn thích gì nhất?|I love cooking because it clears my head.|Tôi mê nấu ăn vì nó làm đầu óc nhẹ đi.
+Do you do it alone?|Bạn làm một mình à?|My kids sometimes help me, so it gets messy.|Mấy đứa nhỏ đôi khi phụ tôi nên hơi bừa.
+Do you want more free time?|Bạn có muốn rảnh hơn không?|Yes, I'd like one free afternoon every week.|Có, tôi muốn mỗi tuần có một buổi chiều rảnh.
+=free time:thời gian rảnh|clear my head:làm đầu óc nhẹ đi|messy:bừa bộn|alone:một mình|short video:video ngắn|pastime:trò giải trí
+#Đọc sách|Reading
+>Let's talk about reading. What was the last book you enjoyed?|Mình nói về đọc sách nhé. Cuốn gần nhất bạn thấy hay là cuốn nào?|It was a book about a man who lost everything.|Đó là cuốn sách về một người mất hết tất cả.
+Do you like reading?|Bạn có thích đọc sách không?|I enjoy reading, but I read slowly.|Tôi thích đọc sách, nhưng đọc chậm.
+What kind of books do you like?|Bạn thích loại sách nào?|I like reading true stories about real people.|Tôi thích đọc chuyện thật về người thật.
+When do you read?|Bạn đọc lúc nào?|I read ten pages before I go to bed.|Tôi đọc mười trang trước khi đi ngủ.
+What are you reading now?|Giờ bạn đang đọc gì?|Right now, I'm reading a book about money.|Giờ tôi đang đọc một cuốn sách về tiền bạc.
+Paper books or e-books?|Sách giấy hay sách điện tử?|I like paper books because they smell good.|Tôi thích sách giấy vì có mùi thơm.
+=true story:chuyện có thật|page:trang sách|paper book:sách giấy|e-book:sách điện tử|smell:mùi, ngửi|novel:tiểu thuyết
+#Chụp ảnh|Taking photos
+>Let's talk about photos. What is the best picture on your phone?|Mình nói về ảnh nhé. Tấm đẹp nhất trong điện thoại bạn là tấm nào?|It's a picture of my kids in the rain.|Đó là tấm chụp mấy đứa nhỏ dưới mưa.
+Do you like taking photos?|Bạn có thích chụp ảnh không?|I love taking photos with my phone.|Tôi mê chụp ảnh bằng điện thoại.
+What do you take photos of?|Bạn chụp những gì?|I take photos of food, streets, and my kids.|Tôi chụp đồ ăn, phố xá và mấy đứa nhỏ.
+When is the best time to take photos?|Chụp lúc nào đẹp nhất?|Early morning is best because the light is soft.|Sáng sớm là đẹp nhất vì ánh sáng dịu.
+Do you share your photos?|Bạn có chia sẻ ảnh không?|I share a few with my close friends.|Tôi chia sẻ vài tấm với bạn thân.
+How many photos are on your phone?|Điện thoại bạn có bao nhiêu ảnh?|I have thousands, so my phone is always full.|Tôi có mấy nghìn tấm nên điện thoại lúc nào cũng đầy.
+=take a photo:chụp ảnh|light:ánh sáng|soft:dịu, mềm|share:chia sẻ|thousands:hàng nghìn|delete:xóa
+#Nghe nhạc|Listening to music
+>Let's talk about music. What song do you play again and again?|Mình nói về âm nhạc nhé. Bài nào bạn nghe đi nghe lại?|I play an old love song every morning.|Sáng nào tôi cũng bật một bài tình ca cũ.
+What kind of music do you like?|Bạn thích loại nhạc nào?|I like listening to old love songs.|Tôi thích nghe tình khúc cũ.
+When do you listen to music?|Bạn nghe nhạc khi nào?|I listen to music when I clean the house.|Tôi nghe nhạc lúc dọn nhà.
+Who is your favorite singer?|Bạn thích ca sĩ nào nhất?|My favorite singer is from my parents' time.|Ca sĩ tôi thích nhất là người thời bố mẹ tôi.
+Can you play an instrument?|Bạn biết chơi nhạc cụ không?|I can play the guitar a little.|Tôi chơi được ghi-ta chút chút.
+Do you sing?|Bạn có hát không?|I only sing in the shower, so nobody complains.|Tôi chỉ hát trong phòng tắm nên không ai than phiền.
+=love song:tình khúc|singer:ca sĩ|instrument:nhạc cụ|guitar:đàn ghi-ta|favorite:yêu thích nhất|complain:than phiền
+#Xem phim ở nhà|Watching movies at home
+>Let's talk about movies. What do you like watching when you're tired?|Mình nói về phim nhé. Lúc mệt bạn thích xem gì?|I like comedies because I don't have to think.|Tôi thích phim hài vì không phải nghĩ.
+Do you like watching movies?|Bạn có thích xem phim không?|I enjoy watching movies on Friday nights.|Tôi thích xem phim vào tối thứ Sáu.
+What kind of movies do you like?|Bạn thích thể loại nào?|I like comedies because life is serious enough.|Tôi thích phim hài vì cuộc sống đã đủ nghiêm túc rồi.
+Do you like scary movies?|Bạn có thích phim ma không?|I hate scary movies because I can't sleep after.|Tôi ghét phim ma vì xem xong không ngủ được.
+Who do you watch with?|Bạn xem với ai?|I watch with my sister, and we eat popcorn.|Tôi xem với chị gái, hai chị em ăn bỏng ngô.
+Do you use subtitles?|Bạn có bật phụ đề không?|Now I turn on English subtitles, so I learn too.|Giờ tôi bật phụ đề tiếng Anh nên học luôn được.
+=comedy:phim hài|serious:nghiêm túc|scary movie:phim ma|popcorn:bỏng ngô|subtitles:phụ đề|turn on:bật
+#Trồng cây|Growing plants
+>Let's talk about plants. Do you have anything green at home?|Mình nói về cây cối nhé. Nhà bạn có cây gì xanh không?|I have some herbs on my balcony.|Tôi có ít rau thơm ngoài ban công.
+Do you grow anything at home?|Ở nhà bạn có trồng gì không?|I love growing small plants on my balcony.|Tôi thích trồng cây nhỏ ngoài ban công.
+What do you grow?|Bạn trồng gì?|I grow herbs, chilies, and a few flowers.|Tôi trồng rau thơm, ớt và vài chậu hoa.
+Is it hard to take care of them?|Chăm có khó không?|It's easy because I water them every morning.|Dễ thôi, vì sáng nào tôi cũng tưới.
+Did any plants die?|Có cây nào chết không?|One died because I gave it too much water.|Một cây chết vì tôi tưới nhiều nước quá.
+Why do you like it?|Sao bạn thích việc này?|I feel calm when I see something green.|Nhìn thấy màu xanh là tôi thấy bình yên.
+=grow:trồng, lớn lên|balcony:ban công|herbs:rau thơm|water the plants:tưới cây|take care of:chăm sóc|calm:bình yên
+#Chơi game|Playing games
+>Let's talk about games. What games did you play as a child?|Mình nói về trò chơi nhé. Hồi nhỏ bạn chơi trò gì?|I played chess with my grandfather.|Tôi chơi cờ với ông.
+Do you play games?|Bạn có chơi game không?|I like playing simple games on my phone.|Tôi thích chơi mấy trò đơn giản trên điện thoại.
+How long do you play?|Bạn chơi bao lâu?|I play for twenty minutes, so it's not too bad.|Tôi chơi hai mươi phút nên cũng không sao.
+Do you play with other people?|Bạn có chơi với người khác không?|I play chess online with an old friend.|Tôi chơi cờ trên mạng với một người bạn cũ.
+Do you usually win?|Bạn có hay thắng không?|My friend always wins because he thinks faster.|Bạn tôi luôn thắng vì cậu ấy nghĩ nhanh hơn.
+Are games bad for children?|Game có hại cho trẻ con không?|I think a little is fine, but not all night.|Tôi nghĩ một chút thì được, đừng chơi cả đêm.
+=chess:cờ vua|online:trên mạng|win:thắng|lose:thua|level:màn chơi, cấp|all night:suốt đêm
+#Nuôi thú cưng|My pet
+>Let's talk about pets. Are you a dog person or a cat person?|Mình nói về thú cưng nhé. Bạn thích chó hay thích mèo?|I'm a dog person because dogs are always happy.|Tôi thích chó vì chó lúc nào cũng vui.
+Do you have a pet?|Bạn có nuôi con gì không?|I have a small brown dog named Mít.|Tôi có một con chó nhỏ màu nâu tên Mít.
+What is he like?|Nó thế nào?|He loves running and barking at the mailman.|Nó mê chạy và sủa người đưa thư.
+Who takes care of him?|Ai chăm nó?|I feed him, and my son walks him.|Tôi cho nó ăn, con trai tôi dắt nó đi dạo.
+Is it expensive to have a dog?|Nuôi chó có tốn kém không?|Dog food is cheap, but the vet is expensive.|Đồ ăn cho chó thì rẻ, nhưng bác sĩ thú y thì đắt.
+Why do you love him?|Sao bạn thương nó?|He's always happy when I come home.|Lúc nào tôi về nó cũng mừng.
+=pet:thú cưng|bark:sủa|feed:cho ăn|walk the dog:dắt chó đi dạo|vet:bác sĩ thú y|expensive:đắt
+#Vẽ và làm đồ thủ công|Drawing and making things
+>Let's talk about making things. What was the last thing you made by hand?|Mình nói về việc tự làm đồ nhé. Thứ gần nhất bạn tự tay làm là gì?|I made a birthday card for a friend.|Tôi làm một tấm thiệp sinh nhật tặng bạn.
+Do you like making things?|Bạn có thích tự làm đồ không?|I enjoy making things with my hands.|Tôi thích tự tay làm đồ.
+What do you make?|Bạn làm gì?|I draw cards and sew small bags.|Tôi vẽ thiệp và may túi nhỏ.
+Who taught you?|Ai dạy bạn?|My grandmother taught me to sew by hand.|Bà tôi dạy tôi khâu tay.
+What do you do with them?|Làm xong bạn để làm gì?|I give them to friends, so they feel special.|Tôi tặng bạn bè nên họ thấy được quý.
+Are you good at drawing?|Bạn vẽ đẹp không?|Not really, but I like trying new colors.|Không hẳn, nhưng tôi thích thử màu mới.
+=by hand:bằng tay|draw:vẽ|sew:may, khâu|card:tấm thiệp|special:đặc biệt|try something new:thử cái mới
+@Đi chơi với bạn|Going out|di-choi
+#Đi chơi Tết|Going out for Tết
+>Happy New Year! Who did you visit during Tết?|Chúc mừng năm mới! Tết này bạn đi thăm ai?|I visited my grandparents and two uncles.|Tôi đi thăm ông bà và hai người chú.
+What do you do during Tết?|Tết bạn làm gì?|We visit our relatives in the first three days.|Ba ngày đầu chúng tôi đi thăm họ hàng.
+Do children get money?|Trẻ con có được tiền không?|Children love getting red envelopes with lucky money.|Trẻ con thích được bao lì xì đỏ có tiền mừng.
+Where do people go for fun?|Mọi người đi chơi ở đâu?|People enjoy going to temples and flower streets.|Mọi người thích đi chùa và đường hoa.
+What do you eat?|Bạn ăn gì?|We eat sticky rice cakes until we're too full.|Chúng tôi ăn bánh chưng tới no căng.
+Do you like Tết?|Bạn có thích Tết không?|I love Tết because everybody comes home.|Tôi yêu Tết vì ai cũng về nhà.
+=relative:họ hàng|red envelope:bao lì xì|lucky money:tiền mừng tuổi|temple:chùa, đền|sticky rice cake:bánh chưng|full:no
+#Rủ đi cà phê|Inviting a friend for coffee
+>Hey, I'm near your office. Do you want to get some coffee?|Này, tôi đang ở gần chỗ bạn làm. Đi cà phê không?|Sure! Give me ten minutes.|Đi chứ! Cho tôi mười phút.
+Hey, are you free this afternoon?|Này, chiều nay bạn rảnh không?|I'm free after three. What's up?|Sau ba giờ tôi rảnh. Có gì thế?
+Do you want to get some coffee?|Bạn muốn đi cà phê không?|Sure, I'd love to get some coffee.|Đi chứ, tôi thích quá.
+Where should we go?|Mình đi đâu?|Let's try the new place near my office.|Thử quán mới gần chỗ tôi làm đi.
+What time should we meet?|Mấy giờ mình gặp?|Let's meet at three thirty by the front door.|Gặp nhau lúc ba rưỡi ở cửa trước nhé.
+Can I bring a friend?|Tôi dẫn thêm bạn được không?|Of course, I like meeting new people.|Được chứ, tôi thích gặp người mới.
+=be free:rảnh|What's up?:Có chuyện gì thế?|I'd love to:tôi rất muốn|let's:mình cùng... đi|front door:cửa trước|bring:mang theo, dẫn theo
+#Rủ đi xem phim|Inviting a friend to a movie
+>Hi! There's a funny movie tonight. Do you want to come with me?|Chào bạn! Tối nay có phim vui lắm. Đi xem với tôi không?|That sounds fun. What time does it start?|Nghe vui đấy. Mấy giờ chiếu?
+Do you want to see a movie tonight?|Tối nay đi xem phim không?|That sounds fun. What's playing?|Nghe vui đấy. Đang chiếu phim gì?
+There's a new comedy. Is that okay?|Có phim hài mới. Được không?|Yes, I need a good laugh this week.|Được, tuần này tôi cần cười một trận.
+What time is good for you?|Mấy giờ thì tiện cho bạn?|I finish work at six, so seven is perfect.|Sáu giờ tôi xong việc nên bảy giờ là đẹp.
+Should we buy tickets now?|Mình mua vé luôn không?|Yes, I'll buy the tickets on my phone.|Ừ, để tôi mua vé trên điện thoại.
+Do you want to eat first?|Bạn muốn ăn trước không?|Let's eat noodles first because movies make me hungry.|Ăn mì trước đi, vì xem phim là tôi đói.
+=tonight:tối nay|sound fun:nghe vui đấy|What's playing?:Đang chiếu phim gì?|ticket:vé|good for you:tiện cho bạn|a good laugh:một trận cười
+#Từ chối khéo|Saying no nicely
+>Hi! I'm having a party on Saturday. Can you come?|Chào bạn! Thứ Bảy này tôi mở tiệc. Bạn tới được không?|I'd love to, but I have to work.|Tôi muốn lắm, nhưng tôi phải đi làm.
+Do you want to come to my party on Saturday?|Thứ Bảy tới dự tiệc nhà tôi nhé?|I'd love to, but I can't this Saturday.|Tôi muốn lắm, nhưng thứ Bảy này không được.
+Oh, are you busy?|Ồ, bạn bận à?|I have to visit my parents, so I'll be away.|Tôi phải về thăm bố mẹ nên không có ở đây.
+Can you come later that night?|Tối muộn bạn ghé được không?|I'm afraid I'll get back too late.|Tôi e là về trễ quá.
+That's too bad.|Tiếc quá.|I'm sorry, but thank you for asking me.|Xin lỗi nhé, cảm ơn bạn đã rủ tôi.
+Maybe next time?|Để lần sau nhé?|Definitely. Can we have lunch next week instead?|Nhất định rồi. Tuần sau mình ăn trưa bù nhé?
+=I'd love to, but:tôi muốn lắm, nhưng|I'm afraid:tôi e là|too bad:tiếc quá|instead:thay vào đó|next time:lần sau|definitely:nhất định rồi
+#Món quà|A gift
+>Let's talk about gifts. What is the best gift you ever got?|Mình nói về quà nhé. Món quà quý nhất bạn từng nhận là gì?|It was a letter from my daughter.|Đó là một lá thư của con gái tôi.
+Do you like giving gifts?|Bạn có thích tặng quà không?|I like giving gifts more than getting them.|Tôi thích tặng quà hơn là nhận quà.
+What did you give last time?|Lần gần nhất bạn tặng gì?|I gave my mom a warm red scarf.|Tôi tặng mẹ một chiếc khăn đỏ ấm.
+Did she like it?|Mẹ có thích không?|She loved it, so she wears it every day.|Mẹ thích lắm nên ngày nào cũng quàng.
+What is the best gift you ever got?|Món quà quý nhất bạn từng nhận?|My best gift was a letter from my daughter.|Món quà quý nhất của tôi là lá thư của con gái.
+Do gifts have to be expensive?|Quà có cần phải đắt không?|No, small things are fine because the thought counts.|Không, món nhỏ cũng được vì tấm lòng mới quý.
+=gift:món quà|scarf:khăn quàng|warm:ấm|letter:lá thư|the thought counts:tấm lòng mới quý|wrap:gói quà
+#Đổi giờ hẹn|Changing the plan
+>Hi, it's me. Are we still meeting at five?|Chào, tôi đây. Mình vẫn gặp lúc năm giờ chứ?|I'm sorry, I'm running late. Can we meet at six?|Xin lỗi, tôi đang bị trễ. Sáu giờ gặp được không?
+Are we still meeting at five?|Mình vẫn gặp lúc năm giờ chứ?|I'm so sorry, but I'm running late.|Tôi xin lỗi quá, tôi đang bị trễ.
+What happened?|Có chuyện gì vậy?|My meeting is still going, so I can't leave.|Cuộc họp chưa xong nên tôi chưa đi được.
+When can you get here?|Bao giờ bạn tới được?|Can we make it five forty-five instead?|Mình dời sang năm giờ bốn lăm được không?
+That's fine. Same place?|Được thôi. Vẫn chỗ cũ chứ?|Same place, and the coffee is on me.|Vẫn chỗ cũ, cà phê tôi mời.
+Okay, call me when you leave.|Được, lúc đi thì gọi tôi nhé.|Thanks for waiting. I'll text you on the way.|Cảm ơn bạn đã đợi. Trên đường tôi nhắn nhé.
+=running late:đang bị trễ|make it:dời sang (giờ khác)|same place:chỗ cũ|it's on me:tôi mời|leave:rời đi|wait:đợi
+#Đi hát karaoke|A karaoke night
+>Let's talk about karaoke. What song do you always sing?|Mình nói về karaoke nhé. Bài tủ của bạn là bài nào?|I always sing an old song from the nineties.|Tôi luôn hát một bài cũ từ những năm chín mươi.
+Do you like karaoke?|Bạn có thích karaoke không?|I love singing karaoke with my coworkers.|Tôi mê hát karaoke với đồng nghiệp.
+Are you a good singer?|Bạn hát hay không?|I'm terrible, but I'm very loud.|Tôi hát dở tệ, nhưng rất to.
+What do you sing?|Bạn hát bài gì?|I always sing the same two old songs.|Lúc nào tôi cũng hát đúng hai bài cũ đó.
+How long do you stay?|Các bạn hát tới mấy giờ?|We usually stay for three hours and order fruit.|Chúng tôi thường hát ba tiếng và gọi trái cây.
+Why is it so popular?|Sao nó được ưa chuộng thế?|It's fun because nobody cares about your voice.|Vui vì chẳng ai để ý giọng bạn thế nào.
+=karaoke:karaoke|loud:to tiếng|order:gọi (món)|fruit:trái cây|popular:được ưa chuộng|voice:giọng
+#Một buổi tối đi chơi|A night out
+>Tell me about a fun night with your friends. Where did you go?|Kể tôi nghe một tối vui với bạn bè đi. Các bạn đi đâu?|We walked around the lake and ate ice cream.|Chúng tôi đi quanh hồ và ăn kem.
+Did you go out last night?|Tối qua bạn có đi chơi không?|Yes, I went out with two old friends.|Có, tôi đi chơi với hai người bạn cũ.
+Where did you go?|Các bạn đi đâu?|We walked around the lake and ate ice cream.|Chúng tôi đi quanh hồ và ăn kem.
+What did you talk about?|Các bạn nói chuyện gì?|We talked about work, kids, and old teachers.|Chúng tôi nói chuyện công việc, con cái và thầy cô cũ.
+What time did you get home?|Mấy giờ bạn về tới nhà?|I got home at eleven because we lost track of time.|Mười một giờ tôi mới về vì mải vui quên giờ.
+Did you have a good time?|Có vui không?|I had a great time, so we'll do it again.|Vui lắm, nên chúng tôi sẽ đi nữa.
+=a night out:một tối đi chơi|walk around:đi dạo quanh|ice cream:kem|lose track of time:mải mê quên giờ|have a great time:chơi rất vui|do it again:làm lại lần nữa
+#Tán chuyện về sở thích|Small talk about hobbies
+>So, what do you like doing on weekends?|Thế cuối tuần bạn thích làm gì?|I'm really into cooking these days.|Dạo này tôi rất mê nấu ăn.
+So, what do you like doing on weekends?|Thế cuối tuần bạn thích làm gì?|I'm really into cooking these days.|Dạo này tôi rất mê nấu ăn.
+How did you get into that?|Sao bạn lại mê món đó?|I started because eating out was too expensive.|Tôi bắt đầu vì ăn ngoài tốn quá.
+What's your best dish?|Món nào bạn nấu ngon nhất?|My fried rice is good, but my soup is better.|Cơm rang của tôi ngon, nhưng canh còn ngon hơn.
+Can you teach me?|Dạy tôi được không?|Sure, come over on Sunday, and we'll cook.|Được, Chủ nhật qua nhà tôi, mình cùng nấu.
+Great! What should I bring?|Hay quá! Tôi mang gì tới?|Just bring yourself and something cold to drink.|Cứ tới là được, thêm món gì mát để uống.
+=be into:rất mê|these days:dạo này|get into:bắt đầu mê|eat out:ăn ngoài|dish:món ăn|come over:qua nhà chơi
+@Thể thao|Sport and exercise|the-thao
+#Đi bộ|Walking
+>Let's talk about walking. Where do you like to go for a walk?|Mình nói về đi bộ nhé. Bạn thích đi dạo ở đâu?|I like the park near my house.|Tôi thích công viên gần nhà.
+Do you exercise every day?|Ngày nào bạn cũng tập thể dục à?|I like walking for thirty minutes every evening.|Tối nào tôi cũng thích đi bộ ba mươi phút.
+Where do you walk?|Bạn đi bộ ở đâu?|I walk around the park near my house.|Tôi đi quanh công viên gần nhà.
+Do you walk fast?|Bạn đi nhanh không?|I walk fast at first and then slow down.|Lúc đầu tôi đi nhanh rồi chậm lại.
+Do you listen to something?|Bạn có nghe gì không?|I listen to English, so I do two things at once.|Tôi nghe tiếng Anh nên làm được hai việc một lúc.
+Does it help?|Có tác dụng không?|Yes, I sleep better because my body is tired.|Có, tôi ngủ ngon hơn vì người mệt.
+=park:công viên|fast:nhanh|slow down:chậm lại|at once:cùng một lúc|body:cơ thể|step:bước chân
+#Chạy bộ|Running
+>Let's talk about running. Do you run, or do you only run when you're late?|Mình nói về chạy bộ nhé. Bạn có chạy bộ không, hay chỉ chạy lúc trễ giờ?|I only run when I'm late for work!|Tôi chỉ chạy lúc trễ giờ làm thôi!
+Do you like running?|Bạn có thích chạy bộ không?|I started running because I wanted to lose weight.|Tôi bắt đầu chạy vì muốn giảm cân.
+How far do you run?|Bạn chạy bao xa?|I run three kilometers, three times a week.|Tôi chạy ba cây số, tuần ba lần.
+Was it hard in the beginning?|Lúc mới chạy có khó không?|The first week, I couldn't breathe.|Tuần đầu tôi thở không ra hơi.
+What helped you keep going?|Điều gì giúp bạn không bỏ?|My friend runs with me, so I never skip.|Bạn tôi chạy cùng nên tôi không bỏ buổi nào.
+What's your next goal?|Mục tiêu tiếp theo là gì?|I'd like to run five kilometers without stopping.|Tôi muốn chạy năm cây số không nghỉ.
+=lose weight:giảm cân|kilometer:cây số|breathe:thở|keep going:tiếp tục, không bỏ|sweat:mồ hôi|without stopping:không dừng
+#Bóng đá|Soccer
+>Let's talk about soccer. Do you like playing or just watching?|Mình nói về bóng đá nhé. Bạn thích đá hay chỉ xem?|I like watching because I'm a terrible player.|Tôi thích xem vì tôi đá dở lắm.
+Do you play soccer?|Bạn có chơi bóng đá không?|I love playing soccer with my neighbors.|Tôi mê đá bóng với hàng xóm.
+When do you play?|Các bạn đá khi nào?|We play on Sunday mornings at a school field.|Sáng Chủ nhật chúng tôi đá ở sân trường.
+What position do you play?|Bạn đá vị trí nào?|I'm the goalkeeper because I hate running.|Tôi bắt gôn vì ghét chạy.
+Does your team win a lot?|Đội bạn có hay thắng không?|We lose a lot, but we laugh more.|Chúng tôi thua nhiều, nhưng cười còn nhiều hơn.
+What do you do after the game?|Đá xong các bạn làm gì?|After the game, the losers buy iced tea.|Đá xong, đội thua mời trà đá.
+=soccer:bóng đá|field:sân bóng|goalkeeper:thủ môn|team:đội|score a goal:ghi bàn|iced tea:trà đá
+#Bơi|Swimming
+>Let's talk about swimming. How did you learn to swim?|Mình nói về bơi nhé. Bạn học bơi thế nào?|My father taught me in the river.|Bố dạy tôi bơi ở sông.
+Can you swim?|Bạn biết bơi không?|I can swim, but I'm not very fast.|Tôi biết bơi, nhưng không nhanh lắm.
+Where do you go swimming?|Bạn bơi ở đâu?|I enjoy swimming at a pool near my office.|Tôi thích bơi ở hồ bơi gần chỗ làm.
+How often do you go?|Bạn đi bao lâu một lần?|I go twice a week in the summer.|Mùa hè tôi đi hai lần một tuần.
+Why do you like it?|Sao bạn thích bơi?|I like it because the water is so quiet.|Tôi thích vì dưới nước yên lắm.
+What do you need to bring?|Cần mang gì theo?|I bring goggles, a towel, and dry clothes.|Tôi mang kính bơi, khăn tắm và quần áo khô.
+=swim:bơi|swimming pool:hồ bơi|twice a week:hai lần một tuần|goggles:kính bơi|towel:khăn tắm|dry:khô
+#Phòng gym|At the gym
+>Let's talk about the gym. Do you enjoy working out?|Mình nói về phòng gym nhé. Bạn có thích tập không?|I don't enjoy it, but I feel good after.|Tôi không thích lắm, nhưng tập xong thấy khỏe.
+Do you go to the gym?|Bạn có đi tập gym không?|I joined a gym last month.|Tháng trước tôi đăng ký một phòng gym.
+What do you do there?|Bạn tập gì ở đó?|I lift light weights and use the bike.|Tôi nâng tạ nhẹ và đạp xe tại chỗ.
+Do you have a trainer?|Bạn có huấn luyện viên không?|I can't pay for one, so I watch videos.|Tôi không đủ tiền thuê nên xem video.
+How do you feel after?|Tập xong thấy thế nào?|My arms hurt, but I feel strong.|Tay tôi đau, nhưng thấy khỏe.
+Will you keep going?|Bạn sẽ tập tiếp chứ?|I think so because I already paid for a year.|Chắc vậy, vì tôi đóng tiền cả năm rồi.
+=gym:phòng tập|join:tham gia, đăng ký|lift weights:nâng tạ|trainer:huấn luyện viên|hurt:đau|pay for:trả tiền cho
+#Yoga|Yoga
+>Let's talk about yoga. Have you ever tried it?|Mình nói về yoga nhé. Bạn tập thử bao giờ chưa?|Yes, but my legs shake every time.|Rồi, nhưng lần nào chân tôi cũng run.
+Have you ever tried yoga?|Bạn tập yoga bao giờ chưa?|Yes, I do yoga at home with a video.|Rồi, tôi tập yoga ở nhà theo video.
+Is it easy?|Có dễ không?|It looks easy, but my legs start shaking.|Nhìn thì dễ, nhưng chân tôi run hết lên.
+What's the best part?|Phần nào thích nhất?|I love lying still at the end.|Tôi thích nhất lúc nằm yên ở cuối buổi.
+Does it help your back?|Có giúp lưng bạn không?|My back feels better, so I sit up straight.|Lưng tôi đỡ hơn nên ngồi thẳng được.
+Do you do it in the morning?|Bạn tập buổi sáng à?|Yes, I like stretching before everyone wakes up.|Ừ, tôi thích giãn người trước khi cả nhà dậy.
+=stretch:giãn người|shake:run|lie still:nằm yên|back:cái lưng|sit up straight:ngồi thẳng|legs:đôi chân
+#Đạp xe|Riding a bike
+>Let's talk about bikes. Did you ride one when you were a child?|Mình nói về xe đạp nhé. Hồi nhỏ bạn có đi xe đạp không?|Yes, I rode my bike to school every day.|Có, ngày nào tôi cũng đạp xe đi học.
+Do you ride a bike?|Bạn có đạp xe không?|I like riding my bike early on Sundays.|Tôi thích đạp xe sớm Chủ nhật.
+Where do you ride?|Bạn đạp ở đâu?|I ride along the river, away from the traffic.|Tôi đạp dọc bờ sông, xa đường đông xe.
+Is it safe?|Có an toàn không?|I always wear a helmet, so I feel safe.|Lúc nào tôi cũng đội mũ nên thấy an tâm.
+Did you ever fall?|Bạn ngã bao giờ chưa?|I fell once because a chicken crossed the road.|Tôi ngã một lần vì có con gà chạy qua đường.
+Do you ride alone?|Bạn đạp một mình à?|I ride with a group of older neighbors.|Tôi đạp cùng nhóm hàng xóm lớn tuổi hơn.
+=ride a bike:đạp xe|along the river:dọc bờ sông|helmet:mũ bảo hiểm|safe:an toàn|cross the road:băng qua đường|group:nhóm
+#Cầu lông|Badminton
+>Let's talk about badminton. Who do you like playing with?|Mình nói về cầu lông nhé. Bạn thích đánh với ai?|I like playing with my dad in front of the house.|Tôi thích đánh với bố ở trước nhà.
+Do you play any sports?|Bạn có chơi môn thể thao nào không?|I enjoy playing badminton in front of my house.|Tôi thích đánh cầu lông trước nhà.
+Who do you play with?|Bạn đánh với ai?|I play with my dad because he's really good.|Tôi đánh với bố vì bố chơi giỏi lắm.
+Do you need a net?|Có cần lưới không?|We don't have a net, so we use a rope.|Không có lưới nên chúng tôi dùng sợi dây.
+Who usually wins?|Ai thường thắng?|He wins most games, and then he teaches me.|Bố thắng phần lớn các ván rồi dạy lại tôi.
+Is it good exercise?|Tập thế có tốt không?|Yes, twenty minutes of badminton makes me sweat.|Có, đánh hai mươi phút là tôi đổ mồ hôi.
+=badminton:cầu lông|racket:cây vợt|net:tấm lưới|rope:sợi dây|in front of:phía trước|most games:phần lớn các ván
+#Xem thể thao|Watching sports
+>Let's talk about watching sports. What was the most exciting game you ever saw?|Mình nói về xem thể thao nhé. Trận hồi hộp nhất bạn từng xem là trận nào?|It was the final in the rain.|Là trận chung kết dưới mưa.
+Do you like watching sports?|Bạn có thích xem thể thao không?|I like watching big games with a crowd.|Tôi thích xem trận lớn cùng đám đông.
+What sport do you watch?|Bạn xem môn nào?|I mostly watch soccer because my family loves it.|Tôi chủ yếu xem bóng đá vì cả nhà mê.
+Where do you watch?|Bạn xem ở đâu?|We watch at a coffee shop with a big screen.|Chúng tôi xem ở quán cà phê có màn hình lớn.
+What happens when Vietnam wins?|Khi Việt Nam thắng thì sao?|Everybody goes into the street and cheers.|Mọi người đổ ra đường và hò reo.
+Do you get angry when they lose?|Đội thua bạn có bực không?|I'm sad for one night, so it's okay.|Tôi buồn một đêm thôi nên không sao.
+=crowd:đám đông|screen:màn hình|cheer:hò reo, cổ vũ|mostly:chủ yếu|match:trận đấu|get angry:nổi giận
+#Bắt đầu tập lại|Starting again
+>Let's talk about starting again. What do you want to start doing this month?|Mình nói về việc bắt đầu lại nhé. Tháng này bạn muốn tập lại việc gì?|I want to start walking after dinner.|Tôi muốn đi bộ lại sau bữa tối.
+Why did you stop exercising?|Sao bạn bỏ tập?|I stopped because I got sick last winter.|Tôi bỏ vì mùa đông trước bị ốm.
+Do you want to start again?|Bạn có muốn tập lại không?|Yes, I miss feeling strong and awake.|Có, tôi nhớ cảm giác khỏe và tỉnh táo.
+What's your plan?|Bạn định thế nào?|I'll start with ten minutes a day.|Tôi sẽ bắt đầu bằng mười phút mỗi ngày.
+What if you're tired?|Nếu mệt thì sao?|If I'm tired, I'll just take a short walk.|Mệt thì tôi chỉ đi bộ một đoạn ngắn thôi.
+Who can help you?|Ai giúp bạn được?|My brother likes jogging, so we'll go together.|Anh tôi thích chạy chậm nên hai anh em sẽ đi cùng.
+=get sick:bị ốm|awake:tỉnh táo|winter:mùa đông|jogging:chạy chậm|just:chỉ, thôi|a short walk:đi bộ một đoạn ngắn`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
