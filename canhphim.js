@@ -27,7 +27,7 @@ const phimLoai = f=>PHIMTRUYEN.has(f)?0:PHIMHOAT.has(f)?1:2, phimTen = ()=>[...n
 function phimKe(th){ const mo=x=>!vst(x.k).done&&!vst(x.k).skip; return (phimCd(th).find(mo)||PHIMK.find(mo))?.k||oldest(PHIMK.map(x=>x.k)) }
 
 const phimLuoi = (L,o)=>`<ul class="grid phim2">${L.map(x=>vidCard(x.k,o)).join('')}</ul>`;
-const phimPd = ()=>!tube.co?'':gem.on()?`<p class="tip pdq">${ico('cc')}Phụ đề Anh + Việt đang bật cho mọi cảnh.</p>`:`<a class="moi pdq" href="#phu-de"><em>Phụ đề</em><span>Bật chữ Anh + Việt cho mọi cảnh</span>${ico('right')}</a>`;
+const phimPd = (gi='cảnh')=>!tube.co?'':gem.on()?`<p class="tip pdq">${ico('cc')}Phụ đề Anh + Việt đang bật cho mọi ${gi}.</p>`:`<a class="moi pdq" href="#phu-de"><em>Phụ đề</em><span>Bật chữ Anh + Việt cho mọi ${gi}</span>${ico('right')}</a>`;
 const phimCdThe = t=>{ const L=phimCd(t.id), d=phimXong(L); return `<li class="cd"><a href="#canh-phim-${t.id}"><span class="im">${photo(THPIC[t.id][0])}<em>${L.length} cảnh</em>${L.length&&d===L.length?`<u>${ico('check')}</u>`:''}</span><b>${esc(t.vi)}</b>${d?`<span class="ft"><span>Đã xem ${d} cảnh</span></span>`:''}</a></li>` };
 const phimBoThe = f=>{ const L=phimBo(f), d=phimXong(L); return `<li class="cd"><a href="#bo-phim-${phimSlug(f)}"><span class="im">${vidPhoto(vid(L[0].k))}<em>${L.length} cảnh</em></span><b lang="en">${esc(f)}</b>${d?`<span class="ft"><span>Đã xem ${d} cảnh</span></span>`:''}</a></li>` };
 const phimChip = L=>`<div class="chips">${L.map(([f,n])=>`<a class="chip" href="#bo-phim-${phimSlug(f)}"><span lang="en">${esc(f)}</span>${n>1?`<small>${n}</small>`:''}</a>`).join('')}</div>`;
@@ -41,8 +41,8 @@ function phimTab(){
     ${rail('Chọn theo phim','#bo-phim',T.filter(x=>x[1]>3).map(x=>phimBoThe(x[0])),{sub:'Theo một phim lâu dài thì quen giọng nhân vật, nghe nhanh lên thấy rõ.'})}
     <section class="row1"><h2 class="sh">Muốn xem cả phim</h2><div class="card"><ul class="tips">${MOVIES.map(([l,f,w])=>`<li><b lang="en">${esc(f)}</b> (${l}): ${esc(w)}</li>`).join('')}</ul></div></section>`;
 }
-let phimMo=false; // bấm vào #phim-anh thì mở trang Nghe ngay ở phần Phim ảnh
-ROOMS['phim-anh']={open(root){ phimMo=true; frame(root,{title:'Phim ảnh',sk:'nghe'}); location.replace('#nghe') }};
+let moTab=''; // bấm vào #phim-anh hay #kenh thì mở trang Nghe ngay ở phần đó
+ROOMS['phim-anh']={open(root){ moTab='film'; frame(root,{title:'Phim ảnh',sk:'nghe'}); location.replace('#nghe') }};
 
 // một chủ đề: dễ trước, khó sau
 ROOMS['canh-phim']={open(root,id){

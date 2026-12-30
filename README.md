@@ -169,6 +169,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `views.js`, `settings.js`, `mouth.js`, `app.js` | Các trang chính, Cài đặt, hình cái miệng, chuyển trang |
 | `ban.js` | Bara và các bạn: hình vẽ, dáng đứng, đồ theo mùa, miệng nhúc nhích theo tiếng |
 | `canhphim.js` | Mục Phim ảnh: cảnh phim chính hãng trên YouTube xếp theo 12 chủ đề và theo từng bộ phim; danh sách nằm ở `FILMS` trong `videos.js` |
+| `kenh.js`, `kenhxem.js` | Kênh của bạn: 13 kênh YouTube hay xem, mỗi kênh hơn chục video đã thử chạy trong app, xếp từ dễ tới khó; trang kênh lấy video mới nhất thẳng từ YouTube |
 | `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Kho này không chứa lời thoại phim |
 | `tepmay.js` | Trang Video của bạn, video chọn từ máy: cất, làm ảnh bìa, nhặt phần tiếng để làm phụ đề, chỉ cách lưu video TikTok và Facebook |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
@@ -197,6 +198,7 @@ node moc.js bang moi bam gap                       # huy hiệu cột mốc, cá
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
+node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học

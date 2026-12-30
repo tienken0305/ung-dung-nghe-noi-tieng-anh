@@ -124,14 +124,14 @@ ROOMS.nhai={open(root,key){ if(CANH[catKhoa(key)[0]]) return ROOMS.shadowing.ope
 
 // ---- video YouTube: nói đè hoặc nói sau, tua lại, chậm, lặp một đoạn, thu giọng nghe lại ----
 function bongYt(root,id){
-  const x=BONG.find(y=>y[1]===id); if(!x) return lost(root); const v={kind:'my',key:'',yt:id}, tb=tube.ok(v), link='https://www.youtube.com/watch?v='+id;
-  const el=frame(root,{title:x[2],sk:'noi',lead:`${esc(x[3])}, giọng ${ACC[x[4]]}. Nghe tới đâu nói theo tới đó.`,back:['#shadowing','Shadowing']}); let bad=false, ghi=null, url='', got=0;
+  const kv=KVID.get('k-'+id), x=BONG.find(y=>y[1]===id)||(kv&&['',id,kv[1][1],kv[0][1],kv[0][3]]); if(!x) return lost(root); const v={kind:'my',key:'',yt:id}, tb=tube.ok(v), link='https://www.youtube.com/watch?v='+id;
+  const el=frame(root,{title:x[2],sk:'noi',lead:`${esc(x[3])}, giọng ${ACC[x[4]]}. Nghe tới đâu nói theo tới đó.`,back:kv?['#kenh-'+kv[0][0],kv[0][1]]:['#shadowing','Shadowing']}); let bad=false, ghi=null, url='', got=0;
   el.innerHTML=`${tb?'<div class="tube"></div>':''}<div class="vb"></div>`; const box=$('.tube',el), d=$('.vb',el);
   const draw=()=>{ const o=tb&&!bad; d.innerHTML=`${o?'':`<div class="btns"><a class="btn big" href="${link}" target="_blank" rel="noopener">${ico('play')}<span>Mở video trên YouTube</span></a></div><p class="tip">${bad?'Chủ video này chỉ cho xem trên YouTube.':'Ở đây chưa chạy được YouTube trong trang.'} Nói theo xong thì quay lại đây bấm Xong.</p>`}
     <ol class="dau1"><li><b>Nói đè:</b> nói cùng lúc với họ, kể cả khi chưa kịp chữ.</li><li><b>Nói sau:</b> họ dừng thì bạn nhại lại cả câu, giống từng chỗ lên xuống giọng.</li><li>Câu nào vấp thì bấm Lặp một đoạn, nói theo 5 lần.</li></ol>
     <div class="btns">${hasTape?`<button type="button" class="btn soft" data-act="ghi">${ico(ghi?'stop':'rec')}<span>${ghi?'Dừng thu':'Thu giọng tôi'}</span></button>`:''}${url?`<button type="button" class="btn soft" data-act="nghe">${ico('play')}<span>Nghe giọng tôi</span></button>`:''}<button type="button" class="btn big" data-act="xong">${ico('check')}<span>Xong</span></button></div>` };
   if(tb) tube.open(box,id,{title:x[2],cc:'en',auto:true,on:m=>{ if(m.err){ bad=true; tube.close(); box.remove(); return draw() } if(m.got!==undefined) got=m.got }});
   acts(root,{ghi:async()=>{ if(ghi) return ghi.stop(); tube.pause(); ghi=record({auto:false,max:60000}); draw(); const o=await ghi.done; ghi=null; if(!el.isConnected) return; if(o.code==='ok'){ if(url) URL.revokeObjectURL(url); url=o.url } else if(o.code!=='cancel') toast((EARMSG[o.code]||EARMSG.fail)()); draw() },nghe:()=>{ tube.pause(); playUrl(url) },
-    xong:()=>{ tube.close(); mut('prog','bongyt',m=>{ m[id]={d:TODAY,n:(m[id]?.n||0)+1} }); if(!tb||bad) addMin('noi',240); finish(el,{title:'Miệng đã chạy theo',line:got>=30?`Bạn đã nói theo ${mmss(got)}.`:'Mai nói theo lại video này một lần nữa là thấy trơn hơn hẳn.',extra:'<div class="btns"><a class="btn line" href="#shadowing">Chọn video khác</a></div>'}) }});
+    xong:()=>{ tube.close(); mut('prog','bongyt',m=>{ m[id]={d:TODAY,n:(m[id]?.n||0)+1} }); if(!tb||bad) addMin('noi',240); finish(el,{title:'Miệng đã chạy theo',line:got>=30?`Bạn đã nói theo ${mmss(got)}.`:'Mai nói theo lại video này một lần nữa là thấy trơn hơn hẳn.',extra:`<div class="btns"><a class="btn line" href="${kv?'#kenh-'+kv[0][0]:'#shadowing'}">Chọn video khác</a></div>`}) }});
   draw(); return ()=>{ tube.close(); if(url) URL.revokeObjectURL(url) };
 }
