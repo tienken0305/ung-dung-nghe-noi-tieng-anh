@@ -67,7 +67,7 @@ function stepText(s){
     case 'doi': return f('Đổi câu mẫu thành câu của bạn','5 câu mẫu. Nghe cách thay một phần, rồi nói bằng chuyện thật của bạn.','noi','talk','#doi-'+s.a);
     case 'nhai': return f(`Shadowing: ${tenTap(s.a)}`,'Một cảnh phim người thật: nghe, nói theo từng câu, rồi lồng tiếng cho nhân vật. Thu giọng để xem mình giống họ bao nhiêu.','noi','mic','#shadowing-'+s.a);
     case 'ke':{ const m=s.a.match(/^tp-([a-z]+)-(\d)$/); return m?f(`Nói về: ${themeBy(m[1]).weeks[m[2]]}`,'Nói 3 lượt liền: 60 giây, 45 giây, 30 giây. Cùng một ý, mỗi lượt nhanh và gọn hơn.','noi','talk','#ke-'+s.a):f(v?.kind==='film'?'Kể lại cảnh phim':'Kể lại bài vừa nghe','3 lượt: 60 giây, 45 giây, 30 giây. Sai cứ nói tiếp, thầy chữa sau.','noi','talk','#ke-'+s.a) }
-    case 'phan': return f(`Phản xạ: ${th.vi.toLowerCase()}`,'8 câu hỏi. Nghe xong là mở miệng ngay, thầy bấm giờ.','noi','bolt','#phan-xa-'+s.a);
+    case 'phan': return f('Phản xạ với phim',`${PXSO} câu. Người trong phim nói thì đáp ngay, thấy câu tiếng Việt thì bật ra tiếng Anh. Máy bấm giờ.`,'noi','bolt','#phan-xa-'+s.a);
     case 'goi': return f(`Trò chuyện: ${scene(s.a).vi.toLowerCase()}`,`Nói chuyện với ${person(s.a).n} khoảng ${s.min||8} phút, không nhìn chữ. Cuối buổi thầy đưa danh sách lỗi.`,'noi','phone','#goi-'+s.a);
     case 'am':{ const x=SOUNDS.find(q=>q.id===s.a)||SOUNDS[0]; return f(`Mở khẩu hình: ${x.n}`,'Xem khẩu hình, nghe phân biệt 8 lần, rồi đọc 6 từ và 3 câu cho máy chấm.','noi','mic','#am-'+x.id) }
     case 'nghi': return f('Nghĩ bằng tiếng Anh','Tả một vật cho thầy đoán, rồi tự nói một mình 60 giây. Không dịch trong đầu.','noi','brain','#nghi');

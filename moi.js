@@ -25,6 +25,7 @@ const banMoi = (()=>{
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
  ...(isIOS?[['tai-gem','2026-12-30','iPhone nghe được giọng bạn ở mọi bài nói','#noi']]:[]),
+ ['phanxa','2026-12-30','Phản xạ với phim: nghe là đáp, máy bấm giờ','#phan-xa'],
  ['kenh','2026-12-30','13 kênh YouTube của bạn, có video mới nhất','#kenh'],
  ['bara-goi','2026-12-30','Gọi cho Bara: nói thật, nghe giọng tự nhiên','#tro-chuyen'],
  ['tepmay','2026-12-30','Video Facebook, TikTok: chữ Anh + Việt, nghe lại từng câu','#video-cua-toi'],

@@ -53,6 +53,15 @@ Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên 
 
 Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 giây, chậm lại, bật chữ Anh và chữ Việt.
 
+## Phản xạ: nghe là đáp, thấy là bật ra
+
+Vào **Nói**, thẻ **Phản xạ**. Hơn 1.000 câu trong phim người thật, xếp theo 36 chủ đề của cả năm. Mỗi buổi 12 câu, có hai kiểu trộn nhau:
+
+- **Đáp lại:** người trong phim nói, phim dừng, micro mở và đồng hồ chạy. Nói khác phim cũng được tính, miễn là thành câu. Đáp xong phim nói câu thật để so.
+- **Bật ra:** chỉ hiện câu tiếng Việt, bạn nói ngay bằng tiếng Anh. Từ đúng tô xanh, từ sai tô đỏ, rồi phim nói câu thật.
+
+Đúng và mở miệng trong 4 giây là nhanh. Câu nào đúng và nhanh trong ba ngày khác nhau thì tính là **tự bật ra**, và trang Phản xạ đếm số câu ấy theo từng tháng. Câu đã học quay lại sau 1, 3, 7, 16, 35 rồi 60 ngày; câu sai được hỏi lại cuối buổi và hỏi lại hôm sau. Máy không nghe được giọng thì bạn tự bấm giờ và tự chấm.
+
 ## Video của bạn: YouTube, TikTok, Facebook
 
 Vào **Nghe**, mục **Video của bạn**. Trên bản GitHub Pages, video nào mang vào đây cũng có chữ Anh, chữ Việt, lặp một câu, dừng sau mỗi câu, nói theo từng câu.
@@ -100,7 +109,7 @@ App ghim có sổ học riêng, không chung với Safari, nên hãy ghim trư�
 Nhiều iPhone đời iOS 26 và 27 có lỗi ở bộ nhận giọng có sẵn: lần đầu nghe được, những lần sau micro vẫn sáng mà không ra chữ nào ([lỗi WebKit 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)). App có cách khác: nhờ **Google Gemini** nghe giúp, miễn phí, chung khoá với phần phụ đề.
 
 - Lần đầu vào một bài nói, app hỏi ý trước. Đồng ý rồi thì cứ bấm micro là nói, chữ hiện ra ngay trong lúc nói, từ đúng xanh, từ sai hoặc thiếu đỏ, và nghe lại được giọng mình cạnh giọng mẫu.
-- Bài **Phản xạ** hỏi xong là micro tự mở, không phải bấm.
+- Bài **Phản xạ**: người trong phim nói xong là micro tự mở, không phải bấm.
 - Tiếng nói chỉ được gửi cho Google trong lúc micro đang mở. Bản miễn phí cho phép Google nghe và dùng lại, nên đừng kể chuyện riêng tư. Tắt trong Cài đặt, mục **Micro**.
 - Google hết lượt miễn phí trong ngày thì app quay về bộ nhận giọng của máy.
 
@@ -199,6 +208,7 @@ node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
+node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học

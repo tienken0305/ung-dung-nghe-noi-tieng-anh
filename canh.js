@@ -9,10 +9,11 @@ const canh = (()=>{
   const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); if(cam0.length&&v) v.muted=false; cam0=[]; v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
   const stop=()=>het(false), toi=t=>{ if(v&&!xong) try{ v.currentTime=t }catch{} };
   function close(){ stop(); if(v){ v.removeAttribute('src'); v.load(); v.remove(); v=null } khoa='' }
-  function open(box,k,t=0){
-    if(v&&khoa===k&&v.parentElement===box&&!v.muted) return; close(); khoa=k; v=document.createElement('video'); Object.assign(v,{playsInline:true,preload:'auto',disableRemotePlayback:true}); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('disablepictureinpicture',''); v.preservesPitch=v.webkitPreservesPitch=true; v.tabIndex=-1; box.prepend(v);
-    const u=nguon(k), my=v; if(typeof u==='string') v.src=u+'#t='+t.toFixed(2); else u.then(u=>{ if(v===my) v.src=u+'#t='+t.toFixed(2) }).catch(()=>{ if(v===my) het(null) });
+  // giu: sang phim khác mà vẫn dùng khung hình cũ, vì iPhone chỉ cho khung nào đã được bấm phát một lần tự chạy tiếp
+  function open(box,k,t=0,giu=false){
+    if(v&&khoa===k&&v.parentElement===box&&!v.muted) return; if(giu&&v&&v.parentElement===box&&!v.muted){ stop(); khoa=k; return nap(k,t) } close(); khoa=k; v=document.createElement('video'); Object.assign(v,{playsInline:true,preload:'auto',disableRemotePlayback:true}); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('disablepictureinpicture',''); v.preservesPitch=v.webkitPreservesPitch=true; v.tabIndex=-1; box.prepend(v); nap(k,t);
   }
+  function nap(k,t){ const u=nguon(k), my=v, con=()=>v===my&&khoa===k; if(typeof u==='string') v.src=u+'#t='+t.toFixed(2); else u.then(u=>{ if(con()) v.src=u+'#t='+t.toFixed(2) }).catch(()=>{ if(con()) het(null) }) }
   // chỉ lấy hình, tắt tiếng: nơi gọi tự kéo hình chạy theo tiếng của mình
   function cam(box,k,t){ open(box,k,t); if(v){ v.muted=true; v.setAttribute('muted','') } return v }
   // phát từ giây a tới giây b. true: phát hết, false: bị ngắt, null: không phát được. im: [[giây đầu, giây cuối], …] những khúc tắt tiếng để bạn lồng tiếng vào
