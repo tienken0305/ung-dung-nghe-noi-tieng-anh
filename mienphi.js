@@ -26,7 +26,7 @@ const thayG = (()=>{
   return {ok,on,bat,sample,hoi,lucLai};
 })();
 const gioLai = ()=>{ const d=new Date(thayG.lucLai()); return `khoảng ${d.getHours()} giờ ${dkey(d)===dkey()?'hôm nay':'ngày mai'}` };
-const thayLoi = e=>({gem_het:`Hết lượt miễn phí của Google rồi, ${gioLai()} lại có. Trong lúc chờ, bạn nghe và nhại theo phim nhé.`,gem_cho:'Google đang nhận nhiều yêu cầu quá. Đợi khoảng một phút rồi bấm Thử lại.',gem_ban:'Máy chủ của Google đang bận. Bấm thử lại sau một lát.',gem_chan:'Google không trả lời câu này. Bạn thử nói cách khác nhé.',offline:'Mất mạng. Có mạng lại thì bấm Thử lại.',
+const thayLoi = e=>({gem_het:`Hết lượt miễn phí của Google rồi, ${gioLai()} lại có. Trong lúc chờ, bạn vào Shadowing nói theo phim nhé.`,gem_cho:'Google đang nhận nhiều yêu cầu quá. Đợi khoảng một phút rồi bấm Thử lại.',gem_ban:'Máy chủ của Google đang bận. Bấm thử lại sau một lát.',gem_chan:'Google không trả lời câu này. Bạn thử nói cách khác nhé.',offline:'Mất mạng. Có mạng lại thì bấm Thử lại.',
   key_bad:'Google không nhận khoá này nữa. Vào Cài đặt, mục Phụ đề, dán lại khoá.',invalid_json:AIERR.invalid_json})[e?.code]||gemFail(e).replace('Chưa làm được phụ đề.','Chưa hỏi được Bara.');
 
 // ---- tờ giấy xin phép: nói rõ gửi gì, gửi cho ai, rồi mới bật ----
