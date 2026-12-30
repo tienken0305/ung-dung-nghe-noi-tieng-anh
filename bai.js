@@ -763,7 +763,250 @@ What is inside?|Bên trong có gì?|There's a bigger kitchen and a room full of 
 What is outside?|Bên ngoài thì sao?|Outside, there's a mango tree and a lazy cat.|Bên ngoài có cây xoài và một con mèo lười.
 Who lives there with you?|Ai sống ở đó với bạn?|My family, of course, and my friends every weekend.|Gia đình tôi, tất nhiên, và bạn bè mỗi cuối tuần.
 How will you get there?|Làm sao để có được nó?|Slowly, one brick at a time. What's your dream house?|Từ từ thôi, từng viên gạch một. Nhà mơ ước của bạn thế nào?
-=dream house:ngôi nhà mơ ước|inside:bên trong|mango tree:cây xoài|brick:viên gạch|full of:đầy|own a house:sở hữu nhà`
+=dream house:ngôi nhà mơ ước|inside:bên trong|mango tree:cây xoài|brick:viên gạch|full of:đầy|own a house:sở hữu nhà`,
+4:`@Món ăn hằng ngày|Everyday food|mon-an
+#Món tôi thích|My favorite dish
+>Let's talk about food. What dish could you eat every day?|Mình nói về đồ ăn nhé. Món nào ngày nào bạn cũng ăn được?|I could eat fried tofu every day.|Ngày nào tôi cũng ăn được đậu rán.
+What is your favorite dish?|Món bạn thích nhất là gì?|I love fried tofu with tomato sauce and green onions.|Tôi mê đậu rán sốt cà chua, rắc hành lá.
+Who makes it best?|Ai làm món này ngon nhất?|My mother does, because she never measures anything.|Mẹ tôi, vì mẹ chẳng bao giờ cân đong gì.
+How often do you eat it?|Bạn ăn bao lâu một lần?|I eat it once a week, usually on Mondays.|Mỗi tuần một lần, thường là thứ Hai.
+What do you eat it with?|Bạn ăn kèm gì?|I eat it with hot rice and some pickles.|Tôi ăn với cơm nóng và ít dưa chua.
+Is it easy to make?|Món này dễ làm không?|Yes, you only need some oil and ten minutes.|Dễ, chỉ cần ít dầu và mười phút.
+=tofu:đậu phụ|sauce:nước sốt|green onion:hành lá|pickles:dưa chua|oil:dầu ăn|measure:đo, cân đong
+#Món tôi không thích|Food I don't like
+>Be honest with me. What food do you really hate?|Nói thật tôi nghe nhé. Bạn ghét món gì nhất?|I really hate bitter melon.|Tôi ghét khổ qua nhất.
+Is there any food you don't like?|Có món nào bạn không thích không?|I can't stand bitter melon. It tastes like medicine.|Tôi không chịu nổi khổ qua. Ăn như uống thuốc.
+Did you try it more than once?|Bạn thử hơn một lần chưa?|I've tried it three times, and it never gets better.|Tôi thử ba lần rồi, lần nào cũng thế.
+What do you do when someone serves it?|Người ta mời món đó thì bạn làm sao?|I take a small bite and drink some water.|Tôi cắn một miếng nhỏ rồi uống ít nước.
+What did you hate as a child but like now?|Món gì hồi nhỏ bạn ghét mà giờ thích?|I hated onions, but now I put them in everything.|Tôi từng ghét hành, giờ món nào cũng cho.
+Do your kids eat everything?|Con bạn có ăn mọi thứ không?|No, my son won't eat any vegetables. How about you?|Không, con trai tôi không chịu ăn rau nào. Còn bạn?
+=can't stand:không chịu nổi|bitter melon:khổ qua, mướp đắng|medicine:thuốc|bite:miếng cắn|onion:hành|taste like:có vị như
+#Phở|A bowl of pho
+>I've never had pho before. Can you tell me about it?|Tôi chưa ăn phở bao giờ. Bạn kể tôi nghe được không?|Sure! It's a hot noodle soup with beef and herbs.|Được chứ! Đó là món mì nước nóng với thịt bò và rau thơm.
+What is pho?|Phở là gì?|It's a noodle soup with beef or chicken.|Đó là món mì nước ăn với bò hoặc gà.
+What makes it so good?|Sao nó ngon thế?|The broth cooks all night, so it's rich and clear.|Nước dùng ninh cả đêm nên đậm mà trong.
+What do you put in it?|Bạn cho thêm gì vào?|I add some lime, some chili, and lots of herbs.|Tôi vắt chanh, thêm ớt và thật nhiều rau thơm.
+When do people eat it?|Người ta ăn khi nào?|Mostly for breakfast, but I'd eat it at midnight too.|Chủ yếu buổi sáng, nhưng nửa đêm tôi cũng ăn.
+Where can I get a good bowl?|Ăn ở đâu ngon?|Go where the plastic chairs are full. It never fails.|Cứ chỗ nào ghế nhựa kín người là ngon. Không sai bao giờ.
+=broth:nước dùng|beef:thịt bò|chicken:thịt gà|lime:chanh xanh|bowl:cái tô|midnight:nửa đêm
+#Cơm nhà|Home cooking
+>Let's talk about home cooking. What did you eat at home last night?|Mình nói về cơm nhà nhé. Tối qua ở nhà bạn ăn gì?|We had rice, fried fish, and some greens.|Nhà tôi ăn cơm, cá rán và ít rau.
+Do you usually eat at home?|Bạn có hay ăn ở nhà không?|Yes, I eat at home five nights a week.|Có, mỗi tuần tôi ăn nhà năm tối.
+What is a normal dinner for you?|Bữa tối bình thường của bạn có gì?|We have rice, some pork, and a big plate of greens.|Có cơm, ít thịt heo và một đĩa rau to.
+Do you cook every dish fresh?|Món nào bạn cũng nấu mới à?|Not always. I cook some meat on Sunday and freeze it.|Không hẳn. Chủ nhật tôi nấu ít thịt rồi cất đông.
+What is better at home than outside?|Ở nhà có gì hơn ở ngoài?|There isn't any line, and I can wear pajamas.|Không phải xếp hàng, lại được mặc đồ ngủ.
+What do you miss when you travel?|Đi xa bạn nhớ món gì?|I miss my mom's sour soup more than my own bed.|Tôi nhớ canh chua mẹ nấu còn hơn nhớ cái giường.
+=pork:thịt heo|plate:cái đĩa|greens:rau xanh|freeze:cấp đông|pajamas:đồ ngủ|sour:chua
+#Đồ ăn đường phố|Street food
+>I want to eat on the street tonight. Where should we go?|Tối nay tôi muốn ăn ngoài đường. Mình đi đâu?|I know a great stall near the old bridge.|Tôi biết một quầy ngon gần cây cầu cũ.
+Do you like street food?|Bạn có thích đồ ăn đường phố không?|I love it. The best cook in my city has no restaurant.|Mê luôn. Người nấu ngon nhất thành phố tôi chẳng có nhà hàng.
+What should I try first?|Tôi nên thử món gì trước?|Try a bread roll with grilled pork and some chili.|Thử bánh mì thịt nướng thêm chút ớt.
+Is street food clean?|Đồ ăn đường phố có sạch không?|Most stalls are clean. Look for one with many customers.|Phần lớn quán sạch. Cứ tìm chỗ đông khách.
+How much does a meal cost?|Một bữa hết bao nhiêu tiền?|You can eat well for about two dollars.|Chừng hai đô là ăn no nê.
+Did you ever get sick from it?|Bạn bị đau bụng vì nó bao giờ chưa?|Once, after some seafood. I blame the sun, not the cook.|Một lần, sau khi ăn hải sản. Tôi đổ tại trời nắng, không tại người nấu.
+=street food:đồ ăn đường phố|stall:quầy hàng|grilled:nướng|seafood:hải sản|blame:đổ lỗi|dollar:đô la
+#Trái cây|Fruit
+>Let's talk about fruit. What is in season right now?|Mình nói về trái cây nhé. Giờ đang vào mùa gì?|Mangoes are in season, so they're cheap.|Đang mùa xoài nên rẻ lắm.
+What fruit do you like most?|Bạn thích trái cây nào nhất?|I like mangoes most, especially green ones with salt.|Tôi thích xoài nhất, nhất là xoài xanh chấm muối.
+Do you eat fruit every day?|Ngày nào bạn cũng ăn trái cây à?|I have some after lunch instead of dessert.|Sau bữa trưa tôi ăn một ít thay món tráng miệng.
+What fruit is hard to explain to a foreigner?|Loại nào khó tả cho người nước ngoài?|Durian. It smells terrible, but it tastes like sweet cream.|Sầu riêng. Mùi khó chịu, nhưng vị như kem ngọt.
+How do you choose a good watermelon?|Chọn dưa hấu ngon thế nào?|I knock on it and listen. Honestly, I'm just guessing.|Tôi gõ rồi lắng nghe. Thật ra tôi đoán bừa.
+Is fruit expensive where you live?|Chỗ bạn trái cây có đắt không?|It's cheap in season, so I always buy too much.|Đúng mùa thì rẻ nên lần nào tôi cũng mua quá tay.
+=dessert:món tráng miệng|durian:sầu riêng|watermelon:dưa hấu|knock on:gõ vào|guess:đoán|in season:đúng mùa
+#Đồ uống|Drinks
+>Let's talk about drinks. What did you drink this morning?|Mình nói về đồ uống nhé. Sáng nay bạn uống gì?|I had some iced coffee and a glass of water.|Tôi uống cà phê đá và một ly nước.
+What do you drink in the morning?|Buổi sáng bạn uống gì?|I drink strong iced coffee with a little milk.|Tôi uống cà phê đá đậm với chút sữa.
+Do you drink any tea?|Bạn có uống trà không?|I drink green tea when I have visitors.|Nhà có khách thì tôi uống trà xanh.
+What do you order on a hot day?|Ngày nóng bạn gọi gì?|I'd like some sugarcane juice with a lot of ice.|Tôi thích nước mía nhiều đá.
+Do you drink alcohol?|Bạn có uống rượu bia không?|I'll have one beer with friends, and that's enough.|Tôi uống một lon bia với bạn bè, thế là đủ.
+What drink reminds you of childhood?|Đồ uống nào gợi bạn nhớ tuổi thơ?|Cold soy milk in a small plastic bag, with a straw.|Sữa đậu nành lạnh trong túi ni lông nhỏ, cắm ống hút.
+=visitor:khách tới nhà|sugarcane juice:nước mía|alcohol:rượu bia|beer:bia|soy milk:sữa đậu nành|straw:ống hút
+#Đồ ngọt|Sweet things
+>Let's talk about sweet things. Can you say no to cake?|Mình nói về đồ ngọt nhé. Bạn từ chối được bánh ngọt không?|I can say no to cake, but not to ice cream.|Bánh thì được, nhưng kem thì không.
+Do you have a sweet tooth?|Bạn có hảo ngọt không?|Yes, I keep some chocolate in every bag I own.|Có, túi nào của tôi cũng có ít sô-cô-la.
+What is your favorite dessert?|Món tráng miệng bạn thích nhất là gì?|I like coconut jelly because it isn't too sweet.|Tôi thích rau câu dừa vì không quá ngọt.
+Are you trying to eat less sugar?|Bạn có đang ăn bớt đường không?|I'm trying. I don't put any sugar in my coffee now.|Tôi đang cố. Giờ cà phê tôi không cho đường nữa.
+When is it hardest?|Lúc nào khó nhất?|At three in the afternoon, when someone opens some cookies.|Ba giờ chiều, lúc có người mở gói bánh quy.
+Would you like a piece of cake?|Bạn ăn một miếng bánh không?|Just a small one, please. Okay, maybe a medium one.|Cho tôi miếng nhỏ thôi. À, miếng vừa vậy.
+=have a sweet tooth:hảo ngọt|coconut:dừa|jelly:thạch, rau câu|cookie:bánh quy|a piece of:một miếng|medium:cỡ vừa
+#Ăn cay|Spicy food
+>Let's talk about spicy food. How much chili can you eat?|Mình nói về món cay nhé. Bạn ăn được bao nhiêu ớt?|I can eat a little, but then I need some rice.|Tôi ăn được chút ít, rồi phải ăn cơm ngay.
+Can you eat spicy food?|Bạn ăn cay được không?|I can eat some chili, but I cry a little.|Tôi ăn được ít ớt, nhưng hơi chảy nước mắt.
+Who eats the spiciest food in your family?|Nhà bạn ai ăn cay nhất?|My aunt puts fresh chili on everything, even mango.|Cô tôi món gì cũng cho ớt tươi, kể cả xoài.
+What do you do when it's too hot?|Cay quá thì bạn làm gì?|I eat plain rice. Water only makes it worse.|Tôi ăn cơm trắng. Uống nước chỉ cay hơn.
+Why do people enjoy the pain?|Sao người ta lại thích bị cay?|It wakes you up, and then everything tastes better.|Nó làm mình tỉnh, rồi ăn gì cũng thấy ngon.
+Do you want any chili in your soup?|Canh của bạn có cho ớt không?|Just one slice, please. I have a meeting later.|Cho một lát thôi. Lát nữa tôi còn họp.
+=spicy:cay|cry:khóc|plain rice:cơm trắng|pain:cơn đau|wake someone up:làm ai tỉnh|slice:một lát
+#Ăn chay và dị ứng|Food I can't eat
+>I'm cooking for you tomorrow. Is there anything you can't eat?|Mai tôi nấu cho bạn ăn. Có gì bạn không ăn được không?|I can't eat shrimp, but everything else is fine.|Tôi không ăn được tôm, còn lại đều được.
+Is there anything you can't eat?|Có gì bạn không ăn được không?|I'm allergic to shrimp, so please don't use any.|Tôi dị ứng tôm, nên làm ơn đừng cho tôm.
+What happens if you eat some?|Lỡ ăn phải thì sao?|My face gets red, and I can't stop scratching.|Mặt tôi đỏ lên và gãi không ngừng.
+Do you ever eat vegetarian food?|Bạn có khi nào ăn chay không?|I don't eat any meat on two days a month.|Mỗi tháng tôi có hai ngày không ăn thịt.
+Is it hard to find vegetarian food here?|Ở đây tìm đồ chay có khó không?|No, there are plenty of good places near temples.|Không, gần chùa có nhiều quán ngon lắm.
+What should I cook for you?|Tôi nên nấu gì cho bạn?|I'd like some mushrooms and tofu. Thank you for asking!|Tôi thích nấm và đậu phụ. Cảm ơn bạn đã hỏi!
+=allergic to:dị ứng với|shrimp:tôm|scratch:gãi|vegetarian:ăn chay|plenty of:nhiều, dồi dào|mushroom:nấm
+@Ở quán ăn|At a restaurant|quan-an
+#Đặt bàn|Booking a table
+>Hello, this is the Garden Restaurant. How can I help you?|Xin chào, nhà hàng Garden đây ạ. Tôi giúp gì được cho bạn?|I'd like to book a table for four, please.|Tôi muốn đặt bàn bốn người.
+Good evening! How can I help you?|Chào buổi tối! Tôi giúp gì được ạ?|Hi, I'd like to book a table for tonight.|Chào bạn, tôi muốn đặt bàn tối nay.
+For how many people?|Cho mấy người ạ?|There are six of us, and one is a baby.|Chúng tôi có sáu người, trong đó có một em bé.
+What time would you like?|Quý khách muốn mấy giờ?|Do you have anything around seven o'clock?|Khoảng bảy giờ còn bàn không bạn?
+We have a table outside. Is that all right?|Chúng tôi còn bàn ngoài trời. Được không ạ?|That's lovely. Could we have a high chair, too?|Tuyệt quá. Cho chúng tôi mượn thêm ghế em bé nhé?
+Can I have your name, please?|Cho tôi xin tên quý khách?|It's Linh. I can spell it for you if you like.|Tôi tên Linh. Nếu cần tôi đánh vần cho bạn.
+=book a table:đặt bàn|high chair:ghế cho em bé|around seven:khoảng bảy giờ|lovely:tuyệt, đáng yêu|outdoor:ngoài trời|reservation:việc đặt chỗ
+#Gọi món|Ordering food
+>Good evening, and welcome! Are you ready to order?|Chào buổi tối! Quý khách đã muốn gọi món chưa ạ?|Yes. I'd like some spring rolls, please.|Rồi. Cho tôi ít chả giò nhé.
+Are you ready to order?|Quý khách gọi món chưa ạ?|Could we have two more minutes, please?|Cho chúng tôi thêm hai phút nhé?
+Of course. Now, what can I get you?|Vâng. Giờ quý khách dùng gì ạ?|I'd like the grilled fish with some rice.|Cho tôi cá nướng với ít cơm.
+Would you like a starter?|Quý khách có dùng món khai vị không?|Yes, could I have some spring rolls to share?|Có, cho tôi ít chả giò ăn chung.
+Anything else?|Còn gì nữa không ạ?|A small salad without any onions, please.|Một đĩa xà lách nhỏ, không cho hành nhé.
+Is that everything?|Vậy đủ chưa ạ?|That's everything for now. We're very hungry!|Tạm thế đã. Chúng tôi đói lắm rồi!
+=ready to order:sẵn sàng gọi món|starter:món khai vị|spring roll:chả giò, nem|salad:rau trộn|for now:tạm thời|menu:thực đơn
+#Hỏi về món ăn|Asking about the food
+>Welcome! Here is our menu. Do you have any questions?|Mời quý khách! Đây là thực đơn. Quý khách có hỏi gì không?|Yes, what's in this soup?|Có, canh này có gì vậy?
+Do you have any questions about the menu?|Quý khách có hỏi gì về thực đơn không?|Yes, what's in this soup? I don't know this word.|Có, canh này có gì? Tôi không biết chữ này.
+It's pumpkin with cream.|Là bí đỏ nấu kem ạ.|Is it made with milk? My daughter can't have any.|Có sữa không bạn? Con gái tôi không dùng sữa được.
+Yes, it is. I'm sorry.|Dạ có. Xin lỗi quý khách.|That's okay. Which dishes don't have any milk?|Không sao. Món nào không có sữa?
+The noodles and the roast chicken.|Mì và gà quay ạ.|How big is the chicken? Is it enough for two?|Con gà to cỡ nào? Đủ hai người ăn không?
+It's enough for two hungry people.|Đủ cho hai người đang đói ạ.|Perfect. We'll have that, and you choose the vegetables.|Tuyệt. Cho chúng tôi món đó, còn rau thì bạn chọn giúp.
+=pumpkin:bí đỏ|cream:kem tươi|roast chicken:gà quay|enough for two:đủ hai người|choose:chọn|question:câu hỏi
+#Gọi đồ uống|Ordering a drink
+>Hi there! What can I get for you today?|Chào bạn! Hôm nay bạn dùng gì?|Could I have a small iced tea, please?|Cho tôi một trà đá cỡ nhỏ nhé?
+Hi there! What can I get for you?|Chào bạn! Bạn dùng gì?|Could I have a large iced coffee, please?|Cho tôi một cà phê đá cỡ lớn nhé?
+Do you want milk in that?|Bạn có cho sữa không?|Some milk, please, but no sugar at all.|Cho ít sữa, nhưng đừng cho đường.
+For here or to go?|Uống ở đây hay mang đi?|To go, please. I'm running for the bus.|Mang đi nhé. Tôi đang phải chạy ra xe buýt.
+Would you like anything to eat?|Bạn có ăn thêm gì không?|Are there any muffins left? I'd like a banana one.|Còn bánh muffin không? Cho tôi cái vị chuối.
+That's four dollars and fifty cents.|Của bạn bốn đô năm mươi xu.|Here's five dollars. Please keep the change.|Đây năm đô. Bạn cứ giữ tiền thừa.
+=for here:dùng tại chỗ|to go:mang đi|large:cỡ lớn|muffin:bánh nướng nhỏ|cent:xu|keep the change:giữ lại tiền thừa
+#Món ra sai|The wrong order
+>Here is your beef soup. Enjoy your meal!|Canh bò của quý khách đây ạ. Chúc ngon miệng!|I'm sorry, but I ordered the chicken.|Xin lỗi, nhưng tôi gọi món gà.
+Is everything all right with your meal?|Món ăn ổn không ạ?|I'm sorry, but I didn't order this.|Xin lỗi, nhưng tôi không gọi món này.
+Oh no, what did you order?|Ôi, quý khách gọi món gì ạ?|I ordered the chicken noodles, and this looks like beef.|Tôi gọi mì gà, mà cái này trông như bò.
+I'm so sorry. I'll change it now.|Tôi xin lỗi. Tôi đổi ngay ạ.|Thank you. How long will it take?|Cảm ơn bạn. Mất bao lâu vậy?
+About ten minutes. Would you like a free drink?|Khoảng mười phút. Quý khách dùng đồ uống miễn phí nhé?|That's very kind. I'd like some lemon tea, please.|Tốt bụng quá. Cho tôi ít trà chanh nhé.
+Here you are. Is everything okay now?|Đây ạ. Giờ ổn rồi chứ ạ?|It's great. Don't worry, everyone makes mistakes.|Tuyệt rồi. Đừng lo, ai mà chẳng nhầm.
+=meal:bữa ăn|wrong order:món bị nhầm|free:miễn phí; rảnh|lemon:chanh vàng|mistake:lỗi, sai sót|here you are:của bạn đây
+#Tính tiền|Paying the bill
+>Would you like anything else, or are you finished?|Quý khách dùng gì thêm không, hay xong rồi ạ?|We're finished, thank you. Could we have the bill?|Chúng tôi xong rồi, cảm ơn. Cho tính tiền nhé?
+Did you enjoy your dinner?|Quý khách ăn ngon miệng không ạ?|It was delicious. Could we have the bill, please?|Ngon lắm. Cho chúng tôi tính tiền nhé?
+Here it is. Take your time.|Đây ạ. Quý khách cứ thong thả.|Excuse me, I think there's a small mistake here.|Xin lỗi, hình như có chỗ nhầm ở đây.
+Let me check. What is it?|Để tôi xem. Chỗ nào ạ?|We had two juices, but it says four.|Chúng tôi uống hai nước ép, mà ở đây ghi bốn.
+You're right. I'll fix it. Cash or card?|Quý khách nói đúng. Tôi sửa lại. Tiền mặt hay thẻ ạ?|Card, please. Is the service included?|Bằng thẻ nhé. Có gồm phí phục vụ chưa?
+Yes, it is. Would you like a receipt?|Dạ rồi. Quý khách lấy hóa đơn không?|No, thanks. The food was worth every cent.|Thôi, cảm ơn. Món ăn đáng từng đồng.
+=bill:hóa đơn|cash:tiền mặt|service:phục vụ|receipt:biên lai|included:đã bao gồm|worth it:đáng giá
+#Chia tiền|Splitting the bill
+>That was a great dinner! So, how should we pay?|Bữa tối tuyệt quá! Thế mình trả tiền thế nào?|Let's split it. How much is it each?|Chia nhau đi. Mỗi người bao nhiêu?
+Who's paying tonight?|Tối nay ai trả đây?|Let's split it. There are four of us.|Chia nhau đi. Mình có bốn người.
+I only had a salad. Is that fair?|Tôi chỉ ăn rau trộn. Vậy có công bằng không?|Good point. You pay less, and we'll share the rest.|Đúng đấy. Bạn trả ít hơn, phần còn lại tụi tôi chia.
+I don't have any cash. Is that okay?|Tôi không có tiền mặt. Có sao không?|No problem. Just send me some money by phone.|Không sao. Cứ chuyển cho tôi qua điện thoại.
+How much do I owe you?|Tôi nợ bạn bao nhiêu?|You owe me ninety thousand and one coffee.|Bạn nợ tôi chín mươi nghìn và một ly cà phê.
+Can I pay next time?|Để lần sau tôi trả nhé?|Sure, but I remember everything. I really do!|Được, nhưng tôi nhớ hết đấy. Nhớ thật!
+=split the bill:chia tiền|fair:công bằng|good point:nói đúng đấy|the rest:phần còn lại|owe:nợ|send money:chuyển tiền
+#Đặt đồ ăn về nhà|Ordering in
+>I'm too tired to cook tonight. Should we order in?|Tối nay tôi mệt không nấu nổi. Mình đặt đồ về nhé?|Good idea. I feel like having some noodles.|Hay đấy. Tôi đang thèm mì.
+Do you want to cook or order in?|Bạn muốn nấu hay đặt đồ về?|Let's order in. There isn't any food in the fridge.|Đặt đi. Tủ lạnh không còn gì cả.
+What do you feel like eating?|Bạn thèm ăn gì?|I feel like having some hot noodles tonight.|Tối nay tôi thèm mì nóng.
+How long is the delivery?|Giao mất bao lâu?|The app says thirty minutes, so maybe forty-five.|Ứng dụng ghi ba mươi phút, vậy chắc bốn lăm phút.
+The driver is calling. Can you answer?|Tài xế gọi kìa. Bạn nghe máy được không?|Hello! Yes, it's the blue door next to the bakery.|A lô! Vâng, cửa xanh cạnh tiệm bánh nhé.
+Is everything in the bag?|Trong túi đủ chưa?|The noodles are here, but there aren't any chopsticks.|Có mì rồi, nhưng không có đũa.
+=order in:đặt đồ ăn về|feel like:thèm, muốn|delivery:việc giao hàng|driver:tài xế|bakery:tiệm bánh|chopsticks:đũa
+#Khen món ăn|Saying the food is good
+>I made this soup for you. Please tell me what you think.|Tôi nấu canh này cho bạn. Nói tôi nghe bạn thấy sao nhé.|It's delicious! Could I have some more?|Ngon lắm! Cho tôi thêm chút nữa nhé?
+Please try some of my soup.|Mời bạn thử canh tôi nấu.|Wow, this is so good! What's in it?|Ôi, ngon quá! Trong này có gì vậy?
+Just carrots, ginger, and a secret.|Chỉ cà rốt, gừng và một bí mật.|I can taste the ginger, but not the secret.|Tôi nhận ra gừng, còn bí mật thì chịu.
+Would you like some more?|Bạn dùng thêm nhé?|Yes, please, but only half a bowl this time.|Vâng, nhưng lần này nửa tô thôi.
+Are you just being nice?|Bạn nói cho lịch sự thôi phải không?|No, I mean it. Could you give me the recipe?|Không, tôi nói thật. Cho tôi xin công thức nhé?
+I'll write it down for you.|Để tôi viết ra cho bạn.|Thank you for dinner. I'm full and very happy.|Cảm ơn bạn về bữa tối. Tôi no và rất vui.
+=carrot:cà rốt|ginger:gừng|recipe:công thức nấu|I mean it:tôi nói thật đấy|this time:lần này|be nice:tỏ ra lịch sự, tử tế
+#Giới thiệu món Việt|Showing a visitor Vietnamese food
+>Hi! This is my first day in Vietnam, and I'm hungry. What should I eat?|Chào bạn! Hôm nay là ngày đầu tôi ở Việt Nam, và tôi đói. Tôi nên ăn gì?|You should try some fresh rolls first.|Bạn nên thử gỏi cuốn trước.
+I'm hungry. What should I eat in Vietnam?|Tôi đói rồi. Ở Việt Nam nên ăn gì?|Start with fresh rolls. They're light and not spicy.|Bắt đầu bằng gỏi cuốn. Nhẹ bụng mà không cay.
+How do I eat them?|Ăn thế nào?|Pick one up and dip it in the peanut sauce.|Cầm lên rồi chấm vào sốt đậu phộng.
+What is that brown sauce?|Nước chấm màu nâu kia là gì?|That's fish sauce. It smells strong, but it tastes wonderful.|Đó là nước mắm. Mùi mạnh, nhưng vị tuyệt lắm.
+Is there anything I should be careful with?|Có gì tôi nên cẩn thận không?|Those tiny red chilies. Please don't eat a whole one.|Mấy quả ớt đỏ bé xíu kia. Đừng ăn cả quả.
+What do we say before we eat?|Trước khi ăn mình nói gì?|We invite everyone first. Then the race begins!|Chúng tôi mời mọi người trước. Rồi cuộc đua bắt đầu!
+=dip:chấm|peanut:đậu phộng|fish sauce:nước mắm|wonderful:tuyệt vời|be careful with:cẩn thận với|pick up:cầm lên
+@Nấu ăn và nông sản|Cooking and farming|nau-an
+#Đi chợ|At the market
+>Good morning! Fresh fish, fresh vegetables! What would you like today?|Chào buổi sáng! Cá tươi, rau tươi đây! Hôm nay bạn mua gì?|I'd like some tomatoes and a big fish.|Cho tôi ít cà chua và một con cá to.
+How much are these tomatoes?|Cà chua này bao nhiêu?|They're twenty thousand a kilo, picked this morning.|Hai mươi nghìn một cân, mới hái sáng nay.
+Do you have any cheaper ones?|Có loại nào rẻ hơn không?|I have some small ones. They're sweeter, too.|Có loại nhỏ. Lại còn ngọt hơn.
+Can I have half a kilo?|Cho tôi nửa cân nhé?|Sure. Would you like some free herbs with that?|Được. Lấy thêm ít rau thơm không, tôi tặng?
+Thank you! Is the fish fresh?|Cảm ơn! Cá có tươi không?|Fresh? It tried to jump out a minute ago!|Tươi á? Nó vừa định nhảy ra xong!
+Then I'll take two.|Vậy cho tôi hai con.|Two fish it is. Come back tomorrow, my friend.|Hai con nhé. Mai lại ghé nha bạn.
+=kilo:cân, ki-lô|tomato:cà chua|fresh:tươi|jump:nhảy|seller:người bán|basket:cái giỏ
+#Nấu một món đơn giản|Cooking something simple
+>I can't cook at all. Can you teach me something easy?|Tôi không biết nấu gì hết. Dạy tôi món gì dễ đi?|Sure. First, we need three eggs and some oil.|Được. Đầu tiên mình cần ba quả trứng và ít dầu.
+What are we making?|Mình nấu món gì?|We're making fried eggs with tomatoes. It's very easy.|Trứng rán cà chua. Dễ lắm.
+What do I do first?|Đầu tiên tôi làm gì?|First, cut the tomatoes and beat three eggs.|Đầu tiên, cắt cà chua và đánh ba quả trứng.
+Then what?|Rồi sao nữa?|Heat some oil and cook the tomatoes for two minutes.|Đun nóng ít dầu rồi xào cà chua hai phút.
+When do I add the eggs?|Khi nào cho trứng vào?|Add them when the tomatoes are soft, and stir slowly.|Cho vào khi cà chua mềm, rồi đảo chậm tay.
+Do I need any salt?|Có cần muối không?|Just a pinch of salt. Turn off the heat. Done!|Một nhúm muối thôi. Tắt bếp. Xong!
+=cut:cắt|beat the eggs:đánh trứng|heat:đun nóng; hơi nóng|add:cho thêm|stir:khuấy, đảo|a pinch of salt:một nhúm muối
+#Món tủ của tôi|My special dish
+>Everyone has one special dish. What is yours?|Ai cũng có một món tủ. Món của bạn là gì?|My special dish is caramel pork with eggs.|Món tủ của tôi là thịt kho trứng.
+What do you cook for guests?|Nhà có khách bạn nấu gì?|I always make my caramel pork with eggs.|Tôi luôn làm món thịt kho trứng.
+How long does it cook?|Kho trong bao lâu?|It takes two hours, but the pot does the work.|Mất hai tiếng, nhưng việc là của cái nồi.
+What is your trick?|Bí quyết của bạn là gì?|I use coconut water, and I don't rush it.|Tôi dùng nước dừa và không vội.
+What do people say?|Mọi người nói sao?|They stop talking. That's the best thing they can say.|Họ ngừng nói. Đó là lời khen hay nhất.
+Can you teach me one day?|Hôm nào dạy tôi nhé?|Come on Saturday and bring some eggs. I'm serious.|Thứ Bảy qua đi, mang theo ít trứng. Tôi nói thật đấy.
+=guest:khách mời|caramel:đường thắng|pot:cái nồi|trick:mẹo, bí quyết|rush:làm vội|special dish:món tủ
+#Nấu hỏng|A cooking disaster
+>I burned my lunch today. Has that ever happened to you?|Hôm nay tôi nấu cháy bữa trưa. Bạn bị vậy bao giờ chưa?|Yes! I burned a pot of rice last week.|Rồi! Tuần trước tôi nấu cháy nồi cơm.
+Have you ever burned dinner?|Bạn từng nấu cháy bữa tối chưa?|Yes, I burned a whole pot of rice last week.|Rồi, tuần trước tôi nấu cháy cả nồi cơm.
+How did that happen?|Sao lại thế?|I went to answer the phone and forgot about it.|Tôi đi nghe điện thoại rồi quên mất.
+What did you do then?|Rồi bạn làm gì?|I opened the windows and waved a towel around.|Tôi mở cửa sổ rồi vẫy khăn loạn lên.
+What did you eat that night?|Tối đó bạn ăn gì?|We had some instant noodles, and nobody was angry.|Cả nhà ăn mì gói, không ai giận cả.
+Did you learn anything?|Bạn rút ra được gì?|Never trust a quiet kitchen. Do you have a story like this?|Đừng bao giờ tin căn bếp im ắng. Bạn có chuyện nào như vậy không?
+=burn:làm cháy|whole:cả, nguyên|instant noodles:mì gói|disaster:thảm họa|smoke:khói|forget about:quên mất
+#Gia vị|Spices and flavors
+>I'm in your kitchen now. What do I smell?|Tôi đang ở trong bếp nhà bạn. Tôi ngửi thấy mùi gì đây?|You smell some garlic and fried onions.|Bạn ngửi thấy tỏi và hành phi.
+What is always on your kitchen shelf?|Trên kệ bếp nhà bạn luôn có gì?|There's always some fish sauce, garlic, and black pepper.|Lúc nào cũng có nước mắm, tỏi và tiêu đen.
+What can't you cook without?|Thiếu gì thì bạn không nấu được?|I can't cook without garlic. It goes in everything.|Thiếu tỏi là tôi chịu. Món nào cũng cho.
+Do you cook with a lot of salt?|Bạn nấu có mặn không?|My doctor says no, so I use more lemon.|Bác sĩ bảo đừng, nên tôi dùng chanh nhiều hơn.
+What smell do you love in the kitchen?|Mùi nào trong bếp bạn mê nhất?|Fried onions. I'd like that smell in a bottle.|Hành phi. Tôi muốn đóng chai cái mùi đó.
+What spice would you like to try?|Bạn muốn thử gia vị nào?|I'd like to try some real curry from India.|Tôi muốn thử cà ri thật của Ấn Độ.
+=spice:gia vị|garlic:tỏi|pepper:tiêu|salty:mặn|curry:cà ri|flavor:hương vị
+#Lãng phí đồ ăn|Wasting food
+>Open your fridge for me. Is there anything old in there?|Mở tủ lạnh ra xem nào. Trong đó có gì cũ không?|There are some old carrots and half an onion.|Có mấy củ cà rốt cũ và nửa củ hành.
+Do you throw away much food?|Bạn có bỏ đi nhiều đồ ăn không?|Less than before, but we still waste some bread.|Ít hơn trước, nhưng vẫn phí ít bánh mì.
+Why does that happen?|Sao lại vậy?|I go shopping hungry, so I buy too many things.|Tôi đi chợ lúc đói nên mua quá nhiều.
+What do you do with old vegetables?|Rau cũ bạn làm gì?|I put them all in one big soup on Friday.|Thứ Sáu tôi cho hết vào một nồi canh to.
+What did your parents say about it?|Bố mẹ bạn từng nói gì về chuyện này?|They said every grain of rice has a story.|Bố mẹ nói hạt cơm nào cũng có câu chuyện.
+What could restaurants do?|Nhà hàng có thể làm gì?|They could offer small plates and give us boxes.|Họ có thể bán suất nhỏ và cho khách hộp mang về.
+=waste:lãng phí|go shopping:đi mua sắm|grain of rice:hạt gạo, hạt cơm|offer:mời, cung cấp|portion:suất ăn|trash can:thùng rác
+#Đồ ăn sạch|Safe food
+>Let's talk about safe food. How do you know if food is clean?|Mình nói về đồ ăn sạch nhé. Làm sao bạn biết đồ ăn có sạch không?|I buy it from people I know.|Tôi mua của người quen.
+Where do you buy your vegetables?|Bạn mua rau ở đâu?|I buy them from a farmer I know by name.|Tôi mua của một bác nông dân quen.
+Why don't you buy them at the supermarket?|Sao không mua ở siêu thị?|I do sometimes, but I like to ask some questions.|Cũng có lúc, nhưng tôi thích được hỏi han.
+What do you ask?|Bạn hỏi gì?|I ask if they used any chemicals this month.|Tôi hỏi tháng này họ có dùng hóa chất không.
+How do you wash them?|Bạn rửa rau thế nào?|I wash them three times under running water.|Tôi rửa ba lần dưới vòi nước chảy.
+Is clean food more expensive?|Đồ sạch có đắt hơn không?|A little, but hospitals cost more. Do you agree?|Hơn chút, nhưng đi viện còn tốn hơn. Bạn đồng ý không?
+=supermarket:siêu thị|farmer:nông dân|chemical:hóa chất|running water:nước chảy từ vòi|agree:đồng ý|hospital:bệnh viện
+#Vườn rau nhỏ|A small vegetable garden
+>You have a small garden at home. What would you like to grow in it?|Nhà bạn có một mảnh vườn nhỏ. Bạn muốn trồng gì?|I'd like to grow some lettuce and tomatoes.|Tôi muốn trồng ít xà lách và cà chua.
+Are you growing any vegetables?|Bạn có đang trồng rau không?|I have some lettuce and beans on the roof.|Tôi có ít xà lách và đậu trên sân thượng.
+Does it take a lot of time?|Có tốn nhiều thời gian không?|It takes ten minutes a day and some patience.|Mỗi ngày mười phút và một chút kiên nhẫn.
+Do you get any insects?|Có bị sâu bọ không?|Yes, the snails eat better than my family.|Có, lũ ốc sên ăn còn ngon hơn nhà tôi.
+What did you pick this week?|Tuần này bạn hái được gì?|I picked three cucumbers, and I took photos of them.|Tôi hái ba quả dưa chuột và chụp ảnh chúng.
+Would you like to have a real farm?|Bạn có muốn có trang trại thật không?|No, thank you. I'd like to sleep past five.|Thôi, cảm ơn. Tôi muốn được ngủ quá năm giờ.
+=lettuce:rau xà lách|bean:đậu|patience:sự kiên nhẫn|insect:côn trùng|snail:ốc sên|cucumber:dưa chuột
+#Nông dân quê tôi|Farmers in my hometown
+>Let's talk about farmers. What do people grow near your hometown?|Mình nói về nông dân nhé. Gần quê bạn người ta trồng gì?|They grow rice and some corn.|Họ trồng lúa và ít ngô.
+What do farmers grow in your hometown?|Quê bạn nông dân trồng gì?|They grow rice, corn, and some dragon fruit.|Họ trồng lúa, ngô và ít thanh long.
+Did your family farm?|Nhà bạn có làm nông không?|Yes, my uncle still has two fields and a buffalo.|Có, chú tôi vẫn còn hai thửa ruộng và một con trâu.
+What is a hard year for them?|Thế nào là một năm khó khăn?|When there isn't any rain, there isn't any money.|Trời không mưa là không có tiền.
+Do young people want to farm?|Người trẻ có muốn làm nông không?|Not many. Most of them leave for the city.|Không nhiều. Phần lớn lên thành phố.
+What do you think of when you eat rice now?|Giờ ăn cơm bạn nghĩ tới gì?|I think of my uncle's hands, and I finish my bowl.|Tôi nghĩ tới đôi tay chú tôi, và ăn hết bát.
+=corn:ngô|dragon fruit:thanh long|buffalo:con trâu|harvest:mùa gặt|young people:người trẻ|most of them:phần lớn trong số họ
+#Đồ ăn xưa và nay|Food then and now
+>Let's talk about food in the old days. What did your parents eat when they were small?|Mình nói về đồ ăn ngày xưa nhé. Hồi nhỏ bố mẹ bạn ăn gì?|They ate a lot of rice and not much meat.|Họ ăn nhiều cơm mà ít thịt.
+How is food different now?|Đồ ăn giờ khác xưa thế nào?|We have more choices, but less time to eat.|Giờ nhiều lựa chọn hơn, nhưng ít thời gian ăn hơn.
+What did your parents eat as children?|Hồi nhỏ bố mẹ bạn ăn gì?|They ate rice with salt, and some fish on good days.|Cơm với muối, ngày nào khá thì có ít cá.
+What didn't they have?|Hồi đó không có gì?|They didn't have any fast food or cold drinks.|Không có đồ ăn nhanh hay nước lạnh.
+What was better in the old days?|Ngày xưa có gì hơn?|Everyone ate slowly together, without any screens.|Cả nhà cùng ăn chậm rãi, không màn hình nào.
+Which would you choose?|Bạn chọn thời nào?|I'd like today's food and yesterday's dinner table.|Tôi muốn đồ ăn bây giờ và bàn ăn ngày xưa.
+=choice:lựa chọn|fast food:đồ ăn nhanh|in the old days:ngày xưa|salt:muối|grocery store:tiệm tạp hóa|hunger:cơn đói`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
