@@ -19,7 +19,7 @@ const lost = root=>{ frame(root,{title:'Không tìm thấy bài này',lead:'Có 
 const LAUGH = [['Làm tốt lắm.','Bạn vừa làm việc mà hôm qua còn ngại.'],['Đều tay thế này là đúng cách.','Không cần giỏi ngay, chỉ cần quay lại.'],['Miệng đã mở, tai đã quen.','Ngày mai sẽ nhẹ hơn hôm nay một chút.'],['Thầy ghi nhận.','Mỗi lần lặp lại là một lần não nhớ sâu hơn.'],['Tốt.','Giữ nhịp này, đừng vội.']];
 // xong một bước: ghi lại, khen bằng con số thật, chỉ bước kế tiếp
 function finish(el,{title,line='',extra=''}){
-  silence(); clockSave(); const s=cur.step; if(s){ lockPlan(); if(!isDone(s)) mut('days',TODAY,d=>{ d.done??={}; d.done[s.id]=Date.now() }) }
+  silence(); loCat(); clockSave(); const s=cur.step; if(s){ lockPlan(); if(!isDone(s)) mut('days',TODAY,d=>{ d.done??={}; d.done[s.id]=Date.now() }) }
   const nx=nextStep(), P=planOf(TODAY), all=!nx&&P.length, mi=newMiles(), cam=camMoi();
   el.innerHTML=`<div class="end"><div class="em">${bara(all?'ngam':'mung',{chu:all?'Phê quá~':'Đỉnh nóc!'})}${toi('mlem')}</div>${goldWeeks().length?starRow():''}<h2 tabindex="-1">${esc(title)}</h2>${line?`<p>${line}</p>`:''}${cam}${mocKhoe(mi)}${extra}<div class="btns">${all?'<a class="btn big" href="#xong">Nhận phiếu cuối ngày</a>':nx?`<a class="btn big" href="${stepText(nx).go}">${ico('next')}<span>Tiếp: ${esc(stepText(nx).t)}</span></a>`:''}<a class="btn soft" href="#hom-nay">Về hôm nay</a></div></div>`;
   $('h2',el).focus({preventScroll:true}); el.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});

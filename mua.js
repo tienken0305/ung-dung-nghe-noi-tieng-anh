@@ -24,7 +24,8 @@ const dauTrang = (t,{anh,vt,tem='',mau='',duoi='',cls=''})=>`<header class="vh1 
 const toi = (k,cls='')=>`<img class="toi ${cls}" src="${esc(canhPic('toi-'+k))}" alt="" decoding="async" width="320" height="320">`;
 let loT = 0;
 // ló lên ở góc dưới rồi tự lặn; cách nhau ít nhất 8 giây để không gây rối
-function loLen(k){ const t=Date.now(); if(t-loT<8000||document.hidden) return; loT=t; const e=document.createElement('div'); e.className='lo'; e.setAttribute('aria-hidden','true'); e.innerHTML=toi(k); document.body.append(e); setTimeout(()=>e.remove(),2000) }
+function loLen(k){ const t=Date.now(); if(t-loT<8000||document.hidden||$('.end,.slip',main)) return; loT=t; const e=document.createElement('div'); e.className='lo'; e.setAttribute('aria-hidden','true'); e.innerHTML=toi(k); document.body.append(e); setTimeout(()=>e.remove(),2000) }
+const loCat = ()=>$$('.lo').forEach(e=>e.remove());
 
 // sai thì "Ủa???", đúng ba câu liền thì "Mlem mlem~"
 let dungLien = 0;

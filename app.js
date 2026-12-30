@@ -11,7 +11,7 @@ function door(){ const pg=aiOn()?'':pageTalk(); for(const a of $$('nav [data-h="
 const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>6); addEventListener('scroll',onScroll,{passive:true});
 
 function route(){
-  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
+  if(!ready) return; const h=location.hash&&location.hash!=='#'?location.hash:'#hom-nay', name=decodeURIComponent(h.slice(1)); silence(); shut(); loCat(); clockSave(); clock.sk=''; try{ cur.off?.() }catch{} cur.off=null; view=null;
   const k=KEYS.find(k=>name===k||name.startsWith(k+'-')), isView=k&&k in VIEWS&&name===k; if(isView) TODAY=dkey(); cur.hash=h; cur.step=isView?null:stepAt(h)||null; main.onclick=main.onchange=main.onsubmit=null; const root=document.createElement('div'); root.className='page p-'+(k||'none'); main.replaceChildren(root); const B=document.body.classList; B.toggle('inroom',!isView); datMua();
   if(isView) view=VIEWS[k].open(root)||null; else if(k&&ROOMS[k]) cur.off=ROOMS[k].open(root,name.slice(k.length+1))||null; else VIEWS['hom-nay'].open(root);
   if(banMoi.co) strip(); B.toggle('coanh',!!$('.anh',root)); door(); const now=k==='chat'||k==='goi'?'tro-chuyen':name; for(const a of $$('[data-h]')) now===a.dataset.h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');

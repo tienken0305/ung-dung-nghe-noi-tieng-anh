@@ -40,11 +40,13 @@ function fixHTML(j){ return `<div class="fix">${j.praise?`<p class="praise">${es
   ${j.next?`<p class="nextup"><b>Lần tới:</b> ${esc(j.next)}</p>`:''}</div>` }
 function wireFix(el,j,src){ el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.say) return talking?hush():say(b.dataset.say); if(b.dataset.keep){ const p=j.phrases[b.dataset.keep]; keepCard(p.en,p.vi,src); b.disabled=true; b.innerHTML=ico('check')+'<span>Đã lưu</span>' } }) }
 
+// màn hình điện thoại ngắn, lời chữa lại nằm dưới nút bấm: cuộn tới cho thấy ngay
+const cuonToi = el=>{ const y=el.getBoundingClientRect().top, h=innerHeight; if(y>h*.4||y<0) scrollBy({top:y-h*.14,behavior:still?'auto':'smooth'}) };
 // chữa một đoạn và hiện ra tại chỗ; trả về kết quả hoặc null
 async function teach(el,{kind,topic,text,src}){
   const prompt=fixPrompt(kind,topic,text); if(!cap.ready) el.innerHTML='<p class="wait">Thầy đang mở sổ chữa bài…</p>'; const tu=()=>tuSoat(el,prompt,()=>teach(el,{kind,topic,text,src})); if(!await aiReady()){ tu(); return null }
-  el.innerHTML='<p class="wait">Thầy đang đọc bài của bạn…</p>';
-  try{ const j=cleanFix(await askJSON(prompt)); keepMist(j.fixes,src); el.innerHTML=fixHTML(j); wireFix(el,j,src); return j }
+  el.innerHTML='<p class="wait">Thầy đang đọc bài của bạn…</p>'; cuonToi(el);
+  try{ const j=cleanFix(await askJSON(prompt)); keepMist(j.fixes,src); el.innerHTML=fixHTML(j); wireFix(el,j,src); cuonToi(el); return j }
   catch(e){ const m=aiFail(e); if(!aiOn()){ tu(); return null } el.innerHTML=`<p class="note">${esc(m)}</p><button type="button" class="btn soft" data-again>Thử lại</button>`; $('[data-again]',el).onclick=()=>teach(el,{kind,topic,text,src}); return null }
 }
 // không có thầy AI trên trang: tự soát năm lỗi người Việt hay mắc, hoặc chép lời nhờ. Bật thầy miễn phí ngay tại đây thì chữa luôn bài đang mở (lai)

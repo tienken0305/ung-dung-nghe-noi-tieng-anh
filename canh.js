@@ -108,7 +108,7 @@ ROOMS.chep={open(root,arg){
   const end=()=>{ const p=Math.round(avg(kq)); addPt('dict',p); addMin('viet',60); mut('prog','chep',m=>{ const t=m[key]??={}; (t.c??={})[c]=p; t.d=TODAY }); canh.close();
     finish(el,{title:`Nghe đúng ${p}% số từ`,line:esc((p>=90?'Tai bạn bắt được gần hết.':p>=70?'Đủ để hiểu chuyện. Phần sót chủ yếu là từ nhỏ.':'Còn sót nhiều, bình thường với cảnh mới. Mai chép lại cảnh này là khác ngay.')+vs(p,'dict')),
       extra:`<h3>Xem lại cả cảnh, lần này có chữ</h3><div class="man">${phimBox(key)}<p class="phude"></p></div><ul class="phr">${L.map((y,k)=>`<li><span><b lang="en">${esc(y.t)}</b>${y.vi?`<small>${esc(y.vi)}</small>`:''}</span><span class="mn ${kq[k]>=90?'tot':''}">${kq[k]}%</span></li>`).join('')}</ul><div class="btns">${c+1<C.length?`<a class="btn line" href="#chep-${key}.${c+2}">Cảnh tiếp theo</a>`:''}<a class="btn line" href="#chep">Chọn tập khác</a></div>`});
-    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),ca); canh.open(b,key,hinhCho(ca)); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(ca[0].a,ca.at(-1).b,{tick:chu}) }}) };
+    const b=$('.end .phim',el), chu=phuDe($('.end .phude',el),ca); chu(ca[0].a); canh.open(b,key,hinhCho(ca)); i=-2; acts(root,{phat:()=>{ if(canh.on()) return canh.stop(); canh.play(ca[0].a,ca.at(-1).b,{tick:chu}) }}) };
   el.addEventListener('input',e=>{ if(e.target.id!=='dic'||mo) return; val=e.target.value; if(cur.step) lockPlan(); to() });
   el.onsubmit=e=>{ e.preventDefault(); if(!val.trim()) return toast('Gõ những từ bạn nghe được, sót cũng không sao.'); to(true); if(!mo){ loLen('ua'); toast('Còn chỗ chưa đúng. Nghe lại rồi sửa chỗ đỏ nhé.') } };
   // bấm nút nghe lại mà vẫn giữ bàn phím đang mở
