@@ -32,7 +32,7 @@ Bấm hình Bara ở giữa thanh dưới là vào nói luôn. Người trả l�
 - **Bấm Xong:** thầy chữa lỗi, đưa câu hay hơn, viết sẵn câu hỏi cho lần sau và ghi vài điều đáng nhớ về bạn. Những điều đó hiện ở cuối trang Trò chuyện, chỗ nào sai thì bỏ đi.
 - **Lỡ thoát ra** hoặc trang tự tải lại sau khi cho phép micro: vào lại trong khoảng 20 phút là nói tiếp cuộc đang dở.
 - **Gọi điện** là nói mà không nhìn chữ. Nghe xong máy tự bật micro, trên iPhone thì sau khi bạn bấm micro lần đầu.
-- **Gọi bằng giọng thật** (Bara miễn phí, trên GitHub Pages): bấm **Gọi cho Bara** một lần rồi cứ nói. Tiếng nói đi thẳng tới Google Gemini Live, Bara nghe được cả cách phát âm và đáp ngay bằng giọng tự nhiên. Nghĩa tiếng Việt, câu sửa và gợi ý vẫn hiện dưới mỗi câu; bấm **Nghe** là nghe lại đúng tiếng vừa nói. Nói xong thì ngừng một chút, hoặc bấm nút giữa. Bara đang nói mà muốn chen thì cũng bấm nút giữa. Đổi giọng nam, nữ, tốc độ và thời gian chờ bằng cách bấm vào mặt Bara.
+- **Gọi bằng giọng thật** (Bara miễn phí, trên GitHub Pages): bấm **Gọi cho Bara** một lần rồi cứ nói. Tiếng nói đi thẳng tới Google Gemini Live, Bara nghe được cả cách phát âm và đáp ngay bằng giọng tự nhiên. Nghĩa tiếng Việt, câu sửa và gợi ý vẫn hiện dưới mỗi câu; bấm **Nghe** là nghe lại đúng tiếng vừa nói. Nói xong thì ngừng một chút, hoặc bấm nút giữa. Bara đang nói mà muốn chen thì cũng bấm nút giữa. Đổi giọng nam, nữ, tốc độ và thời gian chờ bằng cách bấm vào mặt Bara. Ra khỏi cuộc gọi, câu thầy vừa chữa và từ chưa thu sẵn cũng được đọc bằng giọng tự nhiên này: app chỉ gửi chữ, tiếng đọc cất trong máy nên lần sau nghe lại không tốn lượt.
 
 Nối với ai:
 
@@ -150,7 +150,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
-| `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói |
+| `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, các gói khác là giọng thu sẵn |
@@ -181,7 +181,7 @@ node chat.js live call errors script               # trò chuyện: có Claude, 
 node chat.js mo viet giu app                       # lời mở đầu, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
-node goithat.js goi loi dut go mic im tat          # gọi bằng giọng thật, với máy chủ Gemini Live giả
+node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật, đọc mẫu bằng giọng tự nhiên, với máy chủ Gemini Live giả
 node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch

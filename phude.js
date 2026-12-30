@@ -29,7 +29,7 @@ const gem = (()=>{
   async function connect(key){
     key=String(key||'').trim(); if(!/^[\w.-]{20,200}$/.test(key)) throw oops('key_la');
     const A=await cacBan(key), M=A.filter(m=>m.cach.includes('generateContent')).map(m=>m.ten);
-    const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A)}); return L;
+    const L=[...UU.filter(x=>M.includes(x)),...M.filter(x=>!UU.includes(x)&&/^gemini-(\d[\d.]*-)?flash(-lite)?(-latest)?$/.test(x)).sort().reverse()].slice(0,5); if(!L.length) throw oops('model_gone'); set({key,list:L,song:locSong(A)}); ls.set('gem-songhet',null); return L;
   }
   // gọi một bản Gemini, chữ về tới đâu đưa ra tới đó. Trả về {text, het: lý do dừng}
   async function goi(model,body,{onText,signal,cho=180000}={}){

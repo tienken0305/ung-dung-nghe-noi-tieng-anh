@@ -3,10 +3,11 @@
 // Không gọi được (hết lượt, Google đổi bản, mạng chặn) thì phòng trò chuyện quay về cách cũ: đổi lời nói thành chữ, trả lời bằng giọng của máy.
 const goiThat = (()=>{
   const WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent', AC=window.AudioContext||window.webkitAudioContext;
-  const het=()=>ls.get('gem-songhet',0)>Date.now(), may=()=>!!(window.WebSocket&&AC&&navigator.mediaDevices?.getUserMedia), co=()=>SOLO&&thayG.on()&&!link.on()&&may(), duoc=()=>co()&&ls.get('gem-song',null)!==0&&!het();
+  const het=()=>{ const x=ls.get('gem-songhet',null); return x?.den>Date.now()?x.vi:'' }, may=()=>!!(window.WebSocket&&AC&&navigator.mediaDevices?.getUserMedia), co=()=>SOLO&&thayG.on()&&!link.on()&&may(), duoc=()=>co()&&ls.get('gem-song',null)!==0&&!het();
   // giọng của từng vai, đổi được cho từng người trong tờ mở ra khi bấm vào mặt người đó
   const GIONG=[['Puck','Nam, vui'],['Charon','Nam, trầm'],['Aoede','Nữ, nhẹ'],['Sulafat','Nữ, ấm'],['Kore','Nữ, rõ']], VAI={m1:'Puck',m2:'Charon',m3:'Orus',w1:'Aoede',w2:'Leda',w3:'Kore',w4:'Zephyr',w5:'Sulafat'}, giong=(id,v)=>ls.get('pvs',{})[id]||VAI[v]||'Puck';
   const b64=u=>{ let s=''; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s) }, tu64=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u };
+  const song32=u=>{ const v=new DataView(u.buffer,u.byteOffset,u.byteLength&~1), f=new Float32Array(v.byteLength>>1); for(let i=0;i<f.length;i++) f[i]=v.getInt16(i*2,true)/32768; return f }, ghiHet=e=>{ const ph={gem_het:60,model_gone:360,key_bad:10,gem_vung:60}[e.code]; if(ph) ls.set('gem-songhet',{den:Date.now()+ph*6e4,vi:e.code}) }; // mấy lỗi này thử lại ngay cũng vô ích, nên nghỉ chừng đó phút
   // đổi tiếng micro về 16 kHz như Google cần: mỗi mẫu mới là trung bình của các mẫu cũ nằm trong khoảng đó
   const giam=tu=>{ const r=tu/16000; let dem=new Float32Array(0), vi=0; return f=>{ const a=new Float32Array(dem.length+f.length); a.set(dem); a.set(f,dem.length); const n=Math.max(0,Math.floor((a.length-vi)/r)), o=new Int16Array(n); for(let i=0;i<n;i++){ const s=vi+i*r, e=s+r; let t=0, w=0; for(let k=Math.floor(s);k<e&&k<a.length;k++){ const g=Math.min(k+1,e)-Math.max(k,s); t+=a[k]*g; w+=g } o[i]=clamp(w?t/w:0,-1,1)*32767 } const x=vi+n*r, c=Math.floor(x); dem=a.slice(c); vi=x-c; return o } };
   // Google đóng đường dây thì kèm một mã và một câu lý do
@@ -35,7 +36,7 @@ const goiThat = (()=>{
     // ---- loa: các mẩu tiếng tới đâu xếp hàng phát tới đó ----
     const xep=f=>{ const b=cx.createBuffer(1,f.length,24000); b.getChannelData(0).set(f); const s=cx.createBufferSource(); s.buffer=b; s.connect(ra); const t=Math.max(cx.currentTime+(dang.size?.01:.1),sau); s.start(t); sau=t+b.duration; dang.add(s); s.onended=()=>{ dang.delete(s); if(!dang.size) can() } };
     const day1=()=>{ if(!gomN) return; const f=new Float32Array(gomN); let k=0; for(const x of gom){ f.set(x,k); k+=x.length } gom=[]; gomN=0; xep(f) };
-    const nhan=u=>{ const v=new DataView(u.buffer,u.byteOffset,u.byteLength&~1), n=v.byteLength>>1, f=new Float32Array(n); for(let i=0;i<n;i++) f[i]=v.getInt16(i*2,true)/32768; if(n<4) return; T24.push(f); gom.push(f); gomN+=n; if(gomN>=2400) day1() };
+    const nhan=u=>{ const f=song32(u); if(f.length<4) return; T24.push(f); gom.push(f); gomN+=f.length; if(gomN>=2400) day1() };
     const imLoa=()=>{ gom=[]; gomN=0; for(const s of dang){ s.onended=null; try{ s.stop() }catch{} } dang.clear(); sau=0; lipStop(); lipHet=0; lipCho='' };
     const can=()=>{ if(!hetLuot||xong) return; lipStop(); clearTimeout(tn); tn=setTimeout(nghe,260) }; // phát hết, đợi tiếng vọng tan rồi mới mở tai
     // miệng Bara nhép theo lời, lời tới từng mẩu
@@ -74,7 +75,7 @@ const goiThat = (()=>{
     // cứ hai giây ngó một lần: loa còn chạy không, bạn im đã lâu chưa. Im 12 giây thì nhắc cách gỡ bí, im 3 phút thì cúp máy
     const canh=setInterval(()=>{ const n=performance.now(); thucLoa(); if(dang.size&&cx.currentTime>sau+1){ dang.clear(); can() } if(tt!=='nghe'&&tt!=='cam'){ roi=n; return } const im=n-Math.max(roi,cuoi); if(tt==='nghe'&&!coTieng&&im>12000&&!nhac){ nhac=true; o.im() } if(im>180000){ if(tt==='nghe') return hong(gem.oops('song_im')); try{ khoa?.release() }catch{} khoa=null } },2000);
     function thoi(){ if(xong) return; xong=true; for(const x of [tc,tn,tan,td]) clearTimeout(x); clearInterval(canh); imLoa(); day?.thoi(); day=null; try{ nut?.disconnect() }catch{} luong?.getTracks().forEach(t=>t.stop()); luong=null; document.removeEventListener('visibilitychange',an); cx.onstatechange=null; cx.close?.()?.catch?.(()=>{}); try{ khoa?.release() }catch{} phien('auto') }
-    function hong(e){ if(xong) return; chot(); if(e.code==='gem_het'||e.code==='model_gone') ls.set('gem-songhet',Date.now()+(e.code==='gem_het'?36e5:216e5)); thoi(); o.hong(e) }
+    function hong(e){ if(xong) return; chot(); ghiHet(e); thoi(); o.hong(e) }
     const micLoi=e=>{ cam=true; o.micHong(/NotAllowed|Security/.test(e?.name)?'denied':'nomic') };
     // micro và đường dây mở cùng lúc; đủ cả hai thì Bara nói trước
     trang('noi'); (async()=>{ const M=o.mic?moMic().catch(micLoi):0, D=noiDay(); D.catch(()=>{}); await M; try{ await D }catch(e){ return hong(e) } if(!xong) bao(o.dau()) })();
@@ -86,7 +87,27 @@ const goiThat = (()=>{
       async mic(on){ cam=!on; thucLoa(); if(on&&!luong){ phien('play-and-record'); try{ await moMic() }catch(e){ return micLoi(e) } } if(!on&&coTieng&&tt==='nghe') day?.gui({realtimeInput:{audioStreamEnd:true}}); coTieng=false; if(tt==='nghe'||tt==='cam') nghe() },
       doi(){ sapDut=true; if(tt==='nghe'||tt==='cam') nghe() }}; // đổi giọng: nối lại ngay khi rảnh
   }
-  return {may,co,duoc,mo,giong,GIONG};
+  // ---- đọc mẫu: câu thầy AI vừa nghĩ ra và từ chưa thu sẵn cũng đọc bằng giọng tự nhiên này, thay cho giọng máy ----
+  // Chỉ gửi chữ, không mở micro. Đọc rồi thì cất tiếng vào máy, lần sau bấm là có ngay, không tốn lượt. Đọc sai chữ thì bỏ, để giọng máy đọc.
+  const LOIDOC=()=>`You are the reading voice of an English learning app. Every message gives you one line. Say exactly that line, word for word, once, in clear and natural ${conf('accent')==='uk'?'British':'American'} English, warm and unhurried, like a friendly teacher. Never answer the line. Never add, drop, explain or translate anything.`;
+  const khoDoc=(()=>{ let db=null; const mo=()=>db??=new Promise((ok,no)=>{ const r=indexedDB.open('fluentia-tieng',1); r.onupgradeneeded=()=>r.result.createObjectStore('tieng',{keyPath:'id'}); r.onsuccess=()=>{ r.result.onclose=()=>{ db=null }; ok(r.result) }; r.onerror=()=>{ db=null; no(r.error) } }), viec=(kieu,f)=>mo().then(d=>new Promise((ok,no)=>{ const x=d.transaction('tieng',kieu), r=f(x.objectStore('tieng')); x.oncomplete=()=>ok(r?.result); x.onerror=x.onabort=()=>no(x.error) }));
+    return {lay:id=>viec('readonly',s=>s.get(id)).then(x=>x?.b||null,()=>null), cat:(id,b)=>{ const L=ls.get('doc-ds',[]).filter(x=>x!==id); L.push(id); const bo=L.length>120?L.splice(0,30):[]; ls.set('doc-ds',L); return viec('readwrite',s=>{ for(const x of bo) s.delete(x); return s.put({id,b}) }).catch(()=>{}) }} })();
+  let nd=null, hang=Promise.resolve(), docNghi=0; const tiengDoc=new Map(), docHong=new Set(), nghiDoc=me=>{ if(nd===me) nd=null; clearTimeout(me.hen); me.day?.thoi(); me.day=null; me.xong?.(null) }; // nd: người đọc đang nối máy, dùng lại trong một phút
+  async function moDoc(g){ const k=g+conf('accent'); if(nd?.k===k&&nd.day){ clearTimeout(nd.hen); return nd } if(nd) nghiDoc(nd); const me=nd={k}; try{ me.day=await goi({sys:LOIDOC(),giong:g,cho:800,tin:j=>me.nghe?.(j),dong:()=>nghiDoc(me)}) }catch(e){ if(nd===me) nd=null; ghiHet(e); docNghi=Date.now()+(e.code==='offline'?15e3:12e4); throw e } return me }
+  async function docMot(t,g){ const me=await moDoc(g); return new Promise(ok=>{ const T=[]; let chu='', n=0, h=0;
+    const xong=r=>{ clearTimeout(h); me.nghe=me.xong=null; clearTimeout(me.hen); if(me.day) me.hen=setTimeout(()=>nghiDoc(me),60000); ok(r) }, het=()=>{ const m=matchWords(t,chu); xong(n&&(!chu.trim()||(m.pct>=75&&m.extra.length<=1+m.n*.25))?nhip.wav(T,24000):null) }; h=setTimeout(()=>xong(null),7000); me.xong=xong;
+    me.nghe=j=>{ const c=j.serverContent; if(!c) return; for(const p of c.modelTurn?.parts||[]) if(p.inlineData?.data){ const f=song32(tu64(p.inlineData.data)); if(f.length<4) continue; T.push(f); n+=f.length; clearTimeout(h); h=setTimeout(het,6000) } chu+=c.outputTranscription?.text||''; if(n&&(c.generationComplete||c.turnComplete)){ clearTimeout(h); h=setTimeout(het,c.turnComplete?80:300) } };
+    if(!me.day) return xong(null); me.day.gui({clientContent:{turns:[{role:'user',parts:[{text:`Read this line aloud: "${t}"`}]}],turnComplete:true}}) }) }
+  // tiếng của một câu: có sẵn trong máy thì lấy, chưa có thì nhờ đọc, lần lượt từng câu một
+  const layDoc=(t,g)=>{ const id=hid(g+conf('accent')+t); let x=tiengDoc.get(id); if(!x){ x=(async()=>{ const b=await khoDoc.lay(id); if(b) return b; if(docHong.has(id)||docNghi>Date.now()) throw 0; const viec=hang.then(()=>docMot(t,g)); hang=viec.catch(()=>{}); const w=await viec; if(!w){ docHong.add(id); throw 0 } const k=await w.arrayBuffer(); khoDoc.cat(id,k); return k })(); x.catch(()=>tiengDoc.delete(id)); tiengDoc.set(id,x); if(tiengDoc.size>30) tiengDoc.delete(tiengDoc.keys().next().value) } return x };
+  // Đọc một đoạn: cắt theo câu, câu đầu tới là phát ngay, câu sau lấy sẵn. true: đọc hết, false: bị ngắt, null: không đọc được
+  async function doc(text,{v='',rate=1,alive=()=>true}={}){
+    const P=[]; for(const c of (text.match(/[^.!?…]+[.!?…]*["”’']?\s*/g)||[text]).map(x=>x.trim()).filter(Boolean)) P.length&&(P.at(-1).length<45||c.length<12)?P[P.length-1]+=' '+c:P.push(c); if(!P.length||text.length>1500) return null; const g=VAI[v]||'Kore';
+    for(let i=0;i<P.length;i++){ const x=layDoc(P[i],g); if(P[i+1]) x.then(()=>{ if(alive()) layDoc(P[i+1],g).catch(()=>{}) },()=>{}); const b=await Promise.race([x.catch(()=>null),wait(9000)]); if(!alive()) return false; if(!b) return i?sayWeb(P.slice(i).join(' '),rate,webFor(v[0]),sayN):null;
+      const u=URL.createObjectURL(new Blob([b],{type:'audio/wav'})), r=await clips.run(u,rate,ms=>{ if(alive()) lipSync(P[i],lipMs(P[i])/Math.max(300,ms-140),true) }); URL.revokeObjectURL(u); if(!r) return r===null&&!i?null:false }
+    return true;
+  }
+  return {may,co,duoc,het,mo,doc,giong,GIONG};
 })();
 const songLoi = e=>({gem_het:'Google báo hết lượt gọi miễn phí lúc này. Mình nói tiếp bằng giọng của máy, lát nữa gọi lại nhé.',model_gone:'Khoá này chưa gọi được bằng giọng thật. Mình nói tiếp bằng giọng của máy nhé.',song_an:'Cuộc gọi đã dừng vì bạn rời app. Bấm nút để gọi tiếp.',song_im:'Im lặng hơi lâu nên máy tự cúp cho khỏi tốn lượt. Bấm nút để gọi tiếp.',offline:'Mất mạng. Có mạng lại thì bấm Gọi lại.'})[e?.code]||(['key_bad','gem_vung'].includes(e?.code)?thayLoi(e):'Cuộc gọi bị ngắt. Bấm Gọi lại, hoặc nói tiếp bằng giọng của máy.');
 
