@@ -115,7 +115,7 @@ Bốn phần luyện tai có sẵn trong lịch học mỗi tuần. Nghe lặp c
 
 ## Kho cụm từ
 
-Mở từ trang Nói hoặc từ Sổ từ vựng. Có 446 cụm người bản xứ dùng hằng ngày và 96 mẫu câu theo tháng. Không học thuộc danh sách: vào kho là luyện luôn, mỗi cụm nằm trong một cảnh có đầu có đuôi.
+Mở từ trang Hôm nay, trang Nói hoặc từ Sổ từ vựng. Có 446 cụm người bản xứ dùng hằng ngày và 96 mẫu câu theo tháng. Không học thuộc danh sách: vào kho là luyện luôn, mỗi cụm nằm trong một cảnh có đầu có đuôi.
 
 - **Cảnh thật:** 319 cụm có đúng đoạn diễn viên VOA nói cụm đó, kèm lời thoại, nghĩa và một dòng kể chuyện gì đang xảy ra.
 - **Theo từng động từ:** mở `take`, `get`, `have`, `make`, `do`, `go`, `come`, `look` hay `give, turn, put` là thấy mọi cụm đi với từ đó, cụm hay gặp đứng trước.
@@ -124,7 +124,7 @@ Mở từ trang Nói hoặc từ Sổ từ vựng. Có 446 cụm người bản 
 - **Cuối buổi:** đáp nhanh không nhìn chữ, rồi chọn một cụm mang ra đời thực trong ngày. Dùng ngoài đời rồi thì bấm “Tôi vừa dùng rồi”, app đếm số lần.
 - **Ba cấp phổ biến:** cấp 1 là cụm gần như ngày nào cũng gặp, cấp 2 tuần nào cũng gặp, cấp 3 thỉnh thoảng gặp. Buổi học hằng ngày lấy cấp 1 trước. Cách đếm nằm ở mục [Xếp cấp phổ biến](#xếp-cấp-phổ-biến).
 - **Vào thẳng Sổ từ vựng:** học xong thì cụm thành thẻ trong sổ, giữ cả câu bạn vừa nói, tự quay lại lúc sắp quên, và Bara gợi để dùng lại khi trò chuyện.
-- **Trong lịch học:** ngày nào có ít hơn 8 thẻ đến hạn thì bước ôn cụm từ thành bước học cụm mới; nhiều thẻ thì hôm đó chỉ ôn.
+- **Trong lịch học:** buổi 45 phút trở lên ngày nào cũng có bước này, buổi 30 phút thì có vào ba ngày cuối tuần. Hôm nào có ít hơn 8 thẻ đến hạn thì học bốn cụm mới; nhiều thẻ thì hôm đó chỉ ôn.
 
 ## Bật GitHub Pages
 

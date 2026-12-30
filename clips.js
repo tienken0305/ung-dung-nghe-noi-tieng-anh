@@ -26,8 +26,10 @@ const clips = (()=>{
     A.onended=()=>fin(true); A.onerror=()=>fin(null); A.onplaying=()=>{ const ms=(isFinite(A.duration)&&A.duration>0?A.duration:8)*1000/rate; onGo?.(ms); clearTimeout(guard); guard=setTimeout(()=>fin(true),ms+2500) };
     A.src=src; A.defaultPlaybackRate=A.playbackRate=rate; guard=setTimeout(()=>fin(null),9000); A.play()?.catch(e=>{ if(e?.name!=='AbortError') fin(null) }) }) }
   function stop(){ const f=end; if(f){ try{ A.pause() }catch{} f(false) } }
+  // câu chưa thu giọng Anh: máy có giọng Anh loại hay thì để máy đọc, không thì nghe bản giọng Mỹ, vì giọng máy thường nghe như robot
+  const mayHay=()=>{ const v=goodVoices('uk')[0]; return !!v&&rankVoice(v)>=6 };
   async function say(text,{pack='',rate=1,alive=()=>true,onGo,only=''}={}){
-    let acc=only||giong(pack), I=await index(acc), c=I&&find(I,text,pack); if(!c&&!only&&acc==='uk'&&!goodVoices('uk').length){ I=await index(acc='us'); c=I&&find(I,text,pack) } if(!c) return null; if(!alive()) return false;
+    let acc=only||giong(pack), I=await index(acc), c=I&&find(I,text,pack); if(!c&&!only&&acc==='uk'&&!mayHay()){ I=await index(acc='us'); c=I&&find(I,text,pack) } if(!c) return null; if(!alive()) return false;
     try{ const b=await Promise.race([Promise.all(c.map(part)),wait(9000)]); if(!alive()) return false; if(!b) return null; const u=URL.createObjectURL(new Blob(b,{type:'audio/mpeg'})), r=await run(u,rate,onGo); URL.revokeObjectURL(u); return r }catch{ return alive()?null:false }
   }
   // Ghép nhiều câu thành một file liền, giữa hai câu có khoảng lặng: nghe lặp được cả khi tắt màn hình. L: [{t câu, pack, i số thứ tự trong phim}]

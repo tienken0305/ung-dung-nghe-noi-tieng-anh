@@ -73,5 +73,5 @@ T.noai=async()=>{ const S=await start({solo:1}), p=await mo(S,'#cai-dat',{init:"
 // iPhone không có tai nghe Gemini: không tự bật micro, chờ bạn bấm
 T.iphone=async()=>{ const S=await start({solo:1}), p=await mo(S,'#kho-hoc-take',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'}); for(let i=0;i<4;i++) await cum(p); await wf(p,'.kh2'); await wf(p,'[data-act=noi]'); await p.waitForTimeout(400); ok(await has(p,'[data-act=noi]')&&!await has(p,'[data-act=dung]'),'đáp nhanh trên iPhone: chờ bấm micro'); await nhanh(p,4); await wf(p,'.kdoi'); ok(true,'đi tới cuối buổi'); ok(!p.errs.length,'không lỗi JS',p.errs.join(' | ')); await S.stop() };
 
-module.exports=T;
+module.exports={...T,NHANH,cum,nhanh};
 if(require.main===module) (async()=>{ for(const n of process.argv.slice(2).length?process.argv.slice(2):Object.keys(T)){ console.log('== '+n); try{ await T[n]() }catch(e){ F.T._bad++; console.log('  FAIL ngoại lệ',String(e.message).split('\n').slice(0,3).join(' ')) } } console.log(F.T._bad?F.T._bad+' LỖI':'tất cả đạt'); process.exit(F.T._bad?1:0) })();

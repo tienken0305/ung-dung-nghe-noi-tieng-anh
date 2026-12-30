@@ -35,23 +35,22 @@ const dueCards = ()=>docs('cards').filter(c=>(c.due||'')<=TODAY), dueMist = ()=>
 function planFor(day,min,did=[]){
   const th=themeOf(day), w=weekIn(day), d=dow(day), S=(k,a,m,p,x)=>({id:k+(a?'-'+a:''),k,a:a||'',min:m,p,...x}), len=(k,l=3)=>Math.max(3,Math.round((vid(k)?.sec||240)*l/60)+1);
   const dk=did.find(x=>/^(xem|chep|nhai|phim)$/.test(x.k))?.a||'', keep1=(re,f)=>re.test(dk)?dk:f(), A=keep1(/^v/,nextVoa), n=min>=45?6:min>=30?5:3, cap=m=>Math.min(m,Math.max(15,min)), it=min<=20; let L, more=[]; // cap: buổi ngắn thì một video nghe hai hôm cho đủ 3 lần
-  const goi=(i=0)=>S('goi',SCENE_OF[th.id][(w+i)%2],8), tai=(p=2.5)=>S('tai',nextTai(),5,p), nguoc=(p=2.7)=>S('nguoc',nextNguoc(),7,p), nghi=S('nghi','',7), choi=S('choi','',15), phan=S('phan',th.id,8), nhat=S('nhat','',8), bai=(p=1.6)=>S('bai',baiNgay(day).id,7,p); // bai: ngày nào cũng có bài nói của ngày đó
-  if(!docs('tests').some(t=>t.day<day)&&!Object.keys(DB.days).some(k=>k<day&&okDay(DB.days[k]))) L=[...(docs('tests').length?[]:[S('do','',12,1)]),S('xem',A,cap(len(A)),2),S('nhai',A,6,3),bai(4),S('chep',coPhim(A),8,5)];
-  else if(d===0) L=[S('xem',A,cap(len(A)),1),tai(),S('chep',coPhim(A),8,3),S('nhai',A,8,2),bai(),S('ke',A,6,5.5),S('cum','',5,5),S('phan',th.id,8,6)], more=[nghi,nhat,S('doc',th.id,7),choi];
-  else if(d===1){ const t=keep1(/^t-/,()=>nextTopic(th.id)); L=[S('xem',t,cap(Math.min(20,len(t))),1),nguoc(),bai(),S('ke',`tp-${th.id}-${w}`,7,4.5),S('phan',th.id,8,3),S('nhat','',8,4),S('cum','',5,4.2)]; more=[goi(1),nghi,choi] }
-  else if(d===2){ const sc=SCENE_OF[th.id][w%2]; L=[S('xem',A,cap(len(A)),it?2.9:1),tai(5),S('chep',coPhim(A),8,2.5),S('nhai',A,8,2),bai(2.2),S('goi',sc,8,2.8),S('cum','',5,5),S('phan',th.id,8,6)]; more=[nghi,nhat,choi] }
-  else if(d===3){ const t=lastDone('topic',1)[0]; L=[S('am',nextSound(),12,1),...(t?[S('on',t,len(t,1),3)]:[]),bai(),S('nghi','',7,5.5),S('doi',th.id,7,2.8),S('doc',th.id,7,4),S('cum','',5,5),S('nhat','',8,6)]; more=[tai(),phan,goi(),choi] }
-  else if(d===4){ const g=nextNguoc(), v=lastDone('voa',3).filter(k=>k!==catKhoa(g)[0]), sc=SCENE_OF[th.id][(w+1)%2]; L=[tai(),...v.slice(0,1).map(k=>S('on',k,len(k,1),3.5)),nguoc(2.2),bai(),S('goi',sc,10,1),S('phan',th.id,8,3),S('nhat','',8,2.9),S('loi','',5,6)]; more=[S('cum','',5),nghi,choi] }
-  else if(d===5){ const f=keep1(/^f-/,()=>nextFilm(day)); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),bai(),S('nghi','',7,3),S('cum','',5,2.8),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
-  else L=[...lastDone('voa',1).map(k=>S('on',k,len(k,1),4)),...(testDue(day)?[S('do','',12,1)]:[]),S('loi','',6,2),bai(1.7),S('cum','',5,3),S('tuan','',5,1.5)], more=[goi(1),choi,nghi,phan];
+  const goi=(i=0)=>S('goi',SCENE_OF[th.id][(w+i)%2],8), tai=(p=2.5)=>S('tai',nextTai(),5,p), nguoc=(p=2.7)=>S('nguoc',nextNguoc(),7,p), nghi=S('nghi','',7), choi=S('choi','',15), phan=S('phan',th.id,8), nhat=S('nhat','',8), bai=(p=1.6)=>S('bai',baiNgay(day).id,7,p), // bai: ngày nào cũng có bài nói của ngày đó
+    hocKho=dueCards().length<8&&khoMoi(1).length>0, kho=(p,q=5)=>S('cum','',hocKho?7:5,min>=45?p:q); // kho: buổi 45 phút trở lên ngày nào cũng có. Ít thẻ đến hạn thì học bốn cụm mới, đầu buổi vẫn ôn thẻ cũ; nhiều thẻ thì hôm đó chỉ ôn
+  if(!docs('tests').some(t=>t.day<day)&&!Object.keys(DB.days).some(k=>k<day&&okDay(DB.days[k]))) L=[...(docs('tests').length?[]:[S('do','',12,1)]),S('xem',A,cap(len(A)),2),S('nhai',A,6,3),bai(4),S('chep',coPhim(A),8,5),...(min>=45?[kho(6)]:[])];
+  else if(d===0) L=[S('xem',A,cap(len(A)),1),tai(),S('chep',coPhim(A),8,3),S('nhai',A,8,2),bai(),S('ke',A,6,5.5),kho(2.4),S('phan',th.id,8,6)], more=[nghi,nhat,S('doc',th.id,7),choi];
+  else if(d===1){ const t=keep1(/^t-/,()=>nextTopic(th.id)); L=[S('xem',t,cap(Math.min(20,len(t))),1),nguoc(),bai(),S('ke',`tp-${th.id}-${w}`,7,4.5),S('phan',th.id,8,3),S('nhat','',8,4),kho(2.9)]; more=[goi(1),nghi,choi] }
+  else if(d===2){ const sc=SCENE_OF[th.id][w%2]; L=[S('xem',A,cap(len(A)),it?2.9:1),tai(5),S('chep',coPhim(A),8,2.5),S('nhai',A,8,2),bai(2.2),kho(2.6),S('goi',sc,8,2.8),S('phan',th.id,8,6)]; more=[nghi,nhat,choi] }
+  else if(d===3){ const t=lastDone('topic',1)[0]; L=[S('am',nextSound(),12,1),...(t?[S('on',t,len(t,1),3)]:[]),bai(),S('nghi','',7,5.5),S('doi',th.id,7,2.8),S('doc',th.id,7,min>=45?2.9:4),kho(2.7),S('nhat','',8,6)]; more=[tai(),phan,goi(),choi] }
+  else if(d===4){ const g=nextNguoc(), v=lastDone('voa',3).filter(k=>k!==catKhoa(g)[0]), sc=SCENE_OF[th.id][(w+1)%2]; L=[tai(),...v.slice(0,1).map(k=>S('on',k,len(k,1),3.5)),nguoc(min>=45?3.2:2.2),bai(),kho(2.1,2.1),S('goi',sc,10,1),S('phan',th.id,8,3),S('nhat','',8,2.9),S('loi','',5,6)]; more=[nghi,choi] }
+  else if(d===5){ const f=keep1(/^f-/,()=>nextFilm(day)); L=[S('phim',f,cap(len(f)+3),1),tai(),S('ke',f,6,2),bai(),S('nghi','',7,3),kho(2.4,2.4),S('choi','',15,6)]; more=[goi(),phan,S('loi','',5)] }
+  else L=[...lastDone('voa',1).map(k=>S('on',k,len(k,1),4)),...(testDue(day)?[S('do','',12,1)]:[]),S('loi','',6,2),bai(1.7),kho(1.9,3),S('tuan','',5,1.5)], more=[goi(1),choi,nghi,phan];
   // chọn theo ưu tiên cho vừa số phút, giữ thứ tự làm; video quá dài so với buổi học thì để hôm khác, và chưa xem thì chưa kể lại
   const kho1=s=>s.k==='cum'&&did.some(x=>x.k==='kho'), did1=s=>kho1(s)||did.some(x=>x.id===s.id||(x.k===s.k&&!/^(on|ke|goi)$/.test(s.k))); L=L.filter(s=>!did1(s)); more=more.filter(s=>!kho1(s)&&!did.some(x=>x.k===s.k));
   let left=min+4; const keep=new Set(), long=new Set(L.filter(s=>s.min>left&&L.some(x=>x.min<=left)).map(s=>s.a));
   for(const s of [...L].sort((a,b)=>a.p-b.p)){ if(long.has(s.a)&&/^(xem|phim|ke|on)$/.test(s.k)) continue; if(keep.size&&s.min>left) continue; keep.add(s.id); left-=s.min; if(left<4) break }
   // còn dư giờ thì thêm việc nói, nghe cho đủ buổi
   for(const s of more) if(s.min<=left-2&&!L.some(x=>x.k===s.k&&keep.has(x.id))){ L=L.filter(x=>x.id!==s.id); const t=L.findIndex(x=>x.k==='tuan'); L.splice(t<0?L.length:t,0,s); keep.add(s.id); left-=s.min }
-  // ít thẻ đến hạn thì bước ôn thành bước học cụm mới trong kho, đầu buổi vẫn ôn thẻ cũ; nhiều thẻ thì hôm đó chỉ ôn
-  const hocKho=dueCards().length<8&&khoMoi(1).length>0;
   return L.filter(s=>keep.has(s.id)).map(({p,...s})=>({...s,...(s.k==='cum'&&hocKho?{id:'kho',k:'kho'}:{}),...(s.k==='nhai'||s.k==='chep'?{n:s.k==='nhai'?Math.max(3,n-1):n}:{})}));
 }
 // lời giao bài, viết đủ: làm gì, mấy lần, làm thế nào
