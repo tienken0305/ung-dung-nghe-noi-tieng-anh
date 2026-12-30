@@ -2245,7 +2245,258 @@ What did he do first?|Đầu tiên cậu ấy làm gì?|First, he sold his car, 
 Did he know anything about chickens?|Cậu ấy có biết gì về gà không?|Nothing. When I visited, they were living in his kitchen.|Chẳng biết gì. Lúc tôi tới chơi, chúng đang sống trong bếp.
 Is he happy there?|Ở đó cậu ấy có vui không?|He was tired, dirty, and poorer, and he was smiling all the time.|Cậu ấy mệt, lấm lem, nghèo hơn, mà cứ cười suốt.
 Could you live like that?|Bạn sống vậy được không?|Maybe one day. Could you leave the city for forty chickens?|Có thể một ngày nào đó. Bạn có bỏ phố vì bốn mươi con gà được không?
-=decide:quyết định (động từ)|chicken coop:chuồng gà|slow life:cuộc sống chậm|start over:làm lại từ đầu|all the time:suốt, lúc nào cũng|raise animals:nuôi con vật`
+=decide:quyết định (động từ)|chicken coop:chuồng gà|slow life:cuộc sống chậm|start over:làm lại từ đầu|all the time:suốt, lúc nào cũng|raise animals:nuôi con vật`,
+10:`@Phim, nhạc và báo chí|Movies, music and news|phim-nhac
+#Bộ phim tôi thích nhất|My favorite movie
+>I have popcorn and a free evening. What movie should we watch?|Tôi có bỏng ngô và một buổi tối rảnh. Mình xem phim gì đây?|Let's watch my favorite one. It's about a taxi driver.|Xem phim tôi thích nhất đi. Phim kể về một người lái taxi.
+What is your favorite movie about?|Bộ phim bạn thích nhất nói về gì?|It's about a grandmother who drives a taxi at night to pay for school.|Phim kể về một bà cụ lái taxi ban đêm để có tiền đi học.
+When did you first see it?|Bạn xem lần đầu khi nào?|I saw it with my mother, and we both forgot about our popcorn.|Tôi xem với mẹ, và cả hai quên luôn bỏng ngô.
+Why do you love it so much?|Sao bạn thích phim đó thế?|I found it so honest. Nobody in it is rich, handsome, or perfect.|Tôi thấy nó rất thật. Trong phim chẳng ai giàu, đẹp trai hay hoàn hảo.
+Which scene do you remember best?|Bạn nhớ nhất cảnh nào?|She stops the taxi, turns off the light, and finally lets herself cry.|Bà dừng xe, tắt đèn, và cuối cùng cũng cho phép mình khóc.
+How many times have you seen it?|Bạn xem mấy lần rồi?|Six times. I know every line, but I still hope for a different ending.|Sáu lần. Tôi thuộc từng câu mà vẫn mong một cái kết khác.
+=scene:cảnh phim|ending:cái kết|handsome:đẹp trai|main character:nhân vật chính|be based on:dựa trên|touching:cảm động
+#Kể nội dung phim|Telling the story of a movie
+>Tell me about a movie, but don't tell me the ending! What is it about?|Kể tôi nghe một bộ phim đi, nhưng đừng kể đoạn kết! Phim nói về gì?|It's about a man who finds a lot of money.|Phim kể về một người nhặt được rất nhiều tiền.
+I fell asleep during the movie. What happened?|Đang xem thì tôi ngủ quên. Phim thế nào rồi?|Okay. It's about a quiet man who finds a bag full of money.|Được rồi. Phim kể về một ông hiền lành nhặt được túi đầy tiền.
+What does he do with it?|Ông ấy làm gì với số tiền?|First, he hides it in a rice bag, and then his wife sells the rice.|Đầu tiên ông giấu vào bao gạo, rồi vợ ông bán mất bao gạo.
+Oh no! Who buys the rice?|Trời ơi! Ai mua bao gạo?|A police officer does. I think that was the smartest part of the story.|Một chú cảnh sát. Tôi nghĩ đó là đoạn thông minh nhất của phim.
+So does the man get caught?|Thế ông ấy có bị bắt không?|I can't tell you that. You'd be angry with me for a whole week.|Tôi không kể được. Bạn sẽ giận tôi cả tuần mất.
+Come on! Is it a happy ending, at least?|Thôi nào! Ít ra kết có hậu chứ?|Let's just say the police officer never cooks at home. Go and watch it!|Cứ biết là chú cảnh sát chẳng bao giờ nấu cơm ở nhà. Bạn xem đi!
+=police officer:cảnh sát|get caught:bị bắt quả tang|plot:cốt truyện|spoiler:lời tiết lộ nội dung|twist:cú ngoặt bất ngờ|Come on!:Thôi nào!
+#Một phim dở|A bad movie
+>You look sleepy. Was the movie that bad?|Trông bạn buồn ngủ thế. Phim dở vậy sao?|Yes, I found it boring, and it was three hours long.|Ừ, tôi thấy chán, mà phim dài tới ba tiếng.
+How was the movie last night?|Phim tối qua thế nào?|Honestly, I found it boring. I slept through the whole big battle.|Thật lòng thì tôi thấy chán. Tôi ngủ suốt cả trận đánh lớn.
+So what was the story?|Thế chuyện phim là gì?|It's about a king, I think. Everyone was shouting and riding horses.|Hình như về một ông vua. Ai cũng la hét và cưỡi ngựa.
+Was the acting good?|Diễn có hay không?|The horse was good. The actors looked like they were reading a menu.|Con ngựa diễn hay. Diễn viên thì cứ như đang đọc thực đơn.
+Did your friends like it?|Bạn của bạn có thích không?|One of them loved it, so we argued about it all the way home.|Có một người mê lắm, nên chúng tôi cãi nhau suốt đường về.
+Would you see part two?|Có phần hai bạn xem không?|Only if it's free, it's short, and they give the horse more lines.|Chỉ khi miễn phí, ngắn, và cho con ngựa nói nhiều hơn.
+=battle:trận đánh|acting:diễn xuất|actor:diễn viên|sequel:phần tiếp theo|waste of time:chuyện phí thời gian|predictable:dễ đoán
+#Bài hát còn mãi|A song that stays with me
+>I heard you singing just now! What song was that?|Tôi vừa nghe bạn hát! Bài gì thế?|It's an old song about rain. My father loved it.|Một bài hát cũ về mưa. Bố tôi thích lắm.
+What song is stuck in your head today?|Hôm nay bài hát nào cứ vang trong đầu bạn?|It's a song about rain. My father used to sing it in the shower.|Một bài hát về mưa. Ngày xưa bố tôi hay hát trong lúc tắm.
+What does the song say?|Bài hát nói gì?|It's about a man who waits at a train station every single evening.|Kể về một người tối nào cũng chờ ở ga tàu.
+Who is he waiting for?|Ông ấy chờ ai vậy?|The song never says. I think he just likes the station now.|Bài hát không nói. Tôi nghĩ giờ ông ấy chỉ thích cái ga thôi.
+How does it make you feel?|Nghe bài đó bạn thấy sao?|I feel calm and a little hungry, because Dad always sang before dinner.|Tôi thấy yên lòng và hơi đói, vì bố luôn hát trước bữa tối.
+Do you sing it, too?|Bạn có hát bài đó không?|Yes, just as badly as he did, and now my daughter tells me to stop.|Có, dở y như bố, và giờ con gái tôi bảo thôi đi.
+=stuck in my head:cứ vang trong đầu tôi|lyrics:lời bài hát|melody:giai điệu|tune:điệu nhạc|as badly as:dở như|hum:ngân nga
+#Đi xem ca nhạc|At a concert
+>I have two tickets for a concert tonight. Do you want to come?|Tôi có hai vé xem ca nhạc tối nay. Bạn đi không?|I'd love to! Who is playing?|Thích quá! Ai diễn vậy?
+Have you ever been to a concert?|Bạn đi xem ca nhạc bao giờ chưa?|Yes, last month. I stood for four hours behind a very tall man.|Rồi, tháng trước. Tôi đứng bốn tiếng sau lưng một anh rất cao.
+Could you see anything at all?|Bạn có thấy gì không?|I saw his hat. But the sound was amazing, and everyone was singing along.|Tôi thấy cái mũ của anh ấy. Nhưng âm thanh tuyệt lắm, và ai cũng hát theo.
+What moment do you still think about?|Khoảnh khắc nào bạn còn nhớ mãi?|The lights went out, and ten thousand phones lit up like stars.|Đèn tắt, và mười nghìn chiếc điện thoại sáng lên như sao.
+Was it worth the money?|Có đáng tiền không?|I think so. I ate instant noodles for a week, but I'd do it again.|Tôi nghĩ là đáng. Tôi ăn mì gói một tuần, nhưng vẫn muốn đi nữa.
+What should I bring if I go?|Nếu đi thì tôi nên mang gì?|Bring water, comfortable shoes, and a friend who is taller than you.|Mang nước, giày êm, và một người bạn cao hơn bạn.
+=concert:buổi hòa nhạc|sing along:hát theo|light up:sáng lên|band:ban nhạc|audience:khán giả|hit song:bài hát nổi tiếng
+#Kênh tôi hay xem|A channel I watch
+>I need something nice to watch tonight. What channel do you like?|Tối nay tôi muốn xem gì đó hay hay. Bạn thích kênh nào?|I like a channel about old clocks. It's very relaxing.|Tôi thích một kênh về đồng hồ cổ. Xem thư thái lắm.
+Do you follow any channels online?|Bạn có theo dõi kênh nào trên mạng không?|Yes, I follow a woman who repairs old clocks and almost never speaks.|Có, tôi theo dõi một cô sửa đồng hồ cổ và hầu như không nói gì.
+What is so special about that?|Có gì hay đâu?|It's about patience, really. I find it very relaxing to watch her hands.|Thật ra là chuyện kiên nhẫn. Nhìn đôi tay cô ấy tôi thấy thư thái lắm.
+How long is each video?|Mỗi video dài bao lâu?|About twenty minutes, but somehow it's always midnight when I look up.|Chừng hai mươi phút, nhưng không hiểu sao ngẩng lên là nửa đêm.
+Have you learned anything from it?|Bạn học được gì từ đó không?|I learned that small parts matter. I also broke my own clock.|Tôi biết rằng chi tiết nhỏ rất quan trọng. Tôi cũng làm hỏng đồng hồ của mình.
+Do you ever write to her?|Bạn có bao giờ viết cho cô ấy không?|Once. I sent her a photo of my clock, and she wrote, oh dear.|Một lần. Tôi gửi ảnh cái đồng hồ, và cô ấy viết, trời ơi.
+=channel:kênh|subscribe:đăng ký theo dõi|relaxing:thư thái|somehow:không hiểu sao|episode:tập phim|content:nội dung
+#Tin tức buổi sáng|The morning news
+>Good morning! What's in the news today?|Chào buổi sáng! Hôm nay có tin gì?|There's a big storm coming, and coffee is more expensive.|Sắp có bão lớn, và cà phê tăng giá.
+How do you get your news?|Bạn xem tin tức ở đâu?|I read it on my phone while the water for my coffee is boiling.|Tôi đọc trên điện thoại trong lúc chờ nước sôi pha cà phê.
+What was in the news today?|Hôm nay có tin gì?|There was a story about a dog that takes the bus to work.|Có tin về một con chó đi xe buýt tới chỗ làm.
+Is that really news?|Thế mà cũng là tin à?|I think we need it. The other stories were all about storms and prices.|Tôi nghĩ mình cần tin như thế. Mấy tin kia toàn bão với giá cả.
+Do you read the news before bed?|Trước khi ngủ bạn có đọc tin không?|I stopped. I found that I was sleeping with the whole world in my head.|Tôi thôi rồi. Tôi thấy mình ngủ mà cả thế giới nằm trong đầu.
+What would you like to read tomorrow?|Ngày mai bạn muốn đọc tin gì?|I'd like to read that everyone got home safely and nothing else happened.|Tôi muốn đọc rằng ai cũng về nhà an toàn và chẳng có gì xảy ra.
+=headline:tít báo|journalist:nhà báo|article:bài báo|weather report:bản tin thời tiết|get home safely:về nhà an toàn|the whole world:cả thế giới
+#Tin giả|Fake news
+>My friend says onions can charge a phone. Do you think that's true?|Bạn tôi bảo củ hành sạc được điện thoại. Bạn nghĩ có thật không?|No, I think it's fake. Who wrote it?|Không, tôi nghĩ là giả. Ai viết vậy?
+Did you see that story about the giant fish?|Bạn thấy tin con cá khổng lồ chưa?|I did, and I think it's fake. The fish had human teeth!|Rồi, và tôi nghĩ tin giả. Con cá có răng người!
+How can you tell if a story is fake?|Làm sao biết một tin là giả?|I check who wrote it, and I look for the same story somewhere else.|Tôi xem ai viết, và tìm xem nơi khác có tin đó không.
+Who sends you stories like that?|Ai hay gửi bạn mấy tin đó?|My aunt does. She found a message that says onions can charge a phone.|Cô tôi. Cô thấy một tin nhắn nói củ hành sạc được điện thoại.
+Do you tell her it isn't true?|Bạn có nói với cô là không đúng không?|Yes, but gently. I ask her, where did this story come from?|Có, nhưng nhẹ nhàng. Tôi hỏi, tin này ở đâu ra vậy cô?
+And does she stop?|Rồi cô có thôi không?|For a day. Then she sends me a video of a cat that predicts rain.|Được một ngày. Rồi cô gửi tôi video con mèo đoán được mưa.
+=giant:khổng lồ|source:nguồn tin|gently:nhẹ nhàng|rumor:tin đồn|predict:dự đoán|spread:lan truyền
+#Quảng cáo|Advertising
+>Let's talk about ads. What is one ad you can't forget?|Mình nói về quảng cáo nhé. Quảng cáo nào bạn không quên được?|It's about a father and his little girl. I cried.|Cái kể về một ông bố và cô con gái nhỏ. Tôi đã khóc.
+Do ads make you buy things?|Quảng cáo có làm bạn mua đồ không?|I say no, but I own three things that cut vegetables into flowers.|Tôi bảo không, nhưng nhà tôi có ba thứ để tỉa rau thành hoa.
+What ad do you remember best?|Bạn nhớ nhất quảng cáo nào?|There's one about a father who learns to braid his daughter's hair.|Có cái kể về một ông bố học tết tóc cho con gái.
+What was it selling?|Nó quảng cáo cái gì?|That's the funny part. I cried, and I have no idea what it was selling.|Buồn cười ở chỗ đó. Tôi khóc, mà chẳng biết nó bán cái gì.
+What kind of ads do you hate?|Bạn ghét loại quảng cáo nào?|I hate the loud ones that start right at the best part of a movie.|Tôi ghét mấy cái ồn ào chen vào đúng đoạn hay của phim.
+Do you think ads are honest?|Bạn nghĩ quảng cáo có thật thà không?|Some are. But I've never seen a burger that looks like its picture.|Có cái thật. Nhưng tôi chưa thấy cái bánh kẹp nào giống trong ảnh.
+=ad:quảng cáo|braid:tết tóc|have no idea:chẳng biết gì|commercial:phim quảng cáo; thuộc thương mại|persuade:thuyết phục|billboard:biển quảng cáo
+#Mạng xã hội|Social media
+>Be honest with me. How many times did you check your phone today?|Nói thật nhé. Hôm nay bạn xem điện thoại mấy lần rồi?|Too many! I think I checked it fifty times.|Nhiều quá! Chắc năm mươi lần.
+How much time do you spend on social media?|Bạn dùng mạng xã hội bao lâu mỗi ngày?|My phone says two hours a day. I think my phone is being polite.|Điện thoại bảo hai tiếng một ngày. Tôi nghĩ nó đang lịch sự.
+What do you enjoy there?|Ở đó bạn thích gì?|I like seeing my cousins' babies and my old teacher's cactus.|Tôi thích xem mấy em bé của anh chị họ và cây xương rồng của thầy cũ.
+And what don't you like?|Còn không thích gì?|Everyone looks so happy there. It makes my normal Tuesday feel small.|Ở đó ai trông cũng hạnh phúc. Làm ngày thứ Ba bình thường của tôi thấy nhỏ bé.
+Do you post a lot?|Bạn có hay đăng bài không?|Not much. Last time, I posted my lunch, and my mother asked about vegetables.|Không nhiều. Lần trước tôi đăng bữa trưa, và mẹ hỏi rau đâu.
+Could you live without it?|Không có nó bạn sống được không?|I tried for a week, and I found it peaceful. Have you ever tried?|Tôi thử một tuần rồi, thấy yên bình lắm. Bạn thử bao giờ chưa?
+=social media:mạng xã hội|post:đăng bài|cactus:cây xương rồng|scroll:lướt màn hình|follower:người theo dõi|privacy:sự riêng tư
+#Khen và chê|Giving an honest opinion
+>I painted a picture of you. Do you want to see it?|Tôi vẽ bạn đấy. Bạn xem không?|Sure! Oh, I like the colors, but my nose is too big.|Có chứ! Ồ, tôi thích màu, nhưng mũi tôi to quá.
+I wrote a song. Do you want to hear it?|Tôi viết một bài hát. Bạn nghe thử nhé?|Sure! I'll be honest with you, but I'll be kind about it, too.|Được chứ! Tôi sẽ nói thật, nhưng nói nhẹ nhàng thôi.
+So, what do you think?|Thế bạn thấy sao?|I love the beginning. It's about your grandmother's kitchen, right?|Tôi thích đoạn đầu. Nói về căn bếp của bà bạn, đúng không?
+Yes! And the rest of it?|Đúng rồi! Còn đoạn sau?|I found the middle a little long. Maybe you could cut one verse.|Tôi thấy đoạn giữa hơi dài. Có lẽ nên bớt một lời.
+Is my singing okay?|Tôi hát có được không?|Your voice is warm, but I think you're afraid of the high notes.|Giọng bạn ấm, nhưng hình như bạn sợ mấy nốt cao.
+That's fair. Should I keep going?|Cũng đúng. Tôi có nên viết tiếp không?|Definitely. A bad song wouldn't make me hungry for your grandmother's soup.|Chắc chắn rồi. Bài dở thì đâu làm tôi thèm món canh của bà bạn.
+=opinion:ý kiến|beginning:phần mở đầu|the middle:phần giữa|verse:đoạn lời|high note:nốt cao|criticize:chê, chỉ trích
+@Ngôn ngữ và giao tiếp|Language and communication|giao-tiep
+#Bắt chuyện với người lạ|Talking to a stranger
+>Hi there! This bus is really late today. Have you been waiting long?|Chào bạn! Hôm nay xe trễ quá. Bạn chờ lâu chưa?|Yes, about twenty minutes. Is it always like this?|Rồi, chừng hai mươi phút. Lúc nào cũng thế à?
+Is anyone sitting here?|Chỗ này có ai ngồi chưa?|No, please sit down. I was just watching that dog steal a sandwich.|Chưa, mời ngồi. Tôi đang xem con chó kia trộm bánh mì kẹp.
+Ha! Is it your dog?|Ha! Chó của bạn à?|I wish! I've waited here for an hour, and he's my only entertainment.|Giá mà được vậy! Tôi chờ cả tiếng rồi, có mỗi nó làm trò giải trí.
+Are you waiting for the number nine bus?|Bạn chờ xe số chín à?|Yes, I am. Does it always come this late on Fridays?|Vâng. Thứ Sáu nào nó cũng trễ thế này à?
+Always. Do you live around here?|Lần nào cũng thế. Bạn ở gần đây à?|I just moved here last week. I think I know two streets so far.|Tôi mới chuyển tới tuần trước. Tới giờ chắc biết được hai con phố.
+Welcome! You should try the bakery over there.|Chào mừng bạn! Bạn nên thử tiệm bánh đằng kia.|Thank you! Is it really good, or does the dog just like it?|Cảm ơn bạn! Ngon thật, hay chỉ con chó thích thôi?
+=start a conversation:bắt chuyện|small talk:chuyện phiếm|so far:cho tới giờ|steal:ăn trộm|entertainment:trò giải trí|I wish:giá mà được vậy
+#Nói với người bản xứ|Talking to a native speaker
+>Excuse me, I'm a visitor here. Could you help me find a good place to eat?|Xin lỗi, tôi là khách du lịch. Bạn chỉ giúp tôi chỗ nào ăn ngon được không?|Sure! There's a great noodle shop on the corner.|Được chứ! Góc phố có quán mì ngon lắm.
+Excuse me, do you speak English?|Xin lỗi, bạn nói được tiếng Anh không?|A little. If you speak slowly, I think I can help you.|Một chút. Nếu bạn nói chậm, tôi nghĩ tôi giúp được.
+Great! What's the best thing to eat around here?|Hay quá! Quanh đây món gì ngon nhất?|The noodle soup on the corner. It's about two dollars, and it's amazing.|Mì nước ở góc phố. Chừng hai đô, mà ngon tuyệt.
+Could you write down the name for me?|Bạn viết giúp tôi tên quán được không?|It doesn't have a name, so I'll draw you a map and a chicken.|Quán không có tên, nên tôi vẽ cho bạn bản đồ và một con gà.
+Your English is really good. Where did you learn?|Tiếng Anh của bạn tốt thật. Bạn học ở đâu?|Thanks! I learned from videos and from talking to myself in the shower.|Cảm ơn bạn! Tôi học qua video và tự nói một mình lúc tắm.
+Do you want to join us for lunch?|Bạn ăn trưa cùng chúng tôi nhé?|I'd love to! But please tell me when I make a mistake.|Thích quá! Nhưng tôi nói sai thì bạn nhắc nhé.
+=native speaker:người bản xứ|speak slowly:nói chậm|talk to myself:tự nói một mình|fluently:trôi chảy|slang:tiếng lóng|I didn't catch that:tôi chưa nghe kịp
+#Nói trước đông người|Speaking in front of people
+>Your big talk is tomorrow. How do you feel right now?|Mai là bài nói quan trọng của bạn. Giờ bạn thấy thế nào?|I'm nervous, but I've practiced a lot.|Tôi hồi hộp, nhưng tập nhiều rồi.
+Are you ready for your talk tomorrow?|Bạn sẵn sàng cho bài nói ngày mai chưa?|I've practiced it so many times that my cat could give it.|Tôi tập nhiều tới mức con mèo nhà tôi cũng nói được.
+What are you most afraid of?|Bạn sợ nhất điều gì?|I'm afraid that my mind will go blank and everyone will hear me breathe.|Tôi sợ đầu mình trống rỗng và ai cũng nghe tiếng tôi thở.
+What helps you before you start?|Trước khi bắt đầu, điều gì giúp bạn?|I drink some water, find one friendly face, and talk to that person first.|Tôi uống chút nước, tìm một gương mặt thân thiện, và nói với người đó trước.
+How do you begin your talk?|Bạn mở đầu thế nào?|I begin with a story about my worst haircut. People always wake up.|Tôi mở đầu bằng chuyện cái đầu cắt hỏng nhất đời tôi. Ai cũng tỉnh ngủ.
+What if nobody laughs?|Nhỡ chẳng ai cười thì sao?|Then I think it becomes a serious talk about haircuts, and I continue.|Thì nó thành bài nói nghiêm túc về cắt tóc, và tôi nói tiếp.
+=give a talk:có bài nói|go blank:trống rỗng, quên sạch|presentation:bài thuyết trình|haircut:lần cắt tóc, kiểu tóc|continue:tiếp tục|stage fright:chứng sợ sân khấu
+#Ngôn ngữ cơ thể|Body language
+>Let's talk without words for a minute. How do you say I'm hungry with your hands?|Mình thử nói chuyện không lời nhé. Bạn dùng tay nói tôi đói thế nào?|I touch my stomach and make a sad face.|Tôi xoa bụng và làm mặt buồn.
+What does your face do when you're bored?|Khi chán, mặt bạn trông thế nào?|It tells everyone. I think my eyebrows talk more than I do.|Ai nhìn cũng biết. Tôi nghĩ lông mày tôi còn nói nhiều hơn tôi.
+How do you know when someone is nervous?|Làm sao biết ai đó đang hồi hộp?|They touch their hair, and they look at the door again and again.|Họ sờ lên tóc, và cứ nhìn ra cửa hết lần này tới lần khác.
+Do people in your family use their hands a lot?|Nhà bạn có ai nói hay khua tay không?|My uncle does. You shouldn't sit next to him with a full cup.|Chú tôi. Đừng ngồi cạnh chú với cái cốc đầy.
+Is a smile always friendly?|Nụ cười lúc nào cũng thân thiện à?|Not always. Sometimes it's about being polite, and sometimes it means help me.|Không hẳn. Có khi là phép lịch sự, có khi nghĩa là cứu tôi với.
+What do you do when you forget a word?|Quên từ thì bạn làm gì?|My hands say it for me. I was a chicken once, at a market.|Tay tôi nói thay. Có lần tôi làm con gà giữa chợ.
+=eyebrow:lông mày|body language:ngôn ngữ cơ thể|again and again:hết lần này tới lần khác|gesture:cử chỉ|eye contact:nhìn vào mắt nhau|nod:gật đầu
+#Hiểu lầm|A misunderstanding
+>I waited for you at the cafe, but you never came! What happened?|Tôi chờ bạn ở quán cà phê mà bạn không tới! Có chuyện gì thế?|I was there! I think I was at the wrong cafe.|Tôi có tới mà! Chắc tôi ngồi nhầm quán.
+Why were you standing outside the wrong restaurant?|Sao bạn đứng trước nhầm quán thế?|It was a misunderstanding. He said by the tree, and there are two trees.|Hiểu lầm thôi. Anh ấy bảo cạnh cái cây, mà ở đó có hai cây.
+How long did you wait there?|Bạn chờ bao lâu?|I waited for forty minutes, and so did he, just around the corner.|Tôi chờ bốn mươi phút, anh ấy cũng thế, ngay góc bên kia.
+Were you angry with each other?|Hai người có giận nhau không?|A little. Then we found out that we were drinking the same juice.|Hơi hơi. Rồi hóa ra hai người đang uống cùng một loại nước ép.
+Has your English ever caused a misunderstanding?|Tiếng Anh của bạn có lần nào gây hiểu lầm chưa?|Yes. I told my boss I was boring, but I meant I was bored.|Rồi. Tôi nói với sếp là tôi nhạt nhẽo, trong khi ý tôi là tôi thấy chán.
+And what did your boss say?|Rồi sếp bạn nói gì?|She thought about it for a second and said, sometimes, but not today.|Sếp nghĩ một giây rồi bảo, đôi khi thôi, hôm nay thì không.
+=misunderstanding:sự hiểu lầm|cause:gây ra|bored:thấy chán|clear things up:nói cho rõ|mix up:nhầm lẫn|That's not what I meant:ý tôi không phải vậy
+#Nhắn tin hay gọi|Texting or calling
+>You sent me nine messages today! Why didn't you just call?|Hôm nay bạn gửi tôi chín tin nhắn! Sao không gọi luôn?|I was in a meeting, so I couldn't talk.|Tôi đang họp nên không nói được.
+Do you like texting or calling better?|Bạn thích nhắn tin hay gọi hơn?|I text most of the time because I can think before I answer.|Phần lớn tôi nhắn tin, vì được nghĩ trước khi trả lời.
+When do you call instead?|Khi nào thì bạn gọi?|I call when it's important, or when my mother sends nine question marks.|Tôi gọi khi có việc quan trọng, hoặc khi mẹ gửi chín dấu hỏi.
+Can a text sound angry by accident?|Tin nhắn có thể vô tình nghe như giận không?|Yes! I wrote okay with a period, and my friend thought I hated her.|Có chứ! Tôi viết ừ kèm dấu chấm, và bạn tôi tưởng tôi ghét cô ấy.
+How do you avoid that?|Bạn tránh chuyện đó thế nào?|I add a smiling face, or I just call and use my real voice.|Tôi thêm mặt cười, hoặc gọi luôn và nói bằng giọng thật.
+What is good about a phone call?|Gọi điện có gì hay?|You can hear someone smile. I don't think any picture can do that.|Nghe được người ta đang cười. Tôi nghĩ không hình nào làm được vậy.
+=period:dấu chấm|question mark:dấu hỏi|emoji:biểu tượng cảm xúc|tone:giọng điệu|real voice:giọng thật|avoid:tránh
+#Lắng nghe|Really listening
+>I had a long day, and I need a good listener. Do you have a minute?|Hôm nay tôi mệt, cần một người biết lắng nghe. Bạn rảnh một chút không?|Of course. Sit down and tell me everything.|Có chứ. Ngồi xuống kể tôi nghe hết đi.
+What makes someone a good listener?|Thế nào là người biết lắng nghe?|A good listener looks at you, not at the phone under the table.|Người biết nghe nhìn vào bạn, chứ không nhìn điện thoại dưới bàn.
+Are you a good listener?|Bạn có biết lắng nghe không?|My friends say I am. My family says I only hear the word dinner.|Bạn bè bảo có. Cả nhà bảo tôi chỉ nghe thấy mỗi chữ ăn cơm.
+What do you do when a friend is upset?|Khi bạn bè buồn bực, bạn làm gì?|I don't give advice right away. I ask what happened, and I wait.|Tôi không khuyên ngay. Tôi hỏi có chuyện gì, rồi chờ.
+Is it hard to stay silent?|Ngồi im có khó không?|Very hard. I found that counting my breaths helps me keep my mouth closed.|Khó lắm. Tôi thấy đếm hơi thở giúp mình ngậm miệng được.
+What did listening teach you?|Lắng nghe dạy bạn điều gì?|I think most people already know the answer. They just need some time.|Tôi nghĩ phần lớn người ta đã biết câu trả lời. Họ chỉ cần chút thời gian.
+=listener:người nghe|upset:buồn bực|silent:im lặng|breath:hơi thở|interrupt:ngắt lời|pay attention:chú ý
+#Xin lỗi cho phải|Saying sorry
+>I'm still a little hurt about yesterday. Is there something you want to say to me?|Tôi vẫn còn hơi buồn chuyện hôm qua. Bạn có gì muốn nói với tôi không?|Yes. I'm really sorry about what I said.|Có. Tôi thật lòng xin lỗi về điều tôi đã nói.
+Can we talk about what happened yesterday?|Mình nói chuyện hôm qua được không?|Yes, please. I'm really sorry about what I said about your soup.|Ừ, nói đi. Tôi thật lòng xin lỗi vì đã nói thế về món canh của bạn.
+It hurt my feelings.|Bạn làm tôi tổn thương đấy.|I know, and you're right to be upset. I was tired, but that's no excuse.|Tôi biết, bạn giận là phải. Tôi mệt, nhưng đó không phải lý do.
+Do you really think my soup is terrible?|Bạn thật sự thấy canh của tôi dở à?|No! I think it's only a little salty. The problem was my big mouth.|Không! Tôi thấy chỉ hơi mặn thôi. Lỗi là tại cái miệng tôi.
+So what are you going to do now?|Thế giờ bạn định làm gì?|I'll wash the dishes for a week, and I'll eat two bowls tonight.|Tôi sẽ rửa bát một tuần, và tối nay ăn hai bát.
+Two bowls? Are you sure?|Hai bát? Bạn chắc chứ?|Completely sure. Just give me a very big glass of water, too.|Hoàn toàn chắc. Chỉ cần cho tôi thêm một ly nước thật to.
+=hurt my feelings:làm tôi tổn thương|no excuse:không có lý do bào chữa|big mouth:cái miệng hay nói|completely:hoàn toàn|forgive:tha thứ|make it up to you:bù lại cho bạn
+#Lời khen|Giving and taking a compliment
+>Wow, your English sounds great today! How did you do that?|Ồ, hôm nay tiếng Anh của bạn nghe hay quá! Bạn làm thế nào vậy?|Thank you! I practice with you every day.|Cảm ơn bạn! Ngày nào tôi cũng luyện với bạn mà.
+I love your jacket! It looks great on you.|Áo khoác của bạn đẹp thế! Hợp với bạn lắm.|Thank you! It was my grandmother's, and it still smells like her garden.|Cảm ơn bạn! Áo của bà tôi, giờ vẫn còn mùi vườn của bà.
+Is it hard for you to accept compliments?|Bạn có thấy khó nhận lời khen không?|I used to say, oh, it's old, it's cheap. Now I just say thanks.|Trước tôi hay nói, ôi đồ cũ ấy mà, rẻ thôi. Giờ tôi chỉ nói cảm ơn.
+When did you last praise someone?|Lần gần nhất bạn khen ai là khi nào?|This morning. I told the guard that his whistle is the best in town.|Sáng nay. Tôi bảo bác bảo vệ là tiếng còi của bác hay nhất thành phố.
+What did he do?|Bác ấy làm gì?|He stood up a little straighter, and then he whistled a whole song.|Bác đứng thẳng hơn một chút, rồi huýt sáo trọn một bài.
+What kind of compliment stays with you?|Lời khen kiểu nào bạn nhớ mãi?|The ones about something I worked on. What was the last nice thing you heard?|Khen việc tôi đã bỏ công làm. Lời dễ thương gần nhất bạn nghe là gì?
+=compliment:lời khen|accept:nhận, chấp nhận|praise:khen ngợi|whistle:cái còi; huýt sáo|stay with me:còn mãi trong tôi|look great on you:rất hợp với bạn
+#Học một ngôn ngữ khác|Learning another language
+>Let's talk about languages. Which one do you want to learn after English?|Mình nói về các thứ tiếng nhé. Sau tiếng Anh bạn muốn học tiếng gì?|I'd like to learn Korean because I love the movies.|Tôi muốn học tiếng Hàn vì mê phim Hàn.
+If you could learn one more language, which one would it be?|Nếu được học thêm một thứ tiếng, bạn chọn tiếng gì?|Italian, because I think even an argument sounds delicious in it.|Tiếng Ý, vì tôi thấy cãi nhau bằng tiếng đó nghe cũng ngon.
+Which English sound is the hardest for you?|Âm tiếng Anh nào khó nhất với bạn?|The first one in thirsty. I just tell people that I need water.|Âm đầu trong chữ thirsty. Tôi cứ bảo người ta là tôi cần nước.
+How did you practice it?|Bạn luyện âm đó thế nào?|I put my tongue between my teeth and scared everyone on the bus.|Tôi đặt lưỡi giữa hai hàm răng và làm cả xe buýt sợ.
+What is difficult about your own language?|Tiếng của bạn có gì khó?|It's about music. One small word can have six meanings if your voice moves.|Khó ở nhạc điệu. Một chữ nhỏ đổi giọng là có sáu nghĩa.
+Has English changed you?|Tiếng Anh có làm bạn thay đổi không?|A little. I think I'm braver in English because I know fewer words.|Một chút. Tôi nghĩ mình bạo dạn hơn khi nói tiếng Anh, vì biết ít từ hơn.
+=language:ngôn ngữ|tongue:cái lưỡi|meaning:ý nghĩa|pronounce:phát âm|mother tongue:tiếng mẹ đẻ|italian:tiếng Ý
+@Khoa học|Science|khoa-hoc
+#Điều thú vị tôi vừa biết|Something interesting I learned
+>Here is a fun fact. An octopus has three hearts! Do you know any fun facts?|Kể bạn nghe điều này hay lắm. Bạch tuộc có ba trái tim! Bạn có biết điều gì thú vị không?|Yes! I read that honey almost never goes bad.|Có! Tôi đọc thấy mật ong gần như không bao giờ hỏng.
+What is the most interesting thing you learned this week?|Tuần này bạn biết được điều gì thú vị nhất?|I learned that an octopus has three hearts. I have trouble with one.|Tôi biết là bạch tuộc có ba trái tim. Tôi có một mà đã khổ.
+Where did you read that?|Bạn đọc ở đâu thế?|In my daughter's science book. I was only looking for her lost homework.|Trong sách khoa học của con gái. Tôi chỉ định tìm bài tập nó làm mất.
+Is there anything else like that?|Còn điều gì như thế nữa không?|Yes! Honey almost never goes bad. People found some from the time of kings.|Có! Mật ong gần như không bao giờ hỏng. Người ta tìm thấy mật ong từ thời vua chúa.
+Did anyone taste it?|Có ai nếm không?|I think some scientists did. I'd taste it, too, with a little warm bread.|Hình như có nhà khoa học nếm. Tôi cũng sẽ nếm, với ít bánh mì nóng.
+Why do you like facts like these?|Sao bạn thích mấy điều như vậy?|They make the world feel bigger, and they save me at boring dinners.|Chúng làm thế giới rộng hơn, và cứu tôi trong mấy bữa tối tẻ nhạt.
+=octopus:con bạch tuộc|fact:sự thật|go bad:hỏng, thiu|scientist:nhà khoa học|have trouble with:gặp khó với|discover:khám phá ra
+#Một nhà khoa học tôi nể|A scientist I admire
+>Let's talk about great scientists. Who do you admire, and why?|Mình nói về các nhà khoa học lớn nhé. Bạn nể ai, và vì sao?|I admire Marie Curie because she never gave up.|Tôi nể Marie Curie vì bà không bao giờ bỏ cuộc.
+Which scientist do you admire most?|Bạn nể nhà khoa học nào nhất?|Marie Curie. I read a book about her, and I couldn't put it down.|Marie Curie. Tôi đọc sách về bà và không đặt xuống được.
+What is her story about?|Chuyện đời bà thế nào?|It's about a woman who worked for years in a cold, old shed.|Kể về một người phụ nữ làm việc nhiều năm trong nhà kho cũ lạnh lẽo.
+What did she discover?|Bà khám phá ra điều gì?|She discovered two new elements, and she won the Nobel Prize twice.|Bà tìm ra hai nguyên tố mới, và hai lần nhận giải Nobel.
+What surprised you about her?|Điều gì về bà làm bạn ngạc nhiên?|Her notebooks are still dangerous to touch today. I found that unbelievable.|Sổ ghi chép của bà tới giờ chạm vào vẫn nguy hiểm. Tôi thấy không thể tin nổi.
+What can we learn from her?|Mình học được gì từ bà?|I think she shows us that curiosity is stronger than a cold room.|Tôi nghĩ bà cho thấy sự tò mò mạnh hơn cả một căn phòng lạnh.
+=element:nguyên tố|prize:giải thưởng|unbelievable:không thể tin nổi|curiosity:sự tò mò|shed:nhà kho nhỏ|stronger than:mạnh hơn
+#Bầu trời và vũ trụ|Space
+>Look up! The sky is full of stars. What do you think about when you see them?|Nhìn lên kìa! Trời đầy sao. Nhìn sao bạn nghĩ gì?|I think about how small we are.|Tôi nghĩ mình thật nhỏ bé.
+Would you like to go to space one day?|Bạn có muốn bay vào vũ trụ không?|I'd love to, if someone can bring me back before dinner.|Muốn chứ, nếu có ai đưa tôi về trước bữa tối.
+What would you look at first?|Đầu tiên bạn sẽ nhìn gì?|I'd look for our own planet. I think it must look small and quiet.|Tôi sẽ tìm hành tinh của mình. Chắc nó trông nhỏ bé và yên lặng.
+Do you think there is life out there?|Bạn nghĩ ngoài kia có sự sống không?|I think so. There are so many stars that we can't be the only ones.|Tôi nghĩ có. Nhiều sao đến thế, đâu thể chỉ có mình mình.
+What would you say to someone from another planet?|Gặp người hành tinh khác bạn sẽ nói gì?|I'd say hello, offer them noodles, and ask if they have good internet.|Tôi sẽ chào, mời ăn mì, và hỏi ở đó mạng có nhanh không.
+How do you feel when you look at the night sky?|Nhìn trời đêm bạn thấy thế nào?|My problems get smaller, and my neck starts to hurt. It's a fair trade.|Chuyện phiền lòng nhỏ lại, còn cổ thì bắt đầu mỏi. Đổi vậy cũng đáng.
+=space:vũ trụ; khoảng trống|planet:hành tinh|sky:bầu trời|neck:cái cổ|astronaut:phi hành gia|a fair trade:đổi chác sòng phẳng
+#Người máy|Robots
+>I found a robot that can cook and clean. Would you want one at home?|Tôi thấy có con người máy biết nấu ăn và dọn nhà. Bạn có muốn một con không?|Yes, but only if it can wash the dishes, too.|Có, nhưng chỉ khi nó biết rửa bát nữa.
+Would you like a robot at home?|Bạn có muốn có người máy trong nhà không?|We already have one. It cleans the floor and is afraid of my cat.|Nhà tôi có một con rồi. Nó lau nhà và sợ con mèo.
+What else should a robot do?|Nó nên làm thêm việc gì?|I think it should fold clothes, because nobody in my family will.|Tôi nghĩ nên gấp quần áo, vì cả nhà chẳng ai chịu gấp.
+Is there a job a robot shouldn't do?|Có việc gì người máy không nên làm không?|It shouldn't hold a baby or say sorry for me. Those jobs are mine.|Không nên bế em bé hay xin lỗi thay tôi. Đó là việc của tôi.
+Are you worried about robots at work?|Bạn có lo người máy ở chỗ làm không?|A little. My brother's factory has ten now, and he's learning to repair them.|Hơi lo. Nhà máy anh tôi giờ có mười con, và anh đang học cách sửa chúng.
+Could you be friends with a robot?|Bạn làm bạn với người máy được không?|Maybe. It would remember my birthday, but would it eat the cake?|Có thể. Nó sẽ nhớ sinh nhật tôi, nhưng nó có ăn bánh không?
+=robot:người máy|fold:gấp|replace:thay thế|machine part:linh kiện máy|be friends with:làm bạn với|smart device:thiết bị thông minh
+#Thuốc mới|New medicine
+>There was good news about a new medicine today. Did you hear about it?|Hôm nay có tin vui về một loại thuốc mới. Bạn nghe chưa?|Yes, I think it can help many people.|Rồi, tôi nghĩ nó giúp được nhiều người.
+Did you read about the new medicine?|Bạn đọc tin về thuốc mới chưa?|Yes, it's about a small pill that could help people with weak hearts.|Rồi, nói về một viên thuốc nhỏ có thể giúp người bị yếu tim.
+How do they know it works?|Sao họ biết là nó hiệu quả?|They tested it for nine years, first in a lab and then with volunteers.|Họ thử chín năm, đầu tiên trong phòng thí nghiệm, rồi với người tình nguyện.
+Nine years? That's a long time.|Chín năm? Lâu thật đấy.|It is, but I think slow and safe is better than fast and sorry.|Lâu thật, nhưng tôi nghĩ chậm mà an toàn còn hơn nhanh rồi hối hận.
+Would you be a volunteer for a test?|Bạn có làm người tình nguyện thử thuốc không?|I'm not sure. I found it scary until I met a woman who did it.|Tôi chưa chắc. Tôi thấy sợ, cho tới khi gặp một cô đã làm việc đó.
+What did she tell you?|Cô ấy nói gì với bạn?|She said, somebody once did this for me, and I never knew their name.|Cô bảo, từng có ai đó làm việc này vì tôi, mà tôi chẳng biết tên họ.
+=lab:phòng thí nghiệm|test:thử nghiệm; bài kiểm tra|cure:chữa khỏi|vaccine:vắc-xin|somebody:một ai đó|research:nghiên cứu
+#Thí nghiệm ở trường|A school experiment
+>Let's go back to science class. What experiment do you remember?|Mình quay lại giờ khoa học nhé. Bạn nhớ thí nghiệm nào?|We made a small volcano, and it was a big mess.|Chúng tôi làm núi lửa nhỏ, và bày bừa hết cả lớp.
+What experiment do you remember from school?|Bạn nhớ thí nghiệm nào ở trường?|We made a volcano with vinegar, and it was about ten times too big.|Chúng tôi làm núi lửa bằng giấm, và nó to quá mức chừng mười lần.
+What went wrong?|Trục trặc ở đâu?|My partner thought that more was better. He poured in the whole bottle.|Bạn cùng nhóm nghĩ càng nhiều càng tốt. Cậu ấy đổ hết cả chai.
+What did the teacher do?|Cô giáo làm gì?|She was standing very close. I think she smelled like salad all day.|Cô đứng ngay sát đó. Tôi nghĩ cả ngày cô có mùi như món gỏi.
+Did the lesson teach you something?|Buổi đó có dạy bạn được gì không?|Yes, I learned that you should write down the numbers and stand back.|Có, tôi biết là phải ghi số liệu và đứng lùi ra.
+Did it make you like science?|Nó có làm bạn thích khoa học không?|It did. I found it exciting that a mistake could be so beautiful.|Có. Tôi thấy thích thú vì một lỗi sai lại đẹp đến thế.
+=experiment:thí nghiệm|volcano:núi lửa|vinegar:giấm|pour:đổ, rót|stand back:đứng lùi ra|explode:nổ
+#Động vật thông minh|Clever animals
+>My cat can open the fridge! What is the smartest thing your pet can do?|Con mèo nhà tôi mở được tủ lạnh! Thú cưng của bạn làm được trò gì thông minh nhất?|My dog can bring me my shoes.|Con chó nhà tôi biết mang giày tới cho tôi.
+What is the smartest animal you know?|Con vật thông minh nhất bạn biết là con gì?|My neighbor's parrot. It says hello, and it also says, who ate my rice?|Con vẹt nhà hàng xóm. Nó biết chào, và còn biết nói, ai ăn cơm của tôi?
+Can animals really think?|Con vật có thật sự biết nghĩ không?|I think so. Crows use sticks as tools, and they remember people's faces.|Tôi nghĩ có. Quạ dùng que làm dụng cụ, và nhớ được mặt người.
+Have you ever seen that yourself?|Bạn từng tận mắt thấy chưa?|Yes, I was rude to a crow once. It shouted at me for a month.|Rồi, có lần tôi xua một con quạ. Nó mắng tôi cả tháng.
+What about your own pet?|Còn thú cưng của bạn?|My dog knows the word vet, so now we have to spell it.|Con chó nhà tôi hiểu chữ thú y, nên giờ cả nhà phải đánh vần.
+What can we learn from animals?|Mình học được gì từ con vật?|They don't worry about yesterday. I find that smarter than my phone.|Chúng không lo chuyện hôm qua. Tôi thấy thế còn thông minh hơn điện thoại.
+=parrot:con vẹt|crow:con quạ|stick:cái que; dính vào|clever:khôn, lanh lợi|elephant:con voi|dolphin:cá heo
+#Não và trí nhớ|The brain and memory
+>Let's test your memory! What did you eat for breakfast three days ago?|Mình thử trí nhớ nhé! Ba hôm trước bạn ăn sáng món gì?|I think I had bread and eggs, but I'm not sure.|Hình như bánh mì với trứng, nhưng tôi không chắc.
+Do you have a good memory?|Trí nhớ của bạn có tốt không?|I remember songs from years ago, but not why I opened the fridge.|Tôi nhớ bài hát từ nhiều năm trước, mà không nhớ mở tủ lạnh làm gì.
+How do you remember new words?|Bạn nhớ từ mới bằng cách nào?|I put them in silly pictures. For stubborn, I think of my uncle's goat.|Tôi gắn chúng vào hình ngớ ngẩn. Chữ bướng thì tôi nghĩ tới con dê của chú.
+Does sleep really help?|Ngủ có giúp thật không?|Yes. I read an article about it. The brain saves the day while we sleep.|Có. Tôi đọc một bài báo. Não lưu lại cả ngày trong lúc mình ngủ.
+What is the strangest thing you remember?|Điều lạ nhất bạn còn nhớ là gì?|My first teacher's phone number. I can't use it, but I can't delete it.|Số điện thoại của cô giáo đầu tiên. Không dùng được, mà cũng không xóa được.
+How do you keep your brain young?|Bạn giữ cho đầu óc trẻ bằng cách nào?|I learn something small every day. What did you have for lunch yesterday?|Mỗi ngày tôi học một điều nhỏ. Trưa hôm qua bạn ăn gì?
+=brain:bộ não|silly:ngớ ngẩn|strangest:lạ nhất|mental:thuộc về trí óc|memorize:học thuộc|focus on:tập trung vào
+#Một phát minh quan trọng|An important invention
+>Imagine your home without one machine. Which one would you miss the most?|Thử tưởng tượng nhà bạn thiếu một cái máy. Bạn sẽ nhớ cái nào nhất?|I'd miss the washing machine, I think.|Chắc tôi nhớ cái máy giặt.
+What do you think is the most important invention?|Theo bạn phát minh nào quan trọng nhất?|I think it's the washing machine. It gave my grandmother her afternoons back.|Tôi nghĩ là máy giặt. Nó trả lại những buổi chiều cho bà tôi.
+Not the computer?|Không phải máy tính à?|Computers are great, but they have never washed clothes for nine children.|Máy tính thì hay, nhưng nó chưa giặt đồ cho chín đứa con bao giờ.
+What did she do with her afternoons?|Bà làm gì với những buổi chiều đó?|She learned to read. She was fifty, and she started with my comic books.|Bà học đọc. Bà năm mươi tuổi, và bắt đầu bằng truyện tranh của tôi.
+What invention would you remove?|Bạn muốn bỏ phát minh nào?|The alarm clock. I think it's just a machine that stops good dreams.|Đồng hồ báo thức. Tôi thấy nó chỉ là cái máy ngắt giấc mơ đẹp.
+What should someone invent next?|Người ta nên phát minh gì tiếp theo?|Socks that stay together. I think I've lost about forty left ones.|Tất tự dính thành đôi. Chắc tôi làm mất chừng bốn mươi chiếc bên trái rồi.
+=invention:phát minh|invent:phát minh ra|washing machine:máy giặt|comic book:truyện tranh|remove:bỏ đi|engineer:kỹ sư
+#Khoa học trong bếp|Science in the kitchen
+>I'm cutting onions, and I can't stop crying! Do you know a trick?|Tôi đang thái hành mà nước mắt cứ chảy! Bạn có mẹo gì không?|Yes, put them in the fridge first.|Có, bỏ hành vào tủ lạnh trước đi.
+Why do you say cooking is science?|Sao bạn bảo nấu ăn là khoa học?|Because I change one thing at a time, and I write down the result.|Vì mỗi lần tôi chỉ đổi một thứ, và ghi lại kết quả.
+Why do onions make us cry?|Sao hành làm mình chảy nước mắt?|They let out a gas when you cut them. I think they're fighting back.|Lúc bị cắt, chúng thoát ra một loại khí. Tôi nghĩ chúng đang chống trả.
+How do you stop the tears?|Làm sao để khỏi cay mắt?|I put the onion in the fridge first. I found that it really helps.|Tôi bỏ hành vào tủ lạnh trước. Tôi thấy có tác dụng thật.
+What was your best kitchen experiment?|Thí nghiệm bếp núc thành công nhất của bạn?|I put coffee in my beef stew. My family thought I was a genius.|Tôi cho cà phê vào món bò hầm. Cả nhà tưởng tôi là thiên tài.
+And your worst one?|Còn lần dở nhất?|I baked a cake without eggs, sugar, or luck. Now it holds the door open.|Tôi nướng cái bánh không trứng, không đường, không may mắn. Giờ nó dùng để chặn cửa.
+=let out:thoát ra|genius:thiên tài|stew:món hầm|chemical reaction:phản ứng hóa học|temperature:nhiệt độ|hold the door open:giữ cửa mở`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
