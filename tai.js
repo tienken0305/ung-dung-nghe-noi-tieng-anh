@@ -49,10 +49,11 @@ const HOI = {
   xep(x){ const W=x.t.split(/\s+/); if(W.length<4||W.length>9||/["…]|\.\.\./.test(x.t)) return []; const K=W.map(boDau), T=[...new Set(K.flatMap(w=>NHAM[clean(w)]||[]).map(w=>w.replace('’',"'")))].filter(w=>!K.some(y=>y.toLowerCase()===w.toLowerCase())); if(!T.length) return []; return [{o:[-1,-1],a:K.join(' '),type:'xep',W:K,T:shuffle(T).slice(0,W.length>6?2:1)}] },
   y(x){ return x.vi&&wordsOf(x.t).length>=4?[{o:[-1,-1],a:x.vi,viet:1}]:[] }
 };
-// lấy câu từ các tập đã học và mấy tập sắp tới. Trên claude.ai mỗi tập phải tải trọn nên chỉ lấy hai tập một buổi
+// lấy câu từ các tập đã học và mấy tập sắp tới. Câu có con số thì ít, nên nghe số tìm rộng hơn và chỉ tìm ở tập có số, để buổi nào cũng đủ câu. Trên claude.ai mỗi tập phải tải trọn nên chỉ lấy hai tập một buổi, thiếu câu mới lấy thêm
 function nguonTai(id){
-  const bad=Object.keys(doc('prog','tai')?.bad||{}).map(k=>k.split('|')).filter(p=>p[0]===id&&CANH[p[1]]).map(p=>p[1]), at=voaIdx(), A=VOA.slice(0,Math.max(8,at+5)).map(v=>v.id).filter(k=>CANH[k]);
-  return SOLO?[...new Set([...A,...bad])]:[...new Set([...bad.slice(0,1),...shuffle(A.slice(-10)),...shuffle(A)])].slice(0,id==='so'?6:2);
+  const bad=Object.keys(doc('prog','tai')?.bad||{}).map(k=>k.split('|')).filter(p=>p[0]===id&&CANH[p[1]]).map(p=>p[1]), at=voaIdx(), A=VOA.slice(0,Math.max(id==='so'?22:8,at+5)).map(v=>v.id).filter(k=>CANH[k]&&(id!=='so'||cauThat(k).some(x=>HOI.so(x).length)));
+  if(SOLO) return [...new Set([...A,...bad])];
+  const K=new Set([...bad.slice(0,1),...shuffle(A.slice(-10)),...shuffle(A)]), R=[]; let c=0; for(const k of K){ if(R.length>=6||(R.length>1&&c>=8)) break; R.push(k); c+=cauThat(k).filter(x=>HOI[id](x).length).length } return R;
 }
 function cauTai(id,n=8){
   const p=doc('prog','tai')||{}, bad=p.bad||{}, seen=p.seen||{}, L=nguonTai(id).flatMap(cauThat), A=shuffle(L.flatMap(x=>HOI[id](x).map(q=>({...q,x,k:`${id}|${x.key}|${x.i}|${q.o[0]}`}))));

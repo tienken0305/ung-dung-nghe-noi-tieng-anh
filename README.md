@@ -192,7 +192,7 @@ node chat.js mo viet giu app                       # lời mở đầu, nói ti�
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
 node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật, đọc mẫu bằng giọng tự nhiên, với máy chủ Gemini Live giả
-node tainghe.js nghe xin loi rot may phong noitheo tat diec   # iPhone nghe bằng Gemini, với máy chủ Gemini Live giả
+node tainghe.js nghe xin loi rot may phong noitheo tat diec thu   # iPhone nghe bằng Gemini, với máy chủ Gemini Live giả
 node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch

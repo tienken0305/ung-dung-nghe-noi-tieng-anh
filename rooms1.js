@@ -107,7 +107,7 @@ ROOMS.ke={open(root,arg){
   acts(root,{go:run,mine:b=>playUrl(got[b.dataset.k].url),end:()=>close(),
     fix:async b=>{ const t=$('#mytalk',el).value.trim(); if(wordsOf(t).length<3) return toast('Cần ít nhất một câu để thầy chữa.'); b.disabled=true; const j=await teach($('#fx',el),{kind:'say',topic:m?th.weeks[m[2]]+' ('+th.en+')':'Retell: '+(v?.t||les.title),text:t,src:'nói'}); b.disabled=false; mut('talks','k-'+newId(),x=>{ x.day=TODAY; x.kind='ke'; x.topic=topic; x.t=t; x.better=j?.better||''; x.wpm=got.map(g=>g.w) }); after(j) }});
   const after=j=>{ const s=(j?.better||'').match(/[^.!?]+[.!?]+/g)?.slice(0,2).join(' ').trim(); const d=document.createElement('div'); d.innerHTML=`${s?'<h3>Nói lại bản đã chữa</h3><div class="sb" data-live></div>':''}<div class="btns"><button type="button" class="btn big" data-act="end">${ico('check')}<span>Xong phần nói</span></button></div>`; $('#fx',el).append(d); if(s) sayBox($('.sb',d),s,{}) };
-  const close=()=>{ const w=got.map(g=>g.w).filter(Boolean); finish(el,{title:'Đã nói đủ ba lượt',line:esc(w.length?`${sum(got.map(g=>g.n))} từ. Tốc độ từ ${w[0]} lên ${Math.max(...w)} từ mỗi phút.`:'Ba lượt, hơn hai phút mở miệng liên tục.')}) };
+  const close=()=>{ const w=got.map(g=>g.w).filter(Boolean), nh=Math.max(...w); finish(el,{title:'Đã nói đủ ba lượt',line:esc(w.length?`${sum(got.map(g=>g.n))} từ. Tốc độ ${nh>w[0]?`từ ${w[0]} lên ${nh}`:nh} từ mỗi phút.`:'Ba lượt, hơn hai phút mở miệng liên tục.')}) };
   draw(); return ()=>{ clearInterval(tick); got.forEach(g=>g.url&&URL.revokeObjectURL(g.url)) };
 }};
 
