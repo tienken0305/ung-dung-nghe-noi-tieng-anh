@@ -1500,7 +1500,258 @@ What do you say when you don't understand a number?|Không nghe rõ con số th�
 What is harder, writing or speaking?|Viết với nói, cái nào khó hơn?|Speaking is harder because numbers go by so quickly.|Nói khó hơn, vì con số trôi qua nhanh quá.
 What is the most useful sentence you know?|Câu có ích nhất bạn biết là gì?|Let me check and call you back. It saves me every time.|Để tôi kiểm tra rồi gọi lại. Câu đó lần nào cũng cứu tôi.
 And the most difficult customer in English?|Còn vị khách khó nhất bằng tiếng Anh?|A man from Scotland. I said yes to everything!|Một ông người Scotland. Ông nói gì tôi cũng ừ!
-=australia:nước Úc|korea:Hàn Quốc|go by:trôi qua|write that down:viết cái đó ra|let me check:để tôi kiểm tra|contract:hợp đồng`
+=australia:nước Úc|korea:Hàn Quốc|go by:trôi qua|write that down:viết cái đó ra|let me check:để tôi kiểm tra|contract:hợp đồng`,
+7:`@Du lịch|Travel|du-lich
+#Ở sân bay|At the airport
+>Good morning! May I see your passport, please? Where are you flying today?|Chào buổi sáng! Cho tôi xem hộ chiếu nhé. Hôm nay anh chị bay đi đâu ạ?|Here you go. I'm flying to Bangkok.|Đây bạn. Tôi bay đi Bangkok.
+Good morning. Where are you flying today?|Chào buổi sáng. Hôm nay anh chị bay đi đâu ạ?|I'm flying to Singapore. Here's my passport and my ticket.|Tôi bay đi Singapore. Hộ chiếu và vé của tôi đây.
+Did you pack your bags yourself?|Anh chị tự xếp hành lý chứ ạ?|Yes, I did. I finished at two in the morning.|Vâng, tôi tự xếp. Hai giờ sáng mới xong.
+Would you like a window seat or an aisle seat?|Anh chị muốn ngồi cạnh cửa sổ hay lối đi?|A window seat, please. I want to see the clouds.|Cho tôi chỗ cạnh cửa sổ. Tôi muốn ngắm mây.
+Your bag is two kilos over.|Hành lý quá hai cân ạ.|Sorry! Can I take my shoes out and wear them?|Xin lỗi! Tôi lấy giày ra mang vào chân được không?
+That's fine. Your gate is number twelve.|Được ạ. Cửa ra máy bay số mười hai.|Thank you. Is it on the left, next to the coffee shop?|Cảm ơn bạn. Bên trái, cạnh quán cà phê phải không?
+=passport:hộ chiếu|window seat:ghế cạnh cửa sổ|aisle:lối đi|gate:cửa ra máy bay|boarding pass:thẻ lên máy bay|luggage:hành lý
+#Qua cửa nhập cảnh|At immigration
+>Welcome. What is the purpose of your visit?|Chào mừng bạn. Mục đích chuyến đi của bạn là gì?|I'm here on vacation with my family.|Tôi đi nghỉ cùng gia đình.
+What is the purpose of your visit?|Mục đích chuyến đi của bạn là gì?|I'm here on vacation with two friends from work.|Tôi đi nghỉ cùng hai người bạn chỗ làm.
+How long are you staying?|Bạn ở lại bao lâu?|I'm staying for six days. I fly home next Sunday.|Tôi ở sáu ngày. Chủ nhật tới tôi bay về.
+Where are you staying?|Bạn ở đâu?|At a small hotel near the river. Here's the address.|Ở một khách sạn nhỏ gần sông. Địa chỉ đây ạ.
+Have you been here before?|Bạn từng tới đây chưa?|Yes, I came here two years ago, and I loved the food.|Rồi, hai năm trước tôi có tới, và mê đồ ăn ở đây.
+Do you have anything to declare?|Bạn có gì cần khai báo không?|Just some dried fruit and a lot of coffee.|Chỉ có ít trái cây sấy và rất nhiều cà phê.
+=vacation:kỳ nghỉ|purpose:mục đích|declare:khai báo|visa:thị thực|customs:hải quan|stay for:ở lại (bao lâu)
+#Nhận phòng khách sạn|Checking in at a hotel
+>Good evening, and welcome to our hotel! Do you have a reservation?|Chào buổi tối, mời quý khách vào! Quý khách đặt phòng chưa ạ?|Yes, I booked a room for three nights.|Rồi, tôi đặt phòng ba đêm.
+Good evening. Do you have a reservation?|Chào buổi tối. Quý khách đã đặt phòng chưa ạ?|Yes, I booked a room for two nights under Tran.|Rồi, tôi đặt phòng hai đêm, tên Trần.
+I found it. May I see your ID?|Tôi thấy rồi ạ. Cho tôi xem giấy tờ nhé?|Sure, here you go. Does the room have a view?|Đây bạn. Phòng có nhìn ra cảnh gì không?
+You can see the garden from the bed.|Nằm trên giường là thấy vườn ạ.|That sounds perfect. And what time do you serve breakfast?|Nghe tuyệt quá. Mấy giờ thì phục vụ bữa sáng?
+From six thirty to ten, on the first floor.|Từ sáu rưỡi tới mười giờ, ở tầng một ạ.|Great. Could you wake me up at seven, please?|Tốt quá. Bảy giờ bạn gọi tôi dậy được không?
+Of course. Here is your key.|Dạ được. Chìa khóa của quý khách đây.|Thank you. We drove all day, so I can't wait to sleep.|Cảm ơn bạn. Chúng tôi lái xe cả ngày nên chỉ mong được ngủ.
+=check in:nhận phòng|view:quang cảnh|key:chìa khóa|ID:giấy tờ tùy thân|check out:trả phòng|front desk:quầy lễ tân
+#Phòng có vấn đề|A problem with the room
+>Good evening, this is the front desk. Is everything all right with your room?|Chào buổi tối, lễ tân đây ạ. Phòng của quý khách ổn cả chứ?|I'm afraid not. The shower doesn't have hot water.|Tiếc là không. Vòi sen không có nước nóng.
+Front desk, how can I help you?|Lễ tân xin nghe, tôi giúp gì được ạ?|Hi, this is room twelve. The shower doesn't have hot water.|Chào bạn, phòng mười hai đây. Vòi sen không có nước nóng.
+I'm sorry. Did you turn it to the left?|Xin lỗi quý khách. Quý khách vặn sang trái chưa ạ?|I tried left, right, and even asking it nicely.|Tôi vặn trái, vặn phải, năn nỉ nó cũng rồi.
+I'll send someone up. Anything else?|Tôi cho người lên ngay. Còn gì nữa không ạ?|There was a very loud party next door last night.|Tối qua phòng bên tiệc tùng ồn lắm.
+Would you like to move to a quieter room?|Quý khách có muốn đổi phòng yên hơn không?|Yes, please. Something on a higher floor would be great.|Có chứ. Tầng cao hơn thì tuyệt.
+Room forty is ready now, and breakfast is on us.|Phòng bốn mươi sẵn rồi, và chúng tôi mời bữa sáng ạ.|That's very kind. You just saved our vacation.|Tốt quá. Bạn vừa cứu kỳ nghỉ của chúng tôi đấy.
+=hot water:nước nóng|send someone up:cho người lên|on a higher floor:ở tầng cao hơn|next door party:tiệc phòng bên|maid:nhân viên dọn phòng|out of order:bị hỏng, không dùng được
+#Hỏi đường|Asking for directions
+>Hi there! You're looking at that map upside down. Where do you want to go?|Chào bạn! Bạn đang cầm ngược bản đồ kìa. Bạn muốn tới đâu?|Oh! I want to go to the old church.|Ôi! Tôi muốn tới nhà thờ cổ.
+You look lost. Can I help you?|Trông bạn như bị lạc. Tôi giúp được không?|Yes, please! How do I get to the old church?|Vâng, giúp tôi với! Đường nào tới nhà thờ cổ ạ?
+Go straight, and turn right at the bank.|Đi thẳng, tới ngân hàng thì rẽ phải.|Okay, turn right at the bank. And what comes after that?|Vâng, tới ngân hàng rẽ phải. Rồi sau đó thì sao ạ?
+Then walk two blocks. It's across from the school.|Rồi đi hai dãy nhà. Nó đối diện trường học.|Across from the school. Is it far on foot?|Đối diện trường học. Đi bộ có xa không ạ?
+About ten minutes. Where did you start?|Chừng mười phút. Bạn đi từ đâu tới?|I left my hotel an hour ago. It's behind you, I think.|Tôi rời khách sạn một tiếng trước. Hình như nó ngay sau lưng bạn.
+That's the hotel right there!|Khách sạn đó ngay kia kìa!|So I walked in a big circle! Thank you so much.|Vậy là tôi đi một vòng tròn to! Cảm ơn bạn nhiều.
+=go straight:đi thẳng|turn right:rẽ phải|across from:đối diện|block:dãy nhà|on foot:đi bộ|church:nhà thờ
+#Kể một chuyến đi|A trip I remember
+>I love travel stories. Where did you go on your best trip?|Tôi mê chuyện đi đây đi đó. Chuyến hay nhất của bạn là đi đâu?|I went to Da Lat with my cousins last summer.|Hè năm ngoái tôi đi Đà Lạt với mấy anh em họ.
+Where did you go on your last trip?|Chuyến gần nhất bạn đi đâu?|Last summer, I went to Da Lat with my cousins.|Hè năm ngoái tôi đi Đà Lạt với mấy anh em họ.
+How did you travel?|Các bạn đi bằng gì?|We took a night bus and arrived at five in the morning.|Chúng tôi đi xe đêm, năm giờ sáng thì tới.
+Where did you stay?|Các bạn ở đâu?|We stayed in a wooden house on top of a hill.|Chúng tôi ở một căn nhà gỗ trên đỉnh đồi.
+What did you see there?|Ở đó các bạn thấy gì?|We saw pine trees, flowers, and a lot of fog.|Chúng tôi thấy rừng thông, hoa và rất nhiều sương mù.
+What was the best moment?|Lúc nào vui nhất?|We drank hot soy milk in the cold and told ghost stories.|Chúng tôi uống sữa đậu nành nóng giữa trời lạnh và kể chuyện ma.
+=arrive:đến nơi|hill:ngọn đồi|pine tree:cây thông|fog:sương mù|ghost story:chuyện ma|on top of:trên đỉnh
+#Đi biển|A trip to the beach
+>Let's go to the beach in our heads. What was the last beach you saw?|Mình tưởng tượng ra biển nhé. Bãi biển gần nhất bạn tới là đâu?|I went to a small beach near Da Nang.|Tôi tới một bãi nhỏ gần Đà Nẵng.
+When did you last go to the beach?|Lần gần nhất bạn đi biển là khi nào?|I went two weeks ago, and I still have sand in my bag.|Hai tuần trước, và trong túi tôi vẫn còn cát.
+What did you do there?|Bạn làm gì ở đó?|I swam in the morning and slept under a tree at noon.|Sáng tôi bơi, trưa ngủ dưới gốc cây.
+Did you get burned?|Bạn có bị cháy nắng không?|Yes, only my left arm. I read a book on one side.|Có, mỗi tay trái. Tôi nằm nghiêng một bên đọc sách.
+What did you eat?|Bạn ăn gì?|We bought fish from the boats and grilled it on the beach.|Chúng tôi mua cá từ thuyền rồi nướng ngay bãi biển.
+Did you want to come home?|Bạn có muốn về không?|No. On the last day, we missed the bus on purpose.|Không. Ngày cuối chúng tôi cố tình lỡ xe.
+=sand:cát|get burned:bị cháy nắng|noon:buổi trưa|boat:con thuyền|on purpose:cố ý|sunscreen:kem chống nắng
+#Lên núi|In the mountains
+>Let's talk about mountains. What was the highest place you ever stood on?|Mình nói về núi nhé. Nơi cao nhất bạn từng đứng là đâu?|I stood on a mountain near Sa Pa.|Tôi từng đứng trên một ngọn núi gần Sa Pa.
+Do you like mountains or beaches better?|Bạn thích núi hay biển hơn?|Mountains, because the air was so fresh last time.|Núi, vì lần trước không khí trong lành lắm.
+Which mountain did you climb?|Bạn leo núi nào?|We climbed a small one near Sa Pa in October.|Tháng Mười chúng tôi leo một ngọn nhỏ gần Sa Pa.
+Was it hard?|Có vất vả không?|The first hour was fine. After that, I talked to my knees.|Giờ đầu thì ổn. Sau đó tôi phải nói chuyện với hai đầu gối.
+Who did you meet on the way?|Trên đường bạn gặp ai?|We met a grandmother with a heavy basket. She passed us twice!|Chúng tôi gặp một bà cụ gùi nặng. Bà vượt chúng tôi hai lần!
+What did you see at the top?|Lên đỉnh bạn thấy gì?|There was a sea of clouds below us, and nobody spoke.|Dưới chân là cả một biển mây, và không ai nói gì.
+=climb:leo|knee:đầu gối|below:bên dưới|at the top:trên đỉnh|path:lối mòn|cloud:đám mây
+#Đồ mang theo|What I pack
+>We leave tomorrow morning! What did you put in your bag?|Sáng mai mình đi rồi! Bạn cho gì vào túi rồi?|I packed two shirts, some socks, and a hat.|Tôi xếp hai cái áo, ít tất và một cái mũ.
+How do you pack for a trip?|Bạn xếp đồ đi chơi thế nào?|I put everything on the bed, and then I take half away.|Tôi bày hết lên giường rồi bỏ lại một nửa.
+What do you always bring?|Bạn luôn mang gì?|I always bring medicine, a charger, and an extra pair of socks.|Tôi luôn mang thuốc, cục sạc và một đôi tất dự phòng.
+What did you forget last time?|Lần trước bạn quên gì?|I forgot my toothbrush, but I remembered three hats.|Tôi quên bàn chải, mà lại nhớ mang ba cái mũ.
+So what did you do without it?|Thế không có nó bạn làm sao?|I ran to a shop in my slippers at midnight.|Nửa đêm tôi mang dép lê chạy ra tiệm.
+Big suitcase or small backpack?|Va li to hay ba lô nhỏ?|A small backpack. Last year, I carried a suitcase up six floors.|Ba lô nhỏ. Năm ngoái tôi vác va li lên sáu tầng lầu.
+=suitcase:va li|backpack:ba lô|toothbrush:bàn chải đánh răng|socks:đôi tất|extra:thêm, dự phòng|travel light:đi gọn nhẹ
+#Lên kế hoạch chuyến đi|Planning a trip
+>I have four free days next month. Where should we go together?|Tháng sau tôi rảnh bốn ngày. Mình đi đâu cùng nhau nhỉ?|Let's go to the beach. I went there in March, and I loved it.|Đi biển đi. Tháng Ba tôi đi rồi và mê luôn.
+Where should we go for our next trip?|Chuyến tới mình đi đâu?|How about Phu Quoc? My sister went there and loved it.|Phú Quốc nhé? Chị tôi đi rồi và mê luôn.
+When is the best time to go?|Đi lúc nào đẹp nhất?|She went in March. The sea was calm, and it didn't rain.|Chị tôi đi tháng Ba. Biển lặng và không mưa.
+How much did she spend?|Chị ấy tiêu hết bao nhiêu?|She spent about six million for four days, with the flight.|Chừng sáu triệu cho bốn ngày, gồm cả vé máy bay.
+Who will plan everything?|Ai lên kế hoạch?|I planned the last one, and we slept at a bus station.|Lần trước tôi lo, và cả bọn ngủ ở bến xe.
+So it's my turn?|Vậy lần này tới tôi à?|Yes, please. I'll bring the snacks and say thank you a lot.|Ừ, nhờ bạn. Tôi lo đồ ăn vặt và nói cảm ơn thật nhiều.
+=flight:chuyến bay|my turn:lượt tôi|bus station:bến xe|how about:hay là...|schedule:lịch trình|book early:đặt sớm
+#Giới thiệu Việt Nam|Showing people my country
+>Hi! I just arrived in Vietnam. What should I see first?|Chào bạn! Tôi vừa tới Việt Nam. Tôi nên xem gì trước?|You should walk around the old streets in Hanoi.|Bạn nên đi dạo khu phố cổ ở Hà Nội.
+I'm visiting Vietnam next month. Where should I start?|Tháng sau tôi sang Việt Nam. Nên bắt đầu từ đâu?|Start in Hanoi, in the old streets near the lake.|Bắt đầu ở Hà Nội, trong khu phố cổ gần hồ.
+What can I do there?|Ở đó làm gì được?|Sit on a tiny chair, drink coffee, and watch the street.|Ngồi ghế nhỏ xíu, uống cà phê và ngắm phố.
+Then where?|Rồi đi đâu nữa?|Take the train down to Hue. I did that at twenty.|Đi tàu xuống Huế. Hồi hai mươi tuổi tôi đi như thế.
+Why the train?|Sao lại là tàu?|The train ran next to the sea, and I forgot my phone.|Tàu chạy sát biển, tới mức tôi quên cả điện thoại.
+Is it easy to cross the street?|Qua đường có dễ không?|Walk slowly, don't stop, and smile. It worked for me!|Đi chậm, đừng dừng, và mỉm cười. Tôi làm thế và ổn cả!
+=hanoi:Hà Nội|lake:hồ|local people:người địa phương|by train:bằng tàu hỏa|tourist:khách du lịch|souvenir:quà lưu niệm
+@Đi lại|Getting around|di-lai
+#Xe máy của tôi|My motorbike
+>Let's talk about motorbikes. When did you learn to ride one?|Mình nói về xe máy nhé. Bạn biết chạy từ khi nào?|I learned when I was eighteen. My father taught me.|Tôi biết chạy năm mười tám tuổi. Bố dạy tôi.
+How did you get your motorbike?|Chiếc xe máy của bạn từ đâu mà có?|My father gave it to me when I started college.|Bố cho tôi khi tôi vào đại học.
+How old is it now?|Giờ nó bao nhiêu tuổi?|It's fifteen, and it coughed all winter like an old man.|Mười lăm năm, và cả mùa đông nó ho như ông cụ.
+What is the longest ride you took?|Chuyến dài nhất bạn từng đi?|I rode to my hometown, two hundred kilometers in the rain.|Tôi chạy về quê, hai trăm cây số trong mưa.
+Did anything go wrong?|Có trục trặc gì không?|I got a flat tire next to a rice field at sunset.|Tôi bị xịt lốp cạnh đồng lúa lúc hoàng hôn.
+Who helped you?|Ai giúp bạn?|A farmer did. He fixed it and gave me tea.|Một bác nông dân. Bác vá xe rồi mời tôi uống trà.
+=college:trường đại học|flat tire:lốp xịt|sunset:hoàng hôn|cough:ho|ride:cuốc xe; lái|engine:động cơ
+#Đi xe buýt|Taking the bus
+>Excuse me, does this bus stop near the hospital?|Xin lỗi, xe buýt này có dừng gần bệnh viện không?|Yes, it does. Get off at the third stop.|Có. Bạn xuống ở trạm thứ ba nhé.
+Excuse me, does this bus go to the city center?|Xin lỗi, xe này có vào trung tâm không?|Yes, it does. Get off at the sixth stop.|Có. Xuống ở trạm thứ sáu nhé.
+How much is the ticket?|Vé bao nhiêu?|It was seven thousand yesterday, so bring some small money.|Hôm qua là bảy nghìn, nên bạn mang tiền lẻ nhé.
+Do you take this bus often?|Bạn có hay đi xe này không?|I took it every day for three years in college.|Hồi đại học ba năm liền ngày nào tôi cũng đi.
+What was it like?|Hồi đó thế nào?|I read forty books, standing up, with one hand on the bar.|Tôi đọc bốn mươi cuốn sách, toàn đứng, một tay bám thanh.
+Did you ever miss your stop?|Bạn có lần nào đi quá trạm không?|Once. I fell asleep and woke up beside a lake.|Một lần. Tôi ngủ quên rồi tỉnh dậy bên một cái hồ.
+=get off:xuống xe|get on:lên xe|bus stop:trạm xe buýt|small money:tiền lẻ|beside:bên cạnh|miss my stop:đi quá trạm
+#Gọi xe|Calling a ride
+>Hello, I'm your driver. I'm in front of the building, but I can't see you. Where are you?|Chào bạn, tôi là tài xế. Tôi đang trước tòa nhà mà không thấy bạn. Bạn ở đâu?|I'm next to the coffee shop. I have a red bag.|Tôi ở cạnh quán cà phê. Tôi đeo túi đỏ.
+Hi, are you going to the airport?|Chào bạn, bạn ra sân bay phải không?|Yes, I am. I'm the one with the yellow suitcase.|Vâng. Tôi là người có va li màu vàng.
+Which street should we take?|Mình đi đường nào ạ?|Take the river road, please. Le Loi was jammed this morning.|Đi đường ven sông nhé. Sáng nay đường Lê Lợi kẹt cứng.
+What time is your flight?|Mấy giờ bạn bay?|It's at nine, and I left the house too late.|Chín giờ, mà tôi ra khỏi nhà trễ quá.
+Don't worry. Where did you come from?|Đừng lo. Bạn từ đâu tới?|I came here from Can Tho for my best friend's wedding.|Tôi từ Cần Thơ lên dự đám cưới bạn thân.
+Here we are, with ten minutes to spare!|Tới rồi, còn dư mười phút đấy!|You're the best driver in the city. Have a good day!|Bạn là tài xế giỏi nhất thành phố. Chúc một ngày vui nhé!
+=jammed:kẹt cứng|to spare:còn dư|wedding:đám cưới|Here we are:tới nơi rồi|passenger:hành khách|drop someone off:thả ai xuống
+#Đi tàu hỏa|A train ride
+>Let's talk about trains. When was your last train ride?|Mình nói về tàu hỏa nhé. Lần gần nhất bạn đi tàu là khi nào?|I took a night train to Hue two years ago.|Hai năm trước tôi đi tàu đêm ra Huế.
+Have you ever taken a night train?|Bạn đi tàu đêm bao giờ chưa?|Yes, I took one from Saigon to Da Nang last fall.|Rồi, mùa thu trước tôi đi từ Sài Gòn ra Đà Nẵng.
+Who was in your cabin?|Khoang của bạn có những ai?|There was a soldier, a grandmother, and a chicken in a box.|Có một anh lính, một bà cụ và một con gà trong thùng.
+Did you sleep?|Bạn có ngủ được không?|I slept a little, but the chicken didn't.|Tôi ngủ được chút ít, còn con gà thì không.
+What did you see in the morning?|Sáng ra bạn thấy gì?|I opened the curtain and saw the sun over the sea.|Tôi kéo rèm và thấy mặt trời trên biển.
+Is it better than flying?|Có hay hơn đi máy bay không?|It was slower, but I remember every hour of it.|Chậm hơn, nhưng tôi nhớ từng giờ của chuyến đó.
+=cabin:khoang tàu|soldier:người lính|night train:tàu đêm|railway:đường sắt|platform:sân ga|every hour of it:từng giờ một
+#Lỡ chuyến|I missed it
+>Oh no, the bus just left without us! Did this ever happen to you before?|Chết rồi, xe buýt vừa chạy mất! Bạn bị vậy lần nào chưa?|Yes, I missed a train by two minutes last year.|Rồi, năm ngoái tôi trễ tàu có hai phút.
+Why are you still here? Wasn't your train at six?|Sao bạn còn ở đây? Tàu sáu giờ mà?|It left at six. I arrived at two minutes past six.|Tàu chạy lúc sáu giờ. Tôi tới lúc sáu giờ hai phút.
+Oh no! What happened?|Ôi không! Sao vậy?|I went to the wrong platform and waved at the wrong train.|Tôi ra nhầm sân ga rồi vẫy nhầm tàu.
+When is the next one?|Chuyến sau mấy giờ?|There's one at ten, so I bought another ticket.|Có chuyến mười giờ, nên tôi mua vé khác rồi.
+What will you do for four hours?|Bốn tiếng thì bạn làm gì?|I found a nice coffee shop, and I made a friend there.|Tôi tìm được quán xinh, và quen một người bạn mới ở đó.
+So it wasn't all bad?|Vậy cũng không tệ lắm?|No. We talked so much that I almost missed the ten o'clock!|Ừ. Nói chuyện mải quá, suýt lỡ luôn chuyến mười giờ!
+=another ticket:vé khác|so much that:nhiều đến mức|almost missed:suýt lỡ|depart:khởi hành|delay:sự trễ giờ|past six:hơn sáu giờ
+#Kẹt xe|Stuck in traffic
+>Sorry I'm late! The traffic was terrible. How was it on your way here?|Xin lỗi tôi tới trễ! Đường kẹt quá. Lúc bạn tới đây thì sao?|It was bad. I sat on the bridge for half an hour.|Kẹt lắm. Tôi ngồi trên cầu nửa tiếng.
+You're late again. Was it the traffic?|Bạn lại trễ rồi. Kẹt xe à?|Yes, I sat on the bridge for forty minutes.|Ừ, tôi ngồi trên cầu bốn mươi phút.
+What was the problem?|Vướng chuyện gì vậy?|A truck lost its oranges, and everybody stopped to help.|Một xe tải làm đổ cam, và ai cũng dừng lại nhặt giúp.
+What did you do while you waited?|Lúc chờ bạn làm gì?|I ate two of the oranges and listened to a podcast.|Tôi ăn hai quả cam và nghe podcast.
+What time is the traffic worst?|Mấy giờ kẹt nhất?|It's worst between five and six, near the market.|Từ năm tới sáu giờ, gần chợ là tệ nhất.
+Can you leave earlier?|Bạn đi sớm hơn được không?|I tried that last week, and everybody else did, too.|Tuần trước tôi thử rồi, mà ai cũng làm y vậy.
+=traffic jam:vụ kẹt xe|truck:xe tải|bridge:cây cầu|podcast:chương trình nghe|rush hour:giờ cao điểm|everybody else:mọi người khác
+#Hỏng xe giữa đường|My bike broke down
+>Hello? You sound worried. What happened to your motorbike?|A lô? Nghe giọng bạn lo lắng. Xe bạn bị sao vậy?|It stopped in the middle of the street.|Nó chết máy ngay giữa đường.
+Where are you? The movie starts in ten minutes!|Bạn đâu rồi? Mười phút nữa phim chiếu!|My bike broke down in front of the hospital.|Xe tôi hỏng ngay trước bệnh viện.
+What's wrong with it?|Nó bị sao?|It made a strange noise, and then it just stopped.|Nó kêu lạ lắm, rồi dừng luôn.
+Did you run out of gas?|Bạn hết xăng à?|No, I filled it up this morning. I checked that first.|Không, sáng nay tôi đổ đầy rồi. Tôi xem cái đó trước tiên.
+Is there a repair shop near you?|Gần đó có tiệm sửa không?|There's one around the corner. I pushed it there.|Có một tiệm ngay góc đường. Tôi dắt xe tới rồi.
+Should I go in without you?|Hay tôi vào xem trước nhé?|Yes, and tell me the story later. Save me some popcorn!|Ừ, rồi kể tôi nghe sau. Chừa tôi ít bỏng ngô nhé!
+=break down:hỏng giữa đường|run out of:hết sạch|fill up:đổ đầy|around the corner:ngay góc đường|mechanic:thợ sửa xe|strange noise:tiếng kêu lạ
+#Học lái xe|Learning to drive
+>Let's talk about driving. Who taught you, and were they scared?|Mình nói về lái xe nhé. Ai dạy bạn, và người đó có sợ không?|My uncle taught me. He was very scared.|Chú dạy tôi. Chú sợ lắm.
+Did you pass your driving test?|Bạn thi lái đậu chưa?|I passed on my third try, last Tuesday morning.|Lần thứ ba thì đậu, sáng thứ Ba tuần trước.
+What went wrong the first time?|Lần đầu sai ở đâu?|I drove perfectly, but I forgot to turn on the lights.|Tôi lái chuẩn, nhưng quên bật đèn.
+And the second time?|Còn lần hai?|I stopped so slowly that a bicycle passed me.|Tôi dừng chậm tới mức một chiếc xe đạp vượt qua.
+Who taught you to drive?|Ai dạy bạn lái?|My uncle did. He held the door with both hands.|Chú tôi. Chú bám cửa bằng cả hai tay.
+Where did you drive first?|Bạn lái đi đâu đầu tiên?|I drove my grandparents to the lake. They prayed the whole way.|Tôi chở ông bà ra hồ. Ông bà cầu nguyện suốt đường.
+=bicycle:xe đạp|third try:lần thử thứ ba|pray:cầu nguyện|hold:nắm, giữ|license:bằng lái|the whole way:suốt quãng đường
+#An toàn trên đường|Staying safe on the road
+>Let's talk about safety. What did you do today to stay safe on the road?|Mình nói về an toàn nhé. Hôm nay đi đường bạn đã làm gì để giữ an toàn?|I wore my helmet, and I drove slowly.|Tôi đội mũ bảo hiểm và chạy chậm.
+Did you ever have an accident?|Bạn từng bị tai nạn chưa?|A small one. I fell at a corner with sand on it.|Một vụ nhỏ. Tôi ngã ở khúc cua có cát.
+Were you hurt?|Bạn có bị thương không?|I cut my knee, but my helmet saved my head.|Tôi xước đầu gối, nhưng cái mũ đã cứu cái đầu.
+What did you change after that?|Sau đó bạn thay đổi gì?|I slowed down, and I bought a better helmet the same day.|Tôi chạy chậm lại, và mua mũ tốt hơn ngay hôm đó.
+What scares you on the road?|Trên đường bạn sợ gì?|People who text and ride at the same time.|Người vừa nhắn tin vừa chạy xe.
+What do you tell your family?|Bạn dặn gia đình điều gì?|I tell them, late is fine. Just come home.|Tôi dặn, trễ cũng được. Miễn là về tới nhà.
+=accident:tai nạn|corner:góc, khúc cua|text and ride:vừa nhắn tin vừa chạy xe|seat belt:dây an toàn|speed:tốc độ|come home:về nhà
+#Tàu điện và đi bộ|The metro and my feet
+>How did you come here today? By metro, by bike, or on foot?|Hôm nay bạn tới đây bằng gì? Tàu điện, xe hay đi bộ?|I came on foot because it was cool this morning.|Tôi đi bộ vì sáng nay trời mát.
+Did you try the new metro?|Bạn thử tàu điện mới chưa?|Yes, I went on the first day with half the city.|Rồi, tôi đi ngay ngày đầu cùng nửa thành phố.
+How was it?|Thấy sao?|It was fast, clean, and cold like a fridge.|Nhanh, sạch và lạnh như tủ lạnh.
+How did you get to the station?|Bạn ra ga bằng gì?|I walked for fifteen minutes under the trees.|Tôi đi bộ mười lăm phút dưới hàng cây.
+Did you save time?|Có tiết kiệm được thời gian không?|I saved twenty minutes, and I didn't smell like smoke.|Bớt được hai mươi phút, mà người không ám mùi khói.
+Will you sell your motorbike?|Bạn có bán xe máy không?|Not yet. It was with me on too many trips.|Chưa. Nó theo tôi quá nhiều chuyến đi rồi.
+=metro:tàu điện|save time:tiết kiệm thời gian|under the trees:dưới hàng cây|public transportation:phương tiện công cộng|line two:tuyến số hai|sidewalk:vỉa hè
+@Thành phố|City life|thanh-pho
+#Thành phố tôi sống|The city I live in
+>Let's talk about your city. How did you come to live there?|Mình nói về thành phố bạn nhé. Sao bạn lại sống ở đó?|I came here to study, and I never left.|Tôi tới đây học rồi ở lại luôn.
+How long have you lived in this city?|Bạn sống ở thành phố này bao lâu rồi?|I moved here ten years ago with one bag and a rice cooker.|Tôi tới đây mười năm trước với một cái túi và nồi cơm điện.
+What was your first week like?|Tuần đầu của bạn thế nào?|I got lost every day and ate noodles every night.|Ngày nào cũng lạc đường, tối nào cũng ăn mì.
+When did it start to feel like home?|Từ khi nào bạn thấy nó như nhà?|It was the day the coffee lady remembered my order.|Là hôm cô bán cà phê nhớ món tôi hay gọi.
+What do you love about it?|Bạn yêu gì ở nó?|There's always a light on somewhere, even at three.|Lúc nào cũng có nơi sáng đèn, kể cả ba giờ sáng.
+What would you tell a new person?|Bạn sẽ nói gì với người mới tới?|Learn one shortcut and one good soup. You'll be fine.|Biết một đường tắt và một quán canh ngon. Là ổn.
+=shortcut:đường tắt|feel like home:thấy như nhà|move here:chuyển tới đây|resident:cư dân|even at three:kể cả lúc ba giờ|somewhere:ở đâu đó
+#Công viên|The park
+>Let's take a walk in the park. What did you see there last time?|Mình đi dạo công viên nhé. Lần trước bạn thấy gì ở đó?|I saw old men playing chess under the trees.|Tôi thấy mấy cụ ông đánh cờ dưới gốc cây.
+Is there a park near you?|Gần nhà bạn có công viên không?|There's a small one behind the post office.|Có một cái nhỏ sau bưu điện.
+Who goes there in the morning?|Buổi sáng ai ra đó?|Old men play chess there, and women dance to loud music.|Các cụ ông đánh cờ, các bà nhảy theo nhạc to.
+Did you ever join them?|Bạn từng tham gia chưa?|I danced once. An eighty-year-old was better than me.|Tôi nhảy một lần. Một bà tám mươi còn nhảy đẹp hơn tôi.
+What happened there last Sunday?|Chủ nhật trước ở đó có gì?|A little boy lost his kite, and ten people chased it.|Một bé trai tuột mất diều, và mười người đuổi theo.
+Did they catch it?|Có bắt được không?|Yes, they found it between two trees, and everybody clapped.|Có, nó mắc giữa hai cái cây, và mọi người vỗ tay ầm lên.
+=post office:bưu điện|chase:đuổi theo|kite:con diều|clap:vỗ tay|bench:ghế băng|between:ở giữa
+#Tiếng ồn thành phố|City noise
+>Listen! What can you hear outside right now?|Nghe kìa! Giờ bạn nghe thấy gì ngoài kia?|I can hear motorbikes and my neighbor's music.|Tôi nghe tiếng xe máy và nhạc nhà hàng xóm.
+What woke you up this morning?|Sáng nay cái gì đánh thức bạn?|A man sold bread under my window at five.|Năm giờ có người bán bánh mì dưới cửa sổ.
+What other noises do you hear?|Bạn còn nghe tiếng gì nữa?|Horns, dogs, and my neighbor's love songs until eleven.|Còi xe, chó sủa, và tình ca nhà bên tới mười một giờ.
+Did you ever complain?|Bạn có phàn nàn lần nào chưa?|I went over once. He gave me a microphone.|Tôi sang một lần. Ông ấy đưa tôi cái micro.
+And what did you do?|Rồi bạn làm gì?|I sang two songs, and now we're friends.|Tôi hát hai bài, và giờ thành bạn bè.
+Do you miss the noise when you're away?|Đi xa bạn có nhớ tiếng ồn không?|Yes, my hometown was so quiet that I couldn't sleep.|Có, quê tôi yên tới mức tôi không ngủ được.
+=horn:còi xe|noise:tiếng ồn|go over:sang chơi, qua chỗ ai|be away:đi vắng|earplugs:nút bịt tai|so quiet that:yên tới mức
+#Thành phố hay nông thôn|City or countryside
+>Let's talk about where you grew up. Was it a city or a small village?|Mình nói về nơi bạn lớn lên nhé. Đó là thành phố hay làng quê?|It was a small village next to a river.|Đó là một ngôi làng nhỏ cạnh con sông.
+Did you grow up in the city or the country?|Bạn lớn lên ở thành phố hay quê?|I grew up in the country, next to a river.|Tôi lớn lên ở quê, cạnh một con sông.
+What did you do for fun there?|Ở đó bạn chơi gì?|We climbed trees, caught fish, and came home dirty.|Chúng tôi trèo cây, bắt cá, về nhà lấm lem.
+Why did you leave?|Sao bạn rời đi?|I left for school, and then I found a job here.|Tôi đi học, rồi tìm được việc ở đây.
+What does the city have that the country doesn't?|Thành phố có gì mà quê không có?|It has hospitals, movies, and noodles at midnight.|Có bệnh viện, rạp phim và mì lúc nửa đêm.
+Where will you be when you're old?|Về già bạn sẽ ở đâu?|Near that river, I hope. Where did you grow up?|Mong là bên con sông ấy. Còn bạn lớn lên ở đâu?
+=grow up:lớn lên|for fun:để vui chơi|rural:thuộc nông thôn|urban:thuộc thành thị|come home dirty:về nhà lấm lem|barn:nhà kho nông trại
+#Chỗ tôi thích trong thành phố|My favorite place in the city
+>You have one free hour in the city. Where do you go?|Bạn có một tiếng rảnh trong thành phố. Bạn đi đâu?|I go to an old bookstore near the market.|Tôi tới nhà sách cũ gần chợ.
+Where do you go when you need a break?|Lúc cần nghỉ ngơi bạn đi đâu?|I go to an old bookstore above a bakery.|Tôi tới một nhà sách cũ trên lầu tiệm bánh.
+How did you find it?|Bạn tìm ra nó thế nào?|It rained, I ran inside, and I stayed for three hours.|Trời mưa, tôi chạy vào, rồi ngồi luôn ba tiếng.
+What is it like up there?|Trên đó thế nào?|It smells like bread and old paper. A cat sleeps on the poems.|Có mùi bánh mì và giấy cũ. Một con mèo ngủ trên tập thơ.
+Who works there?|Ai trông tiệm?|A quiet man who never asked me to buy anything.|Một ông ít nói, chưa bao giờ bảo tôi mua gì.
+Did you buy something in the end?|Cuối cùng bạn có mua gì không?|Of course. I bought more there than anywhere else.|Có chứ. Tôi mua ở đó nhiều hơn mọi chỗ khác.
+=need a break:cần nghỉ ngơi|above:phía trên|poem:bài thơ|in the end:cuối cùng|anywhere else:bất cứ nơi nào khác|cozy:ấm cúng
+#Thành phố thay đổi|A changing city
+>Let's go back ten years. What was different on your street?|Mình quay lại mười năm trước nhé. Phố nhà bạn khi đó khác gì?|There were more trees and fewer cars.|Hồi đó nhiều cây hơn và ít xe hơn.
+How was this street ten years ago?|Mười năm trước phố này thế nào?|There was a rice field here, and kids played soccer in it.|Ở đây là ruộng lúa, trẻ con đá bóng ngay trong đó.
+What is here now?|Giờ ở đây có gì?|Now there's a tall building with a gym on the roof.|Giờ có tòa nhà cao với phòng gym trên nóc.
+What disappeared first?|Cái gì biến mất trước?|The old cinema did. I saw my first movie there.|Rạp phim cũ. Tôi xem bộ phim đầu tiên ở đó.
+Are the changes good?|Thay đổi có tốt không?|The roads got better, but the trees went away.|Đường tốt hơn, nhưng cây thì mất.
+What would you like to keep?|Bạn muốn giữ lại gì?|I'd keep the morning market, exactly as it was.|Tôi muốn giữ chợ sáng, y như ngày xưa.
+=tall building:tòa nhà cao|cinema:rạp chiếu phim|go away:biến đi, mất đi|exactly:chính xác, y như|construction:công trình xây dựng|modern:hiện đại
+#Thành phố về đêm|The city at night
+>It's nine o'clock at night, and we're both free. Where should we go?|Chín giờ tối rồi, cả hai mình đều rảnh. Đi đâu nhỉ?|Let's walk along the canal and eat something hot.|Đi dọc con kênh rồi ăn gì đó nóng đi.
+What do you do in the city at night?|Buổi tối ở thành phố bạn làm gì?|Last night, I walked along the canal with my brother.|Tối qua tôi đi dọc con kênh với anh trai.
+Who was out so late?|Khuya vậy có ai ngoài đường?|There were students, taxi drivers, and a man with a guitar.|Có sinh viên, tài xế taxi và một anh ôm đàn ghi-ta.
+Did you eat anything?|Các bạn có ăn gì không?|We shared a bowl of hot porridge on the sidewalk.|Hai anh em ăn chung tô cháo nóng ở vỉa hè.
+Did you feel safe?|Bạn có thấy an toàn không?|Yes, there were lights and people everywhere we went.|Có, đi tới đâu cũng có đèn và người.
+What is the city like after two?|Sau hai giờ thành phố ra sao?|It finally goes to sleep. Even the dogs only whisper.|Nó mới chịu ngủ. Tới chó cũng chỉ thì thầm.
+=porridge:cháo|whisper:thì thầm|taxi driver:tài xế taxi|night market:chợ đêm|be out late:ở ngoài khuya|city lights:ánh đèn thành phố
+#Nơi đông người|In a crowd
+>Wow, there are so many people here! Do you like crowds?|Ôi, ở đây đông người quá! Bạn có thích chỗ đông không?|Not really. I got lost in one when I was small.|Không hẳn. Hồi nhỏ tôi từng bị lạc.
+Do you like crowded places?|Bạn có thích chỗ đông người không?|Not really. I got lost in a crowd when I was five.|Không hẳn. Năm tuổi tôi từng bị lạc giữa đám đông.
+How did you get lost?|Sao bạn lại bị lạc?|I held a stranger's hand and followed her for ten minutes.|Tôi nắm tay một người lạ và đi theo mười phút.
+Did she notice?|Cô ấy có để ý không?|She looked down, screamed, and then bought me a balloon.|Cô ấy nhìn xuống, hét lên, rồi mua cho tôi quả bóng bay.
+Where was your mother?|Mẹ bạn ở đâu?|She was on the stage. She took the microphone and cried.|Mẹ ở trên sân khấu. Mẹ cầm micro và khóc.
+What do you do in crowds now?|Giờ vào chỗ đông bạn làm gì?|I choose a meeting place first, and I look at faces.|Tôi hẹn sẵn một chỗ gặp nhau, và nhìn kỹ mặt người.
+=stage:sân khấu|notice:để ý thấy|follow:đi theo|meeting place:chỗ hẹn gặp|push through:chen qua|personal space:khoảng cách riêng
+#Giữ thành phố sạch|Keeping the city clean
+>Let's talk about clean streets. Who keeps your street clean?|Mình nói về đường phố sạch nhé. Ai giữ sạch con phố nhà bạn?|My neighbors and I clean it on Sundays.|Tôi và hàng xóm dọn vào Chủ nhật.
+Is your street clean?|Phố bạn có sạch không?|It's cleaner than last year because we put out more trash cans.|Sạch hơn năm ngoái vì khu tôi đặt thêm thùng rác.
+Who started that?|Ai khởi xướng?|A twelve-year-old girl wrote a letter to every house.|Một bé gái mười hai tuổi viết thư gửi từng nhà.
+What did the letter say?|Thư viết gì?|It said, my dog eats what you throw on the ground.|Thư viết, chó của cháu ăn phải những gì cô chú vứt xuống đất.
+Did people listen?|Mọi người có nghe không?|Yes, forty people came out with brooms that Sunday.|Có, Chủ nhật đó bốn mươi người cầm chổi ra đường.
+What did you do?|Bạn làm gì?|I cleaned the wall by the bus stop and met my neighbors.|Tôi cọ bức tường cạnh trạm xe buýt và làm quen hàng xóm.
+=broom:cái chổi|ground:mặt đất|put out:đặt ra, bày ra|litter:rác vứt bừa|volunteer:tình nguyện viên|on that Sunday:vào Chủ nhật đó
+#Thành phố lý tưởng|A perfect city
+>Imagine you can build a new city. What do you build first?|Hãy tưởng tượng bạn được xây một thành phố mới. Bạn xây gì trước?|I build a big park in the middle of it.|Tôi xây một công viên lớn ở chính giữa.
+What would your perfect city have?|Thành phố lý tưởng của bạn có gì?|It would have a tree for every person who lives there.|Có một cái cây cho mỗi người sống ở đó.
+Did you ever visit a city like that?|Bạn từng tới thành phố nào như vậy chưa?|Yes, I visited one in Japan, and I heard birds downtown.|Rồi, tôi tới một thành phố ở Nhật, giữa trung tâm vẫn nghe chim hót.
+How did people move around?|Ở đó người ta đi lại thế nào?|Most of them walked, and the trains came every four minutes.|Phần lớn đi bộ, và bốn phút có một chuyến tàu.
+What surprised you?|Điều gì làm bạn bất ngờ?|I dropped my wallet, and somebody ran after me with it.|Tôi đánh rơi ví, và có người chạy theo trả.
+What can our city learn from it?|Thành phố mình học được gì?|Start with trees and trains. What would you add?|Bắt đầu từ cây và tàu. Còn bạn muốn thêm gì?
+=ideal:lý tưởng|drop:đánh rơi|run after:chạy theo|surprise:làm bất ngờ|pollution:ô nhiễm|move around:đi lại`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
