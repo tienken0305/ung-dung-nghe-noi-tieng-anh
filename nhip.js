@@ -41,7 +41,8 @@ const nhip = (()=>{
     const Z=[], E=[], V=[]; for(let t=a;t<b;t++){ Z.push(C[t].map((v,i)=>kep((v-tb[i])/(Math.sqrt(lech[i]/n)||1),-3,3)*(co(t)?1:.2))); E.push(Math.max(-34,db[t]-hi)/34*2.2) }
     // mỗi khung: dáng phổ, dáng phổ đang đổi về đâu, và độ to
     Z.forEach((z,t)=>{ const u=Z[Math.max(0,t-2)], w=Z[Math.min(Z.length-1,t+2)]; const v=[...z,...w.map((x,i)=>(x-u[i])*.6),E[t]], d=Math.sqrt(v.reduce((s,x)=>s+x*x,0))||1; V.push(Float32Array.from(v,x=>x/d)) });
-    const f=caoDo(x,db,nen).slice(a,b); return {a,n:b-a,V,db:db.slice(a,b),nen,hi,f,giua:q(f,.5)};
+    // noi: có tiếng người hay chỉ có tiếng ồn. Người nói thì chênh to nhỏ từ 11 dB trở lên và có cao độ; tiếng ồn phòng chênh dưới 8, tiếng quạt thì đều đều
+    const f=caoDo(x,db,nen).slice(a,b); return {a,n:b-a,V,db:db.slice(a,b),nen,hi,f,giua:q(f,.5),noi:hi>-56&&hi-lo>9&&f.filter(v=>!isNaN(v)).length>5};
   }
   // ---- kéo hai đoạn cho khớp nhau: khung nào của bạn ứng với khung nào của diễn viên ----
   function khop(P,Q){
@@ -53,7 +54,7 @@ const nhip = (()=>{
   const tb=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:NaN;
   // ---- so. moc: giây bắt đầu của từng chữ trong tiếng diễn viên (đoạn dài dur giây), chu: các chữ ----
   function so(mau,toi,chu,moc,dur){
-    const P=soi(mau), Q=soi(toi); if(!P) return null; if(!Q) return {im:true}; const {lo,hi,cost}=khop(P,Q), giua=i=>(lo[i]+hi[i])/2, at=s=>kep(Math.round(s*100)-P.a,0,P.n-1);
+    const P=soi(mau), Q=soi(toi); if(!P) return null; if(!Q?.noi) return {im:true}; const {lo,hi,cost}=khop(P,Q), giua=i=>(lo[i]+hi[i])/2, at=s=>kep(Math.round(s*100)-P.a,0,P.n-1);
     const W=chu.map((w,k)=>{ const a=at(moc[k]), b=Math.max(a+1,k+1<chu.length?at(moc[k+1]):P.n-1), A=k?giua(a):0, B=k+1<chu.length?giua(b):Q.n-1; let lang=0, c=0; for(let j=Math.round(A);j<B;j++){ if(Q.db[j]<Q.nen) c++; else { if(c>=22) lang+=c; c=0 } } if(c>=22&&k+1<chu.length) lang+=c; let lm=0; c=0; for(let i=a;i<b;i++){ if(P.db[i]<P.nen) c++; else { if(c>=22) lm+=c; c=0 } } if(c>=22&&k+1<chu.length) lm+=c;
       const f=(X,x,y)=>{ const L=[]; for(let i=Math.round(x);i<=y&&i<X.n;i++) if(!isNaN(X.f[i])) L.push(X.f[i]-X.giua); return L }; return {w,a,b,A,B,m:Math.max(3,b-a-lm),t:Math.max(1,B-A-lang),lm,lt:lang,fm:f(P,a,b),ft:f(Q,A,B)} });
     const M=W.reduce((s,w)=>s+w.m,0), L=W.reduce((s,w)=>s+w.t,0); let khac=0; for(const w of W){ w.pm=w.m/M; w.pt=w.t/L; w.r=w.pt/w.pm; khac+=Math.abs(w.pm-w.pt)/2 }

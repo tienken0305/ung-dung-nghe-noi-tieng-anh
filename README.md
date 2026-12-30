@@ -229,6 +229,7 @@ node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
+node bong.js trang cau long im chan yt             # Shadowing với phim thật và micro giả biết nói: chấm từng câu, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
