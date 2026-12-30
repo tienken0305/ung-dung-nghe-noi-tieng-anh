@@ -162,14 +162,16 @@ Lệnh này tạo `mo-mieng.html` và các file trong `lich/`. Trang trên claud
 
 ## Thu lại giọng đọc sau khi sửa câu
 
-Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học, giọng Mỹ và giọng Anh. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
+Câu mẫu, câu hỏi và từ lẻ được thu trước bằng giọng máy học. Giọng Mỹ có hai bản: `audio/tn/` là bản mới, lên xuống giọng gần như người nói chuyện, app dùng trước; `audio/us/` là bản cũ, dùng cho từ lẻ và những bài chưa thu lại. Giọng Anh ở `audio/uk/`. Lời thoại phim VOA thì không: đó là tiếng thật của diễn viên. Câu nào chưa thu thì app dùng giọng của Claude, của Azure hoặc của máy. Sửa câu trong các file nội dung xong thì thu thêm:
 
 ```
 node tools/voice-text.js > texts.json       # gom mọi câu và từ cần thu
-python tools/voices.py ...                  # thu, nghe lại bằng máy, rồi gói vào audio/
+python tools/giong-moi.py thu texts.json …  # giọng Mỹ mới: thu, nghe lại bằng máy
+python tools/giong-moi.py goi texts.json …  # gói những bài đã đủ câu vào audio/tn/
+python tools/voices.py ...                  # từ lẻ và giọng Anh: thu, nghe lại, rồi gói vào audio/us, audio/uk
 ```
 
-Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lại thì chỉ thu những câu mới.
+Cách cài và các bước nằm ở đầu hai file đó. Chạy lại thì chỉ thu những câu mới.
 
 ## Cắt lại phim
 
@@ -278,7 +280,8 @@ Khoá Claude API, khoá Azure, khoá Gemini, video người học chọn từ m�
 - Hội thoại, phim và tiếng trong phim Let's Learn English: VOA Learning English, [learningenglish.voanews.com](https://learningenglish.voanews.com), thuộc phạm vi công cộng. Phim đã cắt bỏ phần không có lời thoại và mép dưới của khung hình, rồi nén lại. Nghĩa tiếng Việt do app này dịch.
 - Phiên âm: CMU Pronouncing Dictionary (giấy phép ở đầu `ipa.js`). Danh sách từ thông dụng: wordfreq, CC BY-SA 4.0.
 - Chấm từng âm: Microsoft Cognitive Services Speech SDK 1.53.0, giấy phép MIT.
-- Giọng thu sẵn cho câu mẫu và từ lẻ: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
+- Giọng Mỹ mới cho câu mẫu (`audio/tn/`): tạo bằng [Supertonic 3](https://github.com/supertone-inc/supertonic), gói chạy trên [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), giấy phép MIT. Cũng là giọng máy học, không phải người thật đọc.
+- Giọng thu sẵn cho từ lẻ, giọng Anh và những bài chưa thu lại: tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, cách đọc từng từ theo [misaki](https://github.com/hexgrad/misaki), cả hai theo giấy phép Apache 2.0. Đây là giọng máy học, không phải người thật đọc.
 - Ảnh minh hoạ: 53 ảnh trên Flickr, giấy phép [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), đã cắt và thu nhỏ. Tên người chụp và đường dẫn ảnh gốc nằm ở cuối `art.js` và trong Cài đặt, mục Nguồn bài học.
 - Bara và các bạn: vẽ riêng cho app này bằng mã trong `ban.js`. Phông chữ: Google Sans Flex và Shantell Sans, giấy phép OFL, lấy từ Google Fonts.
 - Nối với Claude: Anthropic SDK for TypeScript 1.21.0, giấy phép Apache 2.0. Giấy phép của các gói đi kèm nằm trong `vendor/anthropic-sdk-LICENSE.txt`. Bản trong `vendor/` được đóng gói bằng esbuild 0.28.2 từ mã gốc, không sửa gì: `esbuild --bundle --minify --format=iife --platform=browser`, gán vào `globalThis.AnthropicSDK`.
