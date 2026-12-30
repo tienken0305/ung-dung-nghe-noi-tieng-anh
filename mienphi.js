@@ -31,7 +31,7 @@ const thayLoi = e=>({gem_het:`Hết lượt miễn phí của Google rồi, ${gi
 // ---- tờ giấy xin phép: nói rõ gửi gì, gửi cho ai, rồi mới bật ----
 function gemMo(xong){
   sheet('<div class="wsheet gmo"></div>',d=>{ const el=$('.gmo',d);
-    const ve=()=>{ const co=gem.on(); el.innerHTML=`<div class="gmh">${face('free')}<h2>Nói chuyện thật với Bara</h2></div><p>Bara nghe câu bạn nói, trả lời đúng câu đó, chỉ chỗ sai và chữa bài viết. Không mất tiền.</p>
+    const ve=()=>{ const co=gem.on(); el.innerHTML=`<div class="gmh">${face('free')}<h2>Nói chuyện với Bara</h2></div><p>Bara nghe câu bạn nói, trả lời đúng câu đó, chỉ chỗ sai và chữa bài viết. Không mất tiền.</p>
       <ul class="tips"><li>Bara trả lời bằng <b>Google Gemini</b> bản miễn phí, dùng chung một khoá với phần phụ đề.</li><li>App gửi cho Google câu bạn nói, bài bạn viết, câu bạn hỏi, kèm trình độ, lỗi hay mắc và điều Bara ghi nhớ về bạn.</li><li>Bản miễn phí cho phép Google đọc và dùng lại nội dung đó, nên <b>đừng kể chuyện riêng tư</b>.</li></ul>
       ${co?`<div class="btns"><button type="button" class="btn big" data-gdy>${ico('check')}<span>Đồng ý, bật luôn</span></button><button type="button" class="btn line" data-gth>Để sau</button></div><p class="tip">Tắt lúc nào cũng được trong Cài đặt.</p>`:'<h3>Cần một khoá Gemini</h3><div class="pdb"></div>'}`; if(!co) pdGan($('.pdb',el),ve,'noi') };
     el.onclick=e=>{ if(e.target.closest('[data-gdy]')){ shut(); thayG.bat(1); xong?xong():toast('Bara sẵn sàng nói chuyện rồi.') } else if(e.target.closest('[data-gth]')) shut() }; ve() });

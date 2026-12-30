@@ -147,6 +147,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `cum.js`, `kho.js` | Kho cụm từ: nội dung, và trang kho cùng buổi học cụm mới |
 | `skills.js` | Câu để thay phần giữa, cụm từ theo tháng, nghĩa của bài đọc |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
+| `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages) |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
@@ -178,6 +179,7 @@ node chat.js live call errors script               # trò chuyện: có Claude, 
 node chat.js mo viet giu app                       # lời mở đầu, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
+node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
