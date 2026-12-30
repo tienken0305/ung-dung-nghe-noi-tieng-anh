@@ -6,21 +6,22 @@ const phimSlug = s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').
 const phimXong = L=>L.filter(x=>vst(x.k).done).length;
 // chưa xem đứng trước, đã xem xếp sau
 const phimMoi = L=>[...L.filter(x=>!vst(x.k).done),...L.filter(x=>vst(x.k).done)];
-const PHIMTRUYEN = new Set(['Friends','How I Met Your Mother','How I Met Your Father','The Office','The Big Bang Theory','Young Sheldon','Modern Family','Everybody Hates Chris','Brooklyn Nine-Nine','The Good Place','Full House','The Fresh Prince of Bel-Air','Emily in Paris','Wednesday','Stranger Things','Never Have I Ever','Mr Bean']);
-const PHIMHOAT = new Set(['Bluey','Peppa Pig','Hey Duggee','Sarah & Duck','Ben & Holly','Pocoyo','Daniel Tiger','Curious George','Sesame Street','Winnie the Pooh','Toy Story','Finding Nemo','Zootopia','Moana','Kung Fu Panda','Ratatouille','Coco','Frozen','The Incredibles','Elemental','Tangled','Beauty and the Beast','Shrek','How to Train Your Dragon','Despicable Me','Madagascar','Puss in Boots','Cloudy with a Chance of Meatballs','The Boss Baby']);
+const PHIMTRUYEN = new Set(['Friends','How I Met Your Mother','How I Met Your Father','The Office (UK)','The IT Crowd','Miranda','The Big Bang Theory','Young Sheldon','Modern Family','Abbott Elementary','Fresh Off the Boat','black-ish','Everybody Loves Raymond','Everybody Hates Chris','Full House','The Fresh Prince of Bel-Air','Wednesday','Stranger Things','Never Have I Ever','Mr Bean']);
+const PHIMHOAT = new Set(['Bluey','Charlie and Lola','Bing','Hey Duggee','Sarah & Duck','Ben & Holly','Pocoyo','Daniel Tiger','Curious George','Sesame Street','Winnie the Pooh','Toy Story','Finding Nemo','Zootopia','Moana','Kung Fu Panda','Ratatouille','Coco','Frozen','The Incredibles','Elemental','Tangled','Beauty and the Beast','Shrek','How to Train Your Dragon','Despicable Me','Madagascar','Puss in Boots','Cloudy with a Chance of Meatballs','The Boss Baby']);
 const PHIMGT = {
   'Friends':'Sáu người bạn thân ở New York. RM của BTS kể anh tự học tiếng Anh bằng phim này.',
   'How I Met Your Mother':'Ted kể cho hai con nghe chuyện mình gặp mẹ của chúng, cùng bốn người bạn ở New York.',
   'How I Met Your Father':'Sophie kể cho con trai nghe chuyện mình gặp bố của con. Phim nối tiếp How I Met Your Mother.',
   'The Big Bang Theory':'Hai anh chàng rất giỏi vật lý và cô hàng xóm Penny. Penny nói dễ nghe nhất.',
   'Young Sheldon':'Sheldon hồi còn bé, sống cùng gia đình ở Texas.',
-  'The Office':'Chuyện công sở ở một công ty bán giấy, nhiều câu dùng được khi đi làm.',
+  'The IT Crowd':'Ba người trong phòng máy tính dưới tầng hầm. Giọng Anh, nói rõ, rất vui.',
+  'The Office (UK)':'Bản gốc của Anh: chuyện công sở ở một công ty bán giấy.',
   'Modern Family':'Ba gia đình họ hàng với nhau, nói toàn chuyện trong nhà.',
   'Everybody Hates Chris':'Cậu bé Chris lớn lên ở Brooklyn, nhà đông và bố rất tiết kiệm.',
   'Paddington':'Chú gấu lịch sự nhất London. Giọng Anh rõ, nói chậm.',
   'Harry Potter':'Trường phép thuật Hogwarts. Giọng Anh, nhiều câu đối thoại ngắn.',
   'Bluey':'Gia đình cún ở Úc, chơi cùng nhau mỗi ngày. Câu ngắn, đời thường.',
-  'Peppa Pig':'Nhà lợn Peppa nói chậm, câu rất ngắn. Hợp khi mới bắt đầu.'
+  'Charlie and Lola':'Hai anh em ở nước Anh. Giọng trẻ con, câu ngắn, hợp khi mới bắt đầu.'
 };
 const phimLoai = f=>PHIMTRUYEN.has(f)?0:PHIMHOAT.has(f)?1:2, phimTen = ()=>[...new Set(PHIMK.map(x=>x.f))].map(f=>[f,phimBo(f).length]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
 // cảnh kế tiếp: ưu tiên chủ đề của tháng, trong đó cảnh dễ đi trước; hết thì sang cảnh chưa xem bất kỳ

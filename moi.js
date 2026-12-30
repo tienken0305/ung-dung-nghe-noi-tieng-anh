@@ -26,6 +26,7 @@ const banMoi = (()=>{
 const MOI = [
  ...(isIOS?[['tai-gem','2026-12-30','iPhone nghe được giọng bạn ở mọi bài nói','#noi']]:[]),
  ['tim','2026-12-30','Gõ một câu tiếng Anh, nghe người trong phim nói','#tim'],
+ ['canh-moi','2026-12-30','46 cảnh phim mới, bấm là chạy, có phụ đề','#phim-anh'],
  ['lotrinh','2026-12-30','Lộ trình 36 chủ đề, mỗi chủ đề đủ năm phần','#lo-trinh'],
  ['phanxa','2026-12-30','Phản xạ với phim: nghe là đáp, máy bấm giờ','#phan-xa'],
  ['kenh','2026-12-30','13 kênh YouTube của bạn, có video mới nhất','#kenh'],
