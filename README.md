@@ -53,6 +53,18 @@ Cả bốn phần dùng phim ngắn Let's Learn English của VOA, diễn viên 
 
 Phòng nghe các bài VOA cũng chạy phim này tại chỗ, có nút lùi 5 giây, chậm lại, bật chữ Anh và chữ Việt.
 
+## Lộ trình 36 chủ đề
+
+Vào **Nói**, mục **Lộ trình 36 chủ đề**, hoặc bấm thẻ chủ đề ở trang Hôm nay. Mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày. Trang của từng chủ đề gom đủ năm phần, phần nào cũng đếm số đã làm:
+
+1. **Nghe rồi chép:** ba cảnh phim ngắn.
+2. **Shadowing:** bốn cảnh.
+3. **Phản xạ:** hai mươi câu.
+4. **Nói ba lượt:** cùng một ý, 60, 45 rồi 30 giây.
+5. **Trò chuyện** về đúng chủ đề đó.
+
+Dưới năm phần là bài nói từng ngày (năm câu hỏi, câu trả lời mẫu, sáu từ mới; hiện có cho tháng 1), cảnh phim người thật, video YouTube và cảnh phim cùng chủ đề.
+
 ## Phản xạ: nghe là đáp, thấy là bật ra
 
 Vào **Nói**, thẻ **Phản xạ**. Hơn 1.000 câu trong phim người thật, xếp theo 36 chủ đề của cả năm. Mỗi buổi 12 câu, có hai kiểu trộn nhau:
@@ -209,6 +221,7 @@ node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung 
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
+node lotrinh.js dulieu trang chude ke claude       # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
 node phude.js khoa lam cau loi dai san nhin co ngang   # phụ đề Anh + Việt, cỡ chữ, nghe lại từng câu, xoay ngang máy, với máy chủ Google giả
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
