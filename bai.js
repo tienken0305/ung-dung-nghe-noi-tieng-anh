@@ -2002,7 +2002,250 @@ How high does the water get?|Nước lên cao tới đâu?|Last year, it came up
 What should people do first?|Việc đầu tiên nên làm là gì?|We should turn off the power, and then lift the fridge.|Phải ngắt điện trước, rồi kê tủ lạnh lên.
 Do neighbors help each other?|Hàng xóm có giúp nhau không?|Always. We cooked in one kitchen for two days.|Luôn luôn. Hai ngày liền chúng tôi nấu chung một bếp.
 What shouldn't people do in a flood?|Khi ngập người ta không nên làm gì?|They shouldn't walk in moving water, even if it looks shallow.|Không nên lội nước chảy, kể cả khi trông nông.
-=high tide:triều cường|stair:bậc thang|lift:nâng lên|moving water:nước chảy|rise:dâng lên|flashlight:đèn pin`
+=high tide:triều cường|stair:bậc thang|lift:nâng lên|moving water:nước chảy|rise:dâng lên|flashlight:đèn pin`,
+9:`@Chuyện của tôi|My stories|chuyen
+#Hôm qua của tôi|My day yesterday
+>Tell me about yesterday, from morning to night. What did you do first?|Kể tôi nghe hôm qua đi, từ sáng tới tối. Việc đầu tiên bạn làm là gì?|First, I made coffee and called my sister.|Đầu tiên tôi pha cà phê và gọi cho chị.
+What did you do yesterday?|Hôm qua bạn làm gì?|First, I cleaned the house, and then I met an old friend.|Đầu tiên tôi dọn nhà, rồi tôi gặp một người bạn cũ.
+Where did you two go?|Hai người đi đâu?|We went to a small tea shop and talked for two hours.|Chúng tôi tới một quán trà nhỏ và nói chuyện hai tiếng.
+What were you doing at six?|Lúc sáu giờ bạn đang làm gì?|At six, I was cooking dinner, and it was raining hard outside.|Sáu giờ tôi đang nấu bữa tối, ngoài trời mưa to.
+Did anything unusual happen?|Có gì lạ không?|Yes, a bird flew in while we were eating and sat on the fridge.|Có, lúc cả nhà đang ăn, một con chim bay vào đậu trên tủ lạnh.
+How did the day end?|Ngày kết thúc thế nào?|After that, we opened every window and waited quietly until it left.|Sau đó chúng tôi mở hết cửa sổ và ngồi im chờ nó bay đi.
+=unusual:khác thường|rain hard:mưa to|fly in:bay vào|hour by hour:từng giờ|yesterday evening:tối hôm qua|end well:kết thúc êm đẹp
+#Cuối tuần trước|Last weekend
+>Welcome back! How was your weekend?|Chào bạn quay lại! Cuối tuần của bạn thế nào?|It was fun. I went cycling with some friends.|Vui lắm. Tôi đi đạp xe với mấy người bạn.
+How was your weekend?|Cuối tuần của bạn thế nào?|It was great. I went to a village near the mountains with friends.|Tuyệt lắm. Tôi với mấy người bạn về một bản gần núi.
+What did you do on Saturday?|Thứ Bảy các bạn làm gì?|We rode bikes along a stream, and then we had a picnic.|Chúng tôi đạp xe dọc con suối, rồi ăn dã ngoại.
+Did the weather stay nice?|Thời tiết có đẹp suốt không?|It was sunny at first, but it started raining while we were eating.|Lúc đầu nắng, nhưng đang ăn thì trời đổ mưa.
+So where did you go then?|Thế rồi các bạn đi đâu?|We ran under a bridge and finished our sandwiches with some wet cows.|Chúng tôi chạy xuống gầm cầu và ăn nốt bánh mì bên mấy con bò ướt sũng.
+How did you feel on Monday morning?|Sáng thứ Hai bạn thấy thế nào?|I was tired, but I was still smiling when I got to work.|Tôi mệt, nhưng tới chỗ làm vẫn còn cười.
+=stream:con suối|picnic:bữa dã ngoại|cow:con bò|on the weekend:vào cuối tuần|stay nice:vẫn đẹp|raincoat:áo mưa
+#Hồi tôi còn nhỏ|When I was a child
+>Let's go back in time. What were you like when you were seven?|Mình quay ngược thời gian nhé. Hồi bảy tuổi bạn thế nào?|I was noisy, and I was always climbing trees.|Tôi ồn ào, và lúc nào cũng trèo cây.
+What were you like as a child?|Hồi nhỏ bạn thế nào?|I was a small, noisy child, and I asked questions all day long.|Tôi nhỏ con, ồn ào, và hỏi suốt ngày.
+What games did you play?|Bạn chơi trò gì?|We played marbles in the yard until our mothers called us for dinner.|Chúng tôi bắn bi ngoài sân tới khi mẹ gọi về ăn cơm.
+Did you ever get into trouble?|Bạn có bị mắng lần nào không?|Yes, I was climbing the neighbor's tree when the branch broke.|Có, tôi đang trèo cây nhà hàng xóm thì cành gãy.
+What did the neighbor do?|Bác hàng xóm làm gì?|First, she checked my arm. Then she gave me a whole bag of guavas.|Đầu tiên bác xem tay tôi. Rồi bác cho tôi cả túi ổi.
+What do you miss most?|Bạn nhớ gì nhất?|I miss the long summers, when nobody had a phone or a plan.|Tôi nhớ những mùa hè dài, khi chẳng ai có điện thoại hay kế hoạch gì.
+=childhood:tuổi thơ|marble:viên bi|yard:cái sân|branch:cành cây|guava:quả ổi|all day long:suốt cả ngày
+#Ngày đầu đi học|My first day at school
+>Let's talk about your very first day at school. How did you feel that morning?|Mình nói về ngày đầu tiên bạn đi học nhé. Sáng hôm đó bạn thấy thế nào?|I was scared, and I was holding my mother's hand.|Tôi sợ, và cứ nắm chặt tay mẹ.
+Do you remember your first day at school?|Bạn còn nhớ ngày đầu đi học không?|Yes, I was holding my mother's hand, and I didn't want to let go.|Nhớ, tôi nắm tay mẹ và không chịu buông.
+What were the other children doing?|Mấy đứa trẻ khác đang làm gì?|Some were crying, and one boy was eating his lunch at eight o'clock.|Đứa thì khóc, còn một cậu bé mới tám giờ đã ăn cơm trưa.
+What did the teacher say?|Cô giáo nói gì?|She knelt down, asked my name, and told me she was new, too.|Cô quỳ xuống, hỏi tên tôi, và bảo cô cũng là người mới.
+Who did you sit with?|Bạn ngồi với ai?|I sat with the boy with the lunch box, and he shared an egg.|Tôi ngồi với cậu bé có hộp cơm, và cậu chia cho tôi quả trứng.
+How did you go home that day?|Hôm đó bạn về nhà thế nào?|I ran out so happily that I forgot my shoes in the classroom.|Tôi chạy ra vui tới mức để quên giày trong lớp.
+=let go:buông ra|lunch box:hộp cơm|kneel down:quỳ xuống|uniform:đồng phục|happily:một cách vui vẻ|first day of school:ngày khai trường
+#Một lần bị lạc|The time I got lost
+>I get lost all the time! When was the last time you got lost?|Tôi hay bị lạc lắm! Lần gần nhất bạn bị lạc là khi nào?|Last month, I got lost while I was looking for a cafe.|Tháng trước tôi bị lạc lúc đang tìm một quán cà phê.
+When was the last time you got lost?|Lần gần nhất bạn bị lạc là khi nào?|It was last winter, while I was looking for a friend's new house.|Mùa đông trước, lúc tôi đang tìm nhà mới của bạn.
+Why couldn't you find it?|Sao bạn không tìm ra?|My phone died, and every street in that area looked exactly the same.|Điện thoại hết pin, mà phố nào ở khu đó cũng giống nhau.
+Did you ask for help?|Bạn có hỏi ai không?|First, I asked a man who was fixing a bike on the corner.|Đầu tiên tôi hỏi một bác đang sửa xe ở góc đường.
+Could he help you?|Bác ấy có giúp được không?|He drew me a map on a tissue, and then it started to rain.|Bác vẽ cho tôi cái bản đồ lên khăn giấy, rồi trời đổ mưa.
+Did you ever find the house?|Rốt cuộc bạn có tìm ra không?|Yes, an hour later. I was standing in front of it the whole time.|Có, một tiếng sau. Hóa ra nãy giờ tôi đứng ngay trước cửa.
+=draw a map:vẽ bản đồ|area:khu vực|an hour later:một tiếng sau|landmark:địa điểm dễ nhận ra|wander:đi lang thang|turn out:hóa ra
+#Một ngày xui xẻo|A day when everything went wrong
+>Your shirt is wet, and you have one shoe! What happened?|Áo bạn ướt, mà còn có một chiếc giày! Chuyện gì thế?|I had a terrible day. First, I missed the bus.|Hôm nay tôi xui quá. Đầu tiên là lỡ xe buýt.
+You look like you had a bad day.|Trông bạn như vừa trải qua một ngày tệ.|I did. First, my alarm didn't ring, and I woke up at nine.|Đúng thế. Đầu tiên chuông không kêu, chín giờ tôi mới dậy.
+Oh no. And then?|Ôi không. Rồi sao nữa?|While I was running for the bus, my shoe fell into a puddle.|Lúc tôi đang chạy ra xe buýt thì giày rơi xuống vũng nước.
+Did you catch the bus?|Bạn có kịp xe không?|Yes, but it was the wrong one, and it went to the airport.|Kịp, nhưng nhầm xe, và nó chạy ra sân bay.
+What did your boss say?|Sếp bạn nói gì?|He was laughing so hard that he forgot to be angry with me.|Sếp cười tới mức quên cả giận tôi.
+Did anything good happen?|Có chuyện gì tốt không?|Well, a stranger gave me dry socks. I'm wearing them right now.|À, một người lạ cho tôi đôi tất khô. Tôi đang mang đây.
+=puddle:vũng nước|ring:reo, kêu|bad luck:vận xui|come off:tuột ra|laugh so hard:cười ngặt nghẽo|everything went wrong:mọi thứ đều hỏng
+#Chuyện buồn cười|A funny story
+>I need a good laugh today. Can you tell me something funny that happened to you?|Hôm nay tôi cần cười một trận. Bạn kể chuyện gì buồn cười của bạn đi?|Yes! Last week, I called my own phone to find it.|Có! Tuần trước tôi tự gọi vào máy mình để tìm nó.
+Tell me something funny.|Kể tôi nghe chuyện gì buồn cười đi.|Last week, I was talking on the phone while I was looking for my phone.|Tuần trước tôi vừa nói chuyện điện thoại vừa đi tìm điện thoại.
+No way! For how long?|Không thể nào! Tìm bao lâu?|For ten minutes. I even asked my mother to call it for me.|Mười phút. Tôi còn nhờ mẹ gọi vào máy giúp.
+Who were you talking to?|Bạn đang nói với ai?|I was talking to my mother! She said, sure, hang up first.|Với chính mẹ tôi! Mẹ bảo, được, con cúp máy trước đi.
+Did you understand right away?|Bạn có hiểu ra ngay không?|No. First, I hung up, and then I kept looking under the bed.|Không. Tôi cúp máy, rồi vẫn tìm tiếp dưới gầm giường.
+Does your family still talk about it?|Cả nhà còn nhắc chuyện đó không?|Every single dinner. My father acts it out with a spoon.|Bữa tối nào cũng nhắc. Bố tôi lấy cái thìa diễn lại.
+=hang up:cúp máy|No way!:Không thể nào!|act it out:diễn lại|every single dinner:bữa tối nào cũng|joke:chuyện cười|burst out laughing:phá lên cười
+#Một lần sợ hết hồn|A scary night
+>It's dark outside. Do you want to tell me a scary story?|Ngoài trời tối rồi. Bạn kể tôi nghe chuyện sợ nhé?|Okay. One night, I heard someone on the roof.|Được. Một đêm tôi nghe có ai trên mái nhà.
+Have you ever been really scared?|Bạn từng sợ hết hồn chưa?|Yes, one night when I was sleeping alone at my grandmother's house.|Rồi, một đêm tôi ngủ một mình ở nhà bà.
+What happened that night?|Đêm đó có chuyện gì?|I woke up at two because someone was walking on the roof.|Hai giờ tôi tỉnh giấc vì có ai đi trên mái nhà.
+Did you go and look?|Bạn có ra xem không?|First, I hid under the blanket. After that, I picked up a broom.|Đầu tiên tôi trốn trong chăn. Sau đó tôi cầm cây chổi lên.
+A broom against a thief?|Cây chổi mà đòi đánh trộm à?|It was all I had. I opened the door, and it was still moving.|Tôi chỉ có thế. Tôi mở cửa, và nó vẫn đang động đậy.
+So who was it?|Thế là ai vậy?|It was a goat! It was eating my grandmother's dried mangoes.|Một con dê! Nó đang ăn xoài phơi của bà tôi.
+=thief:kẻ trộm|goat:con dê|against:chống lại|hide under:trốn dưới|in the dark:trong bóng tối|scream for help:kêu cứu
+#Một quyết định lớn|A big decision
+>Let's talk about big choices. What was the biggest decision of your life?|Mình nói về những lựa chọn lớn nhé. Quyết định lớn nhất đời bạn là gì?|I moved to the city when I was eighteen.|Tôi lên thành phố năm mười tám tuổi.
+What was the biggest decision of your life?|Quyết định lớn nhất đời bạn là gì?|I left a safe job because I wanted to learn how to bake.|Tôi bỏ một công việc ổn định vì muốn học làm bánh.
+Were you sure about it?|Lúc đó bạn có chắc không?|Not at all. My hands were shaking while I was writing the letter.|Không hề. Tay tôi run lúc đang viết lá đơn.
+What did your family think?|Gia đình bạn nghĩ gì?|My father didn't speak for a week, and then he bought an oven.|Bố tôi cả tuần không nói gì, rồi bố mua một cái lò nướng.
+How was the first year?|Năm đầu tiên thế nào?|It was hard. I was baking at night and selling bread at dawn.|Vất vả. Tôi nướng bánh ban đêm và bán bánh lúc rạng sáng.
+Do you ever regret it?|Có bao giờ bạn hối hận không?|Only when I see my bank account. The rest of the time, never.|Chỉ khi nhìn tài khoản ngân hàng. Còn lại thì không bao giờ.
+=decision:quyết định|bake:nướng bánh|oven:lò nướng|at dawn:lúc rạng sáng|resign:xin thôi việc|take a risk:mạo hiểm
+#Người lạ tốt bụng|A kind stranger
+>I love stories about kind people. Did a stranger ever help you?|Tôi thích chuyện về người tốt. Có người lạ nào từng giúp bạn chưa?|Yes, a man fixed my bike when it was raining.|Có, một bác sửa xe cho tôi lúc trời đang mưa.
+Did a stranger ever help you?|Có người lạ nào từng giúp bạn chưa?|Yes, when I was carrying my sick son to the hospital at night.|Rồi, đêm tôi bế con trai ốm tới bệnh viện.
+Where were you standing?|Lúc đó bạn đứng ở đâu?|I was standing on an empty street, and no taxi was stopping.|Tôi đứng trên con phố vắng, chẳng có taxi nào dừng.
+Who stopped in the end?|Cuối cùng ai dừng lại?|A woman who was delivering flowers. She put the flowers on the ground.|Một chị đang đi giao hoa. Chị đặt hết hoa xuống đất.
+She left her flowers there?|Chị ấy bỏ hoa lại đó à?|Yes, all of them. She drove fast and sang to my son.|Ừ, bỏ hết. Chị lái nhanh và hát cho con tôi nghe.
+Did you see her again?|Bạn có gặp lại chị ấy không?|No, but I buy flowers every year on that day. Who helped you once?|Không, nhưng năm nào ngày đó tôi cũng mua hoa. Có ai từng giúp bạn không?
+=flower:bông hoa|kindness:lòng tốt|empty street:con phố vắng|put down:đặt xuống|all of them:tất cả|rescue:cứu giúp
+@Văn hóa và lễ hội|Culture and festivals|le-hoi
+#Tết ngày xưa|New Year when I was small
+>Let's talk about New Year when you were small. What do you remember best?|Mình nói về Tết hồi bạn còn nhỏ nhé. Bạn nhớ nhất điều gì?|I remember the smell of rice cakes at night.|Tôi nhớ mùi bánh chưng ban đêm.
+How did you spend New Year as a child?|Hồi nhỏ bạn ăn Tết thế nào?|We watched a big pot of rice cakes while it was boiling all night.|Chúng tôi canh nồi bánh chưng to sôi suốt đêm.
+Who stayed awake?|Ai thức canh?|My grandfather did. He was telling stories while we were falling asleep.|Ông tôi. Ông kể chuyện trong lúc lũ trẻ gật gù.
+What did you wear in the morning?|Sáng ra bạn mặc gì?|First, we put on new clothes, and then we wished everyone good health.|Đầu tiên mặc quần áo mới, rồi chúc mọi người sức khỏe.
+Did you get lucky money?|Bạn có được lì xì không?|Yes, and my mother said she was keeping it safe for me.|Có, và mẹ bảo mẹ giữ hộ cho.
+Did you ever get it back?|Bạn có lấy lại được không?|I'm still waiting. I asked her again while we were cooking last year.|Vẫn đang chờ. Năm ngoái lúc nấu ăn tôi lại hỏi mẹ.
+=lunar:thuộc âm lịch|wish someone:chúc ai|good health:sức khỏe dồi dào|stay awake:thức|keep it safe:giữ cẩn thận|ancestor:tổ tiên
+#Đám cưới|A wedding
+>You look so nice today! Whose wedding are you going to?|Hôm nay bạn đẹp thế! Bạn đi đám cưới ai vậy?|I'm going to my cousin's wedding this evening.|Tối nay tôi đi đám cưới em họ.
+Whose wedding did you go to last?|Đám cưới gần nhất bạn dự là của ai?|My cousin's. She got married in the garden behind her parents' house.|Của em họ tôi. Cô ấy cưới trong khu vườn sau nhà bố mẹ.
+What happened before the party?|Trước tiệc có gì?|First, the groom's family arrived with red boxes, and everybody was singing.|Đầu tiên nhà trai mang tráp đỏ tới, ai cũng hát.
+Did anything go wrong that day?|Hôm đó có trục trặc gì không?|The cake was melting while the photographer was taking pictures of it.|Bánh cưới cứ chảy ra trong lúc thợ ảnh chụp nó.
+Did the bride get angry?|Cô dâu có giận không?|No, she was laughing so much that her makeup ran down her face.|Không, cô ấy cười nhiều tới mức trôi hết son phấn.
+What do guests usually give?|Khách thường tặng gì?|We give money in an envelope, and we eat as much as we can.|Chúng tôi mừng phong bì, và ăn nhiều hết mức.
+=bride:cô dâu|groom:chú rể|melt:tan chảy|makeup:đồ trang điểm|photographer:thợ chụp ảnh|as much as we can:nhiều hết mức
+#Áo dài|Our traditional dress
+>I saw a woman in a beautiful long dress today. Can you tell me about it?|Hôm nay tôi thấy một cô mặc chiếc váy dài rất đẹp. Bạn kể tôi nghe về nó nhé?|It's our traditional dress. We wear it on special days.|Đó là áo dài. Chúng tôi mặc vào những ngày đặc biệt.
+What is that beautiful long dress?|Chiếc váy dài đẹp kia là gì vậy?|It's our traditional dress. My mother was wearing one when she met my father.|Đó là áo dài truyền thống. Mẹ tôi đang mặc áo dài lúc gặp bố tôi.
+When do people wear it?|Người ta mặc khi nào?|We wear it at weddings, at New Year, and on important school days.|Chúng tôi mặc trong đám cưới, ngày Tết và những ngày quan trọng ở trường.
+Did you ever wear one?|Bạn mặc bao giờ chưa?|Once, for a school show. I was dancing when I stepped on it.|Một lần, diễn ở trường. Tôi đang múa thì giẫm lên vạt áo.
+Is it hard to make?|May có khó không?|The tailor takes about twenty measurements, and then she works for a week.|Cô thợ may lấy chừng hai mươi số đo, rồi may một tuần.
+Should a visitor try one?|Khách du lịch có nên mặc thử không?|Yes, rent one in the morning, and take photos while the light is soft.|Nên chứ, thuê buổi sáng, và chụp ảnh lúc nắng còn dịu.
+=traditional:truyền thống|tailor:thợ may|measurement:số đo|step on:giẫm lên|silk:lụa|school show:buổi diễn ở trường
+#Món ngày lễ|Holiday food
+>I'm hungry already! What does your family cook on special days?|Tôi đói rồi đây! Ngày lễ nhà bạn nấu món gì?|We always make spring rolls together.|Nhà tôi luôn cùng nhau làm chả giò.
+What dish means holiday to you?|Với bạn món nào là món ngày lễ?|My aunt's spring rolls. We only made them when the whole family was home.|Chả giò của cô tôi. Chỉ khi cả nhà đông đủ mới làm.
+How did you make them?|Cả nhà làm thế nào?|First, we cut everything very small, and then the children rolled them.|Đầu tiên thái mọi thứ thật nhỏ, rồi trẻ con cuốn.
+Were the children good at it?|Bọn trẻ làm có khéo không?|Mine looked like a broken shoe. My aunt put it on her own plate.|Cái của tôi nhìn như chiếc giày rách. Cô tôi gắp nó vào đĩa mình.
+What were the men doing?|Đàn ông thì đang làm gì?|They were frying, sweating, and giving advice that nobody asked for.|Họ rán chả, toát mồ hôi, và góp ý dù chẳng ai hỏi.
+Do you still cook together?|Giờ cả nhà còn nấu chung không?|Yes, and now my daughter makes the broken shoes. I eat them all.|Còn, và giờ con gái tôi cuốn mấy chiếc giày rách. Tôi ăn hết.
+=roll:cuốn; cái cuốn|fry:rán, chiên|ingredient:nguyên liệu|mean to me:có ý nghĩa với tôi|feast:bữa tiệc lớn|hand down:truyền lại
+#Trung thu|The Mid-Autumn Festival
+>Look at the moon tonight! What do children do at this festival?|Nhìn trăng tối nay kìa! Rằm Trung thu trẻ con làm gì?|They walk around with lanterns and eat moon cakes.|Chúng rước đèn và ăn bánh trung thu.
+What is happening outside tonight?|Tối nay ngoài kia có gì thế?|It's the full moon festival. Children are walking around with paper lanterns.|Rằm Trung thu đấy. Trẻ con đang rước đèn giấy.
+What did you do on this night as a child?|Hồi nhỏ đêm này bạn làm gì?|I was carrying a star lantern when the candle burned a hole in it.|Tôi đang cầm đèn ông sao thì nến đốt thủng một lỗ.
+Did you cry?|Bạn có khóc không?|For a minute. Then my brother gave me his and walked in the dark.|Một phút thôi. Rồi anh trai đưa đèn của anh cho tôi, và đi trong bóng tối.
+What do people eat?|Người ta ăn gì?|We eat moon cakes with tea. They're sweet, heavy, and worth waiting for.|Ăn bánh trung thu với trà. Ngọt, nặng bụng, và đáng để chờ.
+Is there a story about the moon?|Có chuyện gì về mặt trăng không?|Yes, a man was holding a magic tree when it flew up there.|Có, một người đang ôm cây thần thì nó bay lên đó.
+=lantern:đèn lồng|full moon:trăng tròn|moon cake:bánh trung thu|magic:phép thuật, thần kỳ|lion dance:múa lân|star:ngôi sao
+#Truyện cổ tích|An old folk tale
+>Tell me an old story from your country. Who is in it?|Kể tôi nghe một truyện cổ của nước bạn đi. Trong truyện có ai?|There's a king, a sword, and a very old turtle.|Có nhà vua, thanh gươm và một con rùa rất già.
+Do you know any old stories?|Bạn có biết truyện cổ nào không?|My grandmother told me one about a turtle and a king's sword.|Bà kể tôi nghe truyện con rùa và thanh gươm của nhà vua.
+How does it start?|Truyện mở đầu thế nào?|A fisherman was pulling in his net when he found a shining sword.|Một ngư dân đang kéo lưới thì vớt được thanh gươm sáng loáng.
+What did he do with the sword?|Ông ấy làm gì với thanh gươm?|He gave it to the king, and the king won a long war.|Ông dâng cho nhà vua, và nhà vua thắng một cuộc chiến dài.
+And the turtle?|Còn con rùa?|Later, while the king was sailing on a lake, a turtle asked for it.|Sau đó, khi vua đang đi thuyền trên hồ, con rùa xin lại gươm.
+What do you like about the story?|Bạn thích gì ở truyện này?|He gave it back. He didn't keep what he no longer needed.|Vua đã trả lại. Ông không giữ thứ mình không còn cần.
+=sword:thanh gươm|king:nhà vua|turtle:con rùa|war:chiến tranh|no longer:không còn nữa|fairy tale:truyện cổ tích
+#Phép lịch sự|Good manners
+>I'm going to visit a Vietnamese family tomorrow. What should I do first?|Mai tôi tới thăm một gia đình Việt Nam. Đầu tiên tôi nên làm gì?|First, take off your shoes and say hello to the grandparents.|Đầu tiên bỏ giày ra và chào ông bà.
+What should I do when I enter a home in Vietnam?|Vào nhà người Việt tôi nên làm gì?|First, take off your shoes, and then greet the oldest person there.|Đầu tiên bỏ giày ra, rồi chào người lớn tuổi nhất.
+How do I give something to an older person?|Đưa đồ cho người lớn thế nào?|Use both hands. My father always watched my hands, not my face.|Đưa bằng hai tay. Bố tôi luôn nhìn tay tôi, chứ không nhìn mặt.
+Did you ever forget a rule?|Bạn từng quên phép tắc lần nào chưa?|Yes, I started eating while my grandfather was still looking for his glasses.|Rồi, ông còn đang tìm kính mà tôi đã bắt đầu ăn.
+Oops. What did he say?|Ối. Ông nói gì?|Nothing. He put the best piece of chicken in my bowl. I felt terrible.|Không nói gì. Ông gắp miếng gà ngon nhất vào bát tôi. Tôi xấu hổ quá.
+What surprises foreigners?|Điều gì làm người nước ngoài ngạc nhiên?|We ask your age very quickly, because we need to know how to speak.|Chúng tôi hỏi tuổi rất nhanh, vì cần biết để xưng hô.
+=manners:phép lịch sự|greet:chào hỏi|polite:lịch sự|rude:bất lịch sự|with both hands:bằng hai tay|elder:người lớn tuổi
+#Bảo tàng|At the museum
+>Let's talk about museums. What was the last thing you saw in one?|Mình nói về bảo tàng nhé. Thứ gần nhất bạn xem trong bảo tàng là gì?|I saw a very old boat and some letters.|Tôi thấy một con thuyền rất cổ và mấy lá thư.
+Did you like the museum?|Bạn có thích bảo tàng không?|More than I expected. I was only going in because it was hot.|Hơn tôi tưởng. Tôi chỉ định vào vì trời nóng.
+What did you see first?|Đầu tiên bạn xem gì?|First, I saw a wooden boat, and it was two thousand years old.|Đầu tiên tôi thấy một con thuyền gỗ hai nghìn năm tuổi.
+What stayed in your mind?|Bạn nhớ mãi điều gì?|A letter. A soldier was writing to his wife when the lamp went out.|Một lá thư. Anh lính đang viết cho vợ thì đèn tắt.
+Did anyone explain it to you?|Có ai giải thích cho bạn không?|Yes, an old guide did, and he was crying a little while he spoke.|Có, một bác hướng dẫn viên già, vừa nói vừa rưng rưng.
+Would you go back?|Bạn có quay lại không?|Yes, with my children. What's the best museum you've ever seen?|Có, cùng các con. Bảo tàng hay nhất bạn từng xem là gì?
+=museum:bảo tàng|expect:mong đợi|guide:hướng dẫn viên|go out:tắt (đèn); đi chơi|exhibit:hiện vật trưng bày|ancient:cổ xưa
+#Phố cổ|The old town
+>I want to see an old town in Vietnam. Which one should I visit?|Tôi muốn xem một phố cổ ở Việt Nam. Nên đi chỗ nào?|You should visit the one with yellow houses and lanterns.|Bạn nên tới nơi có nhà vàng và đèn lồng.
+What is special about the old town?|Phố cổ có gì đặc biệt?|The houses are yellow and narrow, and some are four hundred years old.|Nhà vàng và hẹp, có căn bốn trăm năm tuổi.
+When were you there?|Bạn tới đó khi nào?|I was there in spring, and people were hanging lanterns over the river.|Tôi tới vào mùa xuân, người ta đang treo đèn lồng trên sông.
+Who did you meet?|Bạn gặp ai?|I met an old man who painted the same door every spring.|Tôi gặp một ông cụ xuân nào cũng vẽ đúng một cánh cửa.
+Why that door?|Sao lại là cánh cửa đó?|His wife was standing there the first time he saw her.|Lần đầu ông gặp bà, bà đang đứng ở đó.
+What did you bring home?|Bạn mang gì về?|A small painting of a door. It's hanging next to my bed now.|Bức tranh nhỏ vẽ cánh cửa. Giờ nó treo cạnh giường tôi.
+=old town:phố cổ|painting:bức tranh|spring:mùa xuân|hang:treo|century:thế kỷ|riverside:bờ sông
+#Làng nghề|A craft village
+>I love things made by hand. What do people make in the villages near you?|Tôi mê đồ làm bằng tay. Mấy làng gần chỗ bạn người ta làm gì?|One village near us makes cups and bowls.|Gần chỗ tôi có một làng làm chén bát.
+What is a craft village?|Làng nghề là gì?|It's a village where almost every family makes the same beautiful thing.|Là ngôi làng mà gần như nhà nào cũng làm cùng một món đồ đẹp.
+Which one did you visit?|Bạn tới làng nào?|I visited a pottery village, and a girl was making cups with one hand.|Tôi tới làng gốm, và một cô bé đang nặn chén bằng một tay.
+Did you try making one?|Bạn có làm thử không?|I did. First, it was a bowl, then a plate, and then a mistake.|Có. Đầu tiên là cái bát, rồi thành cái đĩa, rồi thành đồ hỏng.
+What did the girl say?|Cô bé nói gì?|She said the clay knows when you're thinking about something else.|Em bảo đất sét biết khi nào mình đang nghĩ chuyện khác.
+Are young people still learning this?|Người trẻ còn học nghề này không?|Some are. Her brother was filming her, and thousands of people were watching.|Có người còn. Anh trai đang quay em, và hàng nghìn người đang xem.
+=craft:nghề thủ công|pottery:đồ gốm|clay:đất sét|film someone:quay phim ai|bamboo:tre|weave:dệt, đan
+@Con người chuyển chỗ|People on the move|chuyen-cho
+#Rời quê lên phố|Leaving for the city
+>Let's talk about leaving home. How old were you when you moved to the city?|Mình nói về chuyện rời quê nhé. Bạn lên thành phố năm bao nhiêu tuổi?|I was eighteen, and I had one small bag.|Tôi mười tám tuổi, với một cái túi nhỏ.
+When did you leave your hometown?|Bạn rời quê khi nào?|I left at eighteen, on a bus that smelled like oranges and gas.|Mười tám tuổi, trên chuyến xe nồng mùi cam và xăng.
+Who came to say goodbye?|Ai ra tiễn bạn?|My whole family did. My mother was smiling while she was wiping her eyes.|Cả nhà. Mẹ vừa cười vừa lau nước mắt.
+What did she give you?|Mẹ đưa bạn gì?|She gave me forty eggs. I was the most popular person on the bus.|Mẹ cho tôi bốn mươi quả trứng. Tôi là người được quý nhất xe.
+How was your first night in the city?|Đêm đầu ở thành phố thế nào?|It was so bright that I was awake until three, counting lights.|Sáng quá nên tôi thức tới ba giờ, ngồi đếm đèn.
+Do you think you made the right choice?|Bạn có nghĩ mình chọn đúng không?|Yes, but part of me is still sitting on that bus.|Có, nhưng một phần trong tôi vẫn ngồi trên chuyến xe ấy.
+=say goodbye:chào tạm biệt|wipe:lau|part of me:một phần trong tôi|the right choice:lựa chọn đúng|one-way ticket:vé một chiều|hopeful:đầy hy vọng
+#Sống xa nhà|Living away from home
+>Living alone is not easy. What did you have to learn first?|Sống một mình không dễ. Đầu tiên bạn phải học điều gì?|I had to learn how to cook and pay bills.|Tôi phải học nấu ăn và trả hóa đơn.
+What was hard about living away from home?|Sống xa nhà có gì khó?|First, I had to learn how to cook more than eggs.|Đầu tiên tôi phải học nấu món khác ngoài trứng.
+How often did you call your family?|Bao lâu bạn gọi về nhà một lần?|Every evening, while I was washing dishes. It felt like company.|Tối nào cũng gọi, lúc đang rửa bát. Thấy như có người bên cạnh.
+Did you ever want to go back?|Có lúc nào bạn muốn về không?|Once, when I was sick and nobody was knocking on my door.|Một lần, lúc tôi ốm mà chẳng ai gõ cửa.
+What helped you stay?|Điều gì giúp bạn ở lại?|My landlady brought me porridge, and after that, I wasn't alone anymore.|Bà chủ nhà mang cháo cho tôi, và từ đó tôi không còn một mình.
+What did you become better at?|Bạn giỏi lên ở điểm nào?|I became better at asking for help, and at making fried rice.|Tôi biết nhờ giúp đỡ hơn, và rang cơm khéo hơn.
+=landlady:bà chủ nhà|not anymore:không còn nữa|ask for help:nhờ giúp đỡ|independent:tự lập|care package:thùng đồ nhà gửi lên|on my own:tự mình, một mình
+#Du học|Studying abroad
+>Let's talk about studying in another country. Which country would you choose?|Mình nói về chuyện du học nhé. Bạn sẽ chọn nước nào?|I'd choose Canada, but I'm afraid of the cold.|Tôi chọn Canada, nhưng sợ lạnh.
+Where did your friend study?|Bạn của bạn học ở đâu?|She studied in Canada for four years and came back with a strange accent.|Cô ấy học bốn năm ở Canada và về với chất giọng lạ.
+What was her biggest shock?|Cô ấy sốc nhất điều gì?|The cold. She was crying one day, and the tears froze.|Cái lạnh. Có hôm cô ấy đang khóc thì nước mắt đóng băng.
+How did she pay for it?|Cô ấy lấy tiền đâu học?|She got a scholarship, and she was working in a library at night.|Cô ấy có học bổng, và tối thì làm ở thư viện.
+Did she make friends easily?|Cô ấy có dễ kết bạn không?|Not at first. Then she cooked spring rolls, and the whole floor came.|Lúc đầu thì không. Rồi cô ấy làm chả giò, và cả tầng kéo tới.
+Would you like to study abroad?|Bạn có muốn du học không?|I was planning to go when my father got sick, so I stayed.|Tôi đang định đi thì bố ốm, nên tôi ở lại.
+=scholarship:học bổng|tear:giọt nước mắt|study abroad:du học|shock:cú sốc|library:thư viện|tuition:học phí
+#Đi làm xa|Working far from home
+>Some people work very far from their families. Do you know someone like that?|Có người đi làm rất xa gia đình. Bạn có quen ai như thế không?|Yes, my brother worked on a ship for two years.|Có, anh tôi làm trên tàu hai năm.
+Does anyone in your family work far away?|Nhà bạn có ai đi làm xa không?|Yes, my brother was working on a ship until last month.|Có, anh tôi làm trên tàu tới tháng trước.
+What was his life like there?|Cuộc sống của anh ấy ở đó thế nào?|He woke up at four, fixed engines, and saw land twice a month.|Bốn giờ dậy, sửa động cơ, và mỗi tháng thấy đất liền hai lần.
+How did you keep in touch?|Làm sao giữ liên lạc?|He sent voice messages while the ship was passing near an island.|Anh gửi tin nhắn thoại lúc tàu đi ngang một hòn đảo.
+What did his children say?|Các con anh ấy nói gì?|His son told his teacher that his father lived in the phone.|Con trai anh kể với cô giáo là bố sống trong điện thoại.
+Is he home now?|Giờ anh ấy về chưa?|Yes. When he walked in, the boy was drawing a ship for him.|Rồi. Lúc anh bước vào, thằng bé đang vẽ con tàu tặng bố.
+=ship:con tàu|island:hòn đảo|land:đất liền|voice message:tin nhắn thoại|send money home:gửi tiền về nhà|migrant worker:lao động xa quê
+#Người nước ngoài ở Việt Nam|Foreigners living in Vietnam
+>Let's talk about foreigners in your city. Why do you think they stay?|Mình nói về người nước ngoài ở thành phố bạn nhé. Theo bạn sao họ ở lại?|I think they stay for the food and the people.|Tôi nghĩ họ ở lại vì món ăn và con người.
+Do you know any foreigners who live here?|Bạn có quen người nước ngoài nào sống ở đây không?|Yes, my neighbor Tom came for a week and stayed for nine years.|Có, anh Tom hàng xóm tới chơi một tuần rồi ở chín năm.
+Why did he stay?|Sao anh ấy ở lại?|He was waiting for his flight when an old lady invited him to lunch.|Anh đang chờ chuyến bay thì một bà cụ mời ăn trưa.
+Does he speak Vietnamese?|Anh ấy có nói tiếng Việt không?|Well enough now. At first, he asked for coconut and always got pineapple.|Giờ khá rồi. Hồi đầu anh gọi dừa mà toàn nhận dứa.
+What does he do for work?|Anh ấy làm nghề gì?|He fixes old motorbikes, and people bring them from three cities.|Anh sửa xe máy cổ, người ba thành phố mang xe tới.
+What does he miss?|Anh ấy nhớ gì?|He was telling me last night that he misses snow and silence.|Tối qua anh kể tôi nghe là anh nhớ tuyết và sự yên lặng.
+=pineapple:quả dứa|snow:tuyết|invite someone to lunch:mời ai ăn trưa|well enough:đủ tốt|expat:người nước ngoài sống ở đây|settle down:ổn định cuộc sống
+#Sốc văn hóa|Culture shock
+>Traveling can be full of surprises. What surprised you most in another country or city?|Đi xa thì lắm chuyện bất ngờ. Ở nước khác hay thành phố khác, điều gì làm bạn ngạc nhiên nhất?|Everyone was so quiet on the train.|Trên tàu ai cũng im lặng.
+What was your first trip to another country like?|Chuyến ra nước ngoài đầu tiên của bạn thế nào?|It was exciting, but I was making small mistakes all day.|Háo hức, nhưng cả ngày tôi cứ mắc mấy lỗi nhỏ.
+What kind of mistakes?|Lỗi kiểu gì?|I was talking loudly on a train while everyone else was reading.|Tôi nói to trên tàu trong khi mọi người đang đọc sách.
+Did someone tell you?|Có ai nhắc bạn không?|A little girl put a finger on her lips and smiled at me.|Một bé gái đặt ngón tay lên môi rồi cười với tôi.
+What was strange for you there?|Ở đó điều gì lạ với bạn?|Dinner was at six, and by nine the whole town was sleeping.|Sáu giờ ăn tối, và chín giờ cả thị trấn đã ngủ.
+What did you learn about your own country?|Bạn hiểu thêm gì về nước mình?|I learned that our noise is a kind of love.|Tôi hiểu rằng sự ồn ào của mình cũng là một kiểu yêu thương.
+=culture shock:sốc văn hóa|finger:ngón tay|lips:đôi môi|a kind of:một kiểu|custom:phong tục|fit in:hòa nhập
+#Nhớ nhà|Feeling homesick
+>You're looking at old photos. Do you miss home?|Bạn đang xem ảnh cũ à. Bạn nhớ nhà sao?|Yes, a lot. I miss my mother's cooking.|Nhớ lắm. Tôi nhớ món mẹ nấu.
+When do you feel homesick?|Khi nào bạn thấy nhớ nhà?|When I smell rain on hot ground, I'm suddenly ten years old again.|Ngửi mùi mưa trên đất nóng là tôi bỗng lại lên mười.
+What do you miss besides your family?|Ngoài gia đình, bạn còn nhớ gì?|I miss the rooster that was always singing at the wrong time.|Tôi nhớ con gà trống lúc nào cũng gáy sai giờ.
+What did you do the last time you felt that way?|Lần gần nhất nhớ nhà bạn làm gì?|I was feeling sad, so I cooked my mother's fish dish.|Tôi đang buồn nên nấu món cá của mẹ.
+Did it taste the same?|Có đúng vị không?|Not exactly, but my kitchen smelled like home for two days.|Không hẳn, nhưng bếp tôi có mùi như ở nhà suốt hai ngày.
+Do you tell your mother when you miss her?|Nhớ mẹ bạn có nói với mẹ không?|I ask her for recipes. She knows what I really mean.|Tôi hỏi mẹ công thức nấu ăn. Mẹ biết tôi muốn nói gì.
+=homesick:nhớ nhà|rooster:gà trống|suddenly:bỗng nhiên|besides:ngoài ra, bên cạnh|at the wrong time:sai lúc|what I really mean:điều tôi thật sự muốn nói
+#Gia đình ít con|Smaller families
+>Families were bigger in the old days. How many children did your grandparents have?|Ngày xưa gia đình đông hơn. Ông bà bạn có mấy người con?|They had nine children in one small house.|Ông bà có chín người con trong một căn nhà nhỏ.
+How many brothers and sisters did your father have?|Bố bạn có mấy anh chị em?|He had eight, and they were always fighting over one bicycle.|Tám người, và lúc nào cũng giành nhau một chiếc xe đạp.
+And how many children do people have now?|Còn giờ người ta sinh mấy con?|Most of my friends have one or two, and some have none.|Phần lớn bạn tôi có một hai đứa, có người không có.
+Why did things change?|Sao lại thay đổi vậy?|Homes got smaller, school got expensive, and women were building careers, too.|Nhà nhỏ lại, học phí đắt lên, và phụ nữ cũng gây dựng sự nghiệp.
+What do small families lose?|Nhà ít con thì mất gì?|My daughter was playing cards alone yesterday. I felt a little sad.|Hôm qua con gái tôi chơi bài một mình. Tôi thấy hơi buồn.
+So what did you do?|Thế bạn làm gì?|I sat down and lost five games. Then we invited the neighbors.|Tôi ngồi xuống và thua năm ván. Rồi chúng tôi rủ hàng xóm.
+=career:sự nghiệp|fight over:giành nhau|play cards:chơi bài|only child:con một|none:không ai, không cái nào|generation:thế hệ
+#Người già đông hơn|An older population
+>I saw many old people in the park today. Who takes care of your grandparents?|Hôm nay tôi thấy nhiều cụ già trong công viên. Ai chăm ông bà bạn?|My parents do, and I help on weekends.|Bố mẹ tôi, và cuối tuần tôi giúp.
+Are there many old people in your area?|Khu bạn có nhiều người già không?|More every year. The park was full of them this morning.|Mỗi năm một đông. Sáng nay công viên đầy các cụ.
+What were they doing?|Các cụ đang làm gì?|Some were exercising, and two men were arguing about a chess game.|Người thì tập thể dục, hai ông thì cãi nhau về ván cờ.
+Who takes care of your grandparents?|Ai chăm ông bà bạn?|We take turns. Last night, I was cutting my grandfather's nails.|Cả nhà thay phiên. Tối qua tôi cắt móng tay cho ông.
+Does he like living with you?|Ông có thích sống cùng bạn không?|He says yes, but he moved my furniture while I was working.|Ông bảo có, nhưng lúc tôi đi làm ông dời hết đồ đạc.
+What do old people need most?|Người già cần gì nhất?|They need doctors, of course, but first they need someone to listen.|Cần bác sĩ, tất nhiên, nhưng trước hết cần người lắng nghe.
+=population:dân số|elderly:người cao tuổi|nail:móng tay; cái đinh|nursing home:viện dưỡng lão|chess game:ván cờ|someone to listen:người để lắng nghe
+#Về quê sống|Moving back to the countryside
+>Some people leave the city and go back to the countryside. Would you do that?|Có người bỏ phố về quê. Bạn có làm vậy không?|Maybe, when I'm older. I'd like a small garden.|Có thể, khi tôi lớn tuổi hơn. Tôi thích có một mảnh vườn nhỏ.
+I heard your friend left the city. Is that true?|Nghe nói bạn của bạn bỏ phố. Có thật không?|Yes, he was sitting in traffic one day, and he just decided.|Thật, một hôm đang ngồi giữa dòng xe kẹt, cậu ấy quyết luôn.
+What did he do first?|Đầu tiên cậu ấy làm gì?|First, he sold his car, and then he bought forty chickens.|Đầu tiên bán ô tô, rồi mua bốn mươi con gà.
+Did he know anything about chickens?|Cậu ấy có biết gì về gà không?|Nothing. When I visited, they were living in his kitchen.|Chẳng biết gì. Lúc tôi tới chơi, chúng đang sống trong bếp.
+Is he happy there?|Ở đó cậu ấy có vui không?|He was tired, dirty, and poorer, and he was smiling all the time.|Cậu ấy mệt, lấm lem, nghèo hơn, mà cứ cười suốt.
+Could you live like that?|Bạn sống vậy được không?|Maybe one day. Could you leave the city for forty chickens?|Có thể một ngày nào đó. Bạn có bỏ phố vì bốn mươi con gà được không?
+=decide:quyết định (động từ)|chicken coop:chuồng gà|slow life:cuộc sống chậm|start over:làm lại từ đầu|all the time:suốt, lúc nào cũng|raise animals:nuôi con vật`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
