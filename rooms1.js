@@ -34,7 +34,7 @@ const LAPS = {
   // phim và video chạy ngay trong trang: chữ tự đổi theo từng lần
   trong:[['Lần 1: chữ Việt, hiểu chuyện','Chữ Việt tự bật. Xem một mạch, nắm được ai, ở đâu, chuyện gì.'],['Lần 2: chữ Anh, nối tiếng với chữ','Chữ Anh tự bật. Từ lạ thì bấm vào để xem nghĩa, câu chưa hiểu thì bấm Chữ Việt. Câu nào thích thì nghe lại và đọc to theo.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, không nhìn chữ. Miệng nói theo ngay sau người ta, bắt chước cả giọng điệu.']],
   // video bạn tự mang vào: lần đầu bật cả hai thứ chữ, câu nào chưa hiểu thì nghe lại ngay câu đó
-  rieng:[['Lần 1: chữ Anh và chữ Việt, hiểu hết','Câu nào chưa rõ thì bấm Nghe lại, hoặc Lặp câu này cho tới khi nghe ra. Từ lạ thì bấm vào từ đó để xem nghĩa.'],['Lần 2: chỉ chữ Anh','Mắt nhìn chữ, tai bắt tiếng. Câu nào hay thì bấm Nói theo câu này.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, không nhìn chữ. Miệng nói theo ngay sau người ta, bắt chước cả giọng điệu.']],
+  rieng:[['Lần 1: chữ Anh và chữ Việt, hiểu hết','Câu nào chưa rõ thì bấm Nghe lại, hoặc Lặp câu cho tới khi nghe ra. Từ lạ thì bấm vào từ đó để xem nghĩa.'],['Lần 2: chỉ chữ Anh','Mắt nhìn chữ, tai bắt tiếng. Câu nào hay thì bấm Nói theo câu này.'],['Lần 3: tắt chữ, nói theo','Xem lại từ đầu, không nhìn chữ. Miệng nói theo ngay sau người ta, bắt chước cả giọng điệu.']],
   one:[['Nghe lại, không phụ đề','Nghe trọn một lần, không dừng. Để ý câu nào lần trước chưa nghe ra mà giờ nghe ra.']]
 };
 const CHU3 = ['vi','en','']; // chữ bật sẵn ở mỗi lần xem

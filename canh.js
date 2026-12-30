@@ -59,26 +59,32 @@ const phuDe = (o,L,vi=true,en=true)=>{ let cu; o.dataset.co=conf('cpd'); o.class
 
 // ---- rạp nhỏ trong trang: gọi giống tube (YouTube) nhưng chạy phim người thật có sẵn trong app, có nút lùi, chậm và bật tắt chữ ----
 const rap = (()=>{
-  let box=null, k='', L=[], d=0, o={}, en=false, vi=false, at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false, lc=false, ng=false; // lc: lặp câu đang nghe, ng: hết mỗi câu thì dừng
+  let box=null, k='', L=[], d=0, o={}, en=false, vi=false, at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false, lc=0, ln=1, ng=false, cj=-1, cho=false, luot=0; // lc: lặp câu đang nghe (1 lặp mãi; 3, 5 lần rồi sang câu sau), ln: đang tới lần mấy, ng: hết mỗi câu thì dừng, cj: câu đang phát riêng, cho: đang nghỉ một nhịp giữa hai lần lặp
   const giay=t=>{ const r=$('.rapt',box); if(r&&!keo){ r.value=t; keoToi(r,t) } const g=$('.rapg',box); if(g) g.textContent=`${mmss(t)} / ${mmss(d)}` };
-  const tick=t=>{ const x=t-tr; if(x>0&&x<1.5) got+=x; tr=at=t; if(en||vi) chu(t); giay(t); if(got-moi>=1){ moi=got; o.on?.({got}) } };
-  const nut=()=>{ if(!box) return; $('.phude',box).hidden=!en&&!vi; $('.man',box).classList.toggle('cochu',en||vi); $$('[data-r]',box).forEach(b=>{ const q=b.dataset.r; if(q==='nut'){ const c=canh.on(); b.innerHTML=ico(c?'pause':'play'); b.setAttribute('aria-label',c?'Dừng':'Phát') } else if(/^(en|vi|cham|clap|nghi)$/.test(q)) b.setAttribute('aria-pressed',q==='en'?en:q==='vi'?vi:q==='clap'?lc:q==='nghi'?ng:rate<1); if(q==='clap') $('span',b).textContent=lc?'Đang lặp':'Lặp câu' }) };
-  const laiChu=()=>{ const p=$('.phude',box); p.innerHTML=''; chu=phuDe(p,L,vi,en); if(en||vi) chu(at) };
-  const chay=async()=>{ if(!box) return; if(canh.on()) return canh.stop(); const b0=box, o0=o; if(at>=d-.4) at=0; tr=at; o.on?.({play:true}); let r, j=lc||ng?cauKe(at):-1; do{ const z=canh.play(j<0?at:Math.max(lc?0:at,L[j].a-.1),j<0?d-.02:hetCau(j),{rate,tick}); nut(); setTimeout(vaoNgang); r=await z; if(r===true&&j>=0&&lc) await wait(350) } while(r===true&&j>=0&&lc&&box===b0&&o===o0&&!canh.on()); nut(); if(box!==b0||o!==o0) return; if(r===true&&j>=0){ if(j<L.length-1){ at=hetCau(j)+.01; return } }  if(r===true){ at=0; o.on?.({end:true,got}) } else if(r===null) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') };
-  const toi=t=>{ const c=canh.on(); canh.stop(); at=clamp(t,0,d); giay(at); if(en||vi) chu(at); canh.toi(at); if(c) chay() };
-  // câu đang nói ở giây t, chưa ai nói thì là câu sắp tới; giây kết thúc của một câu
-  const cauKe=t=>{ const i=L.findIndex(x=>x.b+.2>t); return i<0?L.length-1:i }, hetCau=i=>Math.min(d-.02,L[i].b+.3,L[i+1]?Math.max(L[i].b,L[i+1].a-.05):d);
+  // đang phát riêng một câu thì chữ giữ đúng câu đó, không nháy sang câu sau
+  const hien=()=>{ const x=L[cj]; if(en||vi) chu(x?Math.min(at,(x.a+x.b)/2):at) };
+  const tick=t=>{ const x=t-tr; if(x>0&&x<1.5) got+=x; tr=at=t; hien(); giay(t); if(got-moi>=1){ moi=got; o.on?.({got}) } };
+  const nut=()=>{ if(!box) return; $('.phude',box).hidden=!en&&!vi; $('.man',box).classList.toggle('cochu',en||vi); $$('[data-r]',box).forEach(b=>{ const q=b.dataset.r; if(q==='nut'){ const c=dang(); b.innerHTML=ico(c?'pause':'play'); b.setAttribute('aria-label',c?'Dừng':'Phát') } else if(q==='clap') nhanLap(b,lc,ln); else if(/^(en|vi|cham|nghi)$/.test(q)) b.setAttribute('aria-pressed',q==='en'?en:q==='vi'?vi:q==='nghi'?ng:rate<1) }) };
+  const laiChu=()=>{ const p=$('.phude',box); p.innerHTML=''; chu=phuDe(p,L,vi,en); hien() };
+  const dang=()=>canh.on()||cho, dung=()=>{ cho=false; luot++; canh.stop() }, dau=i=>mepDau(L,i), duoi=i=>Math.min(d-.02,mepCuoi(L,i));
+  // câu gần nhất chưa nói hết ở giây t; câu đang nói hoặc vừa nói xong
+  const cauKe=t=>{ const i=L.findIndex((_,i)=>duoi(i)-.1>t); return i<0?L.length-1:i }, soCau=()=>{ let j=-1; for(let i=0;i<L.length&&dau(i)<=at+.01;i++) j=i; return j };
+  const chay=async()=>{ if(!box) return; if(dang()){ dung(); return nut() } const my=++luot, b0=box, o0=o, con=()=>my===luot&&box===b0&&o===o0; if(at>=d-.4) at=0; tr=at; o.on?.({play:true}); let r, j=!L.length?-1:lc?Math.max(0,soCau()):ng?cauKe(at):-1; ln=1;
+    for(;;){ cj=j; const z=canh.play(j<0?at:lc?dau(j):Math.max(at,dau(j)),j<0?d-.02:duoi(j),{rate,tick}); nut(); setTimeout(vaoNgang); r=await z; if(r!==true||j<0||!lc||!con()) break;
+      if(lc===1||ln<lc) ln++; else if(j<L.length-1){ j++; ln=1 } else { lc=0; break } cho=true; await wait(350); if(!con()) return; cho=false } // đủ lần thì sang câu sau, tới câu cuối thì thôi lặp
+    nut(); if(!con()) return; if(r===true&&j>=0&&j<L.length-1){ at=duoi(j)+.01; return } if(r===true){ at=0; o.on?.({end:true,got}) } else if(r===null) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') };
+  const toi=t=>{ const c=dang(); dung(); cj=-1; at=clamp(t,0,d); giay(at); hien(); canh.toi(at); if(c) chay(); else nut() };
   // nghe lại từ đầu câu đang nói, câu trước hoặc câu sau
-  const soCau=()=>{ let j=-1; for(let i=0;i<L.length;i++) if(at>=L[i].a-.15) j=i; return j }, denCau=i=>{ if(!L.length) return; toi(Math.max(0,L[clamp(i,0,L.length-1)].a-.05)); if(!canh.on()) chay() };
+  const denCau=i=>{ if(!L.length) return; toi(dau(clamp(i,0,L.length-1))); if(!dang()) chay() };
   function open(b,key,op={}){
-    if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k); d=CANH[k].d; rate=1; lc=ng=false;
+    if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k); d=CANH[k].d; rate=1; lc=0; ng=false;
       b.innerHTML=`<div class="xem"><div class="man lien">${phimBox(k)}<p class="phude" hidden></p></div>${dkPhim('r',d,[['ctr','truoc','Câu trước'],['cll','redo','Nghe lại'],['nut'],['clap','lap','Lặp câu'],['csau','sau','Câu sau']],[['en','EN','Chữ Anh'],['vi','VI','Chữ Việt'],['cham','0,75','Chậm'],['nghi','tung','Từng câu']])}</div>`;
       canh.open($('.phim',b),k,hinhCho(L));
-      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(soCau()+(q==='ctr'?-1:q==='csau'?1:0)); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(canh.on()){ canh.stop(); chay() } return } if(q==='clap'||q==='nghi'){ if(q==='clap'){ lc=!lc; ng=false } else { ng=!ng; lc=false } nut(); if(canh.on()||lc){ canh.stop(); chay() } return } if(q==='en') en=!en; else vi=!vi; laiChu(); nut() };
+      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(soCau()+(q==='ctr'?-1:q==='csau'?1:0)); const c=dang(); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(c){ dung(); chay() } return } if(q==='clap'||q==='nghi'){ if(q==='clap'){ const l=lc; lc=vongKe(l); ng=false; if(l&&lc){ ln=1; return nut() } } else { ng=!ng; lc=0 } nut(); if(c||lc){ dung(); chay() } return } if(q==='en') en=!en; else vi=!vi; laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; keoToi(r,r.value); $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
-    canh.stop(); o=op; got=moi=at=0; en=/en|hai/.test(op.cc); vi=/vi|hai/.test(op.cc); laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
+    dung(); cj=-1; o=op; got=moi=at=0; en=/en|hai/.test(op.cc); vi=/vi|hai/.test(op.cc); laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
   }
-  function close(){ if(!box) return; canh.close(); box.onclick=null; box=null; k=''; o={} }
+  function close(){ if(!box) return; dung(); canh.close(); box.onclick=null; box=null; k=''; o={} }
   return {ok:v=>!!CANH[v?.key],open,close,pause:()=>canh.stop(),live:()=>true,on:()=>canh.on(),len:key=>CANH[key].d};
 })();
 

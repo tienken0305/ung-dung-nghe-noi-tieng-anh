@@ -76,7 +76,8 @@ const phu = (()=>{
   const LUAT=`You make subtitles for a Vietnamese beginner who learns English from short video clips. Listen to the video and write down every spoken line, in order, word for word.
 
 For each line give:
-- a, b: when the line starts and ends in the video, as MM:SS.s, for example 01:07.4. a is the moment the first word starts, b the moment the last word ends. Be exact to a few tenths of a second, because the learner replays single lines with these times.
+- a, b: when the line starts and ends in the video, as MM:SS.ss, for example 01:07.42. The learner loops single lines with these times, so they must hug the voice. a is the instant the first sound of the first word is heard. b is the instant the last sound of the last word has died away: keep a soft final consonant, but never stretch b over the silence, laughter or music that follows. Do not round to whole or half seconds.
+- Lines never overlap: b of a line is always before a of the next line, even when the next words follow at once.
 - en: exactly what is said, with normal spelling and punctuation. Keep contractions and spoken forms such as gonna, wanna, 'cause. Do not correct, shorten, or add anything that is not said.
 - vi: what a skilled Vietnamese film subtitler would write for this line in this scene. Natural spoken Vietnamese, same feeling, true to the meaning. Pick the pronouns (anh, em, cậu, tớ, bố, mẹ, con, bạn, tôi) from who is talking to whom and keep them the same all the way through. Translate idioms and jokes by meaning, not word by word.
 - n: only when the line has an idiom, slang or phrasal verb that a beginner cannot work out from the single words: a short note in Vietnamese, "expression: meaning". Otherwise an empty string.
@@ -99,8 +100,8 @@ Rules:
   const nap=id=>{ let p=S.get(id); if(!p) S.set(id,p=khoChu.lay(id).then(r=>gop({id,tep:id.startsWith('tep:')?id.slice(4):'',duoc:false,K:r?.L||[],T:r?.T||[],P:r?.P||[],L:[],v:0,kd:r?.den||0,xong:!!r?.xong,dur:r?.dur||0,title:'',ac:null,ac2:null,loi:null,hong2:0,cho:0,tu:0,toi:0}))); return p };
   // theo dõi phụ đề của một video: f nhận trạng thái mỗi khi có gì mới. Trả về hàm thôi theo dõi
   const theo=(id,title,f)=>{ let bo=false; const g=s=>{ if(!bo) f(s) }; if(!N.has(id)) N.set(id,new Set()); N.get(id).add(g); nap(id).then(s=>{ if(title) s.title=title; g(s) }); return ()=>{ bo=true; N.get(id)?.delete(g) } };
-  // xếp lại theo giờ, câu nào lấn sang câu sau thì cắt bớt
-  const don=(L,dur)=>{ L.sort((x,y)=>x.a-y.a); L.forEach((x,i)=>{ const y=L[i+1]; if(y&&x.b>y.a) x.b=Math.max(x.a+.3,y.a); if(dur) x.b=Math.min(x.b,dur) }); return L };
+  // Xếp lại theo giờ. Mốc cuối của câu trước không bao giờ lấn sang đầu câu sau, cũng không kéo dài quá mức người ta cần để nói chừng ấy từ. Chạy cả lúc lưu lẫn lúc mở ra, nên phụ đề đã làm từ trước cũng được sửa theo
+  const don=(L,dur)=>{ const tron=x=>Math.round(x*100)/100; L.sort((x,y)=>x.a-y.a); L.forEach((x,i)=>{ const y=L[i+1]; let b=Math.min(Math.max(x.b,x.a+.3),x.a+2.5+.9*wordsOf(x.t).length,dur||Infinity); if(y){ if(y.a<x.a+.34) y.a=tron(x.a+.34); b=Math.min(b,y.a-.04) } x.b=tron(b) }); return L };
   const gop=s=>{ s.L.length=0; s.L.push(...don([...s.K,...(s.xong?[]:s.T.filter(x=>x.a>=s.kd-.05))],0)); s.v++; return s };
   // từ giây t, chữ đã có liền một mạch tới giây nào. Chưa có gì ở giây t thì trả về đúng t
   const lien=(s,t)=>{ if(s.xong) return Infinity; let d=t; for(let co=true;co;){ co=false; for(const [a,b] of [[0,s.kd],...s.P]) if(a<=d+.5&&b>d){ d=b; co=true } } return d };
