@@ -58,7 +58,7 @@ function watchRoom(mode){ return {open(root,key){
   // Thanh mỏng Lần 1, 2, 3 ngay trên hình: vạch đỏ dài ra theo phần đã xem, xem đủ thì lần kế tiếp sáng lên, một chạm là sang
   const veLan=()=>{ if(!lx) return; if(!inPage()){ lx.remove(); return } const d=du(), p=end?1:v.sec?clamp(been(w())/can(),0,1):0, h=`${n}.${d}.${[...qua]}`;
     if(lx.dataset.h!==h){ lx.dataset.h=h; lx.innerHTML=L.map(([t],i)=>{ const cuoi=i===n&&d&&i===L.length-1, s=i===n?'nay':qua.has(i)?'xong':d&&i===n+1?'toi':'sau'; return `<button type="button" data-act="lan" data-i="${i}" data-s="${cuoi?'toi':s}" ${i===n?'aria-current="step"':''} aria-label="${esc(cuoi?'Xong '+t.split(':')[0].toLowerCase()+', sang phần cuối':t+(s==='xong'?', đã xem xong':''))}">${s==='xong'?ico('check'):''}<span>${cuoi?'Xong lần '+(i+1):'Lần '+(i+1)}</span>${s==='toi'||cuoi?ico('next'):''}</button>` }).join('') }
-    lx.children[n]?.style.setProperty('--p',Math.max(6,p*100).toFixed(1)+'%') };
+    lx.children[n]?.style.setProperty('--daxem',Math.max(6,p*100).toFixed(1)+'%') };
   const draw=()=>{
     const x=w(), away=been(x), need=can(), enough=du(); veLan();
     const dan=rieng&&SOLO&&!inPage()&&(v.src!=='yt'||tep); // link TikTok, Facebook: chỉ cách mang video vào app trước đã
