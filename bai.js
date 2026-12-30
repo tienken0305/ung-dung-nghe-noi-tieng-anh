@@ -2739,7 +2739,258 @@ What does he think about the change?|Chú nghĩ gì về sự thay đổi?|He sa
 Will it happen quickly?|Chuyện đó có xảy ra nhanh không?|No, it's going to take years. If we rush, some people will lose their jobs.|Không, sẽ mất nhiều năm. Nếu vội, có người sẽ mất việc.
 What do you hope your kids will have?|Bạn mong con mình sẽ có gì?|I hope they'll have clean air, cheap power, and a sky full of stars.|Tôi mong chúng có không khí sạch, điện rẻ, và bầu trời đầy sao.
 What can you do today?|Hôm nay bạn làm được gì?|I can use a little less and learn a little more. What are you going to do?|Tôi có thể dùng ít đi một chút và học thêm một chút. Còn bạn sẽ làm gì?
-=coal:than đá|mine:mỏ; của tôi|future:tương lai|renewable:tái tạo được|power plant:nhà máy điện|quickly:nhanh chóng`
+=coal:than đá|mine:mỏ; của tôi|future:tương lai|renewable:tái tạo được|power plant:nhà máy điện|quickly:nhanh chóng`,
+12:`@Luật và an toàn|Law and safety|an-toan
+#Mất ví|A missing wallet
+>You look worried! Have you lost something?|Trông bạn lo thế! Bạn mất gì à?|Yes, I can't find my wallet anywhere.|Ừ, tôi tìm khắp nơi không thấy ví.
+What's wrong? You look worried.|Sao thế? Trông bạn lo lắng.|I can't find my wallet. I think it fell out because my pocket has a hole.|Tôi không thấy ví đâu. Chắc nó rơi ra vì túi tôi bị thủng.
+When did you last see it?|Lần cuối bạn thấy nó là lúc nào?|I paid for a coffee at nine, and I haven't seen it since then.|Chín giờ tôi trả tiền cà phê, từ đó tới giờ không thấy nữa.
+Have you told the police yet?|Bạn báo công an chưa?|Not yet. I've called the cafe, and they're looking under the tables for me.|Chưa. Tôi gọi cho quán rồi, họ đang tìm dưới gầm bàn giúp tôi.
+What was in it?|Trong đó có gì?|A little cash, two cards, and a photo of my parents that I can't replace.|Ít tiền mặt, hai cái thẻ, và tấm ảnh bố mẹ không có cái thứ hai.
+Have you blocked your cards?|Bạn khóa thẻ chưa?|Yes, I've just done that. However, it's the photo that I really want back.|Rồi, tôi vừa khóa xong. Nhưng thứ tôi thật sự muốn lấy lại là tấm ảnh.
+=missing:bị mất, thiếu|since then:từ lúc đó|police station:đồn công an|lost and found:nơi giữ đồ thất lạc|fall out:rơi ra|belongings:đồ đạc cá nhân
+#Khóa cửa chưa|Did you lock the door?
+>Wait a minute. Have you locked the door?|Khoan đã. Bạn khóa cửa chưa?|I think so, but let's go back and check.|Chắc rồi, nhưng mình quay lại xem đi.
+Did you lock the door when we left?|Lúc đi bạn khóa cửa chưa?|I think so. However, I've thought about it ten times since we got in the car.|Chắc rồi. Nhưng từ lúc lên xe tôi đã nghĩ về nó mười lần.
+Should we go back and check?|Mình có nên quay lại xem không?|Let's go back, because I won't enjoy the movie with my head at home.|Quay lại đi, vì tôi xem phim không vào nếu đầu còn để ở nhà.
+Look, it's locked. Do you feel better?|Đấy, khóa rồi. Bạn yên tâm chưa?|Much better, thank you. Now I'm not so sure about the stove, though.|Yên tâm nhiều rồi, cảm ơn bạn. Nhưng giờ tôi lại không chắc cái bếp.
+Have you ever really left it open?|Bạn từng để cửa mở thật chưa?|Once. The neighbor's cat has slept on my bed every Sunday since then.|Một lần. Từ đó Chủ nhật nào con mèo hàng xóm cũng sang ngủ trên giường tôi.
+What do you do so you don't forget?|Bạn làm gì để khỏi quên?|I say it out loud, the door is locked. People on my floor think I'm strange.|Tôi nói to lên, cửa khóa rồi. Người cùng tầng thấy tôi kỳ lạ.
+=burglar:kẻ đột nhập|double-check:kiểm tra lại lần nữa|though:dù vậy|spare key:chìa khóa dự phòng|lock up:khóa hết lại|get in the car:lên xe
+#Nhặt được của rơi|Finding a lost bag
+>Look, there's a bag under this seat! What should we do with it?|Nhìn kìa, có cái túi dưới ghế này! Mình nên làm gì đây?|I think we should give it to the driver.|Tôi nghĩ nên đưa cho bác tài.
+You found a bag on the bus? What was inside?|Bạn nhặt được túi trên xe buýt à? Trong đó có gì?|There was a phone, a lot of cash, and half of a very old banana.|Có điện thoại, rất nhiều tiền mặt, và nửa quả chuối đã cũ lắm.
+Who did you give it to?|Bạn đưa nó cho ai?|I've given it to the driver, because the owner will ask there first.|Tôi đưa cho bác tài rồi, vì chủ nó sẽ hỏi ở đó trước.
+Weren't you tempted to keep the money?|Bạn không thấy muốn giữ tiền à?|For one second, yes. However, I've lost things, too, and I know that feeling.|Có, trong một giây. Nhưng tôi cũng từng mất đồ, và tôi biết cảm giác đó.
+Did the owner ever call you?|Chủ nó có gọi cho bạn không?|She did, and she cried. She's sent me mangoes every summer since that day.|Có, và cô ấy khóc. Từ hôm đó hè nào cô cũng gửi xoài cho tôi.
+Do you think most people are honest?|Bạn nghĩ đa số người ta thật thà không?|I think they are, because my umbrella has come back to me three times.|Tôi nghĩ có, vì cái ô của tôi đã quay về với tôi ba lần.
+=owner:chủ sở hữu|valuable:có giá trị|tempted:thấy muốn, bị cám dỗ|feeling:cảm giác|hand in:giao nộp|half of:một nửa
+#Camera khắp phố|Cameras everywhere
+>They've put a new camera on our street. How do you feel about it?|Phố mình vừa gắn thêm camera. Bạn thấy thế nào?|I feel safer. However, I feel a little watched, too.|Tôi thấy an toàn hơn. Nhưng cũng thấy hơi bị theo dõi.
+Do you think we need more cameras on the streets?|Theo bạn phố có cần thêm camera không?|I think we do, because one has helped my neighbor find her stolen motorbike.|Tôi nghĩ cần, vì có cái đã giúp hàng xóm tôi tìm lại chiếc xe bị trộm.
+Don't you feel watched?|Bạn không thấy bị theo dõi à?|A little. However, I've started to walk around with a much nicer face.|Hơi hơi. Nhưng tôi bắt đầu đi đường với bộ mặt dễ thương hơn hẳn.
+Should there be cameras at work, too?|Chỗ làm có nên gắn camera không?|At the front door, yes. In the lunch room, no, because I sing there.|Ở cửa chính thì nên. Trong phòng ăn thì không, vì tôi hay hát ở đó.
+Who should be able to see the videos?|Ai nên được xem mấy video đó?|Only the police, I think, and only when something bad has happened.|Tôi nghĩ chỉ công an, và chỉ khi có chuyện xấu xảy ra.
+Have cameras changed people where you live?|Camera có làm người ở chỗ bạn thay đổi không?|I think so. Nobody has left any trash under that camera since it arrived.|Tôi nghĩ có. Từ khi có cái camera, chưa ai bỏ rác dưới đó.
+=security:an ninh|stolen:bị đánh cắp|nicer:dễ thương hơn|feel watched:thấy bị theo dõi|evidence:bằng chứng|everywhere:khắp nơi
+#Vượt đèn đỏ|Running a red light
+>Good afternoon. Do you know why I've stopped you?|Chào bạn. Bạn biết vì sao tôi dừng xe bạn không?|I think I ran a red light. I'm very sorry, officer.|Chắc tôi vượt đèn đỏ. Tôi rất xin lỗi.
+Did you just run a red light?|Bạn vừa vượt đèn đỏ đấy à?|I'm sorry, officer. I thought it was yellow because the sun was in my eyes.|Tôi xin lỗi. Tôi tưởng đèn vàng, vì nắng chiếu vào mắt.
+Have you done this before?|Trước đây bạn có thế này không?|Never. I've driven for fifteen years, and this is my first big mistake.|Chưa bao giờ. Tôi lái xe mười lăm năm, đây là lỗi lớn đầu tiên.
+Why were you in such a hurry?|Sao bạn vội thế?|My daughter has waited at school for an hour, and she hates being last.|Con gái tôi chờ ở trường cả tiếng rồi, và nó ghét bị đón cuối cùng.
+The fine is thirty dollars. Do you understand why?|Tiền phạt ba mươi đô. Bạn hiểu vì sao không?|Yes, because somebody could get hurt. I've learned my lesson, officer.|Vâng, vì có thể có người bị thương. Tôi rút ra bài học rồi ạ.
+All right. Drive safely, and say sorry to her.|Được rồi. Lái cẩn thận, và xin lỗi cháu nhé.|Thank you. However, I think she's going to give me a much bigger fine.|Cảm ơn anh chị. Nhưng tôi nghĩ con bé sẽ phạt tôi nặng hơn nhiều.
+=fine:tiền phạt; ổn|run a red light:vượt đèn đỏ|in such a hurry:vội đến thế|learn my lesson:rút ra bài học|officer:cán bộ công an|speed limit:giới hạn tốc độ
+#Cuộc gọi lạ|A strange phone call
+>Hello, this is your bank. Can you tell me your password, please?|A lô, ngân hàng đây ạ. Bạn đọc mật khẩu cho tôi được không?|No, I can't, because real banks never ask that.|Không, vì ngân hàng thật không bao giờ hỏi thế.
+Someone says he's from your bank. What do you do?|Có người nói là gọi từ ngân hàng. Bạn làm gì?|I hang up and call the bank myself, because real banks never ask for passwords.|Tôi cúp máy rồi tự gọi ngân hàng, vì ngân hàng thật không bao giờ hỏi mật khẩu.
+Has this ever happened to you?|Bạn từng bị gọi thế chưa?|Yes. A man told me I won a car, and I've never entered a contest.|Rồi. Có người bảo tôi trúng ô tô, mà tôi đã dự thi cái gì đâu.
+What did you tell him?|Bạn nói gì với người đó?|I told him to keep the car and sell it to pay his phone bill.|Tôi bảo cứ giữ xe mà bán đi, lấy tiền trả hóa đơn điện thoại.
+Who do you worry about the most?|Bạn lo cho ai nhất?|My grandfather, because he's polite to everyone. We've put three rules on his phone.|Ông tôi, vì với ai ông cũng lịch sự. Cả nhà dán ba quy tắc lên điện thoại của ông.
+What is rule number one?|Quy tắc số một là gì?|If they say hurry, hang up. However, he still says goodbye to them first.|Ai giục nhanh lên thì cúp máy. Nhưng ông vẫn chào tạm biệt họ trước.
+=contest:cuộc thi|scammer:kẻ lừa đảo|rule number one:quy tắc số một|personal information:thông tin cá nhân|enter:tham gia; đi vào|ask for:hỏi xin
+#Phạt nặng có ích không|Do big fines work?
+>Let's talk about rules. Do you think a big fine can change people?|Mình nói về luật lệ nhé. Bạn nghĩ phạt nặng có thay đổi được người ta không?|I think so, because nobody likes to lose money.|Tôi nghĩ có, vì chẳng ai muốn mất tiền.
+Do you think big fines make people behave?|Bạn nghĩ phạt nặng có làm người ta chấp hành không?|I think they work for a while, because nobody wants to lose a month's pay.|Tôi nghĩ có tác dụng một thời gian, vì chẳng ai muốn mất một tháng lương.
+Is there a better way?|Có cách nào tốt hơn không?|Teaching helps more. However, it takes years, and a fine takes one minute.|Dạy bảo thì tốt hơn. Nhưng dạy mất nhiều năm, còn phạt chỉ mất một phút.
+Can you give me an example?|Bạn cho ví dụ được không?|Sure. Since the fine went up, almost everyone on my street has worn a helmet.|Được. Từ khi tăng tiền phạt, gần như ai ở phố tôi cũng đội mũ bảo hiểm.
+What about people who can't afford to pay?|Còn người không có tiền nộp thì sao?|I think they should clean a park instead. My cousin did, and he's changed a lot.|Tôi nghĩ nên cho họ dọn công viên. Anh họ tôi từng làm vậy, và thay đổi nhiều.
+Have you ever paid a fine yourself?|Bạn từng bị phạt chưa?|Once, for a library book. I loved it too much to bring it back.|Một lần, vì cuốn sách thư viện. Tôi mê quá nên không nỡ trả.
+=behave:cư xử|example:ví dụ|punishment:hình phạt|obey:tuân theo|law:luật|instead of:thay vì
+#Nói thật hay nói dối|Telling the truth
+>Tell me the truth. Have you ever told a small lie to make someone happy?|Nói thật nhé. Bạn từng nói dối một chút cho ai đó vui chưa?|Yes. I told my aunt that her cake was good.|Rồi. Tôi bảo cô là bánh ngon.
+Have you ever told a lie to be kind?|Bạn từng nói dối vì tử tế chưa?|Yes. I told my aunt I loved her cake, because she baked it all morning.|Rồi. Tôi bảo cô là bánh ngon lắm, vì cô nướng cả buổi sáng.
+Is that kind of lie okay?|Nói dối kiểu đó có sao không?|I think so. However, she's made the same cake for every birthday since then.|Tôi nghĩ không sao. Nhưng từ đó sinh nhật nào cô cũng làm đúng cái bánh ấy.
+What kind of lie is never okay?|Kiểu nói dối nào thì không bao giờ được?|A lie that takes something from someone, like money, time, or a choice.|Nói dối để lấy đi của ai đó thứ gì, như tiền, thời gian, hay quyền chọn.
+What do you do when a friend lies to you?|Bạn bè nói dối bạn thì bạn làm gì?|I ask why first. Most people lie because they're afraid, not because they're bad.|Tôi hỏi vì sao trước. Phần lớn người ta nói dối vì sợ, không phải vì xấu.
+Have you told me any lies today?|Hôm nay bạn nói dối tôi câu nào chưa?|Only one. I said your coffee was good. Do you still want the truth?|Có một câu. Tôi bảo cà phê của bạn ngon. Bạn còn muốn nghe sự thật không?
+=lie:lời nói dối; nằm|white lie:lời nói dối vô hại|honesty:sự thật thà|cheat:gian lận|the whole truth:toàn bộ sự thật|trust me:tin tôi đi
+#Đi một mình ban đêm|Walking home at night
+>It's late, and you're walking home alone. Are you okay?|Khuya rồi mà bạn đi bộ về một mình. Bạn ổn không?|Yes, I'm fine, because this street is very bright.|Ổn, vì phố này sáng lắm.
+Do you feel safe when you walk home at night?|Đi bộ về ban đêm bạn có thấy an toàn không?|Mostly, because I've known my street for years, and the noodle lady never sleeps.|Hầu như có, vì tôi quen phố mình bao năm, và cô bán mì chẳng bao giờ ngủ.
+What do you do to stay safe?|Bạn làm gì để an toàn?|I stay where there's light, and I've shared my location with my sister.|Tôi đi chỗ có đèn, và chia sẻ vị trí cho chị gái.
+Has anything ever scared you?|Có lần nào bạn sợ chưa?|Once, I heard steps behind me. However, it was only a dog with big feet.|Một lần tôi nghe tiếng bước chân sau lưng. Nhưng chỉ là con chó chân to.
+What would you tell a new student in the city?|Bạn sẽ dặn gì một sinh viên mới lên thành phố?|Learn which shops stay open late, because a bright shop is a good friend.|Hãy nhớ tiệm nào mở khuya, vì một tiệm sáng đèn là người bạn tốt.
+Should the city do more?|Thành phố có nên làm thêm gì không?|Yes. They've put new lights on our street, and now my mother goes jogging.|Có. Họ lắp đèn mới ở phố tôi, và giờ mẹ tôi đi chạy bộ.
+=location:vị trí|footstep:tiếng bước chân|lady:cô, quý bà|stay safe:giữ an toàn|well lit:đủ ánh sáng|alert:cảnh giác
+#Gọi khẩn cấp|An emergency call
+>Emergency services. Please stay calm and tell me, what has happened?|Tổng đài khẩn cấp nghe. Bạn bình tĩnh nói cho tôi biết, có chuyện gì?|There's been an accident. A man has fallen off his motorbike.|Có tai nạn. Một anh bị ngã xe máy.
+Emergency services. What has happened?|Tổng đài khẩn cấp nghe. Có chuyện gì ạ?|There's been an accident on the old bridge. A man has fallen off his motorbike.|Có tai nạn trên cầu cũ. Một anh bị ngã xe máy.
+Is he awake? Is he breathing?|Anh ấy tỉnh không? Còn thở không?|Yes, he's awake, and he's talking. However, he says he can't move his leg.|Có, anh ấy tỉnh và nói được. Nhưng anh bảo không cử động được chân.
+Don't move him. Where exactly are you?|Đừng dịch chuyển anh ấy. Bạn đang ở chính xác chỗ nào?|We're on the north side, next to a blue gas station. I've stopped the traffic.|Chúng tôi ở phía bắc cầu, cạnh trạm xăng màu xanh. Tôi đã chặn xe lại.
+Help is coming in ten minutes. Can you stay with him?|Mười phút nữa xe tới. Bạn ở lại với anh ấy được không?|Of course. I've put my jacket over him, because he feels very cold.|Tất nhiên. Tôi đắp áo khoác cho anh ấy rồi, vì người anh lạnh lắm.
+You're doing great. What is his name?|Bạn làm tốt lắm. Anh ấy tên gì?|His name is Nam, and he's asking about his eggs. I think that's a good sign.|Anh ấy tên Nam, và đang hỏi mấy quả trứng của mình. Tôi nghĩ thế là dấu hiệu tốt.
+=ambulance:xe cứu thương|north:phía bắc|first aid:sơ cứu|a good sign:dấu hiệu tốt|fall off:ngã khỏi|unconscious:bất tỉnh
+@Xã hội và chính sách|Society|xa-hoi
+#Đi làm giấy tờ|At the public office
+>Good morning. Please take a seat. What do you need today?|Chào bạn. Mời ngồi. Hôm nay bạn cần làm gì?|I've moved, so I need to change my address.|Tôi mới chuyển nhà nên cần đổi địa chỉ.
+Good morning. What can I help you with?|Chào bạn. Tôi giúp gì được ạ?|Hello. I've moved to a new apartment, so I need to change my address.|Chào anh chị. Tôi chuyển sang căn hộ mới nên cần đổi địa chỉ.
+Have you filled in this form?|Bạn điền tờ đơn này chưa?|Yes, I have. However, I wasn't sure about line six, so I left it empty.|Tôi điền rồi. Nhưng dòng sáu tôi không chắc nên để trống.
+No problem. Do you have your ID with you?|Không sao. Bạn có mang giấy tờ tùy thân không?|Here it is. Please don't look at the photo, because I was sick that day.|Đây ạ. Xin đừng nhìn ảnh, vì hôm chụp tôi bị ốm.
+It'll be ready on Thursday. Can you come back?|Thứ Năm có kết quả. Bạn quay lại được không?|Yes, of course. I've never done this before. Can I do it online next time?|Được ạ. Tôi chưa làm việc này bao giờ. Lần sau tôi làm trên mạng được không?
+You can! It only takes five minutes.|Được chứ! Chỉ mất năm phút thôi.|Five minutes? I've spent my whole morning here! Well, at least I've met you.|Năm phút á? Tôi mất cả buổi sáng ở đây! Thôi, ít ra cũng được gặp anh chị.
+=form:tờ đơn|fill in:điền vào|public office:cơ quan công|document:giấy tờ|signature:chữ ký|official:cán bộ; chính thức
+#Những ngày nghỉ lễ|Public holidays
+>A holiday is coming soon! What are you going to do?|Sắp tới ngày nghỉ lễ rồi! Bạn định làm gì?|I'm going home, because my whole family will be there.|Tôi về quê, vì cả nhà sẽ có mặt.
+Do you get many public holidays?|Bạn có được nghỉ nhiều ngày lễ không?|Not many, so I've already planned what I'm going to eat on each one.|Không nhiều, nên tôi đã tính sẵn ngày nào ăn gì.
+Would you like more of them?|Bạn có muốn thêm không?|Yes, because I always need one more day to rest from the holiday itself.|Có, vì lúc nào tôi cũng cần thêm một ngày để nghỉ sau kỳ nghỉ.
+What do people do on those days?|Mấy ngày đó người ta làm gì?|Half of the city goes home, and the other half finally finds a parking space.|Một nửa thành phố về quê, nửa còn lại cuối cùng cũng tìm được chỗ đậu xe.
+Do you like busy holidays or quiet ones?|Bạn thích ngày lễ đông vui hay yên tĩnh?|Quiet ones. However, there are seven children in my family, so I've never had one.|Yên tĩnh. Nhưng nhà tôi có bảy đứa trẻ, nên chưa bao giờ được thế.
+If you could add a new holiday, what would it be?|Nếu được thêm một ngày lễ, bạn chọn ngày gì?|A day for neighbors. We live so close, but some of us have never said hello.|Ngày hàng xóm. Sống sát nhau thế mà có người chưa từng chào nhau.
+=public holiday:ngày nghỉ lễ|the other half:nửa còn lại|national:thuộc quốc gia|celebrate:ăn mừng|long weekend:cuối tuần nghỉ dài|already:đã, rồi
+#Thuế để làm gì|What taxes are for
+>Let's talk about taxes, but not in a boring way. What do you want your tax money to build?|Mình nói về thuế, nhưng đừng nói cho chán nhé. Bạn muốn tiền thuế của mình xây gì?|I want it to build a park for children.|Tôi muốn xây công viên cho trẻ con.
+Do you mind paying taxes?|Bạn có ngại đóng thuế không?|Nobody loves it. However, I think of it as sharing one very big meal.|Chẳng ai mê cả. Nhưng tôi xem nó như góp chung một bữa cơm thật to.
+What do you mean by that?|Ý bạn là sao?|Everyone puts something in, and then we all get roads, schools, and hospitals.|Ai cũng góp một ít, rồi tất cả có đường, trường học và bệnh viện.
+Have you seen your taxes at work?|Bạn có thấy tiền thuế của mình có ích không?|Yes. They've built a new bridge near us, and my trip is ten minutes shorter.|Có. Họ xây cây cầu mới gần nhà, và tôi đi nhanh hơn mười phút.
+Where should more of the money go?|Theo bạn nên dành thêm tiền cho đâu?|I think it should go to small schools, because children can't wait.|Tôi nghĩ nên cho mấy trường nhỏ, vì trẻ con không chờ được.
+Would you like to know where the money goes?|Bạn có muốn biết tiền đi đâu không?|I would! If I know what a streetlight costs, I'll be nicer to it.|Muốn chứ! Biết một cột đèn đường giá bao nhiêu, tôi sẽ tử tế với nó hơn.
+=tax:thuế|think of it as:xem nó như|public school:trường công|shorter:ngắn hơn|government:chính phủ|put in:góp vào
+#Cấm hút thuốc|No smoking here
+>This cafe doesn't let people smoke inside anymore. Is that a good idea?|Quán này không cho hút thuốc bên trong nữa. Bạn thấy có hay không?|Yes, because everyone wants clean air.|Hay, vì ai cũng muốn không khí sạch.
+Did you see the new sign in the cafe?|Bạn thấy tấm biển mới trong quán chưa?|Yes, no smoking inside. I think it's fair, because the air belongs to everyone.|Rồi, cấm hút thuốc bên trong. Tôi thấy hợp lý, vì không khí là của mọi người.
+Are the smokers angry about it?|Người hút thuốc có bực không?|Some were at first. However, they've made new friends outside in the garden.|Lúc đầu có người bực. Nhưng họ kết bạn mới ngoài vườn rồi.
+Should people smoke at bus stops?|Có nên hút thuốc ở trạm xe buýt không?|I don't think so, because children wait there, and they can't just walk away.|Tôi nghĩ không, vì trẻ con chờ ở đó, chúng đâu bỏ đi được.
+Do rules like this really help?|Quy định như vậy có ích thật không?|They do. My uncle has smoked less since his favorite noodle shop banned it.|Có. Chú tôi hút ít hẳn từ khi quán mì chú mê cấm thuốc.
+What would help him stop completely?|Điều gì giúp chú bỏ hẳn?|His granddaughter, I think. She's drawn a picture of him without any smoke.|Chắc là cháu gái của chú. Con bé vẽ chú mà không có tí khói nào.
+=ban:cấm|smoker:người hút thuốc|no smoking:cấm hút thuốc|walk away:bỏ đi|granddaughter:cháu gái (của ông bà)|public place:nơi công cộng
+#Tuổi nghỉ hưu|When should we retire?
+>Let's talk about work and age. When do you want to stop working?|Mình nói về công việc và tuổi tác nhé. Bao giờ bạn muốn nghỉ làm?|I want to stop at sixty, because I'd like to travel.|Tôi muốn nghỉ lúc sáu mươi, vì tôi thích đi đây đi đó.
+When do you think people should stop working?|Theo bạn bao nhiêu tuổi thì nên nghỉ làm?|I think it depends on the job, because a builder's back gets old sooner.|Tôi nghĩ tùy nghề, vì cái lưng thợ xây già sớm hơn.
+Is your father still working?|Bố bạn còn đi làm không?|Yes, he's sixty-three, and he's fixed radios in the same shop all his life.|Còn, bố sáu mươi ba, và cả đời sửa đài trong đúng một tiệm.
+Does he want to stop?|Bố có muốn nghỉ không?|He says yes every Monday. However, by Friday, he's bought some more tools.|Thứ Hai nào bố cũng bảo muốn. Nhưng tới thứ Sáu bố lại mua thêm đồ nghề.
+What will he do when he stops?|Nghỉ rồi bố sẽ làm gì?|He's promised my mother a long trip, because they've never seen snow.|Bố hứa đưa mẹ đi chơi xa, vì hai người chưa từng thấy tuyết.
+What would you like to do at sixty?|Tới sáu mươi bạn muốn làm gì?|I'd like to work in the morning and teach children to cook in the afternoon.|Tôi muốn làm việc buổi sáng, buổi chiều dạy trẻ con nấu ăn.
+=it depends:còn tùy|builder:thợ xây|all his life:cả đời ông ấy|sooner:sớm hơn|workplace:nơi làm việc|hobby:sở thích
+#Cơ hội như nhau|Equal chances
+>Let's talk about boys and girls today. What was different when your grandparents were young?|Hôm nay mình nói về con trai và con gái nhé. Hồi ông bà bạn còn trẻ có gì khác?|Many girls had to leave school early.|Nhiều cô gái phải nghỉ học sớm.
+Do boys and girls have the same chances today?|Giờ con trai con gái có cơ hội như nhau không?|More than before. My grandmother left school at nine, and my sister is an engineer.|Hơn ngày xưa. Bà tôi nghỉ học lúc chín tuổi, còn chị tôi là kỹ sư.
+What has changed the most?|Điều gì thay đổi nhiều nhất?|Families have changed. Now parents are just as happy when a girl is born.|Gia đình thay đổi. Giờ sinh con gái bố mẹ cũng vui như vậy.
+Is there still something unfair?|Còn gì chưa công bằng không?|Yes. In interviews, people have asked my sister about children, but never my brother.|Còn. Phỏng vấn xin việc, người ta hỏi chị tôi chuyện con cái, chứ chưa hỏi anh tôi bao giờ.
+What can parents do at home?|Ở nhà bố mẹ làm được gì?|Give every child the same chores, because a broom doesn't know who is holding it.|Giao việc nhà như nhau cho mọi đứa, vì cây chổi đâu biết ai đang cầm nó.
+Have you ever changed your mind about this?|Bạn từng đổi suy nghĩ về chuyện này chưa?|I have. I thought plumbers were always men. Then Lan came and fixed everything.|Rồi. Tôi cứ tưởng thợ sửa ống nước toàn là nam. Rồi chị Lan tới sửa xong hết.
+=equal:bằng nhau, bình đẳng|unfair:không công bằng|chore:việc vặt trong nhà|be born:được sinh ra|plumber:thợ sửa ống nước|chance:cơ hội
+#Ai rửa bát tối nay|Who does the dishes?
+>Dinner was great, but look at all those dishes! Who is going to wash them?|Bữa tối ngon lắm, nhưng nhìn đống bát kìa! Ai rửa đây?|It's my son's turn, because I've cooked.|Tới lượt con trai tôi, vì tôi nấu rồi.
+Who does the housework in your home?|Nhà bạn ai làm việc nhà?|We all do. We've made a list, because nobody could agree without one.|Ai cũng làm. Cả nhà lập danh sách, vì không có nó thì chẳng ai chịu ai.
+What is your job on the list?|Phần của bạn trong danh sách là gì?|I cook, and I take out the trash. My son folds clothes into strange shapes.|Tôi nấu ăn và đổ rác. Con trai tôi gấp quần áo thành mấy hình kỳ lạ.
+Did it always work like this?|Từ trước tới giờ vẫn thế à?|No. My mother did everything for twenty years, and she never sat down first.|Không. Mẹ tôi làm hết suốt hai mươi năm, và chưa bao giờ được ngồi trước.
+What made your family change?|Điều gì làm cả nhà thay đổi?|She went away for a week. We've never been so hungry or so sorry.|Mẹ đi vắng một tuần. Chưa bao giờ cả nhà đói và hối hận đến thế.
+Is the list fair now?|Giờ danh sách công bằng chưa?|I think so. However, the cat still hasn't done anything on it.|Tôi nghĩ rồi. Nhưng con mèo vẫn chưa làm việc nào.
+=shape:hình dạng|do the dishes:rửa bát|agree on:thống nhất về|divide:chia|equally:đều nhau|go away for a week:đi vắng một tuần
+#Cùng việc, cùng lương|Same work, same pay
+>Two people do the same job, but one gets less. What do you think about that?|Hai người làm cùng một việc mà một người lương thấp hơn. Bạn nghĩ sao?|I think it's unfair, because the work is the same.|Tôi thấy không công bằng, vì việc như nhau.
+Should two people with the same job get the same pay?|Cùng một việc thì có nên trả lương bằng nhau?|Yes, because the work doesn't know if you're a man or a woman.|Nên, vì công việc đâu biết bạn là đàn ông hay phụ nữ.
+Is it like that where you work?|Chỗ bạn làm có như vậy không?|Now it is. Our boss has put all the pay levels up on the wall.|Giờ thì có. Sếp dán hết các mức lương lên tường.
+How did people react?|Mọi người phản ứng thế nào?|It was a very quiet lunch. However, two women got a raise that same week.|Bữa trưa hôm đó im lắm. Nhưng ngay tuần đó hai chị được tăng lương.
+What if someone works much harder?|Nếu có người làm chăm hơn hẳn thì sao?|Then they should earn more. I think the rules just have to be clear.|Thì họ nên được nhiều hơn. Tôi nghĩ chỉ cần quy định rõ ràng.
+Have you ever asked for more money?|Bạn từng xin tăng lương chưa?|Once. I practiced with my dog first, because he's always agreed with me.|Một lần. Tôi tập với con chó trước, vì nó lúc nào cũng đồng ý với tôi.
+=get a raise:được tăng lương|react:phản ứng|pay level:mức lương|man:đàn ông|woman:phụ nữ|equal pay:trả lương bằng nhau
+#Một thành phố cho mọi người|A city for everyone
+>Imagine you use a wheelchair for one day in your city. What would be the hardest part?|Thử tưởng tượng một ngày bạn đi xe lăn trong thành phố. Điều gì sẽ khó nhất?|The steps, because every shop has them.|Bậc thềm, vì tiệm nào cũng có.
+What is hard for people in wheelchairs in your city?|Ở thành phố bạn, người đi xe lăn gặp khó gì?|The steps. My friend Minh has lived here for years, and he can't enter his own bank.|Bậc thềm. Bạn tôi tên Minh sống ở đây bao năm mà không vào nổi ngân hàng của mình.
+Has anything become better?|Có gì khá hơn không?|Yes, the new buses have a ramp. However, the driver has to remember to use it.|Có, xe buýt mới có dốc lên xuống. Nhưng bác tài phải nhớ hạ nó xuống.
+What can shop owners do?|Chủ tiệm làm được gì?|They can build a small ramp. It costs less than a sign and brings in more people.|Họ có thể làm một cái dốc nhỏ. Rẻ hơn cái biển hiệu mà thêm được khách.
+How should we offer help?|Mình nên giúp thế nào?|Ask first and listen, because people know what they need better than we do.|Hỏi trước và lắng nghe, vì họ biết mình cần gì rõ hơn ta.
+What has your friend taught you?|Bạn ấy dạy bạn điều gì?|He's taught me that the problem was never his legs. It was always our stairs.|Cậu ấy cho tôi hiểu vấn đề chưa bao giờ là đôi chân cậu. Mà là cầu thang của chúng ta.
+=wheelchair:xe lăn|ramp:dốc lên xuống|disability:khuyết tật|accessible:dễ tiếp cận|blind:khiếm thị|bring in:thu hút
+#Làm tình nguyện|Being a volunteer
+>We're cooking for the hospital this Sunday. Would you like to help?|Chủ nhật này nhóm mình nấu ăn cho bệnh viện. Bạn giúp một tay không?|Yes! I've never done it before, but I can cook rice.|Có! Tôi chưa làm bao giờ, nhưng tôi biết nấu cơm.
+Do you ever do volunteer work?|Bạn có làm tình nguyện không?|Yes, I've cooked for a children's hospital every second Sunday for two years.|Có, hai năm nay cứ cách tuần Chủ nhật tôi nấu ăn cho bệnh viện nhi.
+Why did you start?|Sao bạn bắt đầu?|Someone once cooked for my family there. I think I'm just returning the bowl.|Từng có người nấu cho gia đình tôi ở đó. Tôi nghĩ mình chỉ đang trả lại cái bát.
+What do you cook for so many people?|Đông thế bạn nấu món gì?|Rice porridge, because everyone can eat it. We've made about nine thousand bowls.|Cháo, vì ai cũng ăn được. Chúng tôi nấu chừng chín nghìn bát rồi.
+What makes you come back?|Điều gì làm bạn quay lại?|A little boy told me mine is better than his mother's. It's our secret.|Một cậu bé bảo cháo của tôi ngon hơn của mẹ. Đó là bí mật giữa hai chúng tôi.
+How can I join?|Tôi tham gia thế nào được?|Come at five with clean hands. However, be careful, because nobody comes only once.|Năm giờ tới, nhớ rửa tay sạch. Nhưng cẩn thận, vì chưa ai chỉ tới một lần.
+=every second Sunday:cách tuần một Chủ nhật|charity:từ thiện|in return:đáp lại|meaningful:có ý nghĩa|give back:đền đáp lại|hand out:phát cho mọi người
+#Trường học cho mọi đứa trẻ|A school for every child
+>Let's talk about schools. What do you think every child should have?|Mình nói về trường học nhé. Theo bạn đứa trẻ nào cũng nên có gì?|I think every child should have books and a good lunch.|Tôi nghĩ đứa nào cũng nên có sách và bữa trưa ngon.
+Is school free where you live?|Chỗ bạn đi học có miễn phí không?|The classes are free now. However, books and bus tickets still cost money.|Giờ học thì miễn phí. Nhưng sách vở và vé xe vẫn tốn tiền.
+Why do some children stop going?|Sao vẫn có em bỏ học?|Some have to help their parents, because the school is far and money is short.|Có em phải phụ bố mẹ, vì trường xa mà nhà thì thiếu tiền.
+Have you seen anything that helps?|Bạn thấy điều gì có ích chưa?|Yes. Our town has started free lunches, and the classrooms have been full since then.|Rồi. Thị trấn tôi có bữa trưa miễn phí, và từ đó lớp nào cũng đầy.
+What was your school like?|Trường của bạn ngày xưa thế nào?|It had four walls and one small fan. I've never learned so much in my life.|Có bốn bức tường và một cái quạt nhỏ. Cả đời tôi chưa bao giờ học được nhiều như thế.
+What does every child need most?|Đứa trẻ nào cũng cần gì nhất?|I think they need one adult who believes in them. Who was that person for you?|Tôi nghĩ cần một người lớn tin vào chúng. Với bạn, người đó là ai?
+=education:giáo dục|adult:người lớn|believe in:tin tưởng vào|free lunch:bữa trưa miễn phí|attend:đi học, tham dự|drop out:bỏ học
+@Nhìn lại một năm|Looking back|nhin-lai
+#Đồng ý hay không|Agreeing and disagreeing
+>Let's disagree today! I think cats are better than dogs. What do you think?|Hôm nay mình thử bất đồng nhé! Tôi nghĩ mèo hơn chó. Bạn nghĩ sao?|I don't agree, because my dog waits for me every day.|Tôi không đồng ý, vì con chó nhà tôi ngày nào cũng chờ tôi.
+I think winter is the best season. Do you agree?|Tôi nghĩ mùa đông là mùa đẹp nhất. Bạn đồng ý không?|I see your point. However, I like spring more, because my laundry gets dry.|Tôi hiểu ý bạn. Nhưng tôi thích mùa xuân hơn, vì quần áo phơi khô được.
+But winter food is so good!|Nhưng đồ ăn mùa đông ngon mà!|That's true, and I've eaten three bowls of hot noodles this week to prove it.|Đúng thế, và tuần này tôi ăn ba bát mì nóng để chứng minh.
+So you agree with me?|Vậy là bạn đồng ý với tôi?|I agree about the noodles. I just don't agree about getting up in the cold.|Tôi đồng ý về món mì. Chỉ không đồng ý chuyện dậy lúc trời lạnh.
+Fair enough. What about summer?|Nghe cũng có lý. Còn mùa hè?|I'm not sure. It's too hot, but I've had my best memories in summer.|Tôi không chắc. Nóng quá, nhưng kỷ niệm đẹp nhất của tôi đều vào mùa hè.
+Can we be friends if we disagree?|Không đồng ý thì mình còn làm bạn được không?|Of course. I think we've become better friends because we argue so nicely.|Tất nhiên. Tôi nghĩ mình thân hơn vì cãi nhau dễ thương thế này.
+=season:mùa|I see your point:tôi hiểu ý bạn|prove:chứng minh|fair enough:nghe cũng có lý|nicely:một cách dễ thương|on the other hand:mặt khác
+#Nói lý do và ví dụ|Giving reasons and examples
+>I want to buy a boat, but I live in the city. Can you give me one reason to say no?|Tôi muốn mua thuyền, mà tôi sống ở thành phố. Bạn cho tôi một lý do để thôi đi?|Yes. For example, where are you going to put it?|Có. Ví dụ, bạn định để nó ở đâu?
+Should we eat out or cook tonight?|Tối nay mình ăn ngoài hay nấu?|I think we should cook, because we've eaten out four times this week.|Tôi nghĩ nên nấu, vì tuần này mình ăn ngoài bốn lần rồi.
+Give me one more reason.|Cho tôi thêm một lý do nữa.|Our food is getting old. For example, that cabbage has been here since Monday.|Đồ ăn nhà mình sắp hỏng. Ví dụ cái bắp cải kia nằm đây từ thứ Hai.
+But I'm tired, and I hate doing dishes.|Nhưng tôi mệt, mà tôi ghét rửa bát.|I understand. However, if we cook, I'll wash everything, and you'll choose the music.|Tôi hiểu. Nhưng nếu nấu thì tôi rửa hết, còn bạn chọn nhạc.
+Hmm. That's a strong argument.|Ừm. Lý lẽ vững đấy.|There's one more thing. I've bought your favorite dessert, so the choice is yours.|Còn một điều nữa. Tôi mua món tráng miệng bạn thích rồi, tùy bạn quyết.
+All right, you win. How did you get so good at this?|Thôi được, bạn thắng. Sao bạn giỏi khoản này thế?|I've talked in English every day this year, and I've learned to say because.|Cả năm nay ngày nào tôi cũng nói tiếng Anh, và tôi học được cách nói chữ vì.
+=for example:ví dụ|cabbage:bắp cải|convince:thuyết phục cho tin|one more thing:còn một điều nữa|strong argument:lý lẽ vững|in short:tóm lại
+#Điều tôi học được|What I've learned
+>The year is almost over. What is one thing you've learned?|Sắp hết năm rồi. Bạn học được điều gì?|I've learned that five minutes a day is enough to start.|Tôi học được rằng năm phút mỗi ngày là đủ để bắt đầu.
+What is the biggest thing you've learned this year?|Điều lớn nhất bạn học được năm nay là gì?|I've learned that small things every day beat one big thing on Sunday.|Tôi học được rằng mỗi ngày một chút hơn hẳn một lần thật nhiều vào Chủ nhật.
+How did you find that out?|Sao bạn nhận ra điều đó?|In January, I studied for five hours one Sunday, and by Monday it was gone.|Hồi tháng Một, có Chủ nhật tôi học năm tiếng, tới thứ Hai là quên sạch.
+What have you learned about other people?|Bạn hiểu thêm gì về người khác?|I think everyone is carrying something, because my cheerful boss cried in the elevator.|Tôi nghĩ ai cũng mang nặng điều gì đó, vì sếp vui tính của tôi đã khóc trong thang máy.
+And about yourself?|Còn về bản thân bạn?|I'm braver than I thought. However, I'm still afraid of my uncle's rooster.|Tôi bạo dạn hơn mình tưởng. Nhưng tôi vẫn sợ con gà trống của chú.
+What do you want to learn next?|Tiếp theo bạn muốn học gì?|I want to learn to rest without feeling bad, because I've never been good at it.|Tôi muốn học cách nghỉ mà không thấy có lỗi, vì tôi chưa bao giờ giỏi khoản đó.
+=realize:nhận ra|feel guilty:thấy có lỗi|about myself:về bản thân tôi|life lesson:bài học cuộc sống|braver:can đảm hơn|little by little:từng chút một
+#Giáng sinh|Christmas
+>Merry Christmas! I've got a hat for you. What are you doing today?|Giáng sinh vui vẻ! Tôi có cái mũ tặng bạn đây. Hôm nay bạn làm gì?|Merry Christmas! I'm having dinner with my family.|Giáng sinh vui vẻ! Tôi ăn tối cùng gia đình.
+Merry Christmas! What are you doing today?|Giáng sinh vui vẻ! Hôm nay bạn làm gì?|Merry Christmas! We've decorated a banana tree, because we don't have a pine tree.|Giáng sinh vui vẻ! Nhà tôi trang trí cây chuối, vì không có cây thông.
+A banana tree? Does it look good?|Cây chuối á? Trông có đẹp không?|It looks tired but happy. The children have put a sock on every leaf.|Trông nó mệt mà vui. Bọn trẻ treo lên mỗi tàu lá một chiếc tất.
+Is Christmas a big day where you live?|Chỗ bạn Giáng sinh có lớn không?|It's not a day off. However, the whole city goes out to take pictures.|Không được nghỉ. Nhưng cả thành phố đổ ra đường chụp ảnh.
+What did you get for your family?|Bạn tặng gì cho cả nhà?|I've wrapped nine small gifts, but I've forgotten what is in four of them.|Tôi gói chín món quà nhỏ, nhưng quên mất bốn món trong đó là gì.
+What do you wish for this year?|Năm nay bạn ước điều gì?|I wish for good health and one quiet night. What about you?|Tôi ước sức khỏe tốt và một đêm yên tĩnh. Còn bạn?
+=christmas:Giáng sinh|merry:vui vẻ|santa claus:ông già Noel|wish for:ước có|christmas tree:cây thông Noel|christmas eve:đêm Giáng sinh
+#Khoảnh khắc đẹp nhất|The best moment of the year
+>Let's look at your photos from this year. Which one makes you smile?|Mình xem lại ảnh năm nay của bạn nhé. Tấm nào làm bạn cười?|This one. I was eating a mango with my father.|Tấm này. Tôi đang ăn xoài với bố.
+What was your best moment this year?|Khoảnh khắc đẹp nhất năm nay của bạn là gì?|It was a small one. My father and I sat on the step and shared a mango.|Một khoảnh khắc nhỏ thôi. Bố với tôi ngồi trên bậc thềm chia nhau quả xoài.
+Why did you choose that one?|Sao bạn chọn khoảnh khắc đó?|Because he's been busy all his life, and that day he had no plans.|Vì cả đời bố bận rộn, mà hôm đó bố chẳng có việc gì.
+What did you two talk about?|Hai người nói chuyện gì?|Only about the mango, for twenty minutes. I've never had a better conversation.|Chỉ nói về quả xoài, suốt hai mươi phút. Tôi chưa từng có cuộc trò chuyện nào hay hơn.
+Did you take a photo of it?|Bạn có chụp ảnh lại không?|No. However, I've written it all down, because a phone can't save a smell.|Không. Nhưng tôi viết lại hết, vì điện thoại đâu lưu được mùi hương.
+And what was the funniest moment?|Còn khoảnh khắc buồn cười nhất?|I said good night, darling, to my boss on the phone. We've never talked about it.|Tôi lỡ nói chúc ngủ ngon, cưng ơi với sếp qua điện thoại. Hai người chưa bao giờ nhắc lại.
+=darling:cưng, người yêu dấu|unforgettable:không thể quên|highlight:điểm sáng nhất|precious:quý giá|treasure:trân quý; kho báu|the best memory:kỷ niệm đẹp nhất
+#Điều khó nhất năm nay|The hardest part of my year
+>Every year has a hard part. Do you want to tell me about yours?|Năm nào cũng có lúc khó khăn. Bạn muốn kể tôi nghe chuyện của bạn không?|My mother was ill, and I was far from home.|Mẹ tôi ốm, mà tôi thì ở xa nhà.
+What was the hardest part of this year for you?|Năm nay điều gì khó nhất với bạn?|My mother was ill in the spring, and I've never felt so far from home.|Mùa xuân mẹ tôi ốm, và chưa bao giờ tôi thấy mình xa nhà đến thế.
+How did you get through it?|Bạn vượt qua thế nào?|One day at a time. My friends brought me food, because I kept forgetting to eat.|Từng ngày một. Bạn bè mang đồ ăn tới, vì tôi cứ quên ăn.
+How is she doing now?|Giờ mẹ thế nào rồi?|She's much better. She's started to give orders again, so we're all happy.|Mẹ khỏe nhiều rồi. Mẹ lại bắt đầu ra lệnh, nên cả nhà vui lắm.
+Did it change you?|Chuyện đó có làm bạn thay đổi không?|Yes. I've called her every single evening since then, even when I have no news.|Có. Từ đó tối nào tôi cũng gọi cho mẹ, kể cả khi không có chuyện gì.
+What would you say to someone in a hard time?|Bạn sẽ nói gì với người đang gặp lúc khó khăn?|I'd say, you don't have to be strong all day. Just be here tomorrow.|Tôi sẽ nói, bạn không cần mạnh mẽ cả ngày đâu. Chỉ cần mai bạn vẫn ở đây.
+=ill:ốm|get through:vượt qua|one day at a time:từng ngày một|a hard time:lúc khó khăn|recover:hồi phục|strength:sức mạnh
+#Người tôi muốn cảm ơn|Someone I want to thank
+>Let's say thank you to someone today. Who has been kind to you this year?|Hôm nay mình cảm ơn một ai đó nhé. Năm nay ai đã tốt với bạn?|The lady at the noodle shop has been very kind to me.|Cô bán mì rất tốt với tôi.
+Who do you want to thank this year?|Năm nay bạn muốn cảm ơn ai?|The lady at the noodle shop, because she's asked about my day every morning.|Cô bán mì, vì sáng nào cô cũng hỏi han tôi.
+What did she do on your worst day?|Hôm tệ nhất của bạn cô ấy làm gì?|She put an extra egg in my bowl and said nothing about my red eyes.|Cô bỏ thêm một quả trứng vào bát tôi, và không nói gì về đôi mắt đỏ hoe.
+Have you thanked her yet?|Bạn cảm ơn cô ấy chưa?|Not yet. I've bought her some flowers. However, I'm a little shy about it.|Chưa. Tôi mua hoa cho cô rồi. Nhưng tôi hơi ngại.
+What are you going to say to her?|Bạn sẽ nói gì với cô?|I'll say, you've fed me two hundred times, and you've never once looked tired.|Tôi sẽ nói, cô nấu cho tôi hai trăm bữa, mà chưa một lần tỏ ra mệt.
+That's beautiful. Should I thank someone, too?|Hay quá. Tôi có nên cảm ơn ai không?|I think you should, because it takes a minute, and people keep it for years.|Tôi nghĩ nên, vì chỉ mất một phút mà người ta nhớ nhiều năm.
+=say thank you:nói lời cảm ơn|never once:chưa một lần|gratitude:lòng biết ơn|bouquet:bó hoa|mean a lot to me:rất có ý nghĩa với tôi|thank-you note:thư cảm ơn
+#Tiếng Anh sau một năm|My English after one year
+>Do you remember our first talk in January? What has changed since then?|Bạn còn nhớ lần đầu mình nói chuyện hồi tháng Một không? Từ đó tới giờ có gì thay đổi?|I've become braver, and I speak faster now.|Tôi bạo dạn hơn, và giờ nói nhanh hơn.
+How has your English changed this year?|Năm nay tiếng Anh của bạn thay đổi thế nào?|In January, I was afraid to say hello. Now I've joked with a taxi driver.|Hồi tháng Một tôi sợ cả nói lời chào. Giờ tôi đã đùa được với bác tài taxi.
+What made the biggest difference?|Điều gì giúp nhiều nhất?|Talking every day, because my mouth has learned to go before my head.|Ngày nào cũng nói, vì miệng tôi đã quen đi trước cái đầu.
+What is still hard for you?|Còn gì khó với bạn?|Fast movies. However, I've stopped reading every line, and I laugh on time now.|Phim nói nhanh. Nhưng tôi thôi đọc từng dòng phụ đề, và giờ cười đúng lúc rồi.
+What can you say now that you couldn't say in January?|Giờ bạn nói được gì mà hồi tháng Một chưa nói được?|I can say, I think you're wrong, and then give three very polite reasons.|Tôi nói được, tôi nghĩ bạn sai rồi, rồi đưa ra ba lý do rất lịch sự.
+Are you proud of yourself?|Bạn có tự hào về mình không?|I am. I've made a thousand mistakes, and every one of them was in English.|Có. Tôi mắc cả nghìn lỗi, và lỗi nào cũng bằng tiếng Anh.
+=make progress:tiến bộ|joke with:đùa với|come naturally:tự nhiên tuôn ra|think in English:nghĩ bằng tiếng Anh|a thousand:một nghìn|in the beginning:hồi đầu
+#Năm sau tôi sẽ|Hopes for the new year
+>Tomorrow is the last day of the year! What do you hope for next year?|Mai là ngày cuối năm rồi! Bạn mong gì ở năm sau?|I hope to speak English with new friends.|Tôi mong được nói tiếng Anh với bạn mới.
+What do you want to keep from this year?|Bạn muốn giữ lại điều gì của năm nay?|I want to keep my morning walks, because they've fixed more than my back.|Tôi muốn giữ những buổi đi bộ sáng, vì chúng chữa được nhiều thứ hơn cái lưng.
+What do you want to leave behind?|Bạn muốn bỏ lại điều gì?|My habit of saying tomorrow. I've said it to my bicycle since June.|Thói quen hẹn để mai. Tôi hẹn chiếc xe đạp từ tháng Sáu tới giờ.
+Where do you hope to go?|Bạn mong được đi đâu?|I hope to go somewhere I can't read the signs and still order lunch.|Tôi mong tới nơi không đọc nổi biển hiệu mà vẫn gọi được bữa trưa.
+What will you do in the first week?|Tuần đầu tiên bạn sẽ làm gì?|I'll call three old friends. However, I'll call them before ten this time.|Tôi sẽ gọi cho ba người bạn cũ. Nhưng lần này sẽ gọi trước mười giờ.
+Will you still talk with me next year?|Năm sau bạn còn nói chuyện với tôi chứ?|Of course! We've only just started. What should we talk about first?|Tất nhiên! Mình chỉ mới bắt đầu thôi. Đầu tiên mình nói chuyện gì nhỉ?
+=leave behind:bỏ lại|only just:chỉ vừa mới|a fresh start:khởi đầu mới|the year ahead:năm phía trước|wish list:danh sách mong muốn|new year's eve:đêm giao thừa
+#Một năm trong một phút|My year in one minute
+>It's the last day of the year, and you made it! Are you ready to tell me your whole year in one minute?|Hôm nay là ngày cuối năm, và bạn đã đi hết chặng đường! Bạn sẵn sàng kể cả năm trong một phút chưa?|Yes! It started slowly, but I've never stopped.|Rồi! Lúc đầu chậm, nhưng tôi chưa bao giờ dừng lại.
+Can you tell me about your year in one minute?|Bạn kể một năm của mình trong một phút được không?|I'll try! I've worked hard, I've laughed a lot, and I've lost four umbrellas.|Để tôi thử! Tôi làm việc chăm, cười thật nhiều, và mất bốn cái ô.
+How did it start?|Năm bắt đầu thế nào?|It started slowly, because I was shy, and I only knew a few words.|Bắt đầu chậm rãi, vì tôi nhút nhát và chỉ biết vài từ.
+What happened in the middle?|Giữa năm có chuyện gì?|I traveled, got sick, got better, and learned to cook one perfect soup.|Tôi đi chơi, bị ốm, khỏe lại, và học nấu được một món canh hoàn hảo.
+And how does it end?|Còn kết thúc thế nào?|It ends here, with you. I've never spoken this much English in my life.|Kết thúc ở đây, cùng bạn. Cả đời tôi chưa bao giờ nói tiếng Anh nhiều thế này.
+Happy New Year! Do you have any last words?|Chúc mừng năm mới! Bạn có lời cuối nào không?|Thank you for listening. However, this isn't the end. See you tomorrow!|Cảm ơn bạn đã lắng nghe. Nhưng đây chưa phải là hết. Hẹn gặp bạn ngày mai!
+=happy new year:chúc mừng năm mới|in my life:trong đời tôi|last words:lời cuối|look back:nhìn lại|sum up:tóm tắt|the end:hết, kết thúc`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
