@@ -203,6 +203,7 @@ Cách cài và các bước nằm ở đầu file `tools/voices.py`. Chạy lạ
 | `skills.js` | Câu để thay phần giữa, cụm từ theo tháng, nghĩa của bài đọc |
 | `link.js` | Nối với Claude bằng khoá API riêng khi mở app ngoài claude.ai |
 | `moc.js` | Huy hiệu cột mốc ở trang Tiến bộ |
+| `khoe.js` | Vẽ phiếu cuối ngày thành một tấm ảnh để lưu hoặc gửi bạn bè, vẽ ngay trên máy |
 | `mienphi.js` | Thầy miễn phí: Bara trả lời bằng Google Gemini, chung khoá với `phude.js`; tờ xin phép trước khi gửi |
 | `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
@@ -239,7 +240,7 @@ node chat.js page pin key stream voice norange     # đường dẫn sang claude
 node mienphi.js bat noi hoi loi tat                # thầy miễn phí bằng khoá Gemini, với máy chủ Google giả
 node goithat.js goi loi dut go mic im tat doc      # gọi bằng giọng thật, đọc mẫu bằng giọng tự nhiên, với máy chủ Gemini Live giả
 node tainghe.js nghe xin loi rot may phong noitheo tat diec thu   # iPhone nghe bằng Gemini, với máy chủ Gemini Live giả
-node moc.js bang moi bam gap                       # huy hiệu cột mốc, các dòng gấp mở
+node moc.js bang moi bam gap khoe                  # huy hiệu cột mốc, các dòng gấp mở, ảnh để khoe
 node notebook.js save fill noai page find review chat merge   # sổ từ vựng
 node kho.js nd page hoc dolai on lich phim noai    # kho cụm từ: nội dung khớp câu, trọn một buổi, ôn, xếp lịch
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
