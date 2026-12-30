@@ -1751,7 +1751,258 @@ Did you ever visit a city like that?|Bạn từng tới thành phố nào như v
 How did people move around?|Ở đó người ta đi lại thế nào?|Most of them walked, and the trains came every four minutes.|Phần lớn đi bộ, và bốn phút có một chuyến tàu.
 What surprised you?|Điều gì làm bạn bất ngờ?|I dropped my wallet, and somebody ran after me with it.|Tôi đánh rơi ví, và có người chạy theo trả.
 What can our city learn from it?|Thành phố mình học được gì?|Start with trees and trains. What would you add?|Bắt đầu từ cây và tàu. Còn bạn muốn thêm gì?
-=ideal:lý tưởng|drop:đánh rơi|run after:chạy theo|surprise:làm bất ngờ|pollution:ô nhiễm|move around:đi lại`
+=ideal:lý tưởng|drop:đánh rơi|run after:chạy theo|surprise:làm bất ngờ|pollution:ô nhiễm|move around:đi lại`,
+8:`@Sức khỏe|Health|suc-khoe
+#Hôm nay tôi không khỏe|I don't feel well
+>Hey, you don't look so good today. How do you feel?|Này, hôm nay trông bạn không ổn lắm. Bạn thấy trong người sao?|I feel weak, and my head is hot.|Tôi thấy yếu, mà đầu thì nóng.
+You look pale. Are you all right?|Trông bạn xanh xao quá. Bạn ổn không?|Not really. I feel weak, and my whole body aches.|Không ổn lắm. Tôi thấy yếu, người ê ẩm hết.
+When did you start feeling like this?|Bạn thấy vậy từ lúc nào?|It started last night, right after I got home from work.|Từ tối qua, ngay sau khi tôi đi làm về.
+Do you have a fever?|Bạn có sốt không?|I think so. I feel hot, but my feet are freezing.|Chắc có. Người thì nóng mà chân lạnh ngắt.
+You should go home and rest.|Bạn nên về nhà nghỉ đi.|You're right. Could you tell the boss for me, please?|Bạn nói phải. Bạn báo sếp giúp tôi được không?
+Of course. Do you need a ride home?|Tất nhiên. Có cần tôi chở về không?|No, I shouldn't ride with you. You might catch it, too.|Thôi, tôi không nên đi chung. Khéo bạn cũng bị lây.
+=weak:yếu|ache:đau ê ẩm|fever:cơn sốt|pale:xanh xao|catch a cold:bị cảm|feel sick:thấy không khỏe
+#Đi khám bệnh|Seeing a doctor
+>Good morning. I'm Doctor Lee. What seems to be the problem?|Chào bạn. Tôi là bác sĩ Lee. Bạn thấy trong người thế nào?|I've had a stomachache since yesterday.|Tôi đau bụng từ hôm qua.
+Hello, please sit down. What seems to be the problem?|Chào bạn, mời ngồi. Bạn thấy trong người thế nào?|I've had a stomachache for three days, mostly after meals.|Tôi đau bụng ba ngày nay, chủ yếu sau khi ăn.
+Where exactly does it hurt?|Chính xác đau ở đâu?|It hurts right here, and it gets worse when I sit.|Đau ngay đây, và ngồi xuống thì đau hơn.
+Are you taking any medicine?|Bạn có đang uống thuốc gì không?|Just vitamins. Should I stop taking them for now?|Chỉ vitamin thôi. Tôi có nên tạm ngưng không ạ?
+No, but you shouldn't drink coffee this week.|Không cần, nhưng tuần này bạn không nên uống cà phê.|No coffee for a week? Now I feel really sick!|Cả tuần không cà phê? Giờ thì tôi ốm thật rồi!
+Drink warm water, and come back on Friday.|Uống nước ấm, và thứ Sáu quay lại nhé.|Thank you, doctor. What should I eat until then?|Cảm ơn bác sĩ. Từ giờ tới đó tôi nên ăn gì ạ?
+=stomachache:đau bụng|exactly here:đúng chỗ này|vitamin:vi-ta-min|symptom:triệu chứng|get worse:nặng hơn|until then:cho tới lúc đó
+#Ở hiệu thuốc|At the pharmacy
+>Hello, welcome to the pharmacy. What can I do for you?|Chào bạn, mời vào hiệu thuốc. Tôi giúp gì được?|I need something for a bad cough, please.|Cho tôi thuốc trị ho nặng với.
+Good afternoon. What do you need?|Chào bạn. Bạn cần gì ạ?|Do you have anything for a bad cough, please?|Có thuốc gì trị ho nặng không ạ?
+Is it for you or for a child?|Cho bạn hay cho trẻ em?|It's for my son. He's six, and he can't sleep at night.|Cho con trai tôi. Cháu sáu tuổi, đêm không ngủ được.
+Give him this, two spoons a day after food.|Cho cháu uống loại này, ngày hai thìa sau khi ăn.|Two spoons a day, after food. Will it make him sleepy?|Ngày hai thìa, sau khi ăn. Uống có buồn ngủ không ạ?
+A little. He shouldn't take it before school.|Hơi hơi. Không nên uống trước giờ đi học.|Good to know. What should I do if he isn't better soon?|May mà biết. Nếu cháu không đỡ thì tôi nên làm gì?
+You should take him to a doctor after three days.|Sau ba ngày thì nên đưa cháu đi bác sĩ.|All right. And something for a tired parent, too, please.|Vâng. Cho tôi thêm thứ gì trị phụ huynh mệt mỏi nữa nhé.
+=spoon:cái thìa|parent:bố hoặc mẹ|good to know:may mà biết|pill:viên thuốc|side effect:tác dụng phụ|bad cough:ho nặng
+#Đau đầu|A headache
+>You keep touching your head. Does it hurt?|Bạn cứ sờ lên đầu mãi. Đau à?|Yes, I have a terrible headache today.|Ừ, hôm nay tôi đau đầu kinh khủng.
+Why are you holding your head?|Sao bạn ôm đầu thế?|I have a terrible headache. Everything feels too bright.|Tôi đau đầu kinh khủng. Cái gì cũng thấy chói.
+Did you drink enough water today?|Hôm nay bạn uống đủ nước chưa?|I had four coffees and no water, so probably not.|Tôi uống bốn ly cà phê, không nước, nên chắc là chưa.
+You should close your eyes for a while.|Bạn nên nhắm mắt một lúc.|I should, but I have to finish this page first.|Nên thật, nhưng tôi phải làm xong trang này đã.
+The page can wait. Do you get headaches often?|Trang đó để sau. Bạn có hay đau đầu không?|I get one every time I stare at a screen all day.|Cứ nhìn màn hình cả ngày là tôi bị.
+Then you should take breaks. Look out the window!|Vậy bạn nên nghỉ giữa giờ. Nhìn ra cửa sổ đi!|I looked. I saw my boss. Now it feels worse.|Tôi nhìn rồi. Tôi thấy sếp. Giờ đau hơn nữa.
+=headache:cơn đau đầu|stare at:nhìn chằm chằm|for a while:một lúc|take a break:nghỉ giải lao|probably:có lẽ|painkiller:thuốc giảm đau
+#Cảm cúm|A cold or the flu
+>Bless you! That's your fifth sneeze. Do you have a cold?|Sống lâu trăm tuổi! Bạn hắt hơi lần thứ năm rồi đấy. Cảm à?|I think so. My throat hurts, too.|Chắc vậy. Tôi còn đau họng nữa.
+Your voice sounds strange. Do you have a cold?|Giọng bạn nghe lạ thế. Bạn bị cảm à?|Yes, my nose is running, and my throat feels like sand.|Ừ, tôi sổ mũi, còn họng như có cát.
+Is it a cold or the flu?|Cảm thường hay cúm?|Just a cold, I think. I don't have a high fever.|Chắc cảm thường thôi. Tôi không sốt cao.
+What are you doing for it?|Bạn chữa thế nào?|I drink hot lemon and honey, and I sleep like a cat.|Tôi uống chanh mật ong nóng, và ngủ như mèo.
+Should you be at work today?|Hôm nay bạn có nên đi làm không?|I shouldn't, but I'm sitting far away from everybody.|Không nên, nhưng tôi ngồi cách xa mọi người rồi.
+What did your mother tell you to do?|Mẹ bạn dặn làm gì?|She said I should eat porridge with too much green onion.|Mẹ bảo phải ăn cháo với thật nhiều hành.
+=flu:bệnh cúm|throat:cổ họng|honey:mật ong|runny nose:sổ mũi|sneeze:hắt hơi|tissue:khăn giấy
+#Đau lưng|Back pain
+>Why are you standing up to eat? Is something wrong with your back?|Sao bạn đứng ăn thế? Lưng bạn bị sao à?|Yes, it hurts when I sit down.|Ừ, cứ ngồi xuống là đau.
+Why are you walking like that?|Sao bạn đi kiểu đó?|My back is killing me. I picked up my son too fast.|Lưng tôi đau quá. Tôi bế con nhanh quá.
+Did you put anything on it?|Bạn có chườm gì không?|I put something hot on it, and that felt really good.|Tôi chườm nóng, và thấy dễ chịu lắm.
+Do you sit a lot at work?|Đi làm bạn có ngồi nhiều không?|I sit for eight hours, and my chair is older than me.|Tôi ngồi tám tiếng, mà cái ghế còn già hơn tôi.
+You should get up every hour.|Mỗi tiếng bạn nên đứng dậy.|I know I should. I set an alarm, and then I ignore it.|Tôi biết là nên. Tôi đặt chuông, rồi lại lờ đi.
+What else could help?|Còn gì giúp được nữa?|Swimming helps, and I shouldn't carry a bag on one side.|Bơi thì đỡ, và tôi không nên đeo túi một bên.
+=ignore:lờ đi|lie down:nằm xuống|posture:tư thế|on one side:một bên|massage:mát-xa|set an alarm:đặt chuông báo
+#Ngủ đủ giấc|Getting enough sleep
+>You look sleepy! What time did you go to bed last night?|Trông bạn buồn ngủ quá! Tối qua mấy giờ bạn đi ngủ?|I went to bed at one. I know I shouldn't do that.|Một giờ. Tôi biết là không nên thế.
+How much sleep do you get?|Mỗi đêm bạn ngủ được bao nhiêu?|I sleep about six hours, but I should get at least seven.|Tôi ngủ chừng sáu tiếng, nhưng nên ngủ ít nhất bảy.
+What keeps you awake?|Cái gì làm bạn khó ngủ?|My phone does. One short video always becomes twenty.|Cái điện thoại. Một video ngắn lúc nào cũng thành hai mươi.
+How do you feel the next day?|Hôm sau bạn thấy thế nào?|I feel slow, and I put salt in my coffee yesterday.|Tôi lờ đờ, và hôm qua bỏ muối vào cà phê.
+What should you do before bed?|Trước khi ngủ bạn nên làm gì?|I should read a boring book with a warm light.|Tôi nên đọc một cuốn sách chán dưới ánh đèn ấm.
+Does that really work?|Có hiệu quả thật không?|It works too well. I've read page one a hundred times.|Hiệu quả quá mức. Trang một tôi đọc cả trăm lần rồi.
+=at least:ít nhất|become:trở thành|keep someone awake:làm ai khó ngủ|insomnia:chứng mất ngủ|dream about:mơ về|deep sleep:giấc ngủ sâu
+#Ăn uống lành mạnh|Eating well
+>Let's talk about healthy food. What should people eat more of?|Mình nói về ăn uống lành mạnh nhé. Người ta nên ăn nhiều gì hơn?|I think people should eat more vegetables.|Tôi nghĩ nên ăn nhiều rau hơn.
+Do you eat healthy food?|Bạn có ăn uống lành mạnh không?|On weekdays, yes. On weekends, I eat like a teenager.|Ngày thường thì có. Cuối tuần tôi ăn như thiếu niên.
+What did your doctor say?|Bác sĩ nói gì với bạn?|She said I should eat more fish and less fried food.|Bác sĩ bảo nên ăn nhiều cá và bớt đồ chiên.
+What is hard to give up?|Món nào khó bỏ?|Fried chicken. I dream about the sound it makes.|Gà rán. Tôi mơ thấy cả tiếng nó giòn rụm.
+What small change helped you?|Thay đổi nhỏ nào có ích?|I eat my vegetables first, when I'm the hungriest.|Tôi ăn rau trước, lúc đang đói nhất.
+Do you feel any different?|Bạn có thấy khác không?|Yes, I feel lighter, and I don't fall asleep at my desk.|Có, tôi thấy nhẹ người và không ngủ gục ở bàn nữa.
+=weekday:ngày thường|fried food:đồ chiên|diet:chế độ ăn|small change:thay đổi nhỏ|protein:chất đạm|a balanced meal:bữa ăn cân bằng
+#Bỏ một thói quen xấu|Quitting a bad habit
+>Let's talk about bad habits. What is one thing you should stop doing?|Mình nói về thói quen xấu nhé. Có việc gì bạn nên thôi làm?|I should stop eating late at night.|Tôi nên thôi ăn khuya.
+Did you ever quit a bad habit?|Bạn từng bỏ được thói quen xấu nào chưa?|Yes. I used to smoke, but I quit two years ago.|Rồi. Tôi từng hút thuốc, và bỏ hai năm rồi.
+What made you quit?|Điều gì làm bạn bỏ?|My daughter said my hugs smelled bad. That was enough.|Con gái bảo ôm tôi thấy hôi. Thế là đủ.
+Was it difficult?|Có khó không?|The first week was awful. I felt angry at the furniture.|Tuần đầu khổ lắm. Tôi bực cả với bàn ghế.
+What helped you the most?|Cái gì giúp nhiều nhất?|I chewed gum, drank water, and called my brother at night.|Tôi nhai kẹo cao su, uống nước, và tối gọi cho anh trai.
+What should people know before they start?|Người mới bỏ nên biết điều gì?|They should know that every hour gets a little easier.|Nên biết là cứ mỗi giờ lại dễ hơn một chút.
+=quit:bỏ hẳn|smoke cigarettes:hút thuốc lá|hug:cái ôm|chew gum:nhai kẹo cao su|bad habit:thói quen xấu|craving:cơn thèm
+#Đi nha sĩ|At the dentist
+>Hello! Please have a seat in the big chair. When was your last checkup?|Chào bạn! Mời ngồi lên ghế lớn. Lần khám gần nhất là khi nào?|It was three years ago. I'm a little nervous.|Ba năm trước rồi. Tôi hơi hồi hộp.
+Hello. Is this just a checkup today?|Chào bạn. Hôm nay khám định kỳ thôi à?|No, one of my back teeth hurts when I drink cold water.|Không, một cái răng trong đau khi tôi uống nước lạnh.
+Open wide, please. Do you eat a lot of candy?|Há to nào. Bạn có ăn nhiều kẹo không?|Ah... No... Well, maybe a little, every day.|A... Không... À, chắc một ít, mỗi ngày.
+I can see. There's a small hole here.|Tôi thấy rồi. Có một lỗ nhỏ ở đây.|Oh no. Is it going to hurt? I feel nervous already.|Ôi không. Có đau không ạ? Tôi hồi hộp rồi đây.
+You'll feel almost nothing. Raise your hand if it hurts.|Hầu như không đau. Đau thì giơ tay nhé.|Okay. Should I raise it now, just to be safe?|Vâng. Hay tôi giơ luôn cho chắc nhé?
+All done! Brush twice a day, and floss.|Xong rồi! Ngày đánh răng hai lần, dùng chỉ nha khoa nhé.|That was fast. I should be brave more often.|Nhanh thật. Tôi nên can đảm thường xuyên hơn.
+=dentist:nha sĩ|tooth:cái răng|candy:kẹo|hole:cái lỗ|checkup:khám định kỳ|just to be safe:cho chắc
+@Cảm xúc|Feelings|cam-xuc
+#Khi tôi vui|When I'm happy
+>You have a big smile today! What's the good news?|Hôm nay bạn cười tươi thế! Có tin gì vui à?|My sister had a baby this morning!|Sáng nay chị tôi sinh em bé!
+You're smiling! What happened?|Bạn cười tươi thế! Có chuyện gì?|I feel so happy. My sister had a baby this morning.|Tôi vui lắm. Sáng nay chị tôi sinh em bé.
+Congratulations! Is it a boy or a girl?|Chúc mừng nhé! Trai hay gái?|A girl, with a lot of hair and a very loud voice.|Con gái, tóc nhiều và giọng to lắm.
+How did you hear the news?|Bạn biết tin thế nào?|My mother called at four, laughing and crying together.|Bốn giờ sáng mẹ gọi, vừa cười vừa khóc.
+What small things make you happy?|Điều nhỏ nào làm bạn vui?|Clean sheets, warm bread, and a message from an old friend.|Ga giường sạch, bánh mì nóng, và tin nhắn của bạn cũ.
+What should I do when I'm this happy?|Khi vui như thế thì nên làm gì?|You should tell someone. Happy news gets bigger that way.|Nên kể cho ai đó. Tin vui kể ra thì vui hơn.
+=congratulations:chúc mừng|have a baby:sinh em bé|cheerful:vui vẻ|sheet:ga giường; tờ giấy|small things:những điều nhỏ|joy:niềm vui
+#Khi tôi buồn|When I'm sad
+>You're a little quiet today. Do you want to tell me about it?|Hôm nay bạn hơi trầm. Muốn kể tôi nghe không?|I feel sad because my best friend moved away.|Tôi buồn vì bạn thân chuyển đi xa.
+You're very quiet today. Do you want to talk?|Hôm nay bạn ít nói quá. Muốn kể không?|I feel a little down. My best friend moved away yesterday.|Tôi hơi buồn. Bạn thân tôi chuyển đi hôm qua.
+I'm sorry. How long were you neighbors?|Tiếc quá. Hai bạn làm hàng xóm bao lâu?|Eleven years. This morning I knocked on her door by habit.|Mười một năm. Sáng nay tôi còn quen tay gõ cửa nhà bạn ấy.
+What do you usually do when you're sad?|Khi buồn bạn hay làm gì?|I clean something. My kitchen is spotless today.|Tôi dọn dẹp. Hôm nay bếp nhà tôi sạch bong.
+Should I leave you alone?|Tôi có nên để bạn yên không?|No, please stay. You don't have to say anything.|Không, ở lại đi. Bạn không cần nói gì đâu.
+Then I'll make some tea.|Vậy để tôi pha trà.|Thank you. I already feel better than I did an hour ago.|Cảm ơn bạn. Tôi thấy đỡ hơn một tiếng trước rồi.
+=feel down:thấy buồn|move away:chuyển đi xa|spotless:sạch bong|leave someone alone:để ai yên|by habit:theo thói quen|comfort someone:an ủi ai
+#Căng thẳng|Feeling stressed
+>Let's take a deep breath first. What makes you stressed these days?|Mình hít một hơi sâu trước nhé. Dạo này điều gì làm bạn căng thẳng?|I have too much work and not enough sleep.|Tôi nhiều việc quá mà ngủ không đủ.
+How are things at work?|Công việc thế nào rồi?|Honestly, I'm stressed. I have three jobs on one desk.|Thật ra tôi căng thẳng lắm. Một bàn mà ba việc.
+How do you know when it's too much?|Làm sao bạn biết là quá sức?|I stop laughing, and I start eating with my eyes on the clock.|Tôi hết cười, và ăn mà mắt cứ nhìn đồng hồ.
+What do you do about it?|Bạn làm gì?|I walk around the block and count red things.|Tôi đi quanh dãy nhà và đếm những thứ màu đỏ.
+Red things? Does that help?|Thứ màu đỏ á? Có đỡ không?|It does. My head gets quiet because it's busy counting.|Có. Đầu tôi yên lại vì nó bận đếm.
+You should talk to your boss.|Bạn nên nói chuyện với sếp.|I should, and I will, right after nine red motorbikes.|Nên chứ, và tôi sẽ nói, ngay sau chín chiếc xe máy đỏ.
+=stressed:căng thẳng|too much for me:quá sức tôi|count:đếm|deadline:hạn chót|pressure:áp lực|clock:đồng hồ treo
+#Lo lắng|When I worry
+>I can hear it in your voice. What are you worried about?|Nghe giọng bạn là tôi biết. Bạn đang lo chuyện gì?|I'm worried about my mother's health.|Tôi lo cho sức khỏe của mẹ.
+What are you worried about?|Bạn lo chuyện gì?|My mother has a test at the hospital tomorrow morning.|Sáng mai mẹ tôi đi xét nghiệm ở bệnh viện.
+Is it something serious?|Có nghiêm trọng không?|The doctor says it isn't, but my stomach doesn't believe him.|Bác sĩ bảo không, nhưng cái bụng tôi không chịu tin.
+How is your mother feeling?|Mẹ bạn thấy sao?|She's calm. She's worried about what I should wear!|Mẹ bình tĩnh. Mẹ chỉ lo tôi nên mặc gì!
+What can you do tonight?|Tối nay bạn làm gì được?|I should cook something simple and go to bed early.|Tôi nên nấu món gì đơn giản rồi đi ngủ sớm.
+Call me tomorrow, will you?|Mai gọi tôi nhé?|I will. It feels lighter now that I've said it out loud.|Tôi sẽ gọi. Nói ra được thấy nhẹ hẳn.
+=say it out loud:nói ra thành lời|stomach:cái bụng, dạ dày|believe:tin|medical test:xét nghiệm|anxious:bồn chồn, lo âu|now that:giờ thì (vì đã)
+#Tức giận|When I'm angry
+>Uh-oh, you look angry. Who did what?|Ôi, trông bạn giận quá. Ai làm gì thế?|Someone took my parking space again!|Lại có người chiếm chỗ đậu xe của tôi!
+You closed that door very hard.|Bạn đóng cửa mạnh thế.|I know. I'm so angry that I can't find my keys.|Biết rồi. Tôi giận tới mức không tìm ra chìa khóa.
+What made you angry?|Chuyện gì làm bạn giận?|Someone took my parking space and then waved at me.|Có người chiếm chỗ đậu xe của tôi, rồi còn vẫy tay chào.
+What did you say to them?|Bạn nói gì với họ?|Nothing. I counted to ten, and then I counted to fifty.|Chẳng nói gì. Tôi đếm tới mười, rồi đếm tới năm mươi.
+Should we always hide our anger?|Có nên lúc nào cũng giấu cơn giận không?|No, but we shouldn't speak while it's still driving.|Không, nhưng không nên nói khi nó còn đang cầm lái.
+Are you feeling better now?|Giờ bạn đỡ chưa?|A little. The keys were in my hand the whole time.|Đỡ chút. Chìa khóa nằm trong tay tôi suốt từ nãy.
+=parking space:chỗ đậu xe|hide:giấu|anger:cơn giận|count to ten:đếm tới mười|the whole time:suốt từ nãy|calm down:bình tĩnh lại
+#Tự hào|Feeling proud
+>Let's talk about good things you did. What are you proud of this month?|Mình nói về những việc tốt bạn đã làm nhé. Tháng này bạn tự hào về điều gì?|I'm proud because I practiced English every day.|Tôi tự hào vì ngày nào cũng luyện tiếng Anh.
+What are you most proud of this year?|Năm nay bạn tự hào nhất điều gì?|I spoke English on the phone for ten whole minutes.|Tôi nói tiếng Anh qua điện thoại tròn mười phút.
+Who did you talk to?|Bạn nói với ai?|A hotel in Thailand. They gave us a room with a balcony.|Một khách sạn ở Thái Lan. Họ cho chúng tôi phòng có ban công.
+How did you feel after that?|Sau đó bạn thấy thế nào?|My hands were shaking, but I danced in the kitchen.|Tay tôi run, nhưng tôi nhảy múa trong bếp.
+Who did you tell first?|Bạn kể cho ai đầu tiên?|I told my father. He asked me to say it again in English.|Tôi kể với bố. Bố bảo nói lại bằng tiếng Anh xem.
+Should we be proud of small things?|Có nên tự hào vì chuyện nhỏ không?|We should. Big things are just small things in a line.|Nên chứ. Chuyện lớn chỉ là chuyện nhỏ xếp hàng.
+=thailand:Thái Lan|proud of:tự hào về|achieve:đạt được|confidence:sự tự tin|in a line:xếp thành hàng|for ten whole minutes:tròn mười phút
+#Cô đơn|Feeling lonely
+>Let's talk about quiet evenings. Do you like being alone?|Mình nói về những tối yên tĩnh nhé. Bạn có thích ở một mình không?|Sometimes, but I feel lonely on Sundays.|Đôi khi, nhưng Chủ nhật tôi thấy cô đơn.
+Do you ever feel lonely in the city?|Ở thành phố bạn có thấy cô đơn không?|Sometimes, on Sunday evenings, when the street gets quiet.|Đôi khi, tối Chủ nhật, lúc con phố yên dần.
+What was the loneliest time for you?|Lúc nào bạn thấy cô đơn nhất?|My first birthday here. I bought a cake for one.|Sinh nhật đầu tiên ở đây. Tôi mua cái bánh cho một người.
+What did you do with it?|Bạn làm gì với cái bánh?|I gave half to the guard downstairs, and we sang together.|Tôi cho anh bảo vệ dưới nhà một nửa, và hai người cùng hát.
+Is being alone the same as being lonely?|Ở một mình có giống cô đơn không?|No, I feel fine alone with a book and some noodles.|Không, một mình với cuốn sách và bát mì thì tôi thấy ổn.
+What should a lonely person do first?|Người cô đơn nên làm gì trước?|They should say hello to one person every day.|Nên chào một người mỗi ngày.
+=guard:bảo vệ|downstairs:dưới nhà|the same as:giống như|lonely evening:buổi tối cô đơn|isolated:bị tách biệt|company:sự bầu bạn; công ty
+#Nỗi sợ của tôi|What I'm afraid of
+>I'll tell you a secret. I'm afraid of the dark. What are you afraid of?|Tôi kể bạn nghe bí mật nhé. Tôi sợ bóng tối. Còn bạn sợ gì?|I'm afraid of snakes and long speeches.|Tôi sợ rắn và sợ phát biểu dài.
+What are you afraid of?|Bạn sợ gì?|I'm afraid of snakes, even the ones on television.|Tôi sợ rắn, kể cả rắn trên ti vi.
+Did something happen to you?|Bạn từng gặp chuyện gì à?|One fell from a tree onto my uncle's hat. He didn't notice.|Có con rơi từ cây xuống mũ chú tôi. Chú không hay biết.
+How did you warn him?|Bạn báo cho chú thế nào?|I couldn't speak, so I pointed at him and danced.|Tôi nói không ra lời, nên cứ chỉ vào chú mà nhảy cẫng.
+Is there another fear you hide?|Còn nỗi sợ nào bạn giấu không?|I'm scared of speaking in front of many people.|Tôi sợ nói trước đông người.
+What should people do with fear?|Người ta nên làm gì với nỗi sợ?|They should look at it slowly, one small step a day.|Nên nhìn nó từ từ, mỗi ngày một bước nhỏ.
+=snake:con rắn|point at:chỉ vào|scared of:sợ|onto:lên trên|spider:con nhện|face your fear:đối mặt nỗi sợ
+#Hào hứng|I can't wait
+>You can't stop moving! What are you so excited about?|Bạn đứng ngồi không yên! Có gì mà háo hức thế?|My brother is coming home tomorrow!|Mai em trai tôi về nhà!
+Why can't you sit still?|Sao bạn ngồi không yên thế?|I'm so excited! My brother is coming home tomorrow.|Tôi háo hức quá! Mai em trai tôi về.
+How long was he away?|Cậu ấy đi bao lâu?|He was in Germany for four years. He left as a boy.|Bốn năm ở Đức. Lúc đi còn là một cậu nhóc.
+What are you going to do first?|Việc đầu tiên bạn định làm là gì?|I'm going to feed him. My mother has cooked since Monday.|Cho nó ăn. Mẹ tôi nấu từ thứ Hai tới giờ.
+Will you recognize him?|Bạn có nhận ra cậu ấy không?|He says he has a beard now. I feel nervous and happy.|Nó bảo giờ có râu rồi. Tôi vừa hồi hộp vừa vui.
+You should get some sleep tonight.|Tối nay bạn nên ngủ một chút đi.|I should, but I already know I won't.|Nên thật, nhưng tôi biết chắc là không ngủ được.
+=sit still:ngồi yên|germany:nước Đức|beard:bộ râu|recognize:nhận ra|look forward to:mong chờ|as a boy:khi còn là cậu bé
+#Cho lời khuyên|Giving advice
+>I need your advice. My coworker plays loud music all day. What should I do?|Tôi cần lời khuyên của bạn. Đồng nghiệp mở nhạc to cả ngày. Tôi nên làm gì?|You should talk to them over coffee.|Bạn nên nói chuyện với người ta bên ly cà phê.
+Can I ask you something? My friend never answers my messages.|Hỏi bạn chút nhé? Bạn tôi chẳng bao giờ trả lời tin nhắn.|Did something happen between you two before that?|Trước đó giữa hai người có chuyện gì à?
+I forgot her birthday last week.|Tuần trước tôi quên sinh nhật cô ấy.|Ah. Then you should call her, not text her.|À. Vậy bạn nên gọi, đừng nhắn.
+What should I say?|Tôi nên nói gì?|Just say you're sorry. You shouldn't explain too much.|Cứ nói xin lỗi. Không nên giải thích dài dòng.
+Should I buy her a big gift?|Có nên mua quà to không?|No, a big gift feels like a payment. Bring a small cake.|Không, quà to giống như trả nợ. Mang cái bánh nhỏ thôi.
+You're good at this!|Bạn giỏi chuyện này thật!|I've forgotten many birthdays. It's my best subject.|Tôi quên nhiều sinh nhật lắm. Đó là môn tủ của tôi.
+=if I were you:nếu tôi là bạn|between us:giữa chúng ta|explain too much:giải thích dài dòng|suggest:gợi ý|make things worse:làm mọi chuyện tệ hơn|listen carefully:nghe kỹ
+#Biết ơn|Being thankful
+>Let's end the day well. What are you thankful for today?|Mình kết thúc ngày thật đẹp nhé. Hôm nay bạn biết ơn điều gì?|I'm thankful for a good meal with my family.|Tôi biết ơn bữa cơm ngon cùng gia đình.
+What are you thankful for today?|Hôm nay bạn biết ơn điều gì?|I'm thankful for the rain. It gave us a slow morning.|Tôi biết ơn cơn mưa. Nhờ nó sáng nay thong thả.
+Who should you thank more often?|Bạn nên cảm ơn ai thường xuyên hơn?|My whole family, because they put up with me every day.|Cả nhà tôi, vì ngày nào họ cũng chịu đựng tôi.
+How do you show it?|Bạn thể hiện thế nào?|I make their coffee the way they like it.|Tôi pha cà phê đúng kiểu từng người thích.
+Did anyone thank you this week?|Tuần này có ai cảm ơn bạn không?|A bus driver did, just because I said good morning.|Một bác tài xế buýt, chỉ vì tôi nói chào buổi sáng.
+Does it change your day?|Nó có làm ngày của bạn khác đi không?|It does. What about you? What made today good?|Có chứ. Còn bạn? Hôm nay có gì vui?
+=thankful:biết ơn|put up with:chịu đựng|show:thể hiện, cho xem|the way they like it:đúng kiểu họ thích|grateful:biết ơn|appreciate:trân trọng
+@Nước và biển|Water and the sea|bien
+#Uống đủ nước|Drinking enough water
+>Quick question! How many glasses of water did you drink today?|Hỏi nhanh nhé! Hôm nay bạn uống mấy ly nước rồi?|Only two. I should drink more.|Mới hai ly. Tôi nên uống thêm.
+How much water do you drink a day?|Mỗi ngày bạn uống bao nhiêu nước?|About one liter, but the doctor says I should drink two.|Chừng một lít, mà bác sĩ bảo nên uống hai.
+How do you remember to drink?|Làm sao để nhớ uống?|I put a big bottle next to my computer every morning.|Sáng nào tôi cũng để chai to cạnh máy tính.
+Does it work?|Có hiệu quả không?|It works until lunch. Then the bottle becomes a plant pot.|Hiệu quả tới trưa. Rồi cái chai thành bình cắm cây.
+How do you feel when you drink more?|Uống nhiều hơn bạn thấy sao?|I feel fresh, and I visit the bathroom like a tourist.|Tôi thấy tỉnh táo, và ghé nhà vệ sinh như khách du lịch.
+What should you drink less of?|Bạn nên uống bớt gì?|I should drink less soda, especially in the evening.|Tôi nên bớt nước ngọt, nhất là buổi tối.
+=liter:lít|soda:nước ngọt có ga|thirsty:khát|every two hours:hai tiếng một lần|tap water:nước máy|a glass of:một ly
+#Nước sạch|Clean water
+>Let's talk about water at home. Where does your water come from?|Mình nói về nước trong nhà nhé. Nước nhà bạn lấy từ đâu?|It comes from the city, but we boil it first.|Nước máy thành phố, nhưng nhà tôi đun sôi trước.
+Can you drink the tap water where you live?|Chỗ bạn uống thẳng nước máy được không?|No, we boil it first and let it cool overnight.|Không, chúng tôi đun sôi rồi để nguội qua đêm.
+Did you have running water as a child?|Hồi nhỏ nhà bạn có nước máy không?|No, we had a well, and I carried water before school.|Không, nhà có giếng, và tôi xách nước trước giờ học.
+Was it heavy?|Có nặng không?|Very. I spilled half of it and arrived with wet shoes.|Nặng lắm. Tôi làm đổ một nửa, tới lớp giày ướt nhẹp.
+What changed in your village?|Làng bạn thay đổi gì?|They built a small water station when I was twelve.|Họ xây một trạm nước nhỏ năm tôi mười hai tuổi.
+What did people do that day?|Hôm đó mọi người làm gì?|Everybody just stood there and watched it run.|Ai cũng chỉ đứng đó ngắm nước chảy.
+=boil:đun sôi|well:cái giếng|spill:làm đổ|overnight:qua đêm|village:làng|cool down:nguội đi
+#Tiết kiệm nước|Saving water
+>I hear water running. Did you turn off the tap?|Tôi nghe tiếng nước chảy. Bạn khóa vòi chưa?|Oh no, I forgot! I should be more careful.|Ôi, tôi quên! Tôi nên cẩn thận hơn.
+Do you try to save water?|Bạn có tiết kiệm nước không?|I try. I turn off the tap when I brush my teeth.|Tôi cố. Đánh răng thì tôi khóa vòi lại.
+Who uses the most in your home?|Nhà bạn ai dùng nhiều nhất?|My son. He takes a shower for the length of an album.|Con trai tôi. Nó tắm dài bằng cả một đĩa nhạc.
+What did you do about that?|Rồi bạn làm gì?|I put a clock in the bathroom, and he sang faster.|Tôi treo đồng hồ trong phòng tắm, và nó hát nhanh hơn.
+What do you do with old water?|Nước đã dùng bạn làm gì?|We wash vegetables with it first, and then we water the plants.|Rửa rau trước, rồi lấy tưới cây.
+Should water cost more?|Nước có nên đắt hơn không?|Maybe for big users, but not for poor families.|Có lẽ với nơi dùng nhiều, nhưng không nên với nhà nghèo.
+=turn off the tap:khóa vòi nước|album:tập nhạc|reuse:dùng lại|bucket:cái xô|user:người dùng|save water:tiết kiệm nước
+#Học bơi|Learning to swim
+>Can you teach me to swim? I'm a little scared. What should I do first?|Dạy tôi bơi được không? Tôi hơi sợ. Đầu tiên nên làm gì?|You should put your face in the water first.|Trước hết bạn nên úp mặt xuống nước.
+When did you learn to swim?|Bạn học bơi khi nào?|I learned last year, at thirty-eight, in the children's pool.|Năm ngoái, lúc ba mươi tám tuổi, ở hồ trẻ em.
+Were you scared?|Bạn có sợ không?|I was. The water came up to my knees, and I still shook.|Có. Nước tới đầu gối thôi mà tôi vẫn run.
+Who taught you there?|Ở đó ai dạy bạn?|A young woman who said, you should trust the water first.|Một cô gái trẻ, cô bảo, trước hết phải tin vào nước.
+How long did it take?|Mất bao lâu?|It took two months, and I drank half the pool.|Hai tháng, và tôi uống hết nửa cái hồ.
+Should every child learn to swim?|Trẻ con nào cũng nên học bơi à?|Yes, they should, before they learn to use a phone.|Nên chứ, trước cả khi biết dùng điện thoại.
+=float:nổi|up to my knees:tới đầu gối|hold my breath:nín thở|shallow:nông|dive:lặn, nhảy xuống nước|swimsuit:đồ bơi
+#An toàn khi bơi|Staying safe in the water
+>Hello, I'm the lifeguard on this beach. Is this your first time here?|Chào bạn, tôi là nhân viên cứu hộ ở bãi này. Bạn tới đây lần đầu à?|Yes. Where should I swim?|Vâng. Tôi nên bơi ở chỗ nào?
+Is it safe to swim here?|Bơi ở đây có an toàn không?|Yes, but you should stay between the two red flags.|Có, nhưng bạn nên bơi giữa hai lá cờ đỏ.
+What happens outside the flags?|Ngoài lá cờ thì sao?|The water pulls hard there. A man got in trouble last week.|Chỗ đó nước kéo mạnh. Tuần trước có người gặp nạn.
+Did someone save him?|Có ai cứu không?|Two lifeguards did. They were fast, and he was lucky.|Hai nhân viên cứu hộ. Họ nhanh, và anh ấy may mắn.
+What should I do if I get tired?|Nếu mệt thì tôi nên làm gì?|You shouldn't fight the water. Float and wave your arm.|Đừng chống lại nước. Thả nổi và vẫy tay.
+Can I swim after a big lunch?|Ăn trưa no xong bơi được không?|You should wait a while. The sea isn't going anywhere.|Nên chờ một lúc. Biển có đi đâu đâu.
+=flag:lá cờ|lifeguard:nhân viên cứu hộ|lucky:may mắn|get in trouble:gặp rắc rối|pull:kéo|deep water:chỗ nước sâu
+#Bãi biển yêu thích|My favorite beach
+>Close your eyes. You're on your favorite beach. What do you see?|Nhắm mắt lại nhé. Bạn đang ở bãi biển mình thích nhất. Bạn thấy gì?|I see small waves and an old boat.|Tôi thấy sóng nhỏ và một con thuyền cũ.
+What is your favorite beach like?|Bãi biển bạn thích nhất thế nào?|It's small and quiet, and you have to walk to get there.|Nhỏ và vắng, phải đi bộ mới tới.
+How do you feel when you arrive?|Tới nơi bạn thấy thế nào?|I feel light, like someone turned down the volume.|Nhẹ người, như ai vặn nhỏ âm lượng.
+What do you do there all day?|Cả ngày bạn làm gì ở đó?|I swim, eat boiled corn, and look for flat stones.|Tôi bơi, ăn ngô luộc và tìm mấy hòn đá dẹt.
+What should visitors know?|Khách tới nên biết điều gì?|They should bring water, and they shouldn't leave any bags.|Nên mang nước theo, và đừng để lại cái túi nào.
+Will you tell me its name?|Bạn cho tôi biết tên nhé?|I shouldn't, but I like you. Come closer.|Không nên đâu, nhưng tôi quý bạn. Lại gần đây.
+=turn down the volume:vặn nhỏ tiếng|flat:phẳng, dẹt|stone:hòn đá|boiled:luộc|come closer:lại gần đây|shell:vỏ sò
+#Rác nhựa ngoài biển|Plastic in the sea
+>Look at all this plastic on the beach. How does it make you feel?|Nhìn chỗ nhựa trên bãi biển này xem. Bạn thấy thế nào?|I feel sad. We should clean it up.|Tôi thấy buồn. Mình nên dọn đi.
+Did you see the beach this morning?|Sáng nay bạn thấy bãi biển chưa?|Yes, there were more bottles than shells. I felt sad.|Thấy rồi, chai nhựa còn nhiều hơn vỏ sò. Tôi buồn quá.
+Where does it all come from?|Rác ở đâu ra vậy?|Most of it comes down the rivers after heavy rain.|Phần lớn theo sông trôi ra sau mưa lớn.
+What does it do to the fish?|Nó hại cá thế nào?|They think it's food. My uncle found a cap inside one.|Chúng tưởng là thức ăn. Chú tôi mổ cá thấy cái nắp chai.
+What can one person do?|Một người thì làm được gì?|I pick up ten pieces every time I visit the beach.|Lần nào ra biển tôi cũng nhặt mười món.
+Is ten enough?|Mười món có đủ không?|No, but my kids started counting, too. Now it's forty.|Không, nhưng mấy đứa con tôi cũng đếm theo. Giờ thành bốn mươi.
+=plastic bottle:chai nhựa|cap:nắp chai; mũ|piece:mảnh, món|recycle:tái chế|ocean:đại dương|sea animal:động vật biển
+#Đi câu cá|Going fishing
+>Let's go fishing this weekend! What should we bring?|Cuối tuần này đi câu đi! Mình nên mang gì?|We should bring hats and some sandwiches.|Mình nên mang mũ và ít bánh mì kẹp.
+What do you do on your day off?|Ngày nghỉ bạn làm gì?|I go fishing with my dad on the old bridge.|Tôi đi câu với bố trên cây cầu cũ.
+Do you catch much?|Có câu được nhiều không?|He catches fish, and I catch the sun.|Bố bắt được cá, còn tôi bắt nắng.
+What do you talk about for so long?|Hai bố con nói chuyện gì mà lâu thế?|Almost nothing. That's why we both like it.|Hầu như chẳng nói gì. Vì vậy cả hai đều thích.
+What was the biggest fish you got?|Con cá to nhất bạn câu được?|It was as long as my arm. The story grows every year.|Dài bằng cánh tay tôi. Mỗi năm kể lại dài thêm.
+Should I come with you one day?|Hôm nào tôi đi cùng nhé?|You should. Bring a hat, a sandwich, and no phone.|Nên đi chứ. Mang mũ, bánh mì kẹp, và đừng mang điện thoại.
+=go fishing:đi câu cá|sandwich:bánh mì kẹp|as long as my arm:dài bằng cánh tay tôi|hook:lưỡi câu|patiently:kiên nhẫn|that's why:vì vậy
+#Làng chài|A fishing village
+>Let's talk about life by the sea. Would you like to live in a fishing village?|Mình nói về cuộc sống bên biển nhé. Bạn có muốn sống ở làng chài không?|For a week, yes. But the work is too hard for me.|Một tuần thì muốn. Nhưng việc nặng quá với tôi.
+Have you ever stayed in a fishing village?|Bạn ở làng chài bao giờ chưa?|Yes, I stayed with a family there for three nights.|Rồi, tôi ở nhờ một gia đình ba đêm.
+What time does the village wake up?|Làng dậy lúc mấy giờ?|The boats come back at four, and the beach is full of lights.|Bốn giờ thuyền về, và bãi biển sáng rực đèn.
+What do the women do?|Phụ nữ làm gì?|They sort the fish, laugh, and argue about the price.|Họ phân loại cá, cười đùa và cãi nhau về giá.
+Is it a hard life?|Cuộc sống có vất vả không?|It is. When the wind is strong, everyone feels nervous.|Vất vả. Khi gió lớn, ai cũng lo.
+What did they give you when you left?|Lúc bạn về họ tặng gì?|They gave me dried fish. My bus felt very small.|Họ cho tôi cá khô. Chiếc xe buýt bỗng chật hẳn.
+=sort:phân loại|argue:cãi nhau|wind:gió|fisherman:ngư dân|storm:cơn bão|stay with a family:ở nhờ một gia đình
+#Khi nước lên|When the water rises
+>It has rained for three days! Does your street flood when it rains like this?|Mưa ba ngày rồi! Mưa thế này phố nhà bạn có ngập không?|Yes, the water comes up to my door.|Có, nước lên tới cửa nhà tôi.
+Does your area ever flood?|Khu bạn có bị ngập không?|Yes, every October, when the rain meets the high tide.|Có, tháng Mười nào mưa gặp triều cường cũng ngập.
+How high does the water get?|Nước lên cao tới đâu?|Last year, it came up to the second stair.|Năm ngoái nước lên tới bậc thang thứ hai.
+What should people do first?|Việc đầu tiên nên làm là gì?|We should turn off the power, and then lift the fridge.|Phải ngắt điện trước, rồi kê tủ lạnh lên.
+Do neighbors help each other?|Hàng xóm có giúp nhau không?|Always. We cooked in one kitchen for two days.|Luôn luôn. Hai ngày liền chúng tôi nấu chung một bếp.
+What shouldn't people do in a flood?|Khi ngập người ta không nên làm gì?|They shouldn't walk in moving water, even if it looks shallow.|Không nên lội nước chảy, kể cả khi trông nông.
+=high tide:triều cường|stair:bậc thang|lift:nâng lên|moving water:nước chảy|rise:dâng lên|flashlight:đèn pin`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
