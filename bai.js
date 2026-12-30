@@ -512,7 +512,258 @@ Do you want to start again?|Bạn có muốn tập lại không?|Yes, I miss fee
 What's your plan?|Bạn định thế nào?|I'll start with ten minutes a day.|Tôi sẽ bắt đầu bằng mười phút mỗi ngày.
 What if you're tired?|Nếu mệt thì sao?|If I'm tired, I'll just take a short walk.|Mệt thì tôi chỉ đi bộ một đoạn ngắn thôi.
 Who can help you?|Ai giúp bạn được?|My brother likes jogging, so we'll go together.|Anh tôi thích chạy chậm nên hai anh em sẽ đi cùng.
-=get sick:bị ốm|awake:tỉnh táo|winter:mùa đông|jogging:chạy chậm|just:chỉ, thôi|a short walk:đi bộ một đoạn ngắn`
+=get sick:bị ốm|awake:tỉnh táo|winter:mùa đông|jogging:chạy chậm|just:chỉ, thôi|a short walk:đi bộ một đoạn ngắn`,
+3:`@Gia đình và con cái|Family and children|gia-dinh
+#Gia đình tôi|My family
+>Let's talk about your family. Who do you see first every morning?|Mình nói về gia đình bạn nhé. Sáng ra bạn gặp ai đầu tiên?|I see my mother first because she gets up at five.|Tôi gặp mẹ đầu tiên vì năm giờ mẹ đã dậy.
+How many people are in your family?|Nhà bạn có mấy người?|There are five of us in a small house.|Nhà tôi có năm người, ở trong một căn nhà nhỏ.
+Who lives in the house with you?|Ai sống cùng nhà với bạn?|I live with my husband, two kids, and my mother.|Tôi sống với chồng, hai con và mẹ.
+What are your kids like?|Các con bạn thế nào?|My son is quiet, but my daughter never stops talking.|Con trai tôi ít nói, còn con gái thì nói không ngừng.
+Is it hard to live with your mother?|Sống chung với mẹ có khó không?|Sometimes, but she helps me more than anyone else.|Đôi khi, nhưng mẹ giúp tôi nhiều hơn bất cứ ai.
+What do you do together?|Cả nhà làm gì cùng nhau?|We eat dinner together, and the TV is always on.|Cả nhà ăn tối cùng nhau, ti vi lúc nào cũng bật.
+=husband:chồng|wife:vợ|son:con trai|daughter:con gái|never stop talking:nói không ngừng|anyone else:bất cứ ai khác
+#Bố mẹ tôi|My parents
+>Let's talk about your parents. Who are you more like, your mom or your dad?|Mình nói về bố mẹ bạn nhé. Bạn giống ai hơn, mẹ hay bố?|I'm more like my dad because we're both quiet.|Tôi giống bố hơn vì hai bố con đều ít nói.
+What do your parents do?|Bố mẹ bạn làm gì?|They're both retired, but they're busier than me.|Bố mẹ tôi nghỉ hưu cả rồi, mà còn bận hơn tôi.
+What is your father like?|Bố bạn là người thế nào?|My father is strict, but he has a soft heart.|Bố tôi nghiêm khắc, nhưng rất mềm lòng.
+What is your mother like?|Còn mẹ bạn?|My mother is warmer and much more talkative.|Mẹ tôi ấm áp hơn và nói nhiều hơn hẳn.
+How did they meet?|Bố mẹ bạn gặp nhau thế nào?|They met at a factory when they were twenty.|Bố mẹ gặp nhau ở nhà máy năm hai mươi tuổi.
+What did they teach you?|Bố mẹ dạy bạn điều gì?|They taught me to work hard and stay honest.|Bố mẹ dạy tôi làm việc chăm chỉ và sống thật thà.
+=retired:đã nghỉ hưu|strict:nghiêm khắc|soft heart:mềm lòng|talkative:nói nhiều|both:cả hai|work hard:làm việc chăm chỉ
+#Anh chị em|Brothers and sisters
+>Let's talk about brothers and sisters. Did you share a room when you were small?|Mình nói về anh chị em nhé. Hồi nhỏ bạn có ở chung phòng với ai không?|Yes, I shared a room with my younger sister.|Có, tôi ở chung phòng với em gái.
+Do you have any brothers or sisters?|Bạn có anh chị em không?|I have one older brother and one younger sister.|Tôi có một anh trai và một em gái.
+Who are you closer to?|Bạn thân với ai hơn?|I'm closer to my sister because we shared a room.|Tôi thân với em gái hơn vì hai chị em từng ở chung phòng.
+Did you fight a lot?|Hồi nhỏ có hay cãi nhau không?|We fought every day about clothes and the bathroom.|Ngày nào chúng tôi cũng cãi nhau vì quần áo và phòng tắm.
+Who is taller, you or your brother?|Bạn với anh trai, ai cao hơn?|He's much taller, but I'm a little smarter.|Anh cao hơn nhiều, nhưng tôi thông minh hơn chút.
+Are you still close now?|Giờ vẫn thân chứ?|Yes, we have a group chat and use it daily.|Vẫn thân, chúng tôi có nhóm chat và ngày nào cũng nhắn.
+=older brother:anh trai|younger sister:em gái|fight:cãi nhau, đánh nhau|smarter:thông minh hơn|taller:cao hơn|group chat:nhóm chat
+#Ông bà tôi|My grandparents
+>Let's talk about your grandparents. What do you remember most about them?|Mình nói về ông bà bạn nhé. Bạn nhớ nhất điều gì về ông bà?|I remember my grandmother's soup on rainy days.|Tôi nhớ món canh của bà những ngày mưa.
+Are your grandparents still alive?|Ông bà bạn còn không?|My grandmother is eighty-six and still cooks for herself.|Bà tôi tám mươi sáu tuổi, vẫn tự nấu ăn.
+What does she look like?|Bà trông thế nào?|She has white hair and the kindest eyes.|Bà tóc bạc trắng và có đôi mắt hiền nhất.
+What stories does she tell?|Bà hay kể chuyện gì?|She tells me how hard life was in the past.|Bà kể tôi nghe ngày xưa sống khổ thế nào.
+How often do you see her?|Bao lâu bạn gặp bà một lần?|I see her every weekend and bring her fruit.|Cuối tuần nào tôi cũng tới thăm và mang trái cây.
+What did you learn from her?|Bạn học được gì từ bà?|I learned that a simple life is a happier life.|Tôi học được rằng sống giản dị thì hạnh phúc hơn.
+=alive:còn sống|white hair:tóc bạc|in the past:ngày xưa|the kindest:hiền nhất|a simple life:cuộc sống giản dị|grandchild:cháu
+#Con cái|My children
+>Let's talk about children. What funny thing did a child say to you this week?|Mình nói về trẻ con nhé. Tuần này có đứa trẻ nào nói câu gì buồn cười với bạn không?|My daughter asked me why the moon follows us.|Con gái tôi hỏi sao mặt trăng cứ đi theo nhà mình.
+Do you have children?|Bạn có con chưa?|I have two, a boy and a girl.|Tôi có hai đứa, một trai một gái.
+How old are they?|Các cháu mấy tuổi?|My son is nine, and my daughter just turned five.|Con trai tôi chín tuổi, con gái vừa tròn năm tuổi.
+What do they like doing?|Các cháu thích làm gì?|He likes building things, and she loves dressing up.|Thằng bé thích lắp ráp, con bé mê mặc đẹp.
+Who is easier to take care of?|Đứa nào dễ chăm hơn?|She's younger, but she's easier than her brother.|Con bé nhỏ hơn mà dễ chăm hơn anh nó.
+What makes you proud?|Điều gì làm bạn tự hào?|They share their snacks without being told.|Chúng biết chia đồ ăn vặt mà không cần ai nhắc.
+=turn five:tròn năm tuổi|build:lắp, xây|dress up:mặc đẹp, diện|proud:tự hào|snack:đồ ăn vặt|without being told:không cần nhắc
+#Nuôi con|Raising kids
+>Let's talk about raising kids. What is one thing every child should learn?|Mình nói về nuôi con nhé. Có điều gì đứa trẻ nào cũng nên học?|Every child should learn to say thank you.|Đứa trẻ nào cũng nên biết nói cảm ơn.
+What is the hardest thing about raising kids?|Nuôi con khó nhất là gì?|The hardest thing is staying calm when I'm tired.|Khó nhất là giữ bình tĩnh lúc mình đang mệt.
+What do you do when they don't listen?|Con không nghe lời thì bạn làm sao?|I sit down, look at them, and speak softly.|Tôi ngồi xuống, nhìn con và nói nhỏ nhẹ.
+Do you let them use a phone?|Bạn có cho con dùng điện thoại không?|They get thirty minutes a day, not a minute more.|Mỗi ngày ba mươi phút, không hơn phút nào.
+Are you stricter than your parents were?|Bạn có nghiêm hơn bố mẹ ngày xưa không?|I'm less strict, but I talk with them more.|Tôi ít nghiêm hơn, nhưng nói chuyện với con nhiều hơn.
+What do you want for them?|Bạn mong gì cho con?|I just want them to be kind and healthy.|Tôi chỉ mong chúng tử tế và khỏe mạnh.
+=raise kids:nuôi con|listen to someone:nghe lời ai|softly:nhỏ nhẹ|let someone do:cho ai làm gì|stay calm:giữ bình tĩnh|healthy:khỏe mạnh
+#Bữa cơm gia đình|Family dinner
+>I'm coming to your house for dinner. What are we eating tonight?|Tôi tới nhà bạn ăn tối đây. Tối nay mình ăn gì?|We're having fish soup and fried eggs.|Nhà tôi ăn canh cá và trứng rán.
+When does your family sit down for dinner?|Nhà bạn ngồi vào bàn ăn tối lúc nào?|We eat at seven, when everybody is finally home.|Nhà tôi ăn lúc bảy giờ, khi mọi người đã về đủ.
+Who cooks?|Ai nấu?|My mother cooks better, so I wash the dishes.|Mẹ tôi nấu ngon hơn nên tôi rửa bát.
+What is on the table?|Trên bàn có những gì?|There's always rice, soup, vegetables, and some fish.|Lúc nào cũng có cơm, canh, rau và ít cá.
+What does everyone talk about?|Mọi người nói chuyện gì?|The kids tell us everything about their school day.|Bọn trẻ kể hết chuyện ở trường.
+Do you use your phones at the table?|Ngồi ăn có dùng điện thoại không?|No phones at the table, even for my father.|Không điện thoại trên bàn ăn, kể cả bố tôi.
+=soup:canh, súp|vegetable:rau|at the table:trên bàn ăn|set the table:dọn bàn|leftovers:đồ ăn còn thừa|even:kể cả, thậm chí
+#Tôi giống ai trong nhà|Who I look like
+>Let's talk about family faces. Whose eyes do you have?|Mình nói về nét giống nhau trong nhà nhé. Mắt bạn giống mắt ai?|I have my mother's eyes, but my father's nose.|Tôi có mắt của mẹ, nhưng mũi của bố.
+Who do you look like?|Bạn giống ai?|I look like my mother, but I have my father's nose.|Tôi giống mẹ, nhưng có cái mũi của bố.
+Is your hair like hers?|Tóc bạn có giống mẹ không?|Hers is curly, and mine is straighter and thinner.|Tóc mẹ xoăn, còn tóc tôi thẳng và mỏng hơn.
+Whose personality do you have?|Tính bạn giống ai?|I'm stubborn like my dad, and everyone knows it.|Tôi bướng như bố, ai cũng biết.
+Do your kids look like you?|Con bạn có giống bạn không?|My daughter has my eyes and her father's smile.|Con gái tôi có mắt tôi và nụ cười của bố nó.
+Do people think you're sisters?|Có ai tưởng hai mẹ con là chị em không?|Once, a shop owner did. My mother was so happy!|Có lần chủ tiệm tưởng vậy. Mẹ tôi mừng lắm!
+=look like:trông giống|curly:xoăn|straight hair:tóc thẳng|nose:mũi|stubborn:bướng bỉnh|personality:tính cách
+#Quy tắc trong nhà|House rules
+>Let's talk about house rules. What rule did your parents have when you were a child?|Mình nói về quy tắc trong nhà nhé. Hồi nhỏ bố mẹ đặt ra quy tắc gì cho bạn?|I had to be home before six o'clock.|Tôi phải về nhà trước sáu giờ.
+Do you have rules at home?|Nhà bạn có quy tắc gì không?|We only have three rules, so they're easy to remember.|Nhà tôi chỉ có ba quy tắc nên dễ nhớ.
+What is the first rule?|Quy tắc đầu tiên là gì?|Everyone cleans up their own mess before bed.|Ai bày thì tự dọn trước khi đi ngủ.
+What is the second one?|Quy tắc thứ hai?|If you're late, you call. No excuses.|Về trễ thì phải gọi. Không viện cớ.
+And the last one?|Còn quy tắc cuối?|We never go to bed angry with each other.|Không ai đi ngủ khi còn giận nhau.
+Who breaks the rules most?|Ai hay phá luật nhất?|Honestly, I break them more often than my kids.|Thật ra tôi phá luật còn nhiều hơn các con.
+=rule:quy tắc|clean up:dọn sạch|mess:đống bừa bộn|excuse:cái cớ|each other:lẫn nhau|break the rules:phá luật
+#Họp mặt gia đình|A family gathering
+>Let's talk about big family days. When was the last time everybody was together?|Mình nói về ngày cả nhà tụ họp nhé. Lần gần nhất đông đủ là khi nào?|We were all together during Tết last month.|Tết vừa rồi cả nhà tôi đông đủ.
+When does your whole family get together?|Khi nào cả đại gia đình tụ họp?|We get together on my grandfather's death anniversary.|Cả nhà tụ họp vào ngày giỗ ông tôi.
+How many people come?|Có bao nhiêu người tới?|About forty people come, and the kids run everywhere.|Chừng bốn mươi người tới, trẻ con chạy khắp nơi.
+Who does the cooking?|Ai lo nấu nướng?|My aunts start cooking at five in the morning.|Các cô tôi bắt đầu nấu từ năm giờ sáng.
+What do your relatives ask you?|Họ hàng hay hỏi bạn gì?|They ask about my salary and when I'll have another baby.|Họ hỏi lương bao nhiêu và khi nào sinh thêm.
+How do you feel about it?|Bạn thấy thế nào?|It's noisier than a market, but I miss it afterwards.|Ồn hơn cái chợ, nhưng xong rồi lại thấy nhớ.
+=get together:tụ họp|death anniversary:ngày giỗ|aunt:cô, dì, bác gái|uncle:chú, bác, cậu|cousin:anh chị em họ|salary:tiền lương
+#Một kỷ niệm gia đình|A family memory
+>Tell me about a happy day with your family. Where were you?|Kể tôi nghe một ngày vui với gia đình đi. Lúc đó mọi người ở đâu?|We were at the beach, and it was very windy.|Cả nhà ở bãi biển, và gió to lắm.
+What is your best memory with your family?|Kỷ niệm đẹp nhất với gia đình bạn là gì?|My best memory is our first trip to the sea.|Kỷ niệm đẹp nhất là lần đầu cả nhà đi biển.
+How old were you?|Lúc đó bạn mấy tuổi?|I was seven, and my brother was even smaller.|Tôi bảy tuổi, em trai tôi còn nhỏ hơn.
+How did you get there?|Cả nhà đi bằng gì?|All four of us sat on one old motorbike.|Cả bốn người ngồi trên một chiếc xe máy cũ.
+What happened there?|Ở đó có chuyện gì?|My mother screamed when the first big wave came.|Mẹ tôi hét lên khi con sóng lớn đầu tiên ập tới.
+Why is it so special?|Sao nó đặc biệt thế?|We were poorer then, but we laughed more.|Hồi đó nghèo hơn, nhưng cả nhà cười nhiều hơn.
+=memory:kỷ niệm|wave:con sóng|scream:hét lên|trip:chuyến đi|poor:nghèo|laugh:cười
+@Bạn bè|Friends|ban-be
+#Bạn thân của tôi|My best friend
+>Let's talk about your best friend. What do you like most about them?|Mình nói về bạn thân của bạn nhé. Bạn quý nhất điều gì ở người ấy?|My best friend always tells me the truth.|Bạn thân của tôi luôn nói thật với tôi.
+Who is your best friend?|Bạn thân nhất của bạn là ai?|My best friend is Lan. We're the same age.|Bạn thân nhất của tôi là Lan. Hai đứa bằng tuổi.
+How long have you been friends?|Hai bạn chơi với nhau bao lâu rồi?|We've been friends since we were ten years old.|Chúng tôi là bạn từ năm mười tuổi.
+What is she like?|Bạn ấy là người thế nào?|She's braver than me, and she always tells the truth.|Cô ấy gan hơn tôi và luôn nói thật.
+What do you two do when you meet?|Gặp nhau hai bạn hay làm gì?|We drink tea, complain about work, and then feel better.|Chúng tôi uống trà, than chuyện công việc rồi thấy nhẹ lòng.
+Do you ever fight?|Có bao giờ giận nhau không?|Not often, because life is too short for that.|Hiếm lắm, vì đời ngắn, giận nhau làm gì.
+=best friend:bạn thân nhất|the same age:bằng tuổi|brave:can đảm|tell the truth:nói thật|since:từ khi|trust:tin tưởng
+#Chúng tôi gặp nhau thế nào|How we met
+>I love hearing how people met. How did you meet your best friend?|Tôi thích nghe chuyện người ta gặp nhau. Bạn gặp bạn thân của mình thế nào?|We met on the first day of school.|Chúng tôi gặp nhau ngày đầu đi học.
+How did you two meet?|Hai bạn gặp nhau thế nào?|We met on a bus when I was a student.|Chúng tôi gặp trên xe buýt hồi tôi còn đi học.
+Who spoke first?|Ai bắt chuyện trước?|He asked for the time, but he had a watch.|Cậu ấy hỏi giờ, trong khi tay đeo đồng hồ.
+What did you think of him?|Bạn nghĩ gì về cậu ấy?|I thought he was strange, but a little funny.|Tôi thấy cậu ấy kỳ kỳ, nhưng hơi buồn cười.
+What happened after that?|Sau đó thì sao?|We took the same bus every day for a year.|Suốt một năm ngày nào chúng tôi cũng đi chung chuyến xe đó.
+Are you still friends?|Giờ vẫn là bạn chứ?|Better than that. How did you meet your best friend?|Còn hơn thế nữa. Bạn gặp bạn thân của mình thế nào?
+=ask for the time:hỏi giờ|watch:đồng hồ đeo tay|strange:kỳ lạ|student:học sinh, sinh viên|become friends:thành bạn|after that:sau đó
+#Tả ngoại hình một người|What someone looks like
+>I'm meeting your friend at the airport. What does your friend look like?|Tôi sắp ra sân bay đón bạn của bạn. Người ấy trông thế nào?|She's short, with long hair and a red bag.|Cô ấy thấp, tóc dài và đeo túi đỏ.
+What does your friend look like?|Bạn của bạn trông thế nào?|He's tall and thin, with short black hair.|Cậu ấy cao, gầy, tóc đen ngắn.
+Does he wear glasses?|Cậu ấy có đeo kính không?|He wears round glasses that are always dirty.|Cậu ấy đeo kính tròn, lúc nào cũng bẩn.
+How old is he?|Cậu ấy bao nhiêu tuổi?|He's around forty, but he looks much younger.|Tầm bốn mươi, nhưng trông trẻ hơn nhiều.
+What does he usually wear?|Cậu ấy hay mặc gì?|He usually wears a gray T-shirt and old jeans.|Cậu ấy thường mặc áo thun xám và quần bò cũ.
+How will I find him?|Làm sao tôi nhận ra cậu ấy?|Look for the man with the biggest smile.|Cứ tìm người có nụ cười tươi nhất.
+=thin:gầy|glasses:kính|round:tròn|dirty:bẩn|jeans:quần bò|look for:tìm
+#Tả tính một người|What someone is like
+>Let's talk about people around you. Who is the kindest person you know?|Mình nói về những người quanh bạn nhé. Ai là người tử tế nhất bạn biết?|My neighbor is the kindest person I know.|Chị hàng xóm là người tử tế nhất tôi biết.
+Can you describe your boss?|Bạn tả sếp mình xem?|She's serious at work, but friendlier at lunch.|Lúc làm thì chị ấy nghiêm, giờ ăn trưa thì dễ gần hơn.
+Is she patient?|Chị ấy có kiên nhẫn không?|She's more patient than my last boss, thank goodness.|Kiên nhẫn hơn sếp cũ của tôi, ơn trời.
+What is her best quality?|Điểm tốt nhất của chị ấy là gì?|She listens first and gives advice later.|Chị ấy nghe trước rồi mới khuyên.
+Does she have any bad points?|Có điểm nào chưa hay không?|She's a little forgetful, so I write everything down.|Hơi hay quên, nên cái gì tôi cũng ghi lại.
+Would you like to be like her?|Bạn có muốn giống chị ấy không?|Yes, I want to be that calm one day.|Có, tôi mong một ngày mình bình tĩnh được như thế.
+=describe:miêu tả|patient:kiên nhẫn|quality:phẩm chất|give advice:khuyên|forgetful:hay quên|boss:sếp
+#Gặp lại bạn cũ|Meeting an old friend
+>Hey! Is that you? I haven't seen you since school! How are you?|Này! Có phải cậu không? Từ hồi đi học tới giờ mới gặp! Cậu khỏe không?|Wow, you look the same! I'm really good.|Ôi, cậu vẫn y như xưa! Mình khỏe lắm.
+Do you still see your old classmates?|Bạn còn gặp bạn học cũ không?|I ran into an old classmate at the market.|Tôi tình cờ gặp một bạn học cũ ở chợ.
+Did you know her right away?|Bạn nhận ra ngay không?|She looked different, but her voice was the same.|Trông khác đi, nhưng giọng thì y như cũ.
+What did the two of you talk about?|Hai người nói những chuyện gì?|We talked about our teachers and who got married.|Chúng tôi nhắc thầy cô và xem ai đã lấy chồng lấy vợ.
+How has she changed?|Cô ấy thay đổi thế nào?|She was shy at school, but now she runs a company.|Hồi đi học thì nhát, giờ điều hành cả công ty.
+Will you meet again?|Các bạn sẽ gặp lại chứ?|We're having coffee on Friday. I can't wait.|Thứ Sáu này đi cà phê. Tôi mong lắm.
+=classmate:bạn cùng lớp|run into:tình cờ gặp|get married:kết hôn|run a company:điều hành công ty|different:khác|I can't wait:tôi mong lắm
+#Kết bạn mới|Making new friends
+>Hi, is this seat taken? I'm new here. What's your name?|Chào bạn, chỗ này có ai ngồi chưa? Tôi mới tới đây. Bạn tên gì?|Please sit down. I'm Nam. Where are you from?|Mời bạn ngồi. Tôi là Nam. Bạn từ đâu tới?
+Is it easy for you to make friends?|Bạn có dễ kết bạn không?|It was easier when I was young.|Hồi trẻ thì dễ hơn.
+Why is it harder now?|Sao giờ khó hơn?|Everybody is busy, and I'm shyer than before.|Ai cũng bận, mà tôi lại nhát hơn trước.
+How do you start a conversation?|Bạn bắt chuyện thế nào?|I usually say something nice about their bag or dog.|Tôi thường khen cái túi hay con chó của họ.
+Where did you make your last new friend?|Người bạn mới gần nhất bạn quen ở đâu?|I met her in an English class last fall.|Tôi quen cô ấy ở lớp tiếng Anh mùa thu trước.
+What makes a good friend?|Thế nào là một người bạn tốt?|A good friend shows up when things go wrong.|Bạn tốt là người có mặt lúc mình gặp chuyện.
+=make friends:kết bạn|conversation:cuộc trò chuyện|say something nice:khen một câu|show up:có mặt|go wrong:trục trặc|fall:mùa thu
+#Giận rồi làm lành|Fighting and making up
+>Let's talk about fights with friends. Is it easy for you to say sorry?|Mình nói về chuyện giận nhau nhé. Bạn có dễ nói lời xin lỗi không?|It's hard, but I feel lighter after I say it.|Khó, nhưng nói xong tôi thấy nhẹ người.
+Have you ever had a fight with a friend?|Bạn từng giận bạn mình chưa?|Yes, last year I stopped talking to my friend Minh.|Rồi, năm ngoái tôi không nói chuyện với cậu Minh.
+What was it about?|Vì chuyện gì?|It was about money, and it was a small amount.|Vì chuyện tiền, mà cũng chẳng bao nhiêu.
+How long didn't you talk?|Hai người không nói chuyện bao lâu?|We didn't talk for three months. I felt awful.|Ba tháng liền không nói. Tôi khó chịu lắm.
+Who said sorry first?|Ai xin lỗi trước?|I called him and said, I was wrong. I'm sorry.|Tôi gọi và nói, mình sai rồi, xin lỗi cậu.
+And now?|Còn bây giờ?|Now we're closer than before, and we never lend money.|Giờ thân hơn trước, và không bao giờ cho nhau vay tiền.
+=have a fight:cãi nhau|amount:số tiền, lượng|awful:tồi tệ|be wrong:sai|make up:làm lành|lend:cho vay, cho mượn
+#Giúp một người bạn|Helping a friend
+>I need your help. I'm moving to a new home on Saturday. Are you free?|Tôi cần bạn giúp. Thứ Bảy này tôi chuyển nhà. Bạn rảnh không?|Sure, I can come in the morning.|Được chứ, buổi sáng tôi qua được.
+Did you help anyone this week?|Tuần này bạn có giúp ai không?|I helped my friend move to a new apartment.|Tôi giúp bạn chuyển sang căn hộ mới.
+Was it hard work?|Có vất vả không?|There were forty boxes and no elevator.|Bốn mươi thùng đồ mà không có thang máy.
+What did you carry?|Bạn khiêng gì?|I carried books, and books are heavier than you think.|Tôi khiêng sách, mà sách nặng hơn bạn tưởng.
+How did your friend thank you?|Bạn ấy cảm ơn thế nào?|She bought pizza and gave me her old lamp.|Cô ấy mua pizza và cho tôi cái đèn cũ.
+Would you do it again?|Bạn có giúp nữa không?|Of course. She did more for me last year.|Tất nhiên. Năm ngoái cô ấy còn giúp tôi nhiều hơn.
+=box:thùng, hộp|elevator:thang máy|carry:khiêng, mang|heavy:nặng|lamp:cái đèn|thank:cảm ơn
+#Người tôi quý|Someone I admire
+>Let's talk about someone you admire. Who comes to mind first?|Mình nói về một người bạn ngưỡng mộ nhé. Bạn nghĩ tới ai đầu tiên?|I admire my old teacher, Mrs. Hoa.|Tôi ngưỡng mộ cô giáo cũ của tôi, cô Hoa.
+Is there someone you admire?|Có ai bạn ngưỡng mộ không?|I admire my neighbor, a nurse with three jobs.|Tôi quý chị hàng xóm, một y tá làm ba việc.
+Why do you admire her?|Vì sao bạn quý chị ấy?|She works harder than anyone, but she never complains.|Chị làm nhiều hơn ai hết mà không than bao giờ.
+What does she do for other people?|Chị ấy làm gì cho người khác?|She checks on the old people in our building.|Chị hay ghé xem các cụ trong tòa nhà ra sao.
+What has she taught you?|Chị ấy đã dạy bạn điều gì?|I learned that being kind doesn't cost much.|Tôi học được rằng tử tế chẳng tốn bao nhiêu.
+Did you ever tell her?|Bạn nói với chị ấy chưa?|Not yet, but I think I'll do it today.|Chưa, nhưng chắc hôm nay tôi sẽ nói.
+=admire:ngưỡng mộ|nurse:y tá|check on:ghé xem ai có ổn không|building:tòa nhà|cost:tốn|not yet:chưa
+#Giữ liên lạc|Keeping in touch
+>Hi! It's been a long time. What's new with you?|Chào bạn! Lâu quá rồi. Dạo này bạn có gì mới?|A lot! I have a new job and a new cat.|Nhiều lắm! Tôi có việc mới và một con mèo mới.
+How do you keep in touch with friends far away?|Bạn giữ liên lạc với bạn ở xa thế nào?|We have a video call on the first Sunday every month.|Chủ nhật đầu tháng chúng tôi gọi video.
+Who usually calls?|Ai thường gọi trước?|I call because my friends are lazier than me.|Tôi gọi, vì tụi bạn còn lười hơn tôi.
+Is a message enough?|Nhắn tin có đủ không?|A message is quicker, but a call feels warmer.|Nhắn tin thì nhanh hơn, nhưng gọi thì ấm áp hơn.
+Did you lose touch with anyone?|Bạn có mất liên lạc với ai không?|I lost touch with my first roommate, and I miss him.|Tôi mất liên lạc với bạn cùng phòng đầu tiên, và thấy nhớ.
+Will you try to find him?|Bạn có thử tìm lại không?|Yes, I'll start with his old address. Wish me luck!|Có, tôi sẽ tìm từ địa chỉ cũ. Chúc tôi may mắn đi!
+=keep in touch:giữ liên lạc|lose touch:mất liên lạc|video call:gọi video|lazy:lười|roommate:bạn cùng phòng|wish me luck:chúc tôi may mắn
+@Nhà ở và hàng xóm|Home and neighbors|nha-o
+#Ngôi nhà của tôi|My home
+>Let's talk about your home. What do you see when you open the front door?|Mình nói về nhà bạn nhé. Mở cửa ra bạn nhìn thấy gì?|I see a lot of shoes and a sleepy dog.|Tôi thấy một đống giày và con chó đang ngái ngủ.
+What is your home like?|Nhà bạn thế nào?|It's an old house, but it's bright and cool.|Nhà cũ, nhưng sáng sủa và mát.
+How many rooms are there?|Có mấy phòng?|There are three bedrooms and one tiny bathroom.|Có ba phòng ngủ và một phòng tắm bé xíu.
+Which room do you like most?|Bạn thích phòng nào nhất?|I like the living room because it has a big window.|Tôi thích phòng khách vì có cửa sổ lớn.
+What is wrong with it?|Nhà có gì chưa ổn?|The roof leaks when the rain is heavier than usual.|Mưa to hơn mọi khi là mái dột.
+Would you like to move?|Bạn có muốn chuyển đi không?|Not really. This house knows all our secrets.|Không hẳn. Căn nhà này biết hết bí mật của chúng tôi.
+=bedroom:phòng ngủ|bright:sáng sủa|tiny:bé xíu|roof:mái nhà|leak:dột, rò|secret:bí mật
+#Căn bếp|My kitchen
+>Let's talk about your kitchen. What can I always find in your fridge?|Mình nói về căn bếp nhé. Trong tủ lạnh nhà bạn lúc nào cũng có gì?|You can always find eggs and cold water.|Lúc nào cũng có trứng và nước lạnh.
+Is your kitchen big?|Bếp nhà bạn có rộng không?|It's small, so only one person can cook.|Bếp nhỏ nên chỉ một người nấu được.
+What do you have in it?|Trong bếp có gì?|I have a gas stove, a rice cooker, and an old fridge.|Tôi có bếp ga, nồi cơm điện và cái tủ lạnh cũ.
+What do you use most?|Bạn dùng gì nhiều nhất?|I use the rice cooker more than anything else.|Tôi dùng nồi cơm điện nhiều hơn hết.
+Do you keep it clean?|Bạn có giữ bếp sạch không?|It's cleaner than my bedroom, I can tell you.|Sạch hơn phòng ngủ của tôi, tôi nói thật.
+What would you change?|Bạn muốn đổi gì?|I'd like a longer counter and a quieter fridge.|Tôi muốn mặt bếp dài hơn và tủ lạnh êm hơn.
+=stove:bếp nấu|fridge:tủ lạnh|rice cooker:nồi cơm điện|counter:mặt bếp|sink:bồn rửa|change:thay đổi
+#Tìm thuê nhà|Looking for a place to rent
+>Hello! Are you calling about the apartment? What would you like to know?|Chào bạn! Bạn gọi về căn hộ phải không? Bạn muốn biết điều gì?|Yes. How much is the rent each month?|Vâng. Tiền thuê mỗi tháng là bao nhiêu?
+Hello, I'm calling about the apartment.|Chào bạn, tôi gọi về căn hộ.|Yes, it's still available. When can you see it?|Vâng, căn đó vẫn còn. Bao giờ bạn xem được?
+How much is the rent?|Tiền thuê bao nhiêu?|It's six million a month, and water is included.|Sáu triệu một tháng, đã gồm tiền nước.
+Is there any furniture?|Có đồ đạc gì chưa?|There's a bed and a closet, but no air conditioner.|Có giường và tủ quần áo, nhưng chưa có điều hòa.
+Is it a quiet area?|Khu đó có yên tĩnh không?|It's quieter than the main road, but there's a school nearby.|Yên hơn ngoài đường lớn, nhưng gần đó có trường học.
+Do I need to pay a deposit?|Tôi có phải đặt cọc không?|Yes, one month's rent before you move in.|Có, đặt cọc một tháng trước khi dọn vào.
+=rent:tiền thuê; thuê|available:còn trống|furniture:đồ đạc|closet:tủ quần áo|deposit:tiền đặt cọc|move in:dọn vào
+#Nhà phố hay chung cư|House or apartment
+>Let's talk about places to live. Would you choose a house or an apartment?|Mình nói về chỗ ở nhé. Bạn chọn nhà riêng hay chung cư?|I'd choose a house because I like quiet places.|Tôi chọn nhà riêng vì thích chỗ yên tĩnh.
+Do you like houses or apartments better?|Bạn thích nhà riêng hay chung cư hơn?|I like houses better because I want a garden.|Tôi thích nhà riêng hơn vì muốn có vườn.
+What is good about apartments?|Chung cư có gì hay?|They're safer, and somebody else fixes the lights.|An toàn hơn, và đèn hỏng có người khác lo.
+What is bad about them?|Còn điểm dở?|You can hear your neighbor's karaoke through the wall.|Bạn nghe được karaoke nhà bên qua vách tường.
+Which one is cheaper?|Cái nào rẻ hơn?|A small apartment is cheaper than a house downtown.|Căn hộ nhỏ rẻ hơn nhà riêng ở trung tâm.
+So where will you live in ten years?|Vậy mười năm nữa bạn sẽ ở đâu?|Hopefully in a small house outside the city. And you?|Mong là một căn nhà nhỏ ngoài thành phố. Còn bạn?
+=garden:vườn|cheaper:rẻ hơn|downtown:khu trung tâm|hopefully:mong là|outside the city:ngoài thành phố|hear:nghe thấy
+#Hàng xóm|My neighbors
+>Let's talk about your neighbors. Who lives next door to you?|Mình nói về hàng xóm nhé. Ai ở sát nhà bạn?|An old couple lives next door with six birds.|Sát nhà tôi là hai cụ, nuôi sáu con chim.
+Do you know your neighbors?|Bạn có quen hàng xóm không?|I know the old couple next door very well.|Tôi rất thân với hai cụ nhà bên.
+What are they like?|Họ thế nào?|They're nicer to me than some of my relatives.|Họ tốt với tôi còn hơn vài người họ hàng.
+Do they ever make noise?|Họ có làm ồn không?|He sings opera at six, so I don't need an alarm.|Sáu giờ sáng ông hát cải lương nên tôi khỏi cần báo thức.
+Do you help each other?|Các bạn có giúp nhau không?|I carry their water, and they watch my kids.|Tôi xách nước giúp, còn ông bà trông mấy đứa nhỏ.
+What would you do without them?|Không có họ thì sao?|I'd be lost. Good neighbors are better than good locks.|Chắc tôi khổ. Hàng xóm tốt còn hơn khóa tốt.
+=next door:nhà bên cạnh|couple:cặp vợ chồng|make noise:làm ồn|watch the kids:trông trẻ|lock:ổ khóa|be lost:bối rối, lạc lối
+#Khu tôi sống|My neighborhood
+>I'm new in your neighborhood. Where should I go first?|Tôi mới dọn tới khu bạn ở. Tôi nên tới chỗ nào trước?|You should go to the market. It's cheap and fun.|Bạn nên ra chợ. Vừa rẻ vừa vui.
+What is your neighborhood like?|Khu bạn ở thế nào?|It's crowded, but you can buy anything in five minutes.|Đông đúc, nhưng năm phút là mua được mọi thứ.
+What can you find there?|Ở đó có gì?|There's a market, a pharmacy, and too many coffee shops.|Có chợ, hiệu thuốc và quá nhiều quán cà phê.
+Is it safe at night?|Ban đêm có an toàn không?|It's safer than before because of the new streetlights.|An toàn hơn trước nhờ có đèn đường mới.
+What don't you like about it?|Bạn không thích điều gì?|The narrow streets flood after a big storm.|Mấy con hẻm hẹp ngập sau trận mưa lớn.
+Would you recommend it to a friend?|Bạn có giới thiệu cho bạn bè không?|Yes, if they like food more than silence.|Có, nếu họ thích đồ ăn hơn sự yên tĩnh.
+=crowded:đông đúc|pharmacy:hiệu thuốc|streetlight:đèn đường|narrow:hẹp|flood:ngập|recommend:giới thiệu, gợi ý
+#Đồ đạc trong nhà|Furniture at home
+>Let's talk about the things in your home. What is the oldest thing you have?|Mình nói về đồ đạc trong nhà nhé. Món cũ nhất nhà bạn là gì?|It's a wooden table from my grandfather.|Đó là cái bàn gỗ của ông tôi.
+What is the most important thing in your living room?|Món quan trọng nhất trong phòng khách là gì?|The wooden table is the most important thing for us.|Cái bàn gỗ là món quan trọng nhất với nhà tôi.
+Where did you get it?|Bạn có nó từ đâu?|My grandfather made it, so it's older than me.|Ông tôi đóng nên nó còn già hơn tôi.
+What do you do at that table?|Cả nhà làm gì ở bàn đó?|We eat, pay bills, and do homework there.|Chúng tôi ăn, trả hóa đơn và làm bài tập ở đó.
+Do you need any new furniture?|Bạn có cần đồ mới không?|We need a softer sofa. Ours hurts my back.|Cần cái sofa êm hơn. Cái đang dùng làm tôi đau lưng.
+New or used?|Mới hay cũ?|Used is fine. It's cheaper and has more character.|Đồ cũ cũng được. Rẻ hơn mà có nét riêng.
+=wooden:bằng gỗ|important:quan trọng|do homework:làm bài tập|used:đã qua sử dụng|shelf:cái kệ|drawer:ngăn kéo
+#Sửa đồ hỏng|Fixing things
+>Let's talk about broken things. What broke in your home this year?|Mình nói về đồ hỏng nhé. Năm nay nhà bạn hỏng thứ gì?|The washing machine broke, and there was water everywhere.|Máy giặt hỏng, nước chảy khắp nơi.
+Is anything broken in your house?|Nhà bạn có gì hỏng không?|The kitchen light is broken, and the door is stuck.|Đèn bếp hỏng, còn cửa thì kẹt.
+Can you fix it yourself?|Bạn tự sửa được không?|I can change a light, but doors are harder.|Tôi thay đèn được, cửa thì khó hơn.
+Who do you call?|Bạn gọi ai?|I call Mr. Ba. He's faster than any company.|Tôi gọi bác Ba. Bác nhanh hơn bất cứ công ty nào.
+How much does he charge?|Bác ấy lấy bao nhiêu?|He charges very little and always drinks a cup of tea.|Bác lấy rất ít, và lúc nào cũng uống chén trà.
+What is your best repair ever?|Lần sửa thành công nhất của bạn?|I fixed the fan with tape. It still works!|Tôi sửa cái quạt bằng băng dính. Tới giờ vẫn chạy!
+=broken:bị hỏng|stuck:bị kẹt|fix:sửa|tape:băng dính|fan:cái quạt|by myself:tự mình
+#Chuyển nhà|Moving to a new home
+>Let's talk about moving. How many homes have you lived in?|Mình nói về chuyển nhà nhé. Bạn đã sống ở bao nhiêu nơi rồi?|I've lived in four homes in two cities.|Tôi đã ở bốn nơi trong hai thành phố.
+Have you ever moved?|Bạn từng chuyển nhà chưa?|I've moved six times, and I hate packing.|Tôi chuyển sáu lần rồi, và ghét đóng đồ lắm.
+What was the worst move?|Lần chuyển nào khổ nhất?|The worst one was in July, on the fifth floor.|Khổ nhất là lần tháng Bảy, lên tận tầng năm.
+Did you lose anything?|Có mất gì không?|I lost one shoe, and I still have the other.|Tôi mất một chiếc giày, chiếc kia giờ vẫn còn.
+How did the new place feel?|Chỗ mới thấy thế nào?|It felt empty at first, but bigger and fresher.|Lúc đầu thấy trống, nhưng rộng và thoáng hơn.
+Do you have any advice?|Bạn có lời khuyên gì không?|Throw away half of your things before you pack.|Vứt bớt một nửa đồ trước khi đóng gói.
+=pack:đóng đồ|worst:tệ nhất|empty:trống|throw away:vứt đi|the other one:cái còn lại|fresh air:không khí trong lành
+#Ngôi nhà mơ ước|My dream house
+>Let's dream a little. If you could live anywhere, where would your house be?|Mình mơ một chút nhé. Nếu được sống ở bất cứ đâu, nhà bạn sẽ ở chỗ nào?|It would be on a hill near the sea.|Nó sẽ ở trên một ngọn đồi gần biển.
+What does your dream house look like?|Ngôi nhà mơ ước của bạn trông thế nào?|It's a small white house near a quiet beach.|Một ngôi nhà trắng nhỏ gần bãi biển vắng.
+What is inside?|Bên trong có gì?|There's a bigger kitchen and a room full of books.|Có căn bếp rộng hơn và một phòng đầy sách.
+What is outside?|Bên ngoài thì sao?|Outside, there's a mango tree and a lazy cat.|Bên ngoài có cây xoài và một con mèo lười.
+Who lives there with you?|Ai sống ở đó với bạn?|My family, of course, and my friends every weekend.|Gia đình tôi, tất nhiên, và bạn bè mỗi cuối tuần.
+How will you get there?|Làm sao để có được nó?|Slowly, one brick at a time. What's your dream house?|Từ từ thôi, từng viên gạch một. Nhà mơ ước của bạn thế nào?
+=dream house:ngôi nhà mơ ước|inside:bên trong|mango tree:cây xoài|brick:viên gạch|full of:đầy|own a house:sở hữu nhà`
 };
 // lời mở đầu theo chủ đề lớn, dùng khi chọn chủ đề khác: [lời mở đầu, nghĩa, câu mẫu, nghĩa, câu mẫu, nghĩa]
 const MOCD = Object.fromEntries(`TO>Let's talk about you. What are three words that describe you?|Mình nói về bạn nhé. Ba từ nào tả đúng bạn nhất?|I'm quiet, kind, and a little lazy.|Tôi ít nói, tốt bụng và hơi lười.|My friends say I'm funny.|Bạn bè bảo tôi vui tính.
