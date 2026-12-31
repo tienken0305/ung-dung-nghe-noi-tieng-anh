@@ -14,9 +14,10 @@ Hai sticker ảnh `canh/toi-ua.webp` và `canh/toi-mlem.webp` là ảnh của ch
 
 ## Màn chào và thẻ học viên
 
-Mở app lần đầu là màn chào: tên và biệt danh, độ tuổi và giới tính, đi học hay đi làm, hình đại diện và hình nền. Mỗi câu trả lời hiện ngay lên **thẻ học viên**; xong thì thẻ có con dấu thành viên 2027. Bấm **Để sau** thì vào học luôn, app không hỏi lại, muốn làm lúc nào thì vào **Cài đặt**.
+Mở app lần đầu là màn bắt đầu: hồ và núi dưới bầu trời đổi theo giờ trên máy (đêm, bình minh, ban ngày, hoàng hôn), chữ hello tự viết ra, Bara đi khinh khí cầu vẫy tay, và một bản nhạc vui. Rồi tới mấy câu hỏi: tên và biệt danh, độ tuổi và giới tính, đi học hay đi làm, hình đại diện và hình nền. Mỗi câu trả lời hiện ngay lên **thẻ học viên**; xong thì thẻ có con dấu thành viên 2027. Bấm **Để sau** thì vào học luôn, app không hỏi lại, muốn làm lúc nào thì vào **Cài đặt**.
 
-- **Hình nền:** tám cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
+- **Nhạc chào** (`audio/chao.mp3`) là bài "Hello, Hello" soạn riêng cho app, chơi bằng bộ tiếng nhạc cụ Fluid R3 của Frank Wen (giấy phép MIT). iPhone chỉ cho phát sau cú chạm, nên chạm lần đầu là nhạc lên; tắt rồi thì app nhớ.
+- **Hình nền:** bầu trời theo giờ, tám cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
 - **Hồ sơ của bạn** (`#ho-so`): thẻ, số ngày và giờ đã học, huy hiệu, đổi tên, đổi hình. Vào bằng cách bấm dòng chào ở trang Hôm nay.
 - Hồ sơ nằm trong sổ học và file sao lưu. App không gửi tên, tuổi, giới tính cho máy chủ nào.
 
@@ -280,6 +281,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `catcau.js` | Cắt câu phụ đề dài thành cụm ngắn, chữ Anh và chữ Việt cắt cùng một lúc |
 | `cochu.js` | Cỡ chữ và chỗ đặt phụ đề, bảng Chỉnh chữ |
 | `chao.js` | Màn chào lúc mới vào, thẻ học viên, trang hồ sơ, chọn hình nền |
+| `bautroi.js` | Bầu trời theo giờ, khinh khí cầu, pháo hoa phía xa, chữ hello viết một nét |
 | `canhve.js` | Tám hình nền vẽ bằng SVG |
 | `gemini.js` | Bảng tên các bản Google Gemini, một chỗ duy nhất để đổi |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
@@ -327,7 +329,7 @@ node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
 node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
-node chao.js mo bo cu sua nen                     # màn chào, thẻ học viên, hồ sơ, hình nền
+node chao.js mo bo cu sua nen nhac                # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc chào
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
