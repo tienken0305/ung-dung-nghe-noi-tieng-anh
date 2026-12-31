@@ -124,7 +124,7 @@ Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đ�
 - **Chỉnh chữ:** nút cạnh nút Giải thích. Kéo cỡ chữ, chọn chữ nằm trên hình, trong hình hay dưới hình, và cách hình bao xa; phim vẫn chạy ngay phía trên nên thấy chữ đổi theo tay. Chữ trong hình chỉ có ở phim của app và video từ máy, vì YouTube không cho đặt gì đè lên khung của họ. Bảng này cũng có trong Cài đặt > Phụ đề (`cochu.js`).
 - **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi cả câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
 - **Xoay ngang:** nút ở góc trên bên phải, dùng được cả khi iPhone đang khoá xoay dọc. Xem ngang thì phim, chữ và thanh tua nằm gọn trong một màn hình, các nút xếp thành hai cột hai bên.
-- **Khoá màn hình:** nút ổ khoá cạnh nút Chỉnh chữ. Khoá thì mọi nút lặn đi, chạm nhầm cũng không dừng hay tua; phim và phụ đề vẫn chạy. Chạm vào màn hình thì hiện nút Mở khoá
+- **Khoá màn hình:** nút ổ khoá cạnh nút Chỉnh chữ. Khoá thì phòng phim thành rạp: mọi nút lặn đi, phim nở ra hết cỡ, phụ đề to hơn, chung quanh là ánh màu của phim. Chạm nhầm cũng không dừng hay tua. Chạm vào màn hình thì hiện nút Mở khoá (cầm dọc còn có nút Xoay ngang)
 
 Phụ đề làm từ trước cũng được nắn lại cho câu này không lấn sang câu kia. Muốn mốc giờ khít hơn nữa thì mở **Cả lời thoại**, bấm **Làm lại phụ đề**.
 

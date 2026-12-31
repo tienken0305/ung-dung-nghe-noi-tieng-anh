@@ -1,13 +1,19 @@
-// Khoá màn hình khi xem phim, giống Netflix: bấm ổ khoá là các nút lặn đi, tay chạm nhầm cũng không dừng, không tua, không trượt trang. Phim và phụ đề vẫn chạy, chỗ nào ở nguyên chỗ đó.
+// Khoá màn hình khi xem phim, giống Netflix: bấm ổ khoá là phòng phim tối lại thành rạp. Các nút lặn hết, phim nở ra hết cỡ, phụ đề to hơn, chung quanh là ánh màu của chính phim đó. Tay chạm nhầm cũng không dừng, không tua, không trượt trang.
 // Đang khoá thì chạm vào đâu cũng chỉ hiện nút Mở khoá trong ba giây. Phim dừng thì nút hiện sẵn; hết phim hoặc rời phòng phim thì tự mở.
 // Lớp hứng ngón tay (.khoal) trong suốt. Khung YouTube nằm trên lớp này và để ngón tay đi xuyên qua, nên không có gì đè lên video
 const nutKhoa = ()=>`<button type="button" class="gtn khm" aria-label="Khoá màn hình">${ico('khoa')}<span>Khoá</span></button>`;
-const khoaMan = (()=>{ const H=document.documentElement; let L=null, hen=0, xet=0, im=0;
-  const phong=()=>$('.coi:not(.xongl) .xem'), chay=()=>tube.on()||rap.on();
+// Ánh màu quanh phim (.rsang): một tấm vải 32x18 điểm phóng to cả màn hình. Phim có sẵn trong app và phim trong máy thì lấy màu từ hình đang chiếu; video YouTube không cho đọc hình nên lấy từ ba ảnh nhỏ YouTube chụp sẵn ở đầu, giữa, cuối video
+const anhRap = x=>{ const c=document.createElement('canvas'), g=c.getContext('2d'), p=$('.phim',x), v=$('video',p), id=/\/vi\/([\w-]{11})\//.exec(p?.style.backgroundImage||'')?.[1]; c.width=32; c.height=18; c.className='rsang'; c.setAttribute('aria-hidden','true'); if(!g) return {el:c,ve(){}};
+  const m=g.createLinearGradient(0,0,32,18); for(const [o,k] of [[0,'#7a1f2b'],[.5,'#33225f'],[1,'#12405f']]) m.addColorStop(o,k); g.fillStyle=m; g.fillRect(0,0,32,18);
+  const A=id&&!v?[1,2,3].map(n=>{ const i=new Image(); i.src=`https://i.ytimg.com/vi/${id}/mq${n}.jpg`; return i }):[], tot=i=>i.complete&&i.naturalWidth>120; let lan=0;
+  return {el:c,ve(k){ const s=v?.readyState>1?v:A[Math.min(2,Math.floor(k*3))]; if(!s||s!==v&&!tot(s)) return; g.globalAlpha=lan++?.16:1; try{ g.drawImage(s,0,0,32,18) }catch{} }} };
+const khoaMan = (()=>{ const H=document.documentElement; let L=null, hen=0, xet=0, im=0, Y=0, sang=null;
+  const phong=()=>$('.coi:not(.xongl) .xem'), chay=()=>tube.on()||rap.on(), dat=()=>{ for(let i=0;i<2;i++) dispatchEvent(new Event('resize')) }; // resize: khung YouTube đậu lại đúng chỗ, chữ tự vừa ô
   const hien=()=>{ if(!L) return; L.classList.add('hien'); clearTimeout(hen); hen=setTimeout(()=>L?.classList.remove('hien'),3000) };
-  const mo=()=>{ if(!L) return; clearTimeout(hen); clearInterval(xet); L.remove(); L=null; H.classList.remove('khoa'); $('#main').inert=false };
-  const dong=()=>{ if(L||!phong()) return; $('.xem .chd .xong')?.click(); im=0; L=document.createElement('div'); L.className='khoal'; L.innerHTML=`<button type="button" class="khoan">${ico('mokhoa')}<span>Mở khoá</span></button>`; const b=L.firstChild;
-    L.addEventListener('touchstart',e=>{ if(b.contains(e.target)) return; e.preventDefault(); hien() },{passive:false}); L.addEventListener('touchmove',e=>e.preventDefault(),{passive:false}); L.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&!b.contains(e.target)) hien() }); L.addEventListener('wheel',e=>e.preventDefault(),{passive:false}); b.onclick=mo;
-    document.body.append(L); H.classList.add('khoa'); $('#main').inert=true; b.focus({preventScroll:true}); hien(); xet=setInterval(()=>{ if(!phong()) return mo(); im=chay()?0:im+1; L.classList.toggle('dung',im>2) },400) };
+  const mo=()=>{ if(!L) return; clearTimeout(hen); clearInterval(xet); L.remove(); L=null; sang?.el.remove(); sang=null; H.classList.remove('khoa'); $('#main').inert=false; if(phong()&&!H.classList.contains('ngang')) scrollTo(0,Y); dat() };
+  const dong=()=>{ const x=phong(); if(L||!x) return; $('.xem .chd .xong')?.click(); im=0; Y=scrollY; L=document.createElement('div'); L.className='khoal'; L.innerHTML=`<p class="kht"><b>${esc($('.coi .rhead h1')?.textContent||'')}</b><span></span></p><div class="khn"><button type="button" class="khoan">${ico('mokhoa')}<span>Mở khoá</span></button>${xoay.duoc()?`<button type="button" class="khxo">${ico('ngang')}<span>Xoay ngang</span></button>`:''}</div>`; const b=$('.khoan',L), T=$('.kht span',L), n=$('.khn',L);
+    L.addEventListener('touchstart',e=>{ if(n.contains(e.target)) return; e.preventDefault(); hien() },{passive:false}); L.addEventListener('touchmove',e=>e.preventDefault(),{passive:false}); L.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&!n.contains(e.target)) hien() }); L.addEventListener('wheel',e=>e.preventDefault(),{passive:false}); b.onclick=mo; const q=$('.khxo',L); if(q) q.onclick=()=>{ xoay.bat(); hien() };
+    sang=anhRap(x); x.prepend(sang.el); document.body.append(L); H.classList.add('khoa'); dat(); $('#main').inert=true; b.focus({preventScroll:true}); hien();
+    const nhip=()=>{ if(!phong()) return mo(); im=chay()?0:im+1; L.classList.toggle('dung',im>2); const r=$('.rapt',x); sang.ve(r&&+r.max?r.value/r.max:0); T.textContent=$('.rapg',x)?.textContent||'' }; nhip(); xet=setInterval(nhip,400) };
   document.addEventListener('click',e=>{ if(e.target.closest?.('.khm')) dong() }); addEventListener('hashchange',mo);
   return {mo,dong,dang:()=>!!L} })();
