@@ -209,8 +209,8 @@ ROOMS.nhai={open(root,key){ if(CANH[catKhoa(key)[0]]) return ROOMS.shadowing.ope
 
 // ---- video YouTube: nói đè hoặc nói sau, tua lại, chậm, lặp một đoạn, thu giọng nghe lại ----
 function bongYt(root,id){
-  const kv=KVID.get('k-'+id), x=BONG.find(y=>y[1]===id)||(kv&&['',id,kv[1][1],kv[0][1],kv[0][3]]); if(!x) return lost(root); const v={kind:'my',key:'',yt:id}, tb=tube.ok(v), link='https://www.youtube.com/watch?v='+id;
-  const el=frame(root,{title:x[2],sk:'noi',lead:`${esc(x[3])}, giọng ${ACC[x[4]]}. Nghe tới đâu nói theo tới đó.`,back:kv?['#kenh-'+kv[0][0],kv[0][1]]:['#shadowing','Shadowing']}); let bad=false, ghi=null, url='', got=0;
+  const kv=KVID.get('k-'+id)||XVID.get('k-'+id), x=BONG.find(y=>y[1]===id)||(kv&&['',id,kv[1][1],kv[0][1],kv[0][3]]); if(!x) return lost(root); const v={kind:'my',key:'',yt:id}, tb=tube.ok(v), link='https://www.youtube.com/watch?v='+id;
+  const el=frame(root,{title:x[2],sk:'noi',lead:`${esc(x[3])}, giọng ${ACC[x[4]]}. Nghe tới đâu nói theo tới đó.`,back:kv?xvNha(vid('k-'+id)):['#shadowing','Shadowing']}); let bad=false, ghi=null, url='', got=0;
   el.innerHTML=`${tb?'<div class="tube"></div>':''}<div class="vb"></div>`; const box=$('.tube',el), d=$('.vb',el);
   const draw=()=>{ const o=tb&&!bad; d.innerHTML=`${o?'':`<div class="btns"><a class="btn big" href="${link}" target="_blank" rel="noopener">${ico('play')}<span>Mở video trên YouTube</span></a></div><p class="tip">${bad?'Chủ video này chỉ cho xem trên YouTube.':'Ở đây chưa chạy được YouTube trong trang.'} Nói theo xong thì quay lại đây bấm Xong.</p>`}
     <ol class="dau1"><li><b>Nói đè:</b> nói cùng lúc với họ, kể cả khi chưa kịp chữ.</li><li><b>Nói sau:</b> họ dừng thì bạn nhại lại cả câu, giống từng chỗ lên xuống giọng.</li><li>Câu nào vấp thì bấm Lặp một đoạn, nói theo 5 lần.</li></ol>

@@ -34,10 +34,10 @@ hearBus('sheet',()=>canhNho.close());
 $('#sheet').addEventListener('close',()=>canhNho.close());
 
 // ---- mọi video của app, dùng chung một ô tìm ----
-// loai: film cảnh phim, kenh kênh YouTube, topic video theo chủ đề, voa phim ngắn VOA, bong video để nói theo, my video bạn tự thêm
-const TIML = [['film','Cảnh phim'],['kenh','Kênh của bạn'],['topic','Theo chủ đề'],['voa','Phim ngắn VOA'],['bong','Shadowing'],['my','Video của bạn']], TIMM = [['de','Dễ',/^A/],['vua','Vừa',/^B1/],['kho','Khó',/^(B2|C)/]];
+// loai: film cảnh phim, kenh kênh YouTube, xv phỏng vấn, văn hoá, sở thích, topic video theo chủ đề, voa phim ngắn VOA, bong video để nói theo, my video bạn tự thêm
+const TIML = [['film','Cảnh phim'],['kenh','Kênh của bạn'],['xv','Phỏng vấn, sở thích'],['topic','Theo chủ đề'],['voa','Phim ngắn VOA'],['bong','Shadowing'],['my','Video của bạn']], TIMM = [['de','Dễ',/^A/],['vua','Vừa',/^B1/],['kho','Khó',/^(B2|C)/]];
 const timVideo = (()=>{ let K=null; const tm=id=>{ const t=themeBy(id); return t?`${t.vi} ${t.en}`:'' }, chu=(...a)=>timViet(khongDau(a.join(' '))), cd=m=>CHUDE.filter(c=>m.includes(c[0])).map(c=>c[2]+' '+c[3]).join(' ');
-  return ()=>[...tepCua().map(k=>{ const v=vid(k); return {k,loai:'my',yt:v.url,acc:v.acc,lv:v.lv,h:chu(v.t,v.ch,v.s)} }),...(K??=[...FILMS.map((x,i)=>['f-'+i,tm(x[7])]),...[...KVID.keys()].map(k=>[k,'']),...Object.keys(TOPICS).flatMap(t=>TOPICS[t].map((_,i)=>[`t-${t}-${i}`,tm(t)])),...VOA.map(v=>[v.id,cd((XEP[v.id]||'').split('|')[0].split(/[ ,]+/))])].map(([k,them])=>{ const v=vid(k); return {k,loai:v.kind,yt:v.yt||k,acc:v.acc,lv:v.lv,h:chu(v.t,v.ch,v.s,them)} }).concat(BONG.map(x=>({k:'yt-'+x[1],loai:'bong',yt:x[1],acc:x[4],lv:['','A2','B1','B2'][x[5]],h:chu(x[2],x[3],cd(x[6].split(' ')))}))))] })();
+  return ()=>[...tepCua().map(k=>{ const v=vid(k); return {k,loai:'my',yt:v.url,acc:v.acc,lv:v.lv,h:chu(v.t,v.ch,v.s)} }),...(K??=[...FILMS.map((x,i)=>['f-'+i,tm(x[7])]),...[...KVID.keys()].map(k=>[k,'']),...[...XVID.keys()].filter(k=>!KVID.has(k)).map(k=>[k,xvChu(k.slice(2))]),...Object.keys(TOPICS).flatMap(t=>TOPICS[t].map((_,i)=>[`t-${t}-${i}`,tm(t)])),...VOA.map(v=>[v.id,cd((XEP[v.id]||'').split('|')[0].split(/[ ,]+/))])].map(([k,them])=>{ const v=vid(k); return {k,loai:v.kind==='kenh'&&!v.k[0]?'xv':v.kind,yt:v.yt||k,acc:v.acc,lv:v.lv,h:chu(v.t,v.ch,v.s,them)} }).concat(BONG.map(x=>({k:'yt-'+x[1],loai:'bong',yt:x[1],acc:x[4],lv:['','A2','B1','B2'][x[5]],h:chu(x[2],x[3],cd(x[6].split(' ')))}))))] })();
 const timLoc = {loai:'',acc:'',muc:''};
 // chữ nào cũng phải có mặt. Có nguyên cụm thì đứng trước, video chưa xem đứng trước video đã xem; một video nằm ở hai mục thì chỉ hiện một lần
 function timPhim(q,{loai,acc,muc}=timLoc){

@@ -27,10 +27,10 @@ KBPS = {'': 48, 'word': 40, 'bai': 32} # bài nói từng ngày có hơn bốn n
 # từ điển đọc sai hoặc có hai cách đọc: ghi rõ cách đọc (giọng Mỹ, giọng Anh)
 WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
         'close':('klˈOs','klˈQs'),'houses':('hˈWzᵻz','hˈWzɪz'),'lives':('lˈɪvz','lˈɪvz'),'catch':('kˈæʧ','kˈaʧ'),'august':('ˈɔɡəst','ˈɔːɡəst'),'anna':('ˈænə','ˈanə'),"anna's":('ˈænəz','ˈanəz'),'hanoi':('hænˈY','hanˈY')}
-LEX = {'Fluentia':('fluˈɛnʃə','fluːˈɛnʃə'),'Bara':('bˈɑɹə','bˈɑːɹə'),'banh':('bˈɑn','bˈan'),'chung':('ʧˈʊŋ','ʧˈʊŋ'),'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
+LEX = {'toque':('tˈuk','tˈuːk'),'respawn':('ɹˌispˈɔn','ɹˌiːspˈɔːn'),'mi':('mˈi','mˈiː'),'barista':('bəɹˈistə','bəɹˈiːstə'),'Fluentia':('fluˈɛnʃə','fluːˈɛnʃə'),'Bara':('bˈɑɹə','bˈɑːɹə'),'banh':('bˈɑn','bˈan'),'chung':('ʧˈʊŋ','ʧˈʊŋ'),'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
 import re
 def spell(t):
-    t = nums(t).replace('’', "'").replace('…', '.').replace('Wi-Fi', 'wifi'); t = re.sub(r"(I'm|name is) An\b", r'\1 [An](/ˈɑn/)', t); return re.sub(r'(?<=[,.] )([AI])(?=[,.])', lambda m: f'[{m[1]}](/ˈ{m[1]}/)', t) # đánh vần tên: A, I đọc là tên chữ cái
+    t = nums(t).replace('’', "'").replace('…', '.').replace('Wi-Fi', 'wifi'); t = re.sub(r'\bHoi An\b', 'Hoi [An](/ˈɑn/)', t); t = re.sub(r"(I'm|name is) An\b", r'\1 [An](/ˈɑn/)', t); return re.sub(r'(?<=[,.] )([AI])(?=[,.])', lambda m: f'[{m[1]}](/ˈ{m[1]}/)', t) # đánh vần tên: A, I đọc là tên chữ cái
 
 # câu nối âm, nuốt âm, đọc lướt như người Mỹ nói nhanh vừa: viết tay từng âm, từ dính nhau thì bỏ dấu cách (T là âm t gõ lưỡi)
 NAT = dict(x.split(' = ') for x in '''Can you pick it up for me? = kən jə pˈɪkɪTˌʌp fəɹ mˌi?
@@ -161,6 +161,7 @@ def jobs(texts):
     out = {}; extra = {(it[0], 'word') for p in texts for it in p['items'] if len(it) > 3}
     for acc in os.environ.get('ACC', ' '.join(CAST)).split(): # ACC=us: chỉ thu giọng Mỹ
         for p in texts:
+            if p.get('acc', acc) != acc: continue # gói chỉ có một giọng, như gói văn hoá của từng nước
             for it in p['items']:
                 t, v = it[0], it[1]; k = it[2] if len(it) > 2 else ''
                 out[(acc, t, v, k)] = 1
@@ -230,6 +231,7 @@ if __name__ == '__main__':
         for acc in CAST:
             os.makedirs(os.path.join(root, acc), exist_ok=True); idx = json.load(open(os.path.join(root, acc+'.json'))) if mode == 'them' else {}
             for p in texts:
+                if p.get('acc', acc) != acc: continue
                 buf = b''; L = []
                 for it in p['items']:
                     f = path((acc, it[0], it[1], it[2] if len(it) > 2 else ''))

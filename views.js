@@ -52,15 +52,18 @@ VIEWS['hom-nay']={open(root){
         <ol class="wk" aria-label="Tuần này">${WDS.map((w,i)=>{ const k=dadd(mon,i), ok=okDay(DB.days[k]); return `<li class="${ok?'ok':''} ${k===TODAY?'now':''}"><i>${ok?ico('check'):''}</i>${w}</li>` }).join('')}</ol><p class="stk">${s.now?'Nghỉ một ngày vẫn giữ chuỗi, nghỉ hai ngày liền thì tính lại.':'Mỗi tuần học đủ 5 ngày, bạn được một ngôi sao vàng.'}</p></section>
       ${suoiCard()}
       ${ltNay()}
+      ${vhNayThe()}
       <div class="cap2"><a class="card nbk" href="#shadowing">${thuSVG('en')}<span class="tx1"><b>Shadowing</b><small>${esc(bongLine())}</small></span></a><a class="card nbk" href="#phan-xa">${thuSVG('ho')}<span class="tx1"><b>Phản xạ</b><small>${esc(pxLine())}</small></span></a><a class="card nbk" href="#kho">${thuSVG('chuot')}<span class="tx1"><b>Kho cụm từ</b><small>${khoNgan()}</small></span></a>
-      <a class="card nbk" href="#lap">${thuSVG('fio')}<span class="tx1"><b>Nghe lặp cả tuần</b><small>${esc(lapLine())}</small></span></a></div></div></div>
+      <a class="card nbk" href="#lap">${thuSVG('fio')}<span class="tx1"><b>Nghe lặp cả tuần</b><small>${esc(lapLine())}</small></span></a>
+      <a class="card nbk" href="#van-hoa">${thuSVG('koala')}<span class="tx1"><b>Văn hoá</b><small>${vhSo()?`${vhSo()} trong ${VANHOA.length} con dấu hộ chiếu`:'Hiểu Mỹ, Anh, Úc, Canada'}</small></span></a><a class="card nbk" href="#thich">${thuSVG('meo')}<span class="tx1"><b>Sở thích</b><small>${esc(thNgan())}</small></span></a></div></div></div>
+      ${thHang()}
       ${rail('Trò chuyện','#tro-chuyen',talkOrder(th.id).slice(0,8).map(pplCard),{cls:'ppl'})}
       ${rail('Nghe','#nghe',[nextVoa(),nextTopic(th.id),nextVoa(1),...TOPICS[th.id].map((_,i)=>`t-${th.id}-${i}`)].filter((k,i,a)=>a.indexOf(k)===i).slice(0,7).map(k=>vidCard(k)))}
       ${rail('Phim ảnh','#phim-anh',phimMoi(phimCd(th.id)).slice(0,8).map(x=>vidCard(x.k)))}
       ${rail('Kênh của bạn','#kenh',KENH.map(kenhThe))}
       ${rail('Bài đọc','#doc-viet',[...THEMES.slice(ti),...THEMES.slice(0,ti)].slice(0,6).map(t=>readCard(t,THEMES.indexOf(t))))}</div>` };
   const extra=th=>[['Trò chuyện thêm 5 phút',cuaNoi(),'chat'],[`Phản xạ ${PXSO} câu`,'#phan-xa-nay','bolt'],['Nói về: '+th.weeks[(weekIn(TODAY)+1)%4],`#ke-tp-${th.id}-${(weekIn(TODAY)+1)%4}`,'talk'],['Nghe thêm một video chủ đề này','#xem-'+nextTopic(th.id),'head']];
-  acts(root,{mark:b=>markVid(b),dung1:khoDung,luu1:async b=>{ b.disabled=true; try{ const ten=await xuatLuu(); if(ten) toast(`Đã xuất ${ten}. Cất vào iCloud hoặc Drive nhé.`) }catch(e){ toast(typeof e==='string'?e:'Chưa xuất được. Thử lại.') } if(cur.hash==='#hom-nay') draw() },luuan:()=>{ ls.set('nag',TODAY); toast(`Đã ẩn. ${HOANLUU} ngày nữa nhắc lại.`); draw() },face:()=>{ if(talking) return hush(); const c=themeOf(TODAY).chunks; say(c[Math.floor(Math.random()*c.length)][1]) },
+  acts(root,{mark:b=>markVid(b),dung1:khoDung,luu1:async b=>{ b.disabled=true; try{ const ten=await xuatLuu(); if(ten) toast(`Đã xuất ${ten}. Cất vào iCloud hoặc Drive nhé.`) }catch(e){ toast(typeof e==='string'?e:'Chưa xuất được. Thử lại.') } if(cur.hash==='#hom-nay') draw() },theo:b=>thTheo(b.dataset.id,draw),nghe:vhNghe,noi:vhNoi,luuan:()=>{ ls.set('nag',TODAY); toast(`Đã ẩn. ${HOANLUU} ngày nữa nhắc lại.`); draw() },face:()=>{ if(talking) return hush(); const c=themeOf(TODAY).chunks; say(c[Math.floor(Math.random()*c.length)][1]) },
     // chỉ đổi cho hôm nay; bước đã xong giữ nguyên, phần còn lại xếp lại cho vừa số phút
     seg:b=>{ const v=+b.dataset.v; mut('days',TODAY,d=>{ const done=(d.plan||[]).filter(s=>d.done?.[s.id]), spent=sum(done.map(s=>s.min)); d.b=v; d.plan=done.length?[...done,...(v>spent+3?planFor(TODAY,v-spent,done):[])]:planFor(TODAY,v); d.pv=PLANV }); draw() }});
   draw(); return {redraw:draw};
@@ -75,6 +78,7 @@ VIEWS.nghe={open(root){
     if(tab==='next') return `${free()?`<div class="note freeb"><p><b>Bài hôm nay: xem thoải mái 15 phút.</b> Chọn video nào bạn thích, trong Kênh của bạn hay trên điện thoại. Không bài tập, không cần hiểu hết.</p><button type="button" class="btn" data-act="free">${ico('check')}<span>Tôi đã xem 15 phút</span></button></div>`:''}
       ${rail('Bài kế tiếp của bạn','',[nextVoa(),nextTopic(now.id),nextFilm()].map(k=>vidCard(k,{sum:true})),{cls:'big3'})}
       ${rail('Kênh của bạn','#kenh',KENH.map(kenhThe),{sub:`${KENH.length} kênh YouTube bạn hay xem, có video mới nhất của từng kênh.`})}
+      ${pvHang()}
       <section class="row1"><h2 class="sh"><a href="#video-cua-toi">Video của bạn${ico('right')}</a></h2><p class="shs">Thấy đoạn nào hay trên YouTube, TikTok, Facebook thì mang vào đây.</p>${oDan()}${tepCua().length?`<ul class="rail">${tepCua().slice(0,8).map(k=>vidCard(k)).join('')}</ul>`:SOLO?`<h3 class="sh3">Thử ngay: Ronaldo nhận giải ở Dubai</h3><ul class="grid">${GOIY.map(gyThe).join('')}</ul>`:''}</section>
       ${rail('Chủ đề: '+esc(now.vi),'',TOPICS[now.id].map((_,i)=>vidCard(`t-${now.id}-${i}`)))}
       ${rail('Phim ngắn VOA','',VOA.slice(at,at+8).map(v=>vidCard(v.id)),{sub:'Theo cô Anna từ ngày đầu đến Washington. Mỗi tuần thầy giao 2 bài.'})}

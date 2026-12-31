@@ -18,9 +18,19 @@ Mở app lần đầu là màn bắt đầu: hồ và núi dưới bầu trời 
 
 - **Màn mở đầu** (`modau.js`, `canhmo.js`): mỗi lần mở app, Bara bay khinh khí cầu tới một nơi khác trong 13 nơi, kèm một bản nhạc khác và ba câu tiếng Anh nói được ngay; bấm bong bóng là nghe đọc. Từ 45 ngày trước Tết, cứ hai lần mở thì một lần là cảnh Tết hay năm mới, có số ngày còn lại. Tải lại trang giữa chừng hoặc mở thẳng một bài thì không hiện. Tắt, đổi thành mỗi ngày một lần, hay xem lại một nơi: Cài đặt, Màn mở đầu.
 - **Nhạc mở đầu** (`audio/mo/`, `audio/chao.mp3`): máy nào cho tự phát thì nhạc lên ngay; iPhone chỉ cho phát sau cú chạm, nên chạm lần đầu là nhạc lên. Tắt rồi thì app nhớ. "Hello, Hello", "Tet Is Coming" và "River of Flowers" soạn riêng cho app, chơi bằng bộ tiếng nhạc cụ Fluid R3 của Frank Wen (giấy phép MIT). Các bài còn lại của Kevin MacLeod (incompetech.com), giấy phép Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/), đã cắt ngắn và chỉnh độ to: "Life of Riley", "Hep Cats", "Beachfront Celebration", "Happy Boy End Theme", "Carefree", "Monkeys Spinning Monkeys", "Cheery Monday", "Fluffing a Duck", "Local Forecast - Elevator", "Wallpaper".
-- **Hình nền:** bầu trời theo giờ, tám cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
+- **Hình nền:** bầu trời theo giờ, mười hai cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, sân khấu, sân bóng, phòng game, trường quay, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
 - **Hồ sơ của bạn** (`#ho-so`): thẻ, số ngày và giờ đã học, huy hiệu, đổi tên, đổi hình. Vào bằng cách bấm dòng chào ở trang Hôm nay.
 - Hồ sơ nằm trong sổ học và file sao lưu. App không gửi tên, tuổi, giới tính cho máy chủ nào.
+
+## Văn hoá, Sở thích, Phỏng vấn
+
+Hiểu người ta trước, học câu sau; thích gì thì học qua điều đó.
+
+- **Văn hoá** (`#van-hoa`, `vanhoa.js`, `vhxem.js`): Mỹ, Anh, Úc, Canada, mỗi nước một trang có cảnh vẽ riêng: hiểu trong một phút, cách người ta chào, khen, nhờ, từ chối, nên và không nên, câu mình hay nói mà người ta nghe khác, từ hay gặp, ngày vui trong năm. Câu nào cũng nghe được bằng giọng đọc tự nhiên và nói theo được. Trang Mỹ, Canada luôn đọc giọng Bắc Mỹ, trang Anh đọc giọng Anh; trang Úc cũng đọc giọng Anh, còn giọng Úc thật thì nghe trong video.
+- **Hộ chiếu:** cuối mỗi trang có 4 tình huống "Bạn sẽ làm gì?", trúng từ 3 trở lên là có con dấu của nước đó, ghi ngày nhận.
+- **Kể về Việt Nam:** 12 câu bạn nước ngoài hay hỏi, nghe câu hỏi, tự đáp trước rồi mới mở câu mẫu.
+- **Sở thích** (`#thich`, `thich.js`, `thxem.js`): 16 điều, từ K-pop, bóng đá tới cà phê, trò chơi. Chạm trái tim để theo dõi, trang Hôm nay sẽ có câu của ngày và video về điều đó. Mỗi sở thích có câu hay nói, từ hay gặp, câu hỏi để bắt chuyện, video người thật và một cuộc trò chuyện với thầy.
+- **Phỏng vấn** (`#phong-van`): ca sĩ K-pop, diễn viên châu Á, diễn viên và ca sĩ Âu Mỹ, cầu thủ, bài phát biểu. Video chạy ngay trong app, có phụ đề Anh và Việt như phim.
 
 ## Ba nơi chạy, cùng một mã nguồn
 
@@ -285,9 +295,11 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `cochu.js` | Cỡ chữ và chỗ đặt phụ đề, bảng Chỉnh chữ |
 | `chao.js` | Màn chào lúc mới vào, thẻ học viên, trang hồ sơ, chọn hình nền |
 | `bautroi.js` | Bầu trời theo giờ, khinh khí cầu, pháo hoa |
-| `canhmo.js` | Sáu cảnh vẽ cho màn mở đầu: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney |
+| `canhmo.js` | Bảy cảnh vẽ cho màn mở đầu và trang Văn hoá: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney, hồ núi Canada |
+| `vanhoa.js`, `vhxem.js` | Văn hoá: nội dung bốn nước và trang kể về Việt Nam; trang, hộ chiếu, con dấu, đố vui |
+| `thich.js`, `thxem.js` | Sở thích và Phỏng vấn: nội dung 16 sở thích, danh sách video; các trang và nút theo dõi |
 | `modau.js` | Màn mở đầu: 13 nơi, lời chào, câu tiếng Anh, bản nhạc của từng nơi, cách xoay vòng |
-| `canhve.js` | Tám hình nền vẽ bằng SVG |
+| `canhve.js` | Mười hai hình nền vẽ bằng SVG, dùng cả cho thẻ Sở thích và trang Phỏng vấn |
 | `gemini.js` | Bảng tên các bản Google Gemini, một chỗ duy nhất để đổi |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, gói `b-…` là bài nói từng ngày, các gói khác là giọng thu sẵn |
@@ -335,6 +347,7 @@ node chat.js san                                   # đường sang trang Claude
 node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
 node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
+node vanhoa.js dulieu trang do theo tieng tro    # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi
 node chao.js mo bo cu sua nen nhac modau canh    # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc, màn mở đầu
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học

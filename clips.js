@@ -5,7 +5,7 @@
 // Mục ">file:chỗ" nghĩa là các câu sau đó nằm ở file này, bắt đầu từ byte này: dùng khi giữa hai câu có khúc bỏ qua, khi câu nằm ở gói bù v0-them, và khi nhiều gói nằm chung một file (tools/gop.js).
 const clips = (()=>{
   const BASE=(FILE1?WEB:'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
-  const that=p=>/^[vm]\d/.test(p||''), giong=p=>that(p)?'us':conf('accent'); let end=null, guard=0, woke=false;
+  const that=p=>/^[vm]\d/.test(p||''), giong=p=>that(p)||/^vh-(my|canada)$/.test(p||'')?'us':/^vh-(anh|uc)$/.test(p||'')?'uk':conf('accent'); let end=null, guard=0, woke=false;
   const lay=ten=>fetch(BASE+ten+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() });
   const index=acc=>idx[acc]??=Promise.all([acc==='us'?lay('tn').catch(()=>null):null,lay(acc)]).then(([tn,j])=>{ const at=new Map(), by={}; for(const [J,d] of [[tn||{},'tn/'],[j,acc+'/']]) for(const p in J){ const m=by[p]??=new Map(); m.L=[]; let f=d+p, o=0; for(const x of J[p].split(' ')){ const [h,l]=x.split(':'); if(h[0]==='>'){ f=d+h.slice(1); o=parseInt(l,36); continue } const c={p:f,o,n:parseInt(l,36)}; m.L.push(c); if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
   // tìm cả câu; một từ thì bỏ dấu câu rồi tìm; nhiều câu thì ghép từng câu lại

@@ -24,6 +24,8 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['van-hoa','2026-12-31','Mục mới: Văn hoá. Hiểu người Mỹ, Anh, Úc, Canada sống và nói chuyện thế nào, rồi nhận con dấu vào hộ chiếu','#van-hoa'],
+ ['so-thich','2026-12-31','Mục mới: Sở thích và Phỏng vấn. Mê K-pop, bóng đá hay cà phê thì học qua đúng điều đó','#thich'],
  ['mo-dau','2026-12-31','Màn mở đầu mới: mỗi lần mở app là một nơi khác, một bản nhạc khác, kèm vài câu tiếng Anh. Sắp Tết nên có cảnh Tết','#cai-dat-modau'],
  ['khoa-man','2026-12-31','Khoá màn hình lúc xem phim: phim to hết cỡ, chung quanh là ánh màu của phim',SOLO?'#phim-f-0':'#xem-v1-1'],
  ['the-hv','2026-12-31','Màn bắt đầu mới có nhạc, thẻ học viên và hình nền của bạn','#ho-so'],

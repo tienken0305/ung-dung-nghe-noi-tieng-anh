@@ -2,9 +2,9 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng. Thêm tên gói ở cuối (ví dụ mo) thì chỉ lấy mấy gói đó.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO})';
-const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO}=vm.runInNewContext(src);
-const packs=[], P=(id,L)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items}) };
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','thich.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,THICH,thCau})';
+const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,THICH,thCau}=vm.runInNewContext(src);
+const packs=[], P=(id,L,acc)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items,...(acc?{acc}:{})}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
 THEMES.forEach(t=>P('t-'+t.id,[...t.chunks.map(c=>[c[1],'w1']),...t.q.map(q=>[q,askVoice(q)])]));
 SOUNDS.forEach(s=>P('s-'+s.id,[...s.pairs.flat().map(w=>[w,'w1','word']),...(s.count||[]).map((c,i)=>[c[0],i%2?'m1':'w1']),...s.say.map(w=>[w,'w1',w.includes(' ')?'':'word']),...s.sent.map(x=>[x,'w1'])]));
@@ -29,4 +29,6 @@ const cu=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))), them=(id,L)=>P(id,L.fi
 KHO.forEach(g=>them('kh-'+g.id,g.L.filter(([w])=>KHOH[w]).map(([w])=>[KHOH[w][3],khoGiong(w)[0]])));
 // màn mở đầu (modau.js): lời chào và câu nói của từng cảnh, đổi giọng theo câu
 P('mo',[...MOCHAO.map(x=>[x[0],'w3']),...Object.values(MODAU).flatMap((m,i)=>[...m.tua,...m.cau,...(m.trong||[])].map((x,j)=>[x[0],['w3','m1','w5','m3','w1','m2'][(i+j)%6]]))]);
+// văn hoá (vanhoa.js): mỗi nước một gói, nước nào nghe giọng nước đó nên chỉ thu một giọng (acc); trang kể về nước mình thì theo giọng người học chọn. Sở thích (thich.js): mỗi sở thích một gói. Đổi người đọc theo câu.
+const DOI5=['w1','m1','w3','m3','w5'], doiG=(L,k)=>L.map(([t,l],i)=>[t,l?'w1':DOI5[(i+k)%5],l||'bai']); VANHOA.forEach((v,k)=>P('vh-'+v.id,doiG(vhCau(v),k),v.acc)); THICH.forEach((t,k)=>P('th-'+t.id,doiG(thCau(t),k)));
 const chi=process.argv.slice(2); process.stdout.write(JSON.stringify(chi.length?packs.filter(p=>chi.includes(p.id)):packs));
