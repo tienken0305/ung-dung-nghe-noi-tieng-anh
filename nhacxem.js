@@ -44,13 +44,17 @@ VIEWS['am-nhac']={open(root){
   ${rail('Hát ngay với app','',BHAPP.map(bhThe),{cls:'nhd-r',sub:'Ba bài do app tự viết. Chữ chạy đúng từng nốt, không cần khoá, không cần YouTube.'})}
   <section class="row1"><h2 class="sh">${BAIHAT.length} bài trên YouTube</h2><p class="shs">Video chính chủ, chạy ngay trong app.</p><div class="chips">${LOC.map(([k,t])=>`<button type="button" class="chip" data-act="loc" data-k="${k}" aria-pressed="${k===muc}">${t}</button>`).join('')}</div></section>
   <div class="nhd-kho">${kho()}</div>
-  <section class="row1"><h2 class="sh">Không thấy bài bạn thích?</h2><div class="chips"><a class="chip" href="#tim">Tìm theo tên bài, ca sĩ</a><a class="chip" href="#video-cua-toi">Dán link YouTube của bạn</a><a class="chip" href="#thich-nhac">Câu hay nói về âm nhạc</a><a class="chip" href="#thich-kpop">K-pop</a></div></section></div>`;
-  acts(root,{loc:b=>{ muc=cur.nho.muc=b.dataset.k; $$('[data-act=loc]',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('.nhd-kho',root).innerHTML=kho()||'<p class="tip">Chưa có bài nào như vậy.</p>' }});
+  ${rail('Ca sĩ trả lời phỏng vấn','#thich-nhac',thTron(thBy('nhac'),12).map(k=>vidCard('k-'+k)),{sub:'Nghe họ kể chuyện viết bài, đi hát, rồi mở lại bài hát: thấy khác hẳn.'})}
+  <section class="row1"><h2 class="sh">Không thấy bài bạn thích?</h2><div class="chips"><a class="chip" href="#tim">Tìm theo tên bài, ca sĩ</a><a class="chip" href="#video-cua-toi">Dán link YouTube của bạn</a><a class="chip" href="#thich-nhac">Câu hay nói về âm nhạc</a><a class="chip" href="#thich-kpop">K-pop</a><a class="chip" href="#thich-vpop">V-pop</a></div></section></div>`;
+  acts(root,{mark:x=>markVid(x),loc:b=>{ muc=cur.nho.muc=b.dataset.k; $$('[data-act=loc]',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('.nhd-kho',root).innerHTML=kho()||'<p class="tip">Chưa có bài nào như vậy.</p>' }});
 }};
+
+// phỏng vấn hoặc video khác của chính ca sĩ đó, dò theo tên trong tựa video
+const bhPv = b=>{ const T=b.ca.split(/,| & | và | x | ft\.? | feat\.? /).map(x=>khongDau(x.trim())).filter(x=>x.length>3); return [...new Set([...['nhac','vpop','kpop','hai'].flatMap(x=>thBy(x).vd),...PVAN.flatMap(p=>p[3])])].filter(k=>{ const x=XVID.get('k-'+k)?.[1], s=x&&' '+khongDau(x[1]+' '+x[4])+' '; return s&&T.some(n=>new RegExp('[^a-z]'+n.replace(/[^a-z0-9 ]/g,'.')+'[^a-z]').test(s)) }) };
 
 // ---- trang của một bài ----
 ROOMS['am-nhac']={open(root,id){
-  const b=bhBy(id); if(!b) return lost(root); const nha=!!b.am, g=NHOMH.find(x=>x[0]===b.nh), h=cuaNoi('#chat-bh-'+id), P='bh-'+id, noi=thBy('nhac').cau, cung=(nha?BHAPP:BAIHAT.filter(x=>x.nh===b.nh)).filter(x=>x!==b);
+  const b=bhBy(id); if(!b) return lost(root); const nha=!!b.am, g=NHOMH.find(x=>x[0]===b.nh), h=cuaNoi('#chat-bh-'+id), P='bh-'+id, noi=thBy('nhac').cau, cung=(nha?BHAPP:BAIHAT.filter(x=>x.nh===b.nh)).filter(x=>x!==b), pv=nha?[]:bhPv(b);
   const el=frame(root,{title:b.n,sk:'nghe',tem:' ',back:['#am-nhac','Âm nhạc']}), dau=$('.rhead',root); root.firstElementChild.style.setProperty('--mau',bhMau(b)); dau.classList.add('nhd-h'); if(b.n.length>19) dau.classList.add('dai'); $('h1',dau).className='vt';
   $('.rh1',dau).insertAdjacentHTML('beforebegin',`<div class="nhd-bia to">${diaSVG(bhMau(b))}<span class="im">${bhAnh(b,'to')}</span></div>`); $('h1',dau).insertAdjacentHTML('afterend',`<p class="nhd-ca">${esc(b.ca)}</p><p class="nhd-ft">${lvTag(b.lv)}<span>${b.dai}</span><span>${nha?'Nhạc và lời của app':'Giọng '+ACC[b.acc]}</span></p>`);
   const cau=nha?bhCau(b):[], ng=new Set();
@@ -60,8 +64,9 @@ ROOMS['am-nhac']={open(root,id){
   ${nha?`<section class="row1 nhd-loi"><h2 class="sh">Lời bài hát</h2><p class="shs">Nghe đọc từng câu, bấm micro nói theo. Trơn miệng rồi hãy hát.</p><ul class="card thc-ds">${cau.map(([en,vi])=>`<li><button type="button" class="ib" data-act="nghe" data-p="${P}" data-t="${esc(en)}" aria-label="Nghe: ${esc(en)}">${ico('play')}</button><span class="tx1"><b lang="en">${plainWords(en)}</b><small>${esc(vi)}</small></span><button type="button" class="ib" data-act="noi" data-p="${P}" data-t="${esc(en)}" data-m="${esc(vi)}" aria-label="Nói theo: ${esc(en)}">${ico('mic')}</button></li>`).join('')}</ul></section>`
   :`<section class="row1"><h2 class="sh">Để ý khi nghe</h2><p class="card nhd-y">${esc(g[3])}</p></section>`}
   <section class="row1"><h2 class="sh">Kể về bài này</h2><p class="shs">Nghe xong thì nói ra. Ba câu này dùng được cho mọi bài hát.</p><ul class="card thc-ds">${[1,5,2].map(i=>noi[i]).map(([en,vi])=>`<li><button type="button" class="ib" data-act="nghe" data-p="th-nhac" data-t="${esc(en)}" aria-label="Nghe: ${esc(en)}">${ico('play')}</button><span class="tx1"><b lang="en">${plainWords(en)}</b><small>${esc(vi)}</small></span><button type="button" class="ib" data-act="noi" data-p="th-nhac" data-t="${esc(en)}" data-m="${esc(vi)}" aria-label="Nói theo: ${esc(en)}">${ico('mic')}</button></li>`).join('')}</ul><div class="btns"><a class="btn big" href="${esc(h)}"${ngoai(h)}>${ico('chat')}<span>Nói chuyện với ${tenThay()} về bài này</span></a></div></section>
+  ${pv.length?rail('Nghe '+esc(b.ca)+' nói chuyện','',pv.map(k=>vidCard('k-'+k)),{sub:'Cùng một người, lúc hát và lúc nói khác nhau thế nào?'}):''}
   ${rail(nha?'Bài khác của app':esc(g[1]),'',cung.map(bhThe),{cls:'nhd-r'})}`;
-  buoc(); vhTu(el); acts(root,{xuong:()=>$('.nhd-loi',el).scrollIntoView({behavior:still?'auto':'smooth'}),noi:vhNoi,nghe:x=>{ if(nha&&x.dataset.p===P&&!ng.has(x.dataset.t)){ ng.add(x.dataset.t); if(ng.size>(bhGhi(b).n||0)){ bhLuu(b,m=>{ m.n=ng.size }); buoc() } } vhNghe(x) }}); if(nha) clips.ready(P);
+  buoc(); vhTu(el); acts(root,{mark:x=>markVid(x),xuong:()=>$('.nhd-loi',el).scrollIntoView({behavior:still?'auto':'smooth'}),noi:vhNoi,nghe:x=>{ if(nha&&x.dataset.p===P&&!ng.has(x.dataset.t)){ ng.add(x.dataset.t); if(ng.size>(bhGhi(b).n||0)){ bhLuu(b,m=>{ m.n=ng.size }); buoc() } } vhNghe(x) }}); if(nha) clips.ready(P);
 }};
 
 // ---- Bắt từ: bài hát chạy, nghe thấy từ nào thì chạm từ đó. Mười hai ô: tám từ có thật, hai từ nghe na ná, hai từ không liên quan ----

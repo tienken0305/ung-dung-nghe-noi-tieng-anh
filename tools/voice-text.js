@@ -2,7 +2,7 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng. Thêm tên gói ở cuối (ví dụ mo) thì chỉ lấy mấy gói đó.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','thich.js','amnhac.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,THICH,thCau,BAIHAT,BHAPP,bhCau})';
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','thichvd.js','thich.js','amnhac.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,THICH,thCau,BAIHAT,BHAPP,bhCau})';
 const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,THICH,thCau,BAIHAT,BHAPP,bhCau}=vm.runInNewContext(src);
 const packs=[], P=(id,L,acc)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items,...(acc?{acc}:{})}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
