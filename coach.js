@@ -4,7 +4,7 @@ const themeOf = k=>k<'2027-01-01'?{...THEMES[0],warm:true}:THEMES[dparse(k).getM
 const themeBy = id=>THEMES.find(t=>t.id===id)||THEMES[0];
 const weekIn = k=>k<'2027-01-01'?0:Math.min(3,Math.floor((dparse(k).getDate()-1)/7));
 const weekNo = k=>Math.max(0,Math.floor(ddiff(YEAR0,monday(k))/7));
-const ACC = {us:'Mỹ',ca:'Bắc Mỹ',uk:'Anh',au:'Úc',kr:'Hàn',qt:'quốc tế'};
+const ACC = {us:'Mỹ',ca:'Bắc Mỹ',uk:'Anh',au:'Úc',ie:'Ireland',kr:'Hàn',qt:'quốc tế'};
 
 // một kiểu mô tả chung cho mọi video
 function vid(key){

@@ -95,11 +95,13 @@ Rules:
 - Never put two speakers in one line, and never put a long sentence in one line.
 - Leave out sung lyrics, laughter, music and other sounds. Do not describe the picture.
 - Trust what you hear more than captions or text on the screen. Spell names the usual way.
-- If a line cannot be heard, leave it out. Never invent speech. If nobody speaks, return an empty list.`, LUATN=LUAT.replace(/\n- n:.*/,'');
+- If a line cannot be heard, leave it out. Never invent speech. If nobody speaks, return an empty list.`, LUATN=LUAT.replace(/\n- n:.*/,''),
+    // bài hát ở phòng âm nhạc: giữ lời hát, mỗi câu hát một dòng
+    hatLuat=t=>t.replace('- Leave out sung lyrics, laughter, music and other sounds. Do not describe the picture.','- This clip is a song. Write the sung words: one line for each sung phrase, as the singer breathes, with b at the end of the last held note. Leave out laughter, instruments and sounds such as oh, ah and la la when they stand alone. Do not describe the picture.'), LUATH=hatLuat(LUAT), LUATHN=hatLuat(LUATN), laHat=s=>BAIHAT.some(b=>b.yt===s.id);
   const dang=O=>({type:'ARRAY',items:{type:'OBJECT',properties:Object.fromEntries(O.map(k=>[k,{type:'STRING',...(k==='en'?{description:'one short chunk, never more than 12 words'}:k==='vi'?{description:'this chunk only, in Vietnamese'}:{})}])),required:['a','b','en','vi'],propertyOrdering:O}}), DANG=dang(['a','b','en','vi','n']), DANGN=dang(['a','b','en','vi']);
   // yêu cầu gửi đi. nh: của tay nhanh. muc 0: đủ mọi tuỳ chọn; bản Gemini nào không hiểu thì hạ xuống 1 (bỏ tuỳ chọn mới), 2 (bỏ cả khuôn dạng)
   const than=(s,tu,den,muc,am,nh)=>{
-    const chi=muc>1?`\nAnswer with only a JSON array of objects with the string fields a, b, en, vi${nh?'':', n'}.`:'', goi=(p,cau,them={})=>({systemInstruction:{parts:[{text:nh?LUATN:LUAT}]},contents:[{role:'user',parts:[p,{text:cau+chi}]}],generationConfig:{responseMimeType:'application/json',...(muc<2?{responseSchema:nh?DANGN:DANG}:{}),...(muc?{}:{...them,thinkingConfig:{thinkingLevel:nh?'MINIMAL':'MEDIUM'}})}});
+    const chi=muc>1?`\nAnswer with only a JSON array of objects with the string fields a, b, en, vi${nh?'':', n'}.`:'', goi=(p,cau,them={})=>({systemInstruction:{parts:[{text:laHat(s)?nh?LUATHN:LUATH:nh?LUATN:LUAT}]},contents:[{role:'user',parts:[p,{text:cau+chi}]}],generationConfig:{responseMimeType:'application/json',...(muc<2?{responseSchema:nh?DANGN:DANG}:{}),...(muc?{}:{...them,thinkingConfig:{thinkingLevel:nh?'MINIMAL':'MEDIUM'}})}});
     if(am) return goi({inlineData:{mimeType:am.mime,data:am.data}},'The clip is given as sound only, without the picture. Make the lines for all of it. Count the times from the start of this audio.');
     const khuc=tu>0||den>0&&den<s.dur-1, cat=khuc?{startOffset:tu.toFixed(1)+'s',...(den<s.dur-1?{endOffset:den.toFixed(1)+'s'}:{})}:{}, v={fileData:{fileUri:'https://www.youtube.com/watch?v='+s.id}}; if(!muc){ v.mediaProcessing='STATIC'; v.videoMetadata={...cat,contentLayers:nh?['AUDIO','TRANSCRIPT']:['FRAMES','AUDIO','TRANSCRIPT']} } else if(khuc||nh) v.videoMetadata={...cat,...(nh&&muc<2?{fps:.5}:{})};
     return goi(v,`${s.title?`The learner's app calls this clip "${s.title}".\n`:''}${khuc?`Make the lines for the part from ${mmss(tu)} to ${mmss(den)} only. Count the times from the start of the full video.`:`Make the lines for the whole video, ${mmss(s.dur)} long.`}`,{mediaResolution:'MEDIA_RESOLUTION_LOW'});
@@ -110,9 +112,9 @@ Rules:
   // theo dõi phụ đề của một video: f nhận trạng thái mỗi khi có gì mới. Trả về hàm thôi theo dõi
   const theo=(id,title,f)=>{ let bo=false; const g=s=>{ if(!bo) f(s) }; if(!N.has(id)) N.set(id,new Set()); N.get(id).add(g); nap(id).then(s=>{ if(title) s.title=title; g(s) }); return ()=>{ bo=true; N.get(id)?.delete(g) } };
   // Xếp lại theo giờ. Mốc cuối của câu trước không bao giờ lấn sang đầu câu sau, cũng không kéo dài quá mức người ta cần để nói chừng ấy từ. Chạy cả lúc lưu lẫn lúc mở ra, nên phụ đề đã làm từ trước cũng được sửa theo
-  const don=(L,dur)=>{ const tron=x=>Math.round(x*100)/100; L.sort((x,y)=>x.a-y.a); L.forEach((x,i)=>{ const y=L[i+1]; let b=Math.min(Math.max(x.b,x.a+.3),x.a+2.5+.9*wordsOf(x.t).length,dur||Infinity); if(y){ if(y.a<x.a+.34) y.a=tron(x.a+.34); b=Math.min(b,y.a-.04) } x.b=tron(b) }); return L };
+  const don=(L,dur,hat)=>{ const tron=x=>Math.round(x*100)/100; L.sort((x,y)=>x.a-y.a); L.forEach((x,i)=>{ const y=L[i+1]; let b=Math.min(Math.max(x.b,x.a+.3),x.a+(hat?4+1.5*wordsOf(x.t).length:2.5+.9*wordsOf(x.t).length),dur||Infinity); if(y){ if(y.a<x.a+.34) y.a=tron(x.a+.34); b=Math.min(b,y.a-.04) } x.b=tron(b) }); return L };
   // câu nào Gemini vẫn viết dài thì cắt thành cụm ngắn ngay lúc hiện ra (catcau.js); bản cất trên máy giữ nguyên câu gốc
-  const gop=s=>{ s.L.length=0; s.L.push(...don([...s.K,...(s.xong?[]:s.T.filter(x=>x.a>=s.kd-.05))],0).flatMap(catCau)); s.v++; return s };
+  const gop=s=>{ s.L.length=0; s.L.push(...don([...s.K,...(s.xong?[]:s.T.filter(x=>x.a>=s.kd-.05))],0,laHat(s)).flatMap(catCau)); s.v++; return s };
   // từ giây t, chữ đã có liền một mạch tới giây nào. Chưa có gì ở giây t thì trả về đúng t
   const lien=(s,t)=>{ if(s.xong) return Infinity; let d=t; for(let co=true;co;){ co=false; for(const [a,b] of [[0,s.kd],...s.P]) if(a<=d+.5&&b>d){ d=b; co=true } } return d };
   const luu=(s,m)=>khoChu.cat({id:s.id,L:s.K,den:s.kd,xong:s.xong,dur:s.dur,...(s.xong?{}:{T:s.T,P:s.P}),...(m?{m}:{}),d:Date.now()});
@@ -149,8 +151,8 @@ Rules:
   }
   async function lam(s){
     if(s.ac||s.xong||!gem.on()||!s.dur) return; const tu=s.kd, den=tu||s.dur>(s.tep?360:LIEN)?(s.dur-tu<KHUC+60?s.dur:tu+KHUC):0, cu=s.K.slice(); s.ac=new AbortController(); s.loi=null; s.tu=tu; s.toi=den||s.dur; bao(s);
-    try{ const r=await viet(s,tu,den,cu); don(s.K,s.dur); if(!r.dut) s.kd=s.toi; s.xong=s.kd>=s.dur-1; if(s.xong){ thoi2(s); s.T=[]; s.P=[] } gop(s); await luu(s,r.m); if(s.xong) ls.set('phude',[...new Set([...ls.get('phude',[]),s.id])].slice(-900)) }
-    catch(e){ if(!s.ac.signal.aborted){ s.loi=e; s.luc=Date.now(); if(s.K.length>cu.length&&e.code!=='gem_la') don(s.K,s.dur); gop(s) } } // làm dở giữa chừng: câu nào đã về thì giữ, lần sau làm tiếp từ đó
+    try{ const r=await viet(s,tu,den,cu); don(s.K,s.dur,laHat(s)); if(!r.dut) s.kd=s.toi; s.xong=s.kd>=s.dur-1; if(s.xong){ thoi2(s); s.T=[]; s.P=[] } gop(s); await luu(s,r.m); if(s.xong) ls.set('phude',[...new Set([...ls.get('phude',[]),s.id])].slice(-900)) }
+    catch(e){ if(!s.ac.signal.aborted){ s.loi=e; s.luc=Date.now(); if(s.K.length>cu.length&&e.code!=='gem_la') don(s.K,s.dur,laHat(s)); gop(s) } } // làm dở giữa chừng: câu nào đã về thì giữ, lần sau làm tiếp từ đó
     s.ac=null; s.cho=0; bao(s);
   }
   // khung video gọi đều đặn: cần thì tự làm đoạn tiếp theo. Mới mở trang, chưa bấm phát hay chưa biết đúng độ dài (chay=false) thì chỉ tay nhanh làm
@@ -189,7 +191,7 @@ Rules:
 })();
 // dòng báo nằm dưới khung video
 const pdTin = s=>{
-  if(!s) return ''; if(s.ac){ const p=Math.round(clamp((s.kd-s.tu)/Math.max(1,s.toi-s.tu),0,1)*100); return s.L.length?`<p><b>Đang xem bản dịch nhanh.</b> Bản dịch kỹ đang viết${p?`: ${p}%`:''}, câu nào xong thì tự thay vào.</p><span class="bar"><i style="width:${Math.max(3,p)}%"></i></span>`:s.cho>Date.now()?'<p><b>Google bảo đợi một chút…</b> Cứ xem trước, chữ tự hiện.</p>':'' } // chưa có câu nào thì ô chữ ngay dưới hình đã nói đang nghe video
+  if(!s||s.nha) return ''; if(s.ac){ const p=Math.round(clamp((s.kd-s.tu)/Math.max(1,s.toi-s.tu),0,1)*100); return s.L.length?`<p><b>Đang xem bản dịch nhanh.</b> Bản dịch kỹ đang viết${p?`: ${p}%`:''}, câu nào xong thì tự thay vào.</p><span class="bar"><i style="width:${Math.max(3,p)}%"></i></span>`:s.cho>Date.now()?'<p><b>Google bảo đợi một chút…</b> Cứ xem trước, chữ tự hiện.</p>':'' } // chưa có câu nào thì ô chữ ngay dưới hình đã nói đang nghe video
   if(s.loi) return `<p class="note">${esc(s.L.length&&!s.ac2&&!/^key|gem_het/.test(s.loi.code)?gemFail(s.loi).replace(/ (Giờ xem|Xem) tạm bằng chữ của YouTube\./,'')+' Phần đã dịch vẫn xem được.':s.tep?gemFail(s.loi).replace(/ (Giờ xem|Xem) tạm bằng chữ của YouTube\./,''):gemFail(s.loi))}</p><div class="btns">${/^key/.test(s.loi.code)?`<button type="button" class="btn soft sm" data-y="khoa">${ico('key')}<span>Dán khoá khác</span></button>`:`<button type="button" class="btn soft sm" data-y="pdlai">${ico('redo')}<span>Thử lại</span></button>`}</div>`;
   if(s.xong) return s.L.length?'<p class="tip">Phụ đề do Gemini làm, có thể sai vài chỗ.</p>':'<p class="tip">Video này không có lời nói.</p>';
   if(s.tep) return s.kd||s.P.length||s.duoc&&gem.on()?'':`<button type="button" class="btn" data-y="lamcd">${ico('cc')}<span>Làm phụ đề Anh + Việt</span></button><p class="tip">App gửi phần tiếng của video này tới Google để chép lời và dịch. Bản miễn phí cho phép Google dùng lại nội dung gửi lên, nên đừng gửi video riêng tư.</p>`;

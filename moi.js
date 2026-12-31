@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['am-nhac','2027-01-01','Phòng Âm nhạc: 84 bài hát thật, nghe hiểu, bắt từ, rồi hát theo như karaoke. Có ba bài app tự viết, chữ chạy đúng từng nốt.','#am-nhac'],
  ['van-hoa','2026-12-31','Mục mới: Văn hoá. Hiểu người Mỹ, Anh, Úc, Canada sống và nói chuyện thế nào, rồi nhận con dấu vào hộ chiếu','#van-hoa'],
  ['so-thich','2026-12-31','Mục mới: Sở thích và Phỏng vấn. Mê K-pop, bóng đá hay cà phê thì học qua đúng điều đó','#thich'],
  ['mo-dau','2026-12-31','Màn mở đầu mới: mỗi lần mở app là một nơi khác, một bản nhạc khác, kèm vài câu tiếng Anh. Sắp Tết nên có cảnh Tết','#cai-dat-modau'],

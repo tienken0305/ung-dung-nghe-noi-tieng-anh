@@ -18,7 +18,7 @@ document.addEventListener('click',()=>{ if(ready) giuMan() },true); document.add
 setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Date.now()+24e4; if(!canSang()||Date.now()>hanMan) thaMan() },5000);
 
 // Quay lại đúng chỗ: bài này mở ra từ trang nào (GOC), trang đó đang cuộn tới đâu và hàng ngang đang ở thẻ mấy (NOI). lui: vừa bấm nút quay lại, vuốt lui của máy, hoặc từ một bài về lại trang đã mở ra nó
-const NOI=new Map(), GOC=new Map(), DSACH=/^#(canh-phim-|bo-phim|kenh-|lo-trinh-|van-hoa-|thich-|phong-van|tim\b|video-cua-toi|clip-goi-y|kho-nhom|tai$|shadowing-(?!v\d|yt-|nay$))/; let laDs=false, tenTr='', henVe=0;
+const NOI=new Map(), GOC=new Map(), DSACH=/^#(canh-phim-|bo-phim|kenh-|lo-trinh-|van-hoa-|thich-|am-nhac-|phong-van|tim\b|video-cua-toi|clip-goi-y|kho-nhom|tai$|shadowing-(?!v\d|yt-|nay$))/; let laDs=false, tenTr='', henVe=0;
 try{ history.scrollRestoration='manual' }catch{}
 function nhoCho(h){ const cu=cur.hash, goc=$('.page',main); if(!cu||!goc) return; NOI.set(cu,{y:scrollY,x:$$('.rail',goc).map(r=>r.scrollLeft),nho:cur.nho}); if(cu===h) return;
   for(let x=cu,i=0;x&&i<40;x=GOC.get(x)?.[0],i++) if(x===h) return; // đang đi ngược về trang đã qua: giữ nguyên đường cũ
