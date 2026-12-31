@@ -74,7 +74,15 @@ const phu = (()=>{
   const S=new Map(), N=new Map(), KHUC=300, LIEN=420; // video dài hơn 7 phút thì làm từng khúc 5 phút, gần xem tới mới làm khúc sau
   // Hai tay cùng làm một lúc. Tay nhanh: bản nhẹ của Gemini, chỉ nghe tiếng, từng đoạn ngắn, để vừa vào video là có chữ. Tay kỹ: bản giỏi nghe cả khúc dài, xem cả hình rồi mới dịch, viết tới đâu thì thay chữ của tay nhanh tới đó.
   const DAU=40, NOI=90, TRUOC=50; // tay nhanh: đoạn đầu 40 giây, các đoạn sau 90 giây, luôn viết trước chỗ đang xem ít nhất 50 giây
-  const LUAT=`You make subtitles for a Vietnamese beginner who learns English from short video clips. Listen to the video and write down every spoken line, in order, word for word.
+  const LUAT=`You make subtitles for a Vietnamese beginner who learns English from short video clips. Listen to the video and write down everything that is said, in order, word for word, cut into short lines.
+
+One line is one small chunk of speech by one speaker: 3 to 10 words that belong together, about 1 to 4 seconds. A line never has more than 12 words. People talk in long sentences, so cut a long sentence into several lines where the speaker takes a breath or a new idea starts: after a comma, or before words like and, but, so, because, that, which, who, when, if. Do not cut inside a small unit such as "a cup of tea", "want to go" or "my best friend".
+Every line has its own times and its own vi. The vi of a line says only what that line says, and the vi lines read one after another make the whole sentence in natural Vietnamese.
+Example: someone says "When I was about ten my grandmother used to make this amazing soup with everything in it and we all loved it." That makes four lines:
+1. When I was about ten = Hồi tôi chừng mười tuổi,
+2. my grandmother used to make this amazing soup = bà tôi hay nấu một món súp ngon tuyệt
+3. with everything in it = có đủ thứ trong đó,
+4. and we all loved it. = và cả nhà ai cũng mê.
 
 For each line give:
 - a, b: when the line starts and ends in the video, as MM:SS.ss, for example 01:07.42. The learner loops single lines with these times, so they must hug the voice. a is the instant the first sound of the first word is heard. b is the instant the last sound of the last word has died away: keep a soft final consonant, but never stretch b over the silence, laughter or music that follows. Do not round to whole or half seconds.
@@ -84,11 +92,11 @@ For each line give:
 - n: only when the line has an idiom, slang or phrasal verb that a beginner cannot work out from the single words: a short note in Vietnamese, "expression: meaning". Otherwise an empty string.
 
 Rules:
-- One line is one sentence or one phrase by one speaker, at most about 12 words and 6 seconds. Split a long sentence at a natural pause. Never put two speakers in one line.
+- Never put two speakers in one line, and never put a long sentence in one line.
 - Leave out sung lyrics, laughter, music and other sounds. Do not describe the picture.
 - Trust what you hear more than captions or text on the screen. Spell names the usual way.
 - If a line cannot be heard, leave it out. Never invent speech. If nobody speaks, return an empty list.`, LUATN=LUAT.replace(/\n- n:.*/,'');
-  const dang=O=>({type:'ARRAY',items:{type:'OBJECT',properties:Object.fromEntries(O.map(k=>[k,{type:'STRING'}])),required:['a','b','en','vi'],propertyOrdering:O}}), DANG=dang(['a','b','en','vi','n']), DANGN=dang(['a','b','en','vi']);
+  const dang=O=>({type:'ARRAY',items:{type:'OBJECT',properties:Object.fromEntries(O.map(k=>[k,{type:'STRING',...(k==='en'?{description:'one short chunk, never more than 12 words'}:k==='vi'?{description:'this chunk only, in Vietnamese'}:{})}])),required:['a','b','en','vi'],propertyOrdering:O}}), DANG=dang(['a','b','en','vi','n']), DANGN=dang(['a','b','en','vi']);
   // yêu cầu gửi đi. nh: của tay nhanh. muc 0: đủ mọi tuỳ chọn; bản Gemini nào không hiểu thì hạ xuống 1 (bỏ tuỳ chọn mới), 2 (bỏ cả khuôn dạng)
   const than=(s,tu,den,muc,am,nh)=>{
     const chi=muc>1?`\nAnswer with only a JSON array of objects with the string fields a, b, en, vi${nh?'':', n'}.`:'', goi=(p,cau,them={})=>({systemInstruction:{parts:[{text:nh?LUATN:LUAT}]},contents:[{role:'user',parts:[p,{text:cau+chi}]}],generationConfig:{responseMimeType:'application/json',...(muc<2?{responseSchema:nh?DANGN:DANG}:{}),...(muc?{}:{...them,thinkingConfig:{thinkingLevel:nh?'MINIMAL':'MEDIUM'}})}});
@@ -103,7 +111,8 @@ Rules:
   const theo=(id,title,f)=>{ let bo=false; const g=s=>{ if(!bo) f(s) }; if(!N.has(id)) N.set(id,new Set()); N.get(id).add(g); nap(id).then(s=>{ if(title) s.title=title; g(s) }); return ()=>{ bo=true; N.get(id)?.delete(g) } };
   // Xếp lại theo giờ. Mốc cuối của câu trước không bao giờ lấn sang đầu câu sau, cũng không kéo dài quá mức người ta cần để nói chừng ấy từ. Chạy cả lúc lưu lẫn lúc mở ra, nên phụ đề đã làm từ trước cũng được sửa theo
   const don=(L,dur)=>{ const tron=x=>Math.round(x*100)/100; L.sort((x,y)=>x.a-y.a); L.forEach((x,i)=>{ const y=L[i+1]; let b=Math.min(Math.max(x.b,x.a+.3),x.a+2.5+.9*wordsOf(x.t).length,dur||Infinity); if(y){ if(y.a<x.a+.34) y.a=tron(x.a+.34); b=Math.min(b,y.a-.04) } x.b=tron(b) }); return L };
-  const gop=s=>{ s.L.length=0; s.L.push(...don([...s.K,...(s.xong?[]:s.T.filter(x=>x.a>=s.kd-.05))],0)); s.v++; return s };
+  // câu nào Gemini vẫn viết dài thì cắt thành cụm ngắn ngay lúc hiện ra (catcau.js); bản cất trên máy giữ nguyên câu gốc
+  const gop=s=>{ s.L.length=0; s.L.push(...don([...s.K,...(s.xong?[]:s.T.filter(x=>x.a>=s.kd-.05))],0).flatMap(catCau)); s.v++; return s };
   // từ giây t, chữ đã có liền một mạch tới giây nào. Chưa có gì ở giây t thì trả về đúng t
   const lien=(s,t)=>{ if(s.xong) return Infinity; let d=t; for(let co=true;co;){ co=false; for(const [a,b] of [[0,s.kd],...s.P]) if(a<=d+.5&&b>d){ d=b; co=true } } return d };
   const luu=(s,m)=>khoChu.cat({id:s.id,L:s.K,den:s.kd,xong:s.xong,dur:s.dur,...(s.xong?{}:{T:s.T,P:s.P}),...(m?{m}:{}),d:Date.now()});
@@ -155,7 +164,7 @@ Rules:
   const quen=async id=>{ const p=S.get(id); S.delete(id); if(p){ const s=await p; s.ac?.abort(); thoi2(s) } await khoChu.bo(id); await khoChu.bo('gt:'+id); ls.set('phude',ls.get('phude',[]).filter(x=>x!==id)) };
   const go=f=>{ for(const p of S.values()) p.then(s=>{ s.hong2=0; if(s.loi&&f(s.loi.code)){ s.loi=null; bao(s) } else if(f('')) bao(s) }) };
   // chữ lệch tiếng thì dịch cả bài sớm hơn hoặc muộn hơn một chút; làm lại từ đầu khi cần
-  const dich=(s,x)=>{ for(const o of s.L){ o.a=Math.max(0,+(o.a+x).toFixed(2)); o.b=Math.max(.4,+(o.b+x).toFixed(2)) } luu(s); s.v++; bao(s) };
+  const dich=(s,x)=>{ for(const o of [...s.K,...s.T]){ o.a=Math.max(0,+(o.a+x).toFixed(2)); o.b=Math.max(.4,+(o.b+x).toFixed(2)) } gop(s); luu(s); bao(s) };
   const lamLai=s=>{ if(s.ac) return; thoi2(s); khoChu.bo('gt:'+s.id); Object.assign(s,{K:[],T:[],P:[],kd:0,xong:false,loi:null,hong2:0}); gop(s); ls.set('phude',ls.get('phude',[]).filter(x=>x!==s.id)); bao(s); lam(s) };
   // ---- làm sẵn trước, để mở ra là có chữ
   const ranh=()=>tube.co&&gem.on()&&!document.hidden&&!navigator.connection?.saveData, dem=(k,max)=>{ const d=ls.get('phude-san',{}), n=d.d===TODAY?d:{d:TODAY}; if((n[k]||0)>=max) return false; ls.set('phude-san',{...n,[k]:(n[k]||0)+1}); return true };
@@ -210,7 +219,7 @@ const pdMo = (ten='Phụ đề Anh và Việt')=>xoay.tat()||sheet(`<div class="
 const pdNoi = (x,nghe)=>sheet('<div class="wsheet"><h2>Nói theo câu này</h2><div class="sb" data-live></div></div>',d=>{ sayBox($('.sb',d),x.t,{vi:x.vi,mau:nghe,dung:()=>tube.pause()}); nghe(); d.onclose=()=>{ silence(); tube.pause(); d.onclose=null } });
 
 // ---- giải thích nhanh câu đang nghe ----
-// Chỉ gửi ba thứ: tên video, câu đó và hai câu ngay trước (video trong máy thì không gửi tên). Không gửi gì về người học. Câu nào hỏi rồi thì cất trên máy này, cạnh phụ đề, nên bấm lại là có ngay, không tốn thêm lượt.
+// Chỉ gửi ba thứ: tên video, câu đó (gom đủ các cụm của câu) và hai câu ngay trước (video trong máy thì không gửi tên). Không gửi gì về người học. Câu nào hỏi rồi thì cất trên máy này, cạnh phụ đề, nên bấm lại là có ngay, không tốn thêm lượt.
 const giaiCau = (()=>{
   const LOI=`A Vietnamese learner of English, around level A2, is watching a short clip and wants one line explained quickly.
 Answer in natural Vietnamese with full diacritics: 3 or 4 short lines, at most 70 words in all.
@@ -218,22 +227,24 @@ Answer in natural Vietnamese with full diacritics: 3 or 4 short lines, at most 7
 - The last line starts with "Sắc thái:" and says how the line sounds in this scene (polite, teasing, worried, sarcastic…) and what the speaker really wants.
 The learner already sees a translation, so do not translate the whole line. Use the earlier lines only to understand the scene, and never make up facts about the story. No greeting, no heading, no numbering.`;
   const dang=new Map(); let hang=Promise.resolve(); // dang: câu đang hỏi dở, để bấm hai lần cũng chỉ hỏi một lần
-  const khoa=(L,k)=>hid([k-2,k-1,k].map(i=>L[i]?.t||'').join('|')), gon=t=>String(t||'').split('\n').map(x=>x.replace(/^\s*(?:[-•*]\s+|\d+[.)]\s+|#+\s*)/,'').trim()).filter(Boolean).slice(0,5).join('\n');
+  const khoa=(c,T)=>hid(['','',...T,c].slice(-3).join('|')), gon=t=>String(t||'').split('\n').map(x=>x.replace(/^\s*(?:[-•*]\s+|\d+[.)]\s+|#+\s*)/,'').trim()).filter(Boolean).slice(0,5).join('\n');
   const cat=(id,kh,t)=>hang=hang.then(async()=>{ const r=await khoChu.lay('gt:'+id); await khoChu.cat({id:'gt:'+id,m:{...r?.m,[kh]:t},d:Date.now()}) }).catch(()=>{});
-  async function hoi({id,ten,L,k},onText){
-    const kh=khoa(L,k), cu=(await khoChu.lay('gt:'+id))?.m?.[kh]; if(cu) return cu; const x=dang.get(id+kh); if(x){ x.nghe=onText; if(x.t) onText?.(x.t); return x.p }
+  // cau: cả câu đang nghe; truoc: hai câu ngay trước
+  const haiTruoc=(L,i)=>{ const O=[]; for(let n=0;n<2&&i>0;n++){ const [p]=caCau(L,i-1); O.unshift(ghepCum(L,p,i-1).t); i=p } return O };
+  async function hoi({id,ten,cau:c,truoc},onText){
+    const kh=khoa(c,truoc), cu=(await khoChu.lay('gt:'+id))?.m?.[kh]; if(cu) return cu; const x=dang.get(id+kh); if(x){ x.nghe=onText; if(x.t) onText?.(x.t); return x.p }
     if(!gem.on()&&!aiOn()) throw gem.oops('gt_khoa'); const y={t:'',nghe:onText,p:null}; dang.set(id+kh,y);
-    const nhan=r=>{ y.t=gon(r.text); if(y.t) y.nghe?.(y.t) }, truoc=[k-2,k-1].map(i=>L[i]?.t).filter(Boolean), cau=`${LOI}\n\n${ten?`Clip: "${ten}"\n`:''}${truoc.length?`Earlier lines:\n${truoc.map(t=>'"'+t+'"').join('\n')}\n`:''}THE LINE: "${L[k].t}"`;
+    const nhan=r=>{ y.t=gon(r.text); if(y.t) y.nghe?.(y.t) }, cau=`${LOI}\n\n${ten?`Clip: "${ten}"\n`:''}${truoc.length?`Earlier lines:\n${truoc.map(t=>'"'+t+'"').join('\n')}\n`:''}THE LINE: "${c}"`;
     y.p=(async()=>{ try{ const r=await (gem.on()?thayG.hoi(cau,{tai:true,onText:nhan}):ask(cau,{onText:nhan})), t=gon(r.text); if(!t) throw gem.oops('gem_chan'); await cat(id,kh,t); return t } finally{ dang.delete(id+kh) } })(); return y.p }
-  return {hoi,bo:id=>khoChu.bo('gt:'+id)};
+  return {hoi,haiTruoc,bo:id=>khoChu.bo('gt:'+id)};
 })();
 const giaiLoi = e=>e?.code==='gt_khoa'?'Cần khoá Gemini miễn phí để giải thích câu này. Dán một lần là dùng được mãi.':e?.code==='gem_chan'?'Google không giải thích câu này. Bấm vào từng từ trên dòng chữ để xem nghĩa nhé.':aiFail(e)||'Chưa hỏi được. Bấm Thử lại.';
-// tờ giải thích. o: id (mã video), ten, L (các câu), k (câu thứ mấy), nghe (phát lại câu đó), dung (dừng phim)
-function giaiMo(o){ const x=o.L[o.k];
+// tờ giải thích. o: id (mã video), ten, L (các cụm), k (cụm đang nghe), nghe(i,j) (phát lại từ cụm i tới cụm j), dung (dừng phim)
+function giaiMo(o){ const [i,j]=caCau(o.L,o.k), x=ghepCum(o.L,i,j), q={id:o.id,ten:o.ten,cau:x.t,truoc:giaiCau.haiTruoc(o.L,i)};
   sheet(`<div class="wsheet gtk"><p class="gtd">${ico('brain')}<span>Giải thích</span></p><h2 class="sen" lang="en">${esc(x.t)}</h2>${x.vi?`<p class="gtv">${esc(x.vi)}</p>`:''}<div class="gtb" aria-live="polite"></div><div class="btns"><button type="button" class="btn soft" data-gt="nghe">${ico('redo')}<span>Nghe lại câu này</span></button></div></div>`,d=>{ const b=$('.gtb',d);
     const ve=(t,xong)=>{ if(b.isConnected) b.innerHTML=md(t).replace('<p>Sắc thái:','<p class="gts"><b>Sắc thái:</b>')+(xong?'<p class="tip">Máy giải thích, có thể sai vài chỗ.</p>':'') };
-    const hoi=async()=>{ b.innerHTML='<p class="wait">Đang xem câu này…</p>'; try{ ve(await giaiCau.hoi(o,t=>ve(t)),true) }catch(e){ if(b.isConnected) b.innerHTML=`<p class="note">${esc(giaiLoi(e))}</p><button type="button" class="btn sm" data-gt="${/^(gt_khoa|key_)/.test(e?.code||'')?'khoa':'lai'}">${/^(gt_khoa|key_)/.test(e?.code||'')?`${ico('key')}<span>Dán khoá</span>`:`${ico('redo')}<span>Thử lại</span>`}</button>` } };
-    $('.gtk',d).onclick=e=>{ const v=e.target.closest('[data-gt]')?.dataset.gt; if(v==='nghe') o.nghe(); if(v==='lai') hoi(); if(v==='khoa') pdMo('Khoá Gemini miễn phí') }; d.onclose=()=>{ o.dung(); d.onclose=null }; hoi() });
+    const hoi=async()=>{ b.innerHTML='<p class="wait">Đang xem câu này…</p>'; try{ ve(await giaiCau.hoi(q,t=>ve(t)),true) }catch(e){ if(b.isConnected) b.innerHTML=`<p class="note">${esc(giaiLoi(e))}</p><button type="button" class="btn sm" data-gt="${/^(gt_khoa|key_)/.test(e?.code||'')?'khoa':'lai'}">${/^(gt_khoa|key_)/.test(e?.code||'')?`${ico('key')}<span>Dán khoá</span>`:`${ico('redo')}<span>Thử lại</span>`}</button>` } };
+    $('.gtk',d).onclick=e=>{ const v=e.target.closest('[data-gt]')?.dataset.gt; if(v==='nghe') o.nghe(i,j); if(v==='lai') hoi(); if(v==='khoa') pdMo('Khoá Gemini miễn phí') }; d.onclose=()=>{ o.dung(); d.onclose=null }; hoi() });
 }
 // nút nhỏ ngay dưới dòng chữ, chung cho video YouTube (d: y) và phim có sẵn (d: r)
 const nutGiai = d=>`<button type="button" class="gtn" data-${d}="giai" aria-label="Giải thích câu này">${ico('brain')}<span>Giải thích</span></button>`;

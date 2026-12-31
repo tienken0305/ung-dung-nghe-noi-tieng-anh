@@ -54,8 +54,8 @@ const hinhCho = L=>L.length?(L[0].a+L[0].b)/2:0;
 const daiCanh = L=>L.length?Math.round(L.at(-1).b-L[0].a):0;
 // khung phim: phim đã cắt bỏ mép dưới, nơi in sẵn lời thoại, nên không lộ chữ. Cần chữ thì phuDe hiện từng câu ngay dưới phim
 const phimBox = (k,c='')=>`<div class="phim ${c}" style="--h:${CANH[k]?.c||.73}"><button type="button" class="phat" data-act="phat" aria-label="Phát hoặc dừng đoạn phim">${ico('play')}</button></div>`;
-// chữ chạy dưới phim: trả về hàm nhận giây hiện tại, câu nào đang nói thì hiện câu đó. Bật cả hai thì chữ Anh to, chữ Việt nhỏ ở dưới; chỉ bật chữ Việt thì chữ Việt to
-const phuDe = (o,L,vi=true,en=true)=>{ let cu; o.dataset.co=conf('cpd'); o.classList.toggle('hai',en&&vi); if(en||vi) o.innerHTML='<small class="phcho">Chữ hiện ở đây khi có người nói</small>'; return t=>{ let j=-1; for(let k=0;k<L.length;k++) if(t>=L[k].a-.08&&t<L[k].b+.25) j=k; const x=L[j]||null; if(x===cu||!x&&cu===undefined) return; cu=x; if(!x) return; o.innerHTML=en?`<span lang="en">${plainWords(x.t)}</span>${vi&&x.vi?`<small class="vi">${esc(x.vi)}</small>`:''}`:vi?`<span class="vi">${esc(x.vi||'')}</span>`:''; o.classList.toggle('dai',(en?x.t:x.vi||'').length>78); vuaO(o) } };
+// chữ chạy dưới phim: trả về hàm nhận giây hiện tại, câu nào đang nói thì hiện câu đó. Câu dài đã được cắt sẵn thành cụm ngắn (catcau.js). Bật cả hai thì chữ Anh to, chữ Việt nhỏ ở dưới; chỉ bật chữ Việt thì chữ Việt to
+const phuDe = (o,L,vi=true,en=true)=>{ let cu; o.classList.toggle('hai',en&&vi); if(en||vi) o.innerHTML='<small class="phcho">Chữ hiện ở đây khi có người nói</small>'; return t=>{ let j=-1; for(let k=0;k<L.length;k++) if(t>=L[k].a-.08&&t<L[k].b+.25) j=k; const x=L[j]||null; if(x===cu||!x&&cu===undefined) return; cu=x; if(!x) return; o.innerHTML=en?`<span lang="en">${plainWords(x.t)}</span>${vi&&x.vi?`<small class="vi">${esc(x.vi)}</small>`:''}`:vi?`<span class="vi">${esc(x.vi||'')}</span>`:''; o.classList.toggle('dai',(en?x.t:x.vi||'').length>78); vuaO(o) } };
 // ô chữ của phòng xem phim cao cố định để đổi câu thì hàng nút không nhảy: câu nào dài quá ô thì chữ tự nhỏ lại vừa đủ
 const vuaO = o=>{ if(!o?.clientHeight||!o.closest('.xem')) return; o.style.removeProperty('--co'); const c=getComputedStyle(o), cho=o.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)+1, cao=()=>[...o.children].reduce((s,x)=>s+x.offsetHeight+3,-3); for(let x=.96;x>.6&&cao()>cho;x-=.04) o.style.setProperty('--co',x.toFixed(2)) };
 addEventListener('resize',()=>vuaO($('.xem .phude')),{passive:true});
@@ -80,15 +80,16 @@ const rap = (()=>{
   // nghe lại từ đầu câu đang nói, câu trước hoặc câu sau
   const denCau=i=>{ if(!L.length) return; toi(dau(clamp(i,0,L.length-1))); if(!dang()) chay() };
   function open(b,key,op={}){
-    if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k); d=CANH[k].d; rate=1; lc=0; ng=false;
-      b.innerHTML=`<div class="xem"><div class="man lien">${phimBox(k)}<p class="phude" hidden></p>${nutGiai('r')}</div>${dkPhim('r',d,[['ctr','truoc','Câu trước'],['cll','redo','Nghe lại'],['nut'],['clap','lap','Lặp câu'],['csau','sau','Câu sau']],[['en','EN','Chữ Anh'],['vi','VI','Chữ Việt'],['cham','0,75','Chậm'],['nghi','tung','Từng câu']])}${nutGoc()}</div>`;
+    if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k).flatMap(catCau); d=CANH[k].d; rate=1; lc=0; ng=false;
+      b.innerHTML=`<div class="xem" style="--h:${CANH[k].c||.73}"><div class="man lien">${phimBox(k)}<p class="phude" hidden></p><div class="hgt">${nutGiai('r')}${nutChinh()}</div></div>${dkPhim('r',d,[['ctr','truoc','Câu trước'],['cll','redo','Nghe lại'],['nut'],['clap','lap','Lặp câu'],['csau','sau','Câu sau']],[['en','EN','Chữ Anh'],['vi','VI','Chữ Việt'],['cham','0,75','Chậm'],['nghi','tung','Từng câu']])}${nutGoc()}</div>`;
       canh.open($('.phim',b),k,hinhCho(L));
-      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(soCau()+(q==='ctr'?-1:q==='csau'?1:0)); if(q==='giai'){ const j=soCau(); if(j<0) return toast('Chưa có ai nói. Đợi có chữ hiện lên rồi bấm nhé.'); dung(); nut(); return giaiMo({id:k,ten:tenTap(k),L,k:j,nghe:()=>{ dung(); cj=j; canh.play(dau(j),duoi(j),{rate,tick}).then(nut); nut() },dung:()=>{ dung(); nut() }}) }
+      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(soCau()+(q==='ctr'?-1:q==='csau'?1:0)); if(q==='giai'){ const j=soCau(); if(j<0) return toast('Chưa có ai nói. Đợi có chữ hiện lên rồi bấm nhé.'); dung(); nut(); return giaiMo({id:k,ten:tenTap(k),L,k:j,nghe:(i,j)=>{ dung(); cj=j; canh.play(dau(i),duoi(j),{rate,tick}).then(nut); nut() },dung:()=>{ dung(); nut() }}) }
         const c=dang(); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(c){ dung(); chay() } return } if(q==='clap'||q==='nghi'){ if(q==='clap'){ const l=lc; lc=vongKe(l); ng=false; if(l&&lc){ ln=1; return nut() } } else { ng=!ng; lc=0 } nut(); if(c||lc){ dung(); chay() } return } if(q==='en') en=!en; else vi=!vi; laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; keoToi(r,r.value); $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
     dung(); cj=-1; o=op; got=moi=at=0; en=/en|hai/.test(op.cc); vi=/vi|hai/.test(op.cc); laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
   }
   function close(){ if(!box) return; dung(); canh.close(); box.onclick=null; box=null; k=''; o={} }
+  hearBus('cochu',()=>{ if(box){ laiChu(); nut() } });
   return {ok:v=>!!CANH[v?.key],open,close,pause:()=>canh.stop(),live:()=>true,on:()=>canh.on(),len:key=>CANH[key].d};
 })();
 

@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['chu-gon','2026-12-31','Phụ đề gọn từng cụm, tự chỉnh được cỡ chữ và chỗ đặt',SOLO?'#phim-f-0':'#xem-v1-1'],
  ['phong-phim','2026-12-31','Phòng phim: Giải thích câu, lặp ×3 ×5, Xoay ngang',SOLO?'#phim-f-0':'#xem-v1-1'],
  ['gat','2026-12-31','Gạt ngang bằng một ngón để chuyển mục','#cai-dat-gat'],
  ['bong-tu','2026-12-31','Shadowing tự thu giọng bạn, trên 50% mới qua câu','#shadowing'],

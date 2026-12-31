@@ -111,7 +111,9 @@ Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đ�
 - **Ba lần xem:** vạch mỏng **Lần 1, Lần 2, Lần 3** nằm sát video, chạm là sang lần khác, không phải cuộn xuống cuối trang. Vạch đỏ dài ra theo phần đã xem.
 - **Lặp câu:** một nút, bấm để xoay vòng: lặp mãi (∞), lặp 3 lần rồi tự sang câu sau (×3), lặp 5 lần (×5), tắt. Đang bật thì nút sáng lên và ghi đang tới lần thứ mấy.
 - **Từng câu:** phim tự dừng khi dứt mỗi câu. App xem giờ của video liên tục, và nhớ máy của bạn dừng trễ bao nhiêu để lần sau bấm dừng sớm lên bấy nhiêu.
-- **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
+- **Phụ đề gọn từng cụm:** câu nói dài được cắt thành các cụm ngắn, mỗi cụm một ý, hiện lần lượt theo tiếng nói; chữ Việt được cắt cùng lúc nên cụm nào ra nghĩa cụm đó. Cỡ vừa thì mỗi thứ tiếng nhiều nhất hai dòng. Câu trước, Câu sau, Lặp câu và Nói theo đều chạy theo cụm. Phụ đề đã cất trên máy từ trước cũng tự gọn lại lúc mở ra, bản cất vẫn giữ câu gốc (`catcau.js`).
+- **Chỉnh chữ:** nút cạnh nút Giải thích. Kéo cỡ chữ, chọn chữ nằm trên hình, trong hình hay dưới hình, và cách hình bao xa; phim vẫn chạy ngay phía trên nên thấy chữ đổi theo tay. Chữ trong hình chỉ có ở phim của app và video từ máy, vì YouTube không cho đặt gì đè lên khung của họ. Bảng này cũng có trong Cài đặt > Phụ đề (`cochu.js`).
+- **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi cả câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
 - **Xoay ngang:** nút ở góc trên bên phải, dùng được cả khi iPhone đang khoá xoay dọc. Xem ngang thì phim, chữ và thanh tua nằm gọn trong một màn hình, các nút xếp thành hai cột hai bên.
 
 Phụ đề làm từ trước cũng được nắn lại cho câu này không lấn sang câu kia. Muốn mốc giờ khít hơn nữa thì mở **Cả lời thoại**, bấm **Làm lại phụ đề**.
@@ -267,6 +269,8 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `goithat.js` | Gọi bằng giọng thật: micro tới Gemini Live qua WebSocket, tiếng đáp phát ngay; lời dặn cho cuộc gọi, tờ xin phép gửi tiếng nói; đọc mẫu câu chưa thu sẵn bằng giọng đó |
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages): lặp câu, dừng từng câu, bù độ trễ của máy, nút Xoay ngang. Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
+| `catcau.js` | Cắt câu phụ đề dài thành cụm ngắn, chữ Anh và chữ Việt cắt cùng một lúc |
+| `cochu.js` | Cỡ chữ và chỗ đặt phụ đề, bảng Chỉnh chữ |
 | `gemini.js` | Bảng tên các bản Google Gemini, một chỗ duy nhất để đổi |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, gói `b-…` là bài nói từng ngày, các gói khác là giọng thu sẵn |
@@ -311,7 +315,7 @@ node lotrinh.js dulieu trang chude ke goiy claude  # Lộ trình 36 chủ đề:
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
-node phude.js khoa lam nhanh cau khit loi dai san trang nhin co   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
+node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
