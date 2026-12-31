@@ -68,10 +68,10 @@ const moDau=(()=>{ let O=null, cau=null, dungP=null, tro=[], an=0;
   const duoc=()=>{ const k=conf('mo'); try{ if(sessionStorage.getItem('mm-mo')) return false }catch{} return k!=='tat'&&!(k==='ngay'&&ls.get('mo-ngay')===TODAY)&&!canChao()&&/^(#(hom-nay)?)?$/.test(location.hash) };
   function mo(ep){ if(O) return; const id=MODAU[ep]?ep:moChon(), ten=goiTen(); moGhi(id); try{ sessionStorage.setItem('mm-mo','1') }catch{}
     O=document.createElement('section'); O.className='md'; O.dataset.id=id; O.setAttribute('role','dialog'); O.setAttribute('aria-modal','true'); O.setAttribute('aria-label','Màn mở đầu');
-    O.innerHTML=`${moCanh(id)}<div class="md-tren">${moNoiO(id)}<button type="button" class="mc-am" data-d="am"></button></div>${mdLoi(id)}${moBub()}<div class="md-day"><button type="button" class="btn big" data-d="vao">${ten?`Vào học thôi, ${esc(ten)}`:'Vào học thôi'}</button>${moNhac(id)}</div>`;
+    O.innerHTML=`${moCanh(id)}<div class="md-tren">${moNoiO(id)}<button type="button" class="mc-am" data-d="am"></button></div>${mdLoi(id)}${moBub()}<div class="md-day"><button type="button" class="btn big" data-d="vao">${ten?`Vào học thôi, ${esc(ten)}`:'Vào học thôi'}</button>${ten?'':'<button type="button" class="md-ten" data-d="ten">Đặt tên, biệt danh của bạn</button>'}${moNhac(id)}</div>`;
     document.body.append(O); document.documentElement.classList.add('comd'); tro=[...document.body.children].filter(e=>e!==O&&!e.inert&&!/^(SCRIPT|STYLE)$/.test(e.tagName)); tro.forEach(e=>{ e.inert=true }); $('meta[name=theme-color]')?.setAttribute('content',moBar(id));
     dungP=phaoXa($('.mt',O),id==='nam'?2:0); cau=moNoi(O,id); nhacChao.dat(moBai(id)); nhacChao.nut($('.mc-am',O)); nhacChao.thu();
-    O.onclick=e=>{ const d=e.target.closest('[data-d]')?.dataset.d; if(d==='am') return nhacChao.doi(); nhacChao.cham(); if(d==='vao') return dong(); if(d==='noi') return cau.doc(); nhay(e) };
+    O.onclick=e=>{ const d=e.target.closest('[data-d]')?.dataset.d; if(d==='am') return nhacChao.doi(); nhacChao.cham(); if(d==='vao') return dong(); if(d==='ten'){ dong(); location.hash='#chao-1'; return } if(d==='noi') return cau.doc(); nhay(e) };
     O.onkeydown=e=>{ if(e.key==='Escape') dong() }; O.tabIndex=-1; O.focus({preventScroll:true}) }
   // chạm vào trời: Bara nhún một cái, chỗ ngón tay nở pháo hoa
   const nhay=e=>{ dungP?.ban?.(e.clientX,e.clientY); const k=$('.mt-k1 .kk',O); if(k&&!still) k.animate([{transform:'none'},{transform:'translateY(-16px) rotate(-3deg)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.7,.3,1)'}) };

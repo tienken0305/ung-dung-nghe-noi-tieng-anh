@@ -46,7 +46,7 @@ const nhacChao = (()=>{ let ctx=null, src=null, vol=null, mo=0, nutEl=null, bai=
 // ---- màn chào: một cảnh mở đầu (modau.js), bốn câu hỏi, rồi nhận thẻ. #chao-1 tới #chao-4 mở thẳng một câu để sửa ----
 const canChao = ()=>!conf('hs')&&!ls.get('chao');
 ROOMS['chao']={open(root,arg){
-  const cu=conf('hs'), sua=!!cu&&/^[1-4]$/.test(arg), S={mat:'bara',nen:'troi',...ls.get('chao-do',{}),...cu}; S.tu||=Object.keys(DB.days).sort()[0]||TODAY; let b=sua?+arg:0, noi=null; const canh=moChon(); let goi=shuffle(GOIBD).slice(0,7), hen=0;
+  const cu=conf('hs'), sua=!!cu&&/^[1-4]$/.test(arg), S={mat:'bara',nen:'troi',...ls.get('chao-do',{}),...cu}; S.tu||=Object.keys(DB.days).sort()[0]||TODAY; let b=sua?+arg:arg==='1'?1:0, noi=null; const canh=moChon(); let goi=shuffle(GOIBD).slice(0,7), hen=0;
   document.body.classList.add('chaom'); root.innerHTML=`<section class="mc" data-b="${b}" data-id="${canh}"><div class="mc-nen"></div><button type="button" class="mc-am" data-m="am"></button><div class="mc-dau"></div><div class="mc-the"></div><div class="mc-o"></div></section>`;
   const M=$('.mc',root), O=$('.mc-o',M), giu=()=>{ if(!sua) ls.set('chao-do',{ten:S.ten,bd:S.bd,tuoi:S.tuoi,gt:S.gt,nhom:S.nhom,mat:S.mat,nen:S.nen}) };
   const the=()=>{ $('.mc-the',M).innerHTML=b?theHV(S,{dau:b===5}):'' }, nen=()=>{ const N=$('.mc-nen',M), k=b===0||S.nen==='troi'&&N.dataset.nen==='mo'?'mo':S.nen; if(N.dataset.nen!==k){ dungPhao(); N.innerHTML=k==='mo'?moCanh(canh):nenHinh(k); N.dataset.nen=k; if(k==='mo') dungPhao=phaoXa(N,canh==='nam'?2:0) } datNen(S.nen); if(k==='mo') $('meta[name=theme-color]')?.setAttribute('content',moBar(canh)) }; let dungPhao=()=>{};
