@@ -5,7 +5,7 @@ const clamp = (n,a,b)=>Math.min(b,Math.max(a,n)), sum = a=>a.reduce((x,y)=>x+(+y
 const newId = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6), wait = ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle = a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a };
 const dot = t=>/[.!?…]$/.test(t)?t:t+'.';
-const vnum = n=>Math.round(n).toLocaleString('vi-VN'), num1 = n=>(Math.round(n*10)/10).toLocaleString('vi-VN');
+const vungSo = ()=>typeof ngon==='object'&&ngon.en?'en-US':'vi-VN', vnum = n=>Math.round(n).toLocaleString(vungSo()), num1 = n=>(Math.round(n*10)/10).toLocaleString(vungSo());
 const mmss = s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') };
 const secs = t=>{ const p=String(t||'').split(':').map(Number); return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0) };
 const ls = { get(k,d){ try{ const v=localStorage.getItem('mm-'+k); return v===null?d:JSON.parse(v) }catch{ return d } }, set(k,v){ try{ v===null?localStorage.removeItem('mm-'+k):localStorage.setItem('mm-'+k,JSON.stringify(v)); return true }catch{ return false } } };

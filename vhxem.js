@@ -28,7 +28,7 @@ const vhTem = (v,ngay='')=>{ const D=VHDAU[v.id], r=TROI.so(v.id.length*31+v.id.
 const vhNut = (en,vi,pack)=>`<div class="vnh-nut"><button type="button" class="btn sm soft" data-act="nghe" data-p="${pack}" data-t="${esc(en)}">${ico('play')}<span>Nghe</span></button><button type="button" class="btn sm soft" data-act="noi" data-p="${pack}" data-t="${esc(en)}" data-m="${esc(vi)}">${ico('mic')}<span>Nói theo</span></button></div>`;
 const vhLoi = (en,vi,pack)=>`<div class="vnh-cau"><p class="en" lang="en">${plainWords(en)}</p><p class="vi">${esc(vi)}</p>${vhNut(en,vi,pack)}</div>`;
 // đang đọc thì nút thành Dừng, bấm lần nữa là dừng
-const vhNghe = async b=>{ if(b.dataset.dang) return hush(); const s=$('span',b), nhan=s?.textContent==='Nghe', cu=$('svg',b).outerHTML; b.dataset.dang=1; $('svg',b).outerHTML=ico('stop'); if(nhan) s.textContent='Dừng'; await say(b.dataset.t,{pack:b.dataset.p}); delete b.dataset.dang; const i=$('svg',b); if(i) i.outerHTML=cu; if(nhan) s.textContent='Nghe' };
+const vhNghe = async b=>{ if(b.dataset.dang) return hush(); const s=$('span',b), nhan=/^(Nghe|Listen)$/.test(s?.textContent), cu=$('svg',b).outerHTML; b.dataset.dang=1; $('svg',b).outerHTML=ico('stop'); if(nhan) s.textContent='Dừng'; await say(b.dataset.t,{pack:b.dataset.p}); delete b.dataset.dang; const i=$('svg',b); if(i) i.outerHTML=cu; if(nhan) s.textContent='Nghe' };
 const vhNoi = b=>{ hush(); sheet('<div class="wsheet"><h2>Nói theo câu này</h2><div class="sb" data-live></div></div>',d=>{ sayBox($('.sb',d),b.dataset.t,{vi:b.dataset.m,pack:b.dataset.p}); d.onclose=()=>{ silence(); d.onclose=null } }) };
 const vhTu = el=>el.addEventListener('click',e=>{ const w=e.target.closest('[data-pw]'); if(w) wordSheet(w.dataset.pw) });
 
@@ -46,7 +46,7 @@ const vhDoVui = (D,{v,dat,ra,goi='Câu',moi})=>{ let L=ra(), c=0, dung=0, chon=n
 const vhNayThe = ()=>{ const x=vhNay(); return `<a class="card tcard vnh-nay" href="#van-hoa-${x.v.id}" style="--mau:${x.v.mau}"><span class="im">${vhCanh(x.v.canh,'hn')}<em>Văn hoá: ${esc(x.v.ten)}</em></span><div class="in"><h2>${x.sai?`Đừng vội nói <span lang="en">“${esc(x.t)}”</span>`:esc(x.t)}</h2><p class="sub">${esc(x.y)}</p></div></a>` };
 const vhThe = v=>{ const d=vhDau(v.id); return `<li><a class="vnh-nuoc" href="#van-hoa-${v.id}" style="--mau:${v.mau}"><span class="vnh-canh">${vhCanh(v.canh,'nc'+v.id)}<b class="vt">${esc(v.ten)}</b>${d?vhTem(v,d):''}</span><span class="vnh-mo">${esc(v.mot)}</span></a></li>` };
 const vhHo = ()=>{ const n=vhSo(), t=goiTen(); return `<section class="vnh-ho" aria-label="Hộ chiếu văn hoá"><div class="vnh-bia">${thuSVG(hoSo().mat||'bara')}<div><h2>Hộ chiếu văn hoá</h2><p>${t?esc(t):'<a href="#chao-1">Ghi tên của bạn</a>'}</p><small>${n?`Đã có ${n} trong ${VHTAT.length} con dấu`:'Chưa có con dấu nào'}</small></div></div>
-  <ul class="vnh-trang">${VHTAT.map(v=>{ const d=vhDau(v.id); return `<li><a href="#van-hoa-${v.id}">${vhTem(v,d)}<span>${esc(v.n)}</span></a></li>` }).join('')}</ul></section>` };
+  <ul class="vnh-trang">${VHTAT.map(v=>{ const d=vhDau(v.id); return `<li><a href="#van-hoa-${v.id}">${vhTem(v,d)}<span data-en="${({my:'USA',anh:'UK',uc:'Australia','anh-my':'UK and USA'})[v.id]||''}">${esc(v.n)}</span></a></li>` }).join('')}</ul></section>` };
 
 VIEWS['van-hoa']={open(root){
   const x=vhNay(), N=VANHOA.filter(v=>v.noi), V=vhBy('viet');
