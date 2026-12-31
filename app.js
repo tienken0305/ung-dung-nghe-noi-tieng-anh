@@ -64,7 +64,7 @@ function strip(){
   bar.innerHTML=h; bar.hidden=!h; document.body.classList.toggle('cobar',!!h);
 }
 bar.onclick=async e=>{ const b=e.target.closest('[data-b]')?.dataset.b; if(b==='again') saveAgain(); if(b==='ban') banMoi.mo(); if(b==='left'){ bar.innerHTML='<p>Đang gộp…</p>'; try{ await takeLeft(); toast('Đã gộp vào sổ học.') }catch{ toast('Chưa gộp được. Thử lại sau.') } strip(); view?.redraw?.() } };
-hearBus('save',strip);
+hearBus('save',strip); hearBus('talk',()=>{ if(talking) nhacChao.nhuong() });
 let red=0; hearBus('data',d=>{ if(d.far&&view?.redraw){ clearTimeout(red); red=setTimeout(()=>view?.redraw?.(),200) } });
 hearBus('cap',()=>{ door(); if(cur.hash==='#hoi-thay'&&!(cur.chat||[]).length) route(); else if(/^#cai-dat/.test(cur.hash)||cur.hash==='#tro-chuyen') view?.redraw?.() });
 hearBus('voices',()=>{ if(/^#cai-dat/.test(cur.hash)) view?.redraw?.() });
@@ -82,7 +82,7 @@ hearBus('ban',()=>{ if(!daCham&&!document.hidden&&!$('#sheet').open&&!document.b
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ daCham=false; return } if(ready) banMoi.xem() });
 
 const splash = (t,btn='')=>{ const p=$('#sp'); if(p) p.innerHTML=`<p>${esc(t)}</p>${btn}` };
-function go(){ if(window.fileRot) return; ready=true; TODAY=dkey(); datPhu(); datNen(); strip(); if(canChao()&&/^(#(hom-nay)?)?$/.test(location.hash)) history.replaceState(null,'','#chao'); route(); if(ls.get('ban-xong')){ ls.set('ban-xong',null); toast('Đã lên bản mới.') } setTimeout(()=>banMoi.xem(),1500); if(navigator.storage?.persisted&&store.mode==='local') navigator.storage.persist?.().catch(()=>{}) }
+function go(){ if(window.fileRot) return; ready=true; TODAY=dkey(); datPhu(); datNen(); strip(); if(canChao()&&/^(#(hom-nay)?)?$/.test(location.hash)) history.replaceState(null,'','#chao'); route(); if(moDau.duoc()) moDau.mo(); if(ls.get('ban-xong')){ ls.set('ban-xong',null); toast('Đã lên bản mới.') } setTimeout(()=>banMoi.xem(),1500); if(navigator.storage?.persisted&&store.mode==='local') navigator.storage.persist?.().catch(()=>{}) }
 async function start(snap){
   if(snap?.hash&&!location.hash) history.replaceState(null,'',snap.hash);
   const C=window.claude; if(SOLO||!C?.use){ link.wire(); cap.ready=true; await openStore(null); return go() }

@@ -6,6 +6,7 @@ Giọng: Kokoro-82M v1.0 (giấy phép Apache 2.0). Cách đọc từng từ: mi
   python tools/voices.py model <kokoro.onnx> <kokoro-nhip.onnx>                                        # sửa bộ giọng một lần (cần thêm onnx)
   python tools/voices.py texts.json <kokoro-nhip.onnx> <voices.bin> <thư mục tạm> 0/3 [<thư mục parakeet>]   # thu phần 0 trong 3 phần, chạy lại thì chỉ thu câu mới
   python tools/voices.py texts.json - - <thư mục tạm> pack                                             # gói lại
+Chỉ thêm hay sửa vài gói (ví dụ gói mo): node tools/voice-text.js mo > texts.json, thu như trên, rồi thay chữ pack bằng chữ them.
 Bước 'model' sửa hai chỗ: cho xem độ dài từng âm (để biết câu nằm ở đâu mà cắt) và cho đặt nhịp riêng từng âm. Nếu đọc chậm cả khoảng
 lặng hai đầu thì máy tự chèn tiếng "ờ" vào đó, nên chỉ phần chữ được đọc chậm lại: xem hàm timed() và cut() ở dưới.
 Có thư mục parakeet (bộ nhận giọng nói của sherpa-onnx) thì mỗi bản thu được nghe lại; nghe ra sai thì thu lại.
@@ -26,7 +27,7 @@ KBPS = {'': 48, 'word': 40, 'bai': 32} # bài nói từng ngày có hơn bốn n
 # từ điển đọc sai hoặc có hai cách đọc: ghi rõ cách đọc (giọng Mỹ, giọng Anh)
 WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
         'close':('klˈOs','klˈQs'),'houses':('hˈWzᵻz','hˈWzɪz'),'lives':('lˈɪvz','lˈɪvz'),'catch':('kˈæʧ','kˈaʧ'),'august':('ˈɔɡəst','ˈɔːɡəst'),'anna':('ˈænə','ˈanə'),"anna's":('ˈænəz','ˈanəz'),'hanoi':('hænˈY','hanˈY')}
-LEX = {'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
+LEX = {'Fluentia':('fluˈɛnʃə','fluːˈɛnʃə'),'Bara':('bˈɑɹə','bˈɑːɹə'),'banh':('bˈɑn','bˈan'),'chung':('ʧˈʊŋ','ʧˈʊŋ'),'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
 import re
 def spell(t):
     t = nums(t).replace('’', "'").replace('…', '.').replace('Wi-Fi', 'wifi'); t = re.sub(r"(I'm|name is) An\b", r'\1 [An](/ˈɑn/)', t); return re.sub(r'(?<=[,.] )([AI])(?=[,.])', lambda m: f'[{m[1]}](/ˈ{m[1]}/)', t) # đánh vần tên: A, I đọc là tên chữ cái
@@ -224,10 +225,10 @@ if __name__ == '__main__':
         i = [x for x in m.graph.input if x.name == 'speed'][0].type.tensor_type.shape.dim[0]; i.ClearField('dim_value'); i.dim_param = 'speed_length'; onnx.save(m, sys.argv[3]); sys.exit()
     texts = json.load(open(sys.argv[1])); model, voices, tmp = sys.argv[2:5]; mode = sys.argv[5]; os.makedirs(tmp, exist_ok=True)
     J = jobs(texts); path = lambda j: os.path.join(tmp, key(*j)+'.mp3')
-    if mode == 'pack':
+    if mode in ('pack', 'them'):
         root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio'); tot = miss = 0
         for acc in CAST:
-            os.makedirs(os.path.join(root, acc), exist_ok=True); idx = {}
+            os.makedirs(os.path.join(root, acc), exist_ok=True); idx = json.load(open(os.path.join(root, acc+'.json'))) if mode == 'them' else {}
             for p in texts:
                 buf = b''; L = []
                 for it in p['items']:

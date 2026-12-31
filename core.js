@@ -41,6 +41,7 @@ const ICON = {
  link:'M10 14.500a3.600 3.600 0 0 0 5.200 0l3-3a3.700 3.700 0 0 0-5.200-5.200l-1.200 1.200M14 9.500a3.600 3.600 0 0 0-5.200 0l-3 3a3.700 3.700 0 0 0 5.200 5.200l1.200-1.200',
  lua:'M12.5 3c.6 3.6 4.9 5.6 4.9 10.2A5.4 5.4 0 0 1 12 18.8a5.4 5.4 0 0 1-5.4-5.5c0-2.300 1.200-3.800 2.200-5 .3 1.400 1 2.200 1.800 2.500C10.3 8 10.8 5.2 12.5 3z',
  khoa:'M6.500 10.500h11A1.500 1.500 0 0 1 19 12v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19v-7a1.500 1.500 0 0 1 1.500-1.500zM8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2',mokhoa:'M6.500 10.500h11A1.500 1.500 0 0 1 19 12v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19v-7a1.500 1.500 0 0 1 1.500-1.500zM8 10.500V7a4 4 0 0 1 7.800-1.200M12 14.500v2',
+ noi:'M12 21.300s7-6.300 7-11.600a7 7 0 0 0-14 0c0 5.300 7 11.600 7 11.600zM14.600 9.800a2.600 2.600 0 1 1-5.200 0a2.600 2.600 0 0 1 5.200 0z',
  nhac:'M9 17.500V6.200l10.500-2.200v11.300M9 17.500a2.700 2.700 0 1 1-5.400 0a2.700 2.700 0 0 1 5.400 0zM19.500 15.300a2.700 2.700 0 1 1-5.400 0a2.700 2.700 0 0 1 5.400 0z',
  lap:'M16.500 3.500l3 3-3 3M4.500 11V9.500a3 3 0 0 1 3-3h12M7.500 20.500l-3-3 3-3M19.500 13v1.500a3 3 0 0 1-3 3h-12',lui:'M5 12a7 7 0 1 0 2.100-5M4.500 4.500V8.500H8.500',
  send:'M12 19V5.500M6 11l6-6 6 6',key:'M15 4.500a4.500 4.500 0 1 0-3.900 6.800L5 17.500V20h2.500v-2H10v-2.500l2.800-2.800A4.500 4.500 0 0 0 15 4.500zM16 8h.01',text:'M5 6h14a2.500 2.500 0 0 1 2.500 2.500v7a2.500 2.500 0 0 1-2.500 2.500H5a2.500 2.500 0 0 1-2.500-2.500v-7A2.500 2.500 0 0 1 5 6zM6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8.500 14.200h7',vi:'M4 6h9M8.500 4v2M11.500 6c-.8 3.600-3.500 6.200-7 7.700M6 9.300c1 2 2.800 3.600 5.200 4.400M12.500 20l4-9.500 4 9.500M14 16.800h5',edit:'M12 6.500V4M12 20v-2.500M17.500 12H20M4 12h2.500M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'
@@ -51,7 +52,7 @@ const ico = (n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true
 const COLS = ['days','cards','mist','journal','videos','lessons','prog','tests','reviews','talks','recs'];
 const COLVI = {days:'ngày học',cards:'cụm từ',mist:'lỗi đã ghi',journal:'bài viết',videos:'video',lessons:'bài nghe',prog:'chỉ số',tests:'lần đo trình độ',reviews:'nhận xét tuần',talks:'cuộc nói chuyện',recs:'bản ghi giọng'};
 const DB = {conf:{}}; COLS.forEach(c=>DB[c]={});
-const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00',cpd:100,cpv:'duoi',cpk:10,gat:1};
+const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00',cpd:100,cpv:'duoi',cpk:10,gat:1,mo:'luon'};
 const conf = k=>DB.conf[k]??CONF0[k];
 const doc = (c,id)=>DB[c][id], docs = c=>Object.entries(DB[c]).map(([id,d])=>({id,...d}));
 const store = {mode:'',uid:'',back:null,dirty:new Map(),busy:new Set(),wrote:new Map(),fail:'',tmr:0,left:false,old:false};
