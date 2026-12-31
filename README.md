@@ -124,6 +124,7 @@ Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đ�
 - **Chỉnh chữ:** nút cạnh nút Giải thích. Kéo cỡ chữ, chọn chữ nằm trên hình, trong hình hay dưới hình, và cách hình bao xa; phim vẫn chạy ngay phía trên nên thấy chữ đổi theo tay. Chữ trong hình chỉ có ở phim của app và video từ máy, vì YouTube không cho đặt gì đè lên khung của họ. Bảng này cũng có trong Cài đặt > Phụ đề (`cochu.js`).
 - **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi cả câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
 - **Xoay ngang:** nút ở góc trên bên phải, dùng được cả khi iPhone đang khoá xoay dọc. Xem ngang thì phim, chữ và thanh tua nằm gọn trong một màn hình, các nút xếp thành hai cột hai bên.
+- **Khoá màn hình:** nút ổ khoá cạnh nút Chỉnh chữ. Khoá thì mọi nút lặn đi, chạm nhầm cũng không dừng hay tua; phim và phụ đề vẫn chạy. Chạm vào màn hình thì hiện nút Mở khoá
 
 Phụ đề làm từ trước cũng được nắn lại cho câu này không lấn sang câu kia. Muốn mốc giờ khít hơn nữa thì mở **Cả lời thoại**, bấm **Làm lại phụ đề**.
 
@@ -279,6 +280,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `tainghe.js` | Tai nghe cho iPhone: Gemini chép lời ngay trong lúc nói; đường dây hỏng thì gửi cả đoạn vừa thu; tờ xin phép |
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages): lặp câu, dừng từng câu, bù độ trễ của máy, nút Xoay ngang. Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
 | `catcau.js` | Cắt câu phụ đề dài thành cụm ngắn, chữ Anh và chữ Việt cắt cùng một lúc |
+| `khoaman.js` | Khoá màn hình khi xem phim |
 | `cochu.js` | Cỡ chữ và chỗ đặt phụ đề, bảng Chỉnh chữ |
 | `chao.js` | Màn chào lúc mới vào, thẻ học viên, trang hồ sơ, chọn hình nền |
 | `bautroi.js` | Bầu trời theo giờ, khinh khí cầu, pháo hoa phía xa, chữ hello viết một nét |
@@ -328,6 +330,7 @@ node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: n�
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
 node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
+node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node chao.js mo bo cu sua nen nhac                # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc chào
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
