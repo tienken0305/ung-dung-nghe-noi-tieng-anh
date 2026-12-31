@@ -82,7 +82,7 @@ hearBus('ban',()=>{ if(!daCham&&!document.hidden&&!$('#sheet').open&&!document.b
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ daCham=false; return } if(ready) banMoi.xem() });
 
 const splash = (t,btn='')=>{ const p=$('#sp'); if(p) p.innerHTML=`<p>${esc(t)}</p>${btn}` };
-function go(){ if(window.fileRot) return; ready=true; TODAY=dkey(); datPhu(); strip(); route(); if(ls.get('ban-xong')){ ls.set('ban-xong',null); toast('Đã lên bản mới.') } setTimeout(()=>banMoi.xem(),1500); if(navigator.storage?.persisted&&store.mode==='local') navigator.storage.persist?.().catch(()=>{}) }
+function go(){ if(window.fileRot) return; ready=true; TODAY=dkey(); datPhu(); datNen(); strip(); if(canChao()&&/^(#(hom-nay)?)?$/.test(location.hash)) history.replaceState(null,'','#chao'); route(); if(ls.get('ban-xong')){ ls.set('ban-xong',null); toast('Đã lên bản mới.') } setTimeout(()=>banMoi.xem(),1500); if(navigator.storage?.persisted&&store.mode==='local') navigator.storage.persist?.().catch(()=>{}) }
 async function start(snap){
   if(snap?.hash&&!location.hash) history.replaceState(null,'',snap.hash);
   const C=window.claude; if(SOLO||!C?.use){ link.wire(); cap.ready=true; await openStore(null); return go() }

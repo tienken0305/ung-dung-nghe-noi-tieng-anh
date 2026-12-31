@@ -12,6 +12,14 @@ Giao diện tự đổi theo mùa và ngày lễ: mùa đông, năm mới, Tết
 
 Hai sticker ảnh `canh/toi-ua.webp` và `canh/toi-mlem.webp` là ảnh của chủ nhân app. Ai chép kho này về dùng thì thay bằng ảnh của mình.
 
+## Màn chào và thẻ học viên
+
+Mở app lần đầu là màn chào: tên và biệt danh, độ tuổi và giới tính, đi học hay đi làm, hình đại diện và hình nền. Mỗi câu trả lời hiện ngay lên **thẻ học viên**; xong thì thẻ có con dấu thành viên 2027. Bấm **Để sau** thì vào học luôn, app không hỏi lại, muốn làm lúc nào thì vào **Cài đặt**.
+
+- **Hình nền:** tám cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
+- **Hồ sơ của bạn** (`#ho-so`): thẻ, số ngày và giờ đã học, huy hiệu, đổi tên, đổi hình. Vào bằng cách bấm dòng chào ở trang Hôm nay.
+- Hồ sơ nằm trong sổ học và file sao lưu. App không gửi tên, tuổi, giới tính cho máy chủ nào.
+
 ## Ba nơi chạy, cùng một mã nguồn
 
 | Nơi chạy | Có gì | Tiến độ lưu ở đâu |
@@ -271,6 +279,8 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `player.js` | Cho video YouTube chạy ngay trong trang (chỉ bản trên GitHub Pages): lặp câu, dừng từng câu, bù độ trễ của máy, nút Xoay ngang. Trên iPhone và Safari có một khung nạp sẵn lúc đang xem danh sách, nên bấm thẻ một lần là video chạy có tiếng |
 | `catcau.js` | Cắt câu phụ đề dài thành cụm ngắn, chữ Anh và chữ Việt cắt cùng một lúc |
 | `cochu.js` | Cỡ chữ và chỗ đặt phụ đề, bảng Chỉnh chữ |
+| `chao.js` | Màn chào lúc mới vào, thẻ học viên, trang hồ sơ, chọn hình nền |
+| `canhve.js` | Tám hình nền vẽ bằng SVG |
 | `gemini.js` | Bảng tên các bản Google Gemini, một chỗ duy nhất để đổi |
 | `voice.js`, `clips.js`, `match.js`, `azure.js` | Micro, giọng đọc, giọng thu sẵn, so khớp từng từ, chấm từng âm |
 | `audio/` | Mỗi bài một file `.mp3`, `us.json` và `uk.json` ghi câu nào nằm ở đâu. Gói `v…` là tiếng thật cắt từ phim, gói `b-…` là bài nói từng ngày, các gói khác là giọng thu sẵn |
@@ -317,6 +327,7 @@ node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
 node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
+node chao.js mo bo cu sua nen                     # màn chào, thẻ học viên, hồ sơ, hình nền
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
