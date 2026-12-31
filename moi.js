@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['van-hoa-nuoc','2027-01-01','Mỗi nước một trang sâu hơn: lịch sử, một ngày sống, món ăn, chỗ đi chơi, 95 video mới; và sáu chuyện kể về Việt Nam bằng tiếng Anh dễ','#van-hoa'],
  ['van-hoa-sau','2027-01-01','Văn hoá đi sâu: chuyện của tiếng Anh từ thời Viking, Anh Anh khác Anh Mỹ chỗ nào, và tiếng Anh ở mười hai nơi trên bản đồ','#van-hoa'],
  ['so-thich-2','2027-01-01','Sở thích: 31 điều để mê, hơn 900 video chia nhóm. Thêm V-pop, lịch sử, địa lý, chính trị, giá vàng, nhà đất, AI, huyền học, thể thao, xe…','#thich'],
  ['am-nhac','2027-01-01','Phòng Âm nhạc: 84 bài hát thật, nghe hiểu, bắt từ, rồi hát theo như karaoke. Có ba bài app tự viết, chữ chạy đúng từng nốt.','#am-nhac'],

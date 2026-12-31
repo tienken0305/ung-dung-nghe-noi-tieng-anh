@@ -27,6 +27,7 @@ Mở app lần đầu là màn bắt đầu: hồ và núi dưới bầu trời 
 Hiểu người ta trước, học câu sau; thích gì thì học qua điều đó.
 
 - **Văn hoá** (`#van-hoa`, `vanhoa.js`, `vhxem.js`): Mỹ, Anh, Úc, Canada, mỗi nước một trang có cảnh vẽ riêng: hiểu trong một phút, cách người ta chào, khen, nhờ, từ chối, nên và không nên, câu mình hay nói mà người ta nghe khác, từ hay gặp, ngày vui trong năm. Câu nào cũng nghe được bằng giọng đọc tự nhiên và nói theo được. Trang Mỹ, Canada luôn đọc giọng Bắc Mỹ, trang Anh đọc giọng Anh; trang Úc cũng đọc giọng Anh, còn giọng Úc thật thì nghe trong video.
+- **Từng nước, phần sâu** (`vannuoc.js`, `vnxem.js`): bảy chặng lịch sử, một ngày sống theo giờ, món ăn và câu gọi món, nơi đáng tới, câu hỏi để người ta kể cả buổi, 95 video chia nhóm. Trang Việt Nam có sáu chuyện kể bằng tiếng Anh dễ (Hồ Gươm, bánh Tết, áo dài, Hai Bà Trưng, cà phê sữa đá, qua đường): nghe cả chuyện, che chữ Anh rồi tự kể.
 - **Văn hoá đi sâu** (`vansu.js`, `vsxem.js`): `#van-hoa-goc` kể chuyện của tiếng Anh qua mười chặng từ trước năm 449 tới hôm nay, chặng nào cũng có cảnh vẽ, từ để lại và một điều dùng được ngay; `#van-hoa-anh-my` đặt giọng Anh và giọng Mỹ cạnh nhau (âm, tên gọi, chính tả, con số, ý thật sau câu nói) và có đố tai; `#van-hoa-cac-nuoc` là bản đồ chấm với mười hai nơi nói tiếng Anh theo cách riêng. Bản đồ dựng từ Natural Earth (dữ liệu dùng tự do). Chữ riêng của từng nơi không có giọng máy, muốn nghe thật thì xem video.
 - **Hộ chiếu:** cuối mỗi trang có 4 tình huống "Bạn sẽ làm gì?", trúng từ 3 trở lên là có con dấu của nước đó, ghi ngày nhận.
 - **Kể về Việt Nam:** 12 câu bạn nước ngoài hay hỏi, nghe câu hỏi, tự đáp trước rồi mới mở câu mẫu.
@@ -299,6 +300,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `bautroi.js` | Bầu trời theo giờ, khinh khí cầu, pháo hoa |
 | `canhmo.js` | Bảy cảnh vẽ cho màn mở đầu và trang Văn hoá: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney, hồ núi Canada |
 | `vanhoa.js`, `vhxem.js` | Văn hoá: nội dung bốn nước và trang kể về Việt Nam; trang, hộ chiếu, con dấu, đố vui |
+| `vannuoc.js`, `vnxem.js` | Văn hoá từng nước, phần sâu: lịch sử, một ngày, món ăn, nơi chốn, sáu chuyện kể về Việt Nam |
 | `vansu.js`, `vsxem.js` | Văn hoá đi sâu: chuyện của tiếng Anh, Anh Anh và Anh Mỹ, tiếng Anh ở mười hai nơi; dòng thời gian, bản đồ chấm, đố tai |
 | `amnhac.js`, `nhacxem.js` | Âm nhạc: 84 bài hát trên YouTube (chỉ tên bài, từ khoá và lời dẫn, không có lời bài hát), ba bài app tự viết có giờ từng âm; trang bài, trò Bắt từ, phòng karaoke |
 | `thich.js`, `thichvd.js`, `thxem.js` | Sở thích và Phỏng vấn: câu, từ, câu hỏi của 31 sở thích; bảng video chia nhóm; các trang và nút theo dõi |
@@ -352,7 +354,7 @@ node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ �
 node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node amnhac.js dulieu trang bat hat              # Âm nhạc: danh sách bài, trang bài, Bắt từ, karaoke
-node vanhoa.js dulieu trang do sau theo tieng tro   # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi
+node vanhoa.js dulieu trang do sau nuoc theo tieng tro  # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi
 node chao.js mo bo cu sua nen nhac modau canh    # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc, màn mở đầu
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
