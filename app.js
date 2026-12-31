@@ -18,11 +18,11 @@ document.addEventListener('click',()=>{ if(ready) giuMan() },true); document.add
 setInterval(()=>{ if(!khoaMan) return; if(talking||ear.cur||tape.cur) hanMan=Date.now()+24e4; if(!canSang()||Date.now()>hanMan) thaMan() },5000);
 
 // Quay lại đúng chỗ: bài này mở ra từ trang nào (GOC), trang đó đang cuộn tới đâu và hàng ngang đang ở thẻ mấy (NOI). lui: vừa bấm nút quay lại, vuốt lui của máy, hoặc từ một bài về lại trang đã mở ra nó
-const NOI=new Map(), GOC=new Map(), DSACH=/^#(canh-phim-|bo-phim|kenh-|lo-trinh-|van-hoa-|thich-|am-nhac-|phong-van|tim\b|video-cua-toi|clip-goi-y|kho-nhom|tai$|shadowing-(?!v\d|yt-|nay$))/; let laDs=false, tenTr='', henVe=0;
+const NOI=new Map(), GOC=new Map(), DSACH=/^#(canh-phim-|bo-phim|kenh-|lo-trinh-|van-hoa-|thich-|dam-minh-|am-nhac-|phong-van|tim\b|video-cua-toi|clip-goi-y|kho-nhom|tai$|shadowing-(?!v\d|yt-|nay$))/; let laDs=false, tenTr='', henVe=0;
 try{ history.scrollRestoration='manual' }catch{}
 function nhoCho(h){ const cu=cur.hash, goc=$('.page',main); if(!cu||!goc) return; NOI.set(cu,{y:scrollY,x:$$('.rail',goc).map(r=>r.scrollLeft),nho:cur.nho}); if(cu===h) return;
   for(let x=cu,i=0;x&&i<40;x=GOC.get(x)?.[0],i++) if(x===h) return; // đang đi ngược về trang đã qua: giữ nguyên đường cũ
-  const cung=/^#(van-hoa|thich|lo-trinh)-/, ae=cung.exec(cu)?.[1]; // hai trang cùng loại nối nhau (nước này sang nước kia): nút quay lại vẫn về trang danh sách
+  const cung=/^#(van-hoa|thich|lo-trinh|dam-minh)-/, ae=cung.exec(cu)?.[1]; // hai trang cùng loại nối nhau (nước này sang nước kia): nút quay lại vẫn về trang danh sách
   const g=laDs&&!(ae&&ae===cung.exec(h)?.[1])?[cu,tenTr]:GOC.get(cu); if(g&&g[0]!==h) GOC.set(h,g); else GOC.delete(h) }
 function veCho(root,s){ clearTimeout(henVe); let n=0; $$('.rail',root).forEach((r,i)=>{ if(s.x[i]) r.scrollLeft=s.x[i] }); const di=()=>{ if(!root.isConnected) return; scrollTo(0,s.y); if(scrollY<s.y-4&&n++<6) henVe=setTimeout(di,70) }; di() }
 function route(lui){

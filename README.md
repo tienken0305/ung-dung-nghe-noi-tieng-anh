@@ -31,6 +31,8 @@ Hiểu người ta trước, học câu sau; thích gì thì học qua điều �
 - **Văn hoá đi sâu** (`vansu.js`, `vsxem.js`): `#van-hoa-goc` kể chuyện của tiếng Anh qua mười chặng từ trước năm 449 tới hôm nay, chặng nào cũng có cảnh vẽ, từ để lại và một điều dùng được ngay; `#van-hoa-anh-my` đặt giọng Anh và giọng Mỹ cạnh nhau (âm, tên gọi, chính tả, con số, ý thật sau câu nói) và có đố tai; `#van-hoa-cac-nuoc` là bản đồ chấm với mười hai nơi nói tiếng Anh theo cách riêng. Bản đồ dựng từ Natural Earth (dữ liệu dùng tự do). Chữ riêng của từng nơi không có giọng máy, muốn nghe thật thì xem video.
 - **Hộ chiếu:** cuối mỗi trang có 4 tình huống "Bạn sẽ làm gì?", trúng từ 3 trở lên là có con dấu của nước đó, ghi ngày nhận.
 - **Kể về Việt Nam:** 12 câu bạn nước ngoài hay hỏi, nghe câu hỏi, tự đáp trước rồi mới mở câu mẫu.
+- **Nghe cho thấm** (`#tham`, Comprehensible Input): nghe một mạch những video vừa tầm, chọn theo ba tầm nghe, độ dài và sở thích; nghe xong chấm mức hiểu, app mời lên hoặc xuống tầm. Cái cây lớn qua chín chặng theo tổng số giờ nghe, giờ nghe ngoài app cũng ghi vào được.
+- **Đắm mình** (`#dam-minh`, Immersion): mỗi buổi một việc nhỏ bằng tiếng Anh, thử thách 30 ngày, nói một mình theo việc đang làm, 48 chữ để dán khắp nhà, mười thứ đổi một lần lợi cả năm.
 - **Âm nhạc** (`#am-nhac`, `amnhac.js`, `nhacxem.js`): mỗi bài ba bước. Nghe và hiểu (phòng xem có phụ đề), Bắt từ (nghe thấy từ nào thì chạm từ đó), Hát theo (karaoke, màu chạy theo tiếng hát, ba mức: Đủ chữ, Đục lỗ, Thuộc lòng). Ba bài của app có giờ từng âm sẵn; bài trên YouTube dùng phụ đề làm trên máy người học hoặc chữ của YouTube. Repo không chứa lời bài hát của người khác.
 - **Sở thích** (`#thich`, `thich.js`, `thichvd.js`, `thxem.js`): 31 điều xếp thành năm ngăn (nghe và xem, thể thao, hiểu thế giới, công nghệ và tiền bạc, sống mỗi ngày), từ K-pop, V-pop, bóng đá tới lịch sử, chính trị, giá vàng, AI, huyền học. Mỗi điều có 20 tới 48 video người thật chia nhóm (bóng đá theo câu lạc bộ, âm nhạc theo ca sĩ…), sáu câu hay nói, mười từ hay gặp, ba câu hỏi để bắt chuyện. Chạm trái tim để theo dõi, trang Hôm nay sẽ có câu của ngày và video về điều đó, mỗi ngày xen một kiểu khác. Thêm video: thêm một dòng vào nhóm ở `thichvd.js`.
 - **Phỏng vấn** (`#phong-van`): ca sĩ K-pop, diễn viên châu Á, diễn viên và ca sĩ Âu Mỹ, cầu thủ, bài phát biểu. Video chạy ngay trong app, có phụ đề Anh và Việt như phim.
@@ -300,6 +302,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `bautroi.js` | Bầu trời theo giờ, khinh khí cầu, pháo hoa |
 | `canhmo.js` | Bảy cảnh vẽ cho màn mở đầu và trang Văn hoá: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney, hồ núi Canada |
 | `vanhoa.js`, `vhxem.js` | Văn hoá: nội dung bốn nước và trang kể về Việt Nam; trang, hộ chiếu, con dấu, đố vui |
+| `damminh.js`, `damxem.js` | Nghe cho thấm và Đắm mình: chữ và video; trang, cái cây, cách chọn video vừa tầm. Sổ riêng ở `prog/dam` |
 | `vannuoc.js`, `vnxem.js` | Văn hoá từng nước, phần sâu: lịch sử, một ngày, món ăn, nơi chốn, sáu chuyện kể về Việt Nam |
 | `vansu.js`, `vsxem.js` | Văn hoá đi sâu: chuyện của tiếng Anh, Anh Anh và Anh Mỹ, tiếng Anh ở mười hai nơi; dòng thời gian, bản đồ chấm, đố tai |
 | `amnhac.js`, `nhacxem.js` | Âm nhạc: 84 bài hát trên YouTube (chỉ tên bài, từ khoá và lời dẫn, không có lời bài hát), ba bài app tự viết có giờ từng âm; trang bài, trò Bắt từ, phòng karaoke |
@@ -354,6 +357,7 @@ node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ �
 node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node amnhac.js dulieu trang bat hat              # Âm nhạc: danh sách bài, trang bài, Bắt từ, karaoke
+node dam.js dulieu trang nghe ngay  # Nghe cho thấm và Đắm mình: chọn video vừa tầm, cây lớn theo giờ nghe, việc trong ngày, thử thách 30 ngày
 node vanhoa.js dulieu trang do sau nuoc theo tieng tro  # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi
 node chao.js mo bo cu sua nen nhac modau canh    # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc, màn mở đầu
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý

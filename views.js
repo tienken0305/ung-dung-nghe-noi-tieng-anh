@@ -56,7 +56,8 @@ VIEWS['hom-nay']={open(root){
       <div class="cap2"><a class="card nbk" href="#shadowing">${thuSVG('en')}<span class="tx1"><b>Shadowing</b><small>${esc(bongLine())}</small></span></a><a class="card nbk" href="#phan-xa">${thuSVG('ho')}<span class="tx1"><b>Phản xạ</b><small>${esc(pxLine())}</small></span></a><a class="card nbk" href="#kho">${thuSVG('chuot')}<span class="tx1"><b>Kho cụm từ</b><small>${khoNgan()}</small></span></a>
       <a class="card nbk" href="#lap">${thuSVG('fio')}<span class="tx1"><b>Nghe lặp cả tuần</b><small>${esc(lapLine())}</small></span></a>
       <a class="card nbk" href="#van-hoa">${thuSVG('koala')}<span class="tx1"><b>Văn hoá</b><small>${vhSo()?`${vhSo()} trong ${VHTAT.length} con dấu hộ chiếu`:'Lịch sử tiếng Anh và các nước'}</small></span></a><a class="card nbk" href="#thich">${thuSVG('meo')}<span class="tx1"><b>Sở thích</b><small>${esc(thNgan())}</small></span></a>
-      <a class="card nbk" href="#am-nhac">${thuSVG('truc')}<span class="tx1"><b>Âm nhạc</b><small>Hôm nay: <span lang="en">${esc(bhNay().n)}</span></small></span></a><a class="card nbk" href="#phong-van">${thuSVG('cu')}<span class="tx1"><b>Phỏng vấn</b><small>Người nổi tiếng nói tiếng Anh</small></span></a></div></div></div>
+      <a class="card nbk" href="#am-nhac">${thuSVG('truc')}<span class="tx1"><b>Âm nhạc</b><small>Hôm nay: <span lang="en">${esc(bhNay().n)}</span></small></span></a><a class="card nbk" href="#phong-van">${thuSVG('cu')}<span class="tx1"><b>Phỏng vấn</b><small>Người nổi tiếng nói tiếng Anh</small></span></a>
+      <a class="card nbk" href="#tham">${thuSVG('vit')}<span class="tx1"><b>Nghe cho thấm</b><small>${dmGiay()>=60?`Đã nghe ${dmLau(dmGiay())}`:'Nghe thứ mình hiểu, tự ngấm'}</small></span></a><a class="card nbk" href="#dam-minh">${thuSVG('tho')}<span class="tx1"><b>Đắm mình</b><small>${esc(dmLine())}</small></span></a></div></div></div>
       ${thHang()}
       ${rail('Trò chuyện','#tro-chuyen',talkOrder(th.id).slice(0,8).map(pplCard),{cls:'ppl'})}
       ${rail('Nghe','#nghe',[nextVoa(),nextTopic(th.id),nextVoa(1),...TOPICS[th.id].map((_,i)=>`t-${th.id}-${i}`)].filter((k,i,a)=>a.indexOf(k)===i).slice(0,7).map(k=>vidCard(k)))}
@@ -77,6 +78,7 @@ VIEWS.nghe={open(root){
   const grid=L=>`<ul class="grid">${L.map(k=>vidCard(k,{sum:true})).join('')}</ul>`;
   const body=()=>{ const T=themeBy(th), now=themeOf(TODAY), tg=TAGS[now.id], sv=Object.entries(DB.videos).filter(([k,v])=>v.save&&vid(k)).sort((a,b)=>(a[1].save<b[1].save?1:-1)).map(x=>x[0]), at=VOA.findIndex(v=>v.id===nextVoa());
     if(tab==='next') return `${free()?`<div class="note freeb"><p><b>Bài hôm nay: xem thoải mái 15 phút.</b> Chọn video nào bạn thích, trong Kênh của bạn hay trên điện thoại. Không bài tập, không cần hiểu hết.</p><button type="button" class="btn" data-act="free">${ico('check')}<span>Tôi đã xem 15 phút</span></button></div>`:''}
+      ${dmThe()}
       ${rail('Bài kế tiếp của bạn','',[nextVoa(),nextTopic(now.id),nextFilm()].map(k=>vidCard(k,{sum:true})),{cls:'big3'})}
       ${rail('Kênh của bạn','#kenh',KENH.map(kenhThe),{sub:`${KENH.length} kênh YouTube bạn hay xem, có video mới nhất của từng kênh.`})}
       ${nhHang()}${pvHang()}

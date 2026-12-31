@@ -35,7 +35,7 @@ const nsNut = (el,v)=>({
   gio:b=>{ hush(); const i=+b.dataset.i, g=NUOCSAU[v.id].ngay[i][0], D=b.closest('.sut-ngay'); $$('.sut-gio button',D).forEach(x=>x.setAttribute('aria-pressed',x===b)); $('.sut-troi',D).style.cssText=nsLuc(g); $('[data-gio]',D).textContent=g; $('[data-luc]',D).innerHTML=nsLucChu(v,i) },
   // chạm vào một câu thì nghe câu đó, chữ đang che cũng hiện ra
   nghe1:async b=>{ const o=b.closest('.sut-ke'); $$('.on',o).forEach(x=>x.classList.remove('on')); b.classList.add('on'); await say(b.dataset.t,{pack:b.dataset.p}); b.classList.remove('on') },
-  keca:async b=>{ const o=b.closest('.sut-ke'); if(o.dataset.doc){ delete o.dataset.doc; return hush() } o.dataset.doc=1; const s=$('span',b); $('svg',b).outerHTML=ico('stop'); s.textContent='Dừng';
+  keca:async b=>{ const o=b.closest('.sut-ke'); if(o.dataset.doc){ delete o.dataset.doc; return hush() } o.dataset.doc=1; const s=$('span',b), cu=s.textContent; $('svg',b).outerHTML=ico('stop'); s.textContent='Dừng';
     for(const c of $$('.sut-cauk',o)){ if(!o.dataset.doc||!o.isConnected) break; $$('.on',o).forEach(x=>x.classList.remove('on')); c.classList.add('on'); if(!await say(c.dataset.t,{pack:c.dataset.p})) break; await wait(320) }
-    delete o.dataset.doc; $$('.on',o).forEach(x=>x.classList.remove('on')); $('svg',b).outerHTML=ico('play'); s.textContent='Nghe cả chuyện' },
+    delete o.dataset.doc; $$('.on',o).forEach(x=>x.classList.remove('on')); $('svg',b).outerHTML=ico('play'); s.textContent=cu },
   che:b=>{ const o=b.closest('.sut-ke'), c=o.classList.toggle('che'); b.setAttribute('aria-pressed',c); $('span',b).textContent=c?'Hiện chữ Anh':'Che chữ Anh' }});
