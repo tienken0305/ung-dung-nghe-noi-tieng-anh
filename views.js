@@ -55,7 +55,7 @@ VIEWS['hom-nay']={open(root){
       ${vhNayThe()}
       <div class="cap2"><a class="card nbk" href="#shadowing">${thuSVG('en')}<span class="tx1"><b>Shadowing</b><small>${esc(bongLine())}</small></span></a><a class="card nbk" href="#phan-xa">${thuSVG('ho')}<span class="tx1"><b>Phản xạ</b><small>${esc(pxLine())}</small></span></a><a class="card nbk" href="#kho">${thuSVG('chuot')}<span class="tx1"><b>Kho cụm từ</b><small>${khoNgan()}</small></span></a>
       <a class="card nbk" href="#lap">${thuSVG('fio')}<span class="tx1"><b>Nghe lặp cả tuần</b><small>${esc(lapLine())}</small></span></a>
-      <a class="card nbk" href="#van-hoa">${thuSVG('koala')}<span class="tx1"><b>Văn hoá</b><small>${vhSo()?`${vhSo()} trong ${VANHOA.length} con dấu hộ chiếu`:'Hiểu Mỹ, Anh, Úc, Canada'}</small></span></a><a class="card nbk" href="#thich">${thuSVG('meo')}<span class="tx1"><b>Sở thích</b><small>${esc(thNgan())}</small></span></a>
+      <a class="card nbk" href="#van-hoa">${thuSVG('koala')}<span class="tx1"><b>Văn hoá</b><small>${vhSo()?`${vhSo()} trong ${VHTAT.length} con dấu hộ chiếu`:'Lịch sử tiếng Anh và các nước'}</small></span></a><a class="card nbk" href="#thich">${thuSVG('meo')}<span class="tx1"><b>Sở thích</b><small>${esc(thNgan())}</small></span></a>
       <a class="card nbk" href="#am-nhac">${thuSVG('truc')}<span class="tx1"><b>Âm nhạc</b><small>Hôm nay: <span lang="en">${esc(bhNay().n)}</span></small></span></a><a class="card nbk" href="#phong-van">${thuSVG('cu')}<span class="tx1"><b>Phỏng vấn</b><small>Người nổi tiếng nói tiếng Anh</small></span></a></div></div></div>
       ${thHang()}
       ${rail('Trò chuyện','#tro-chuyen',talkOrder(th.id).slice(0,8).map(pplCard),{cls:'ppl'})}
