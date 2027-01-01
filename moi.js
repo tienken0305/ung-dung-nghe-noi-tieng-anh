@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['cap-do','2027-01-01','Mười cấp độ và quà: học là có điểm, lên cấp thì mở thêm hình đại diện và phụ kiện, mỗi ngày ba thử thách nhỏ chừng 5 phút','#cap-do'],
  ['tieng-anh','2027-01-01','App có thêm giao diện tiếng Anh: vào Cài đặt, mục Ngôn ngữ của app, chọn English. Nghĩa và phụ đề vẫn có tiếng Việt','#cai-dat'],
  ['nghe-tham','2027-01-01','Hai cách học mới: Nghe cho thấm (nghe thứ mình hiểu, cây lớn theo giờ nghe) và Đắm mình (mỗi ngày bốn việc nhỏ, thử thách 30 ngày, dán chữ khắp nhà)','#tham'],
  ['van-hoa-nuoc','2027-01-01','Mỗi nước một trang sâu hơn: lịch sử, một ngày sống, món ăn, chỗ đi chơi, 95 video mới; và sáu chuyện kể về Việt Nam bằng tiếng Anh dễ','#van-hoa'],

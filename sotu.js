@@ -98,7 +98,7 @@ const gapAt = c=>{ const W=chiaTu(c.en); return khop(W,cumTu(c.w))||khop(W,cumTu
 const gapHTML = c=>{ const at=gapAt(c); return c.en.split(/\s+/).map((x,i)=>{ const m=at.includes(i)&&x.match(/^([^\w]*)([\w'’]+)(.*)$/); return m?`${esc(m[1])}<span class="gap" aria-label="chỗ trống, bắt đầu bằng ${esc(m[2][0])}">${esc(m[2][0])}${'_'.repeat(clamp(m[2].length-1,2,9))}</span>${esc(m[3])}`:esc(x) }).join(' ') };
 const ipaAll = w=>{ const L=docw(w).split(/\s+/).map(ipaOf); return L.length&&L.every(Boolean)?L.join(' '):'' };
 // một lần nhớ hoặc quên: dùng chung cho phòng ôn và cho lúc trò chuyện
-function gradeCard(id,ok,seed){ mut('cards',id,x=>{ if(seed) Object.assign(x,{en:seed.en,vi:seed.vi}); x.add??=TODAY; const early=x.due>TODAY&&x.n; x.n=(x.n||0)+1; if(ok&&early) return; x.box=ok?Math.min(GAP.length-1,(x.box??-1)+(x.n===1&&x.w?0:1)):0; x.due=dadd(TODAY,ok?GAP[x.box]:1) }) }
+function gradeCard(id,ok,seed){ mut('cards',id,x=>{ if(seed) Object.assign(x,{en:seed.en,vi:seed.vi}); x.add??=TODAY; const early=x.due>TODAY&&x.n; x.n=(x.n||0)+1; x.hom=TODAY; if(ok&&early) return; x.box=ok?Math.min(GAP.length-1,(x.box??-1)+(x.n===1&&x.w?0:1)):0; x.due=dadd(TODAY,ok?GAP[x.box]:1) }) }
 
 // ---- từ trong sổ đi vào cuộc trò chuyện ----
 const wordsNow = (n=6)=>wordCards().filter(c=>!wordDone(c)).sort((a,b)=>(a.used||0)-(b.used||0)||(a.due<b.due?-1:a.due>b.due?1:0)).slice(0,n);

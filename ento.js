@@ -558,7 +558,7 @@ Bạn đang đi học hay đi làm?¦Are you at school or at work?
 Hình đại diện¦Profile picture
 Hình nền¦Background
 Trang trí thẻ cho đẹp nào¦Make your card beautiful
-Hình {}¦Picture {}
+Hình {}¦Avatar {}
 Nhận thẻ¦Get my card
 Bài nói mỗi ngày¦Daily talks
 Năm câu hỏi, nghe mẫu rồi tự đáp¦Five questions, hear the model, then answer
@@ -4093,4 +4093,134 @@ Thoải mái, ít câu nệ, rút ngắn mọi từ và gọi ai cũng là mate.
 Lịch sự có tiếng, hay nói sorry, tự hào vì có rất nhiều nền văn hoá.¦Famous for being polite, quick to say sorry, proud of their many cultures.
 Bạn nước ngoài nào cũng hỏi về nước mình. Chuẩn bị sẵn vài câu là nói mãi không hết chuyện.¦Every foreign friend asks about your country. Prepare a few sentences and you'll never run out of things to say.
 App có thêm giao diện tiếng Anh: vào Cài đặt, mục Ngôn ngữ của app, chọn English. Nghĩa và phụ đề vẫn có tiếng Việt¦The app now speaks English too: Settings, App language. Meanings and subtitles keep their Vietnamese
+Cấp độ¦Levels
+Lên nào!¦Let's go!
+Mở ở cấp {}. Còn {} điểm nữa.¦Opens at level {}. {} more points to go.
+Những tiếng đầu tiên¦Your very first words
+Tai mở dần¦Your ears are waking up
+Dám mở miệng¦Brave enough to speak
+Bắt chuyện được rồi¦You can start a chat
+Kể chuyện có duyên¦You tell a good story
+Xem phim bằng tai¦You watch films with your ears
+Bật ra không cần dịch¦No translating in your head
+Nói trôi chảy, tự tin¦You speak with ease
+Đi đâu cũng nói được¦You can talk anywhere
+Huyền thoại Fluentia¦A Fluentia legend
+Cấp {}, còn {} điểm¦Level {}, {} points to go
+Cấp {}, cao nhất¦Level {}, the top
+{} điểm.¦{} points.
+Còn {} điểm nữa lên cấp {}.¦{} more to reach level {}.
+Bạn đang ở cấp cao nhất.¦You are at the top level.
+Thử thách hôm nay¦Today's challenges
+Ba việc ngắn, chừng 5 phút. Mỗi việc 5 điểm, xong cả ba được {} điểm.¦Three short tasks, about 5 minutes. 5 points each, {} points for all three.
+Mười cấp, mười lần mở quà¦Ten levels, ten gifts
+Mỗi cấp mở thêm con vật và phụ kiện cho hình đại diện. Chạm vào hình đã mở để dùng.¦Each level opens new animals and accessories for your avatar. Tap an open one to wear it.
+Bạn đang ở đây¦You are here
+Đã mở¦Open
+Từ {} điểm¦From {} points
+Điểm từ đâu ra¦Where points come from
+Mỗi phút học, 1 điểm¦Each minute of study, 1 point
+Mỗi ngày học, 10 điểm¦Each study day, 10 points
+Mỗi huy hiệu, 50 điểm¦Each badge, 50 points
+Thử thách mỗi ngày¦Daily challenges
+tới {} điểm một ngày¦up to {} points a day
+{} huy hiệu¦{} badges
+Đổi hình đại diện¦Change avatar
+Xem huy hiệu¦See badges
+Nghe 3 phút¦Listen for 3 minutes
+Xem một cảnh phim¦Watch a film scene
+Luyện tai một bài¦Do one ear drill
+Chép một đoạn phim¦Write down a film clip
+Nói theo 5 câu¦Shadow 5 sentences
+Phản xạ 5 câu¦5 quick replies
+Nói 40 từ ra miệng¦Say 40 words out loud
+Trò chuyện 3 lượt¦Chat for 3 turns
+Ôn 5 từ¦Review 5 words
+Đọc một bài ngắn¦Read a short text
+Viết một trang nhật ký¦Write a diary page
+{} trên {} phút¦{} of {} minutes
+{} trên {} cảnh¦{} of {} scene
+{} trên {} bài¦{} of {} done
+{} trên {} đoạn¦{} of {} clip
+{} trên {} câu¦{} of {} sentences
+{} trên {} từ¦{} of {} words
+{} trên {} lượt¦{} of {} turns
+{} trên {} trang¦{} of {} page
+{} trên 3¦{} of 3
+Đủ {} điểm¦All {} points
+Xong cả ba thử thách hôm nay: thêm {} điểm.¦All three challenges done today: {} more points.
+Xong {} trên 3 thử thách hôm nay: thêm {} điểm.¦{} of 3 challenges done today: {} more points.
+Fluentia giờ có mười cấp độ. Tính cả những gì bạn đã học, bạn đứng ngay cấp {}. Quà của bạn đây, chạm vào hình nào là dùng luôn hình đó.¦Fluentia now has ten levels. Counting everything you have learned, you start at level {}. Here are your gifts: tap one to wear it.
+Bạn vừa lên cấp. Bara mừng quá! Quà của bạn đây, chạm vào hình nào là dùng luôn hình đó.¦You just leveled up. Bara is so happy! Here are your gifts: tap one to wear it.
+Hình đại diện mới¦New avatars
+Phụ kiện mới¦New accessories
+Phụ kiện¦Accessories
+Học tiếp thôi¦Keep learning
+Xem mười cấp¦See all ten levels
+Đã đổi hình đại diện.¦Avatar changed.
+Không đội gì¦Nothing on
+Hình {}, mở ở cấp {}¦Avatar {}, opens at level {}
+Dùng hình {}¦Use avatar {}
+{}% đường lên cấp tiếp theo¦{}% of the way to the next level
+Mười cấp độ và quà: học là có điểm, lên cấp thì mở thêm hình đại diện và phụ kiện, mỗi ngày ba thử thách nhỏ chừng 5 phút¦Ten levels and gifts: studying earns points, each level opens new avatars and accessories, and there are three 5-minute challenges a day
+Nơ hồng¦Pink bow
+Nơ hồng, mở ở cấp {}¦Pink bow, opens at level {}
+Dùng hình Nơ hồng¦Use Pink bow
+Kính tròn¦Round glasses
+Kính tròn, mở ở cấp {}¦Round glasses, opens at level {}
+Dùng hình Kính tròn¦Use Round glasses
+Mũ len¦Woolly hat
+Mũ len, mở ở cấp {}¦Woolly hat, opens at level {}
+Dùng hình Mũ len¦Use Woolly hat
+Nơ cổ¦Bow tie
+Nơ cổ, mở ở cấp {}¦Bow tie, opens at level {}
+Dùng hình Nơ cổ¦Use Bow tie
+Tai nghe¦Headphones
+Tai nghe, mở ở cấp {}¦Headphones, opens at level {}
+Dùng hình Tai nghe¦Use Headphones
+Hoa cài tai¦Flower
+Hoa cài tai, mở ở cấp {}¦Flower, opens at level {}
+Dùng hình Hoa cài tai¦Use Flower
+Mũ lưỡi trai¦Baseball cap
+Mũ lưỡi trai, mở ở cấp {}¦Baseball cap, opens at level {}
+Dùng hình Mũ lưỡi trai¦Use Baseball cap
+Khăn quàng¦Scarf
+Khăn quàng, mở ở cấp {}¦Scarf, opens at level {}
+Dùng hình Khăn quàng¦Use Scarf
+Mũ tốt nghiệp¦Graduation cap
+Mũ tốt nghiệp, mở ở cấp {}¦Graduation cap, opens at level {}
+Dùng hình Mũ tốt nghiệp¦Use Graduation cap
+Kính râm¦Sunglasses
+Kính râm, mở ở cấp {}¦Sunglasses, opens at level {}
+Dùng hình Kính râm¦Use Sunglasses
+Nón lá¦Vietnamese nón lá
+Nón lá, mở ở cấp {}¦Vietnamese nón lá, opens at level {}
+Dùng hình Nón lá¦Use Vietnamese nón lá
+Mũ đầu bếp¦Chef's hat
+Mũ đầu bếp, mở ở cấp {}¦Chef's hat, opens at level {}
+Dùng hình Mũ đầu bếp¦Use Chef's hat
+Mũ cao bồi¦Cowboy hat
+Mũ cao bồi, mở ở cấp {}¦Cowboy hat, opens at level {}
+Dùng hình Mũ cao bồi¦Use Cowboy hat
+Mặt nạ siêu nhân¦Superhero mask
+Mặt nạ siêu nhân, mở ở cấp {}¦Superhero mask, opens at level {}
+Dùng hình Mặt nạ siêu nhân¦Use Superhero mask
+Mũ phù thuỷ¦Wizard hat
+Mũ phù thuỷ, mở ở cấp {}¦Wizard hat, opens at level {}
+Dùng hình Mũ phù thuỷ¦Use Wizard hat
+Mũ phi hành gia¦Astronaut helmet
+Mũ phi hành gia, mở ở cấp {}¦Astronaut helmet, opens at level {}
+Dùng hình Mũ phi hành gia¦Use Astronaut helmet
+Vòng nguyệt quế¦Laurel wreath
+Vòng nguyệt quế, mở ở cấp {}¦Laurel wreath, opens at level {}
+Dùng hình Vòng nguyệt quế¦Use Laurel wreath
+Vòng thiên thần¦Halo
+Vòng thiên thần, mở ở cấp {}¦Halo, opens at level {}
+Dùng hình Vòng thiên thần¦Use Halo
+Vương miện¦Crown
+Vương miện, mở ở cấp {}¦Crown, opens at level {}
+Dùng hình Vương miện¦Use Crown
+Huy chương vàng¦Gold medal
+Huy chương vàng, mở ở cấp {}¦Gold medal, opens at level {}
+Dùng hình Huy chương vàng¦Use Gold medal
 `;
