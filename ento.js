@@ -4223,4 +4223,58 @@ Dùng hình Vương miện¦Use Crown
 Huy chương vàng¦Gold medal
 Huy chương vàng, mở ở cấp {}¦Gold medal, opens at level {}
 Dùng hình Huy chương vàng¦Use Gold medal
+Phim, tiếng và hội thoại Let's Learn English và English in a Minute: VOA Learning English, learningenglish.voanews.com, thuộc phạm vi công cộng. App chỉ cắt phim thành từng cảnh và dịch nghĩa.¦Films, audio and dialogues of Let's Learn English and English in a Minute: VOA Learning English, learningenglish.voanews.com, public domain. The app only cuts them into scenes and adds translations.
+Mở ở cấp {}¦Opens at level {}
+Phim một phút¦One-minute films
+Mỗi phim một thành ngữ, người thật nói. Lên một cấp thì mở thêm hai phim.¦One idiom per film, spoken by real people. Each new level opens two more.
+1 phút thôi~¦Just a minute~
+Mỗi phim một thành ngữ người Mỹ nói hằng ngày, chưa tới một phút, có phụ đề Anh và Việt. Xem xong thì nói một câu của chính bạn.¦Each film teaches an idiom Americans use every day, in under a minute, with English and Vietnamese subtitles. Afterwards, say a sentence of your own.
+Phim của bạn¦Your films
+Bạn đã học {} trên {} thành ngữ.¦You've learned {} of {} idioms.
+Bạn đang ở cấp {}, mở được {} phim.¦You're at level {} with {} films open.
+Sắp mở¦Opening soon
+Còn {} điểm nữa lên cấp {}. Mỗi cấp mở thêm hai phim.¦{} more points to reach level {}. Each level opens two more films.
+Mỗi phút học là 1 điểm, xong ba thử thách trong ngày thêm {} điểm.¦Every minute of study is 1 point. Finish all three daily challenges for {} more.
+Xem cấp độ của bạn¦See your level
+Phim đã mở¦Open films
+Nói như người trong phim¦Say it like the film
+Giờ tới chuyện của bạn¦Now make it yours
+Trong câu nhớ có¦Be sure to use
+Nói câu của bạn¦Say your sentence
+Giấu câu mẫu¦Hide the example
+Bí? Xem câu mẫu¦Stuck? See an example
+Nói to câu của bạn, rồi gõ lại đây.¦Say your sentence out loud, then type it here.
+Nghe câu mẫu¦Hear the example
+Hay lắm. Bạn vừa dùng thành ngữ này cho chuyện của mình.¦Great. You just used this idiom about your own life.
+Máy chưa nghe thấy “{}”. Nói lại chậm hơn một chút nhé.¦The app didn't catch “{}”. Try again a little more slowly.
+Shadowing phim này¦Shadow this film
+Chép chính tả phim này¦Dictation with this film
+Kể cho Bara nghe¦Tell Bara about it
+Phim một phút khác¦Another one-minute film
+Trang gốc của VOA¦Original page at VOA
+Phim thưởng mới¦New bonus films
+Xem cả {} phim¦See all {} films
+Mỗi cấp mở thêm con vật, phụ kiện và hai phim một phút. Chạm vào hình đã mở để dùng.¦Each level opens new animals, accessories and two one-minute films. Tap an unlocked picture to use it.
+Thành ngữ¦Idiom
+Phim thưởng theo cấp độ: 20 phim một phút, mỗi phim một thành ngữ do người thật nói, lên một cấp mở thêm hai phim¦Bonus films by level: 20 one-minute films, one idiom each, spoken by real people. Every level opens two more
+Bạn gặp một người bạn ngoài đường. Chào rồi hỏi thăm một câu.¦You meet a friend on the street. Say hi and ask how things are.
+Kể một việc với bạn là dễ như ăn kẹo.¦Tell us about something that is really easy for you.
+Bạn rủ đi ăn tối. Hãy để người kia chọn món.¦You're going out for dinner. Let the other person choose the food.
+Bạn đang đói. Rủ một người bạn đi ăn nhanh cái gì đó.¦You're hungry. Ask a friend to go and eat something quick.
+Nhắn sếp xin nghỉ một buổi vì bạn thấy không khoẻ.¦Tell your boss you need a day off because you don't feel well.
+Bạn của bạn sắp lên sân khấu. Chúc bạn ấy một câu.¦Your friend is about to go on stage. Wish them luck.
+Nói với bạn cùng nhà rằng bạn mệt và đi ngủ đây.¦Tell your housemate you're tired and going to bed.
+Bạn vừa gặp lại một người bạn cũ. Nói rằng đã lâu lắm rồi hai người chưa gặp.¦You run into an old friend. Say it has been a very long time.
+Bạn sắp chia tay một người bạn. Dặn bạn ấy giữ liên lạc.¦You're saying goodbye to a friend. Ask them to keep in contact.
+Kể về một người hay nằm dài xem phim cả ngày.¦Tell us about someone who lies around watching films all day.
+Bạn là cú đêm hay người dậy sớm? Nói một câu về mình.¦Do you stay up late or get up early? Say one sentence about yourself.
+Bạn của bạn chọn món mãi không xong. Giục bạn ấy một câu.¦Your friend can't decide what to order. Hurry them up.
+Bạn của bạn vừa có một ngày tệ. An ủi bạn ấy.¦Your friend has had a bad day. Cheer them up.
+Kể một việc bạn phải chịu khổ mới làm được.¦Tell us about something you had to work hard for.
+Kể bạn hay bắt chuyện với người lạ bằng cách nào.¦Tell us how you start talking to strangers.
+Cả nhóm đã mệt. Bạn đề nghị hôm nay nghỉ ở đây.¦Your team is tired. Suggest stopping for today.
+Bạn nhìn ra cửa sổ thấy mưa rất to. Nói với bạn mình.¦You look out of the window and it's raining hard. Tell your friend.
+Kể một món đồ bạn thấy đắt cắt cổ.¦Tell us about something that was far too expensive.
+Kể lần gần đây bạn chơi vui hết cỡ.¦Tell us about the last time you had great fun.
+Nói rằng bạn và một người bạn nghĩ giống nhau về một chuyện.¦Say that you and a friend agree about something.
 `;

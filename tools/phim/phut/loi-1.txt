@@ -1,0 +1,262 @@
+#1|What's up?|Có gì mới không? Dạo này sao rồi?|Câu chào thân mật với bạn bè, người nhà. Đừng dùng trong công việc trang trọng.|Bạn gặp một người bạn ngoài đường. Chào rồi hỏi thăm một câu.
+H 1 | Bạn đã bao giờ nghe ai nói "What's up?" chưa?
+V 2 | Có gì mới không?
+V 3 | Sao rồi?
+V 4 | Khoẻ không?
+V 5 | Dạo này thế nào?
+H 6 | Cùng xem đoạn hội thoại này nhé.
+M 7 | *Chào, có gì mới không?
+W 8 | Chào cậu!
+W 9 | Cậu khoẻ không?
+M 10=I'm doing fine, thanks. | Mình khoẻ, cảm ơn cậu.
+H 11>and is normally | Câu này là cách nói thân mật, | thường dùng khi nói chuyện với bạn bè, người nhà hay đồng nghiệp.
+H 12 | Bạn không nên dùng nó trong công việc trang trọng.
+H 13 | "What's up" là một lời chào.
+H 14 | Đó là cách khác để hỏi "có chuyện gì không".
+H 15>it's another | Khi đang nói chuyện mà bạn hỏi ai "what's up", | đó là một cách khác để nói xin chào.
+H 16 | Hỏi xem mọi chuyện ra sao, người đó đang thấy thế nào.
+H 17 | Đây là câu chào phổ biến, hầu như ai ở Mỹ cũng dùng.
+#2|A piece of cake|Dễ như ăn kẹo|Nói về việc rất dễ làm.|Kể một việc với bạn là dễ như ăn kẹo.
+H 1 | Bạn có thấy thành ngữ Mỹ khó hiểu không?
+H 2 | Mục tiêu của chúng tôi là làm cho việc học chúng dễ như ăn kẹo.
+H 3 | Ở Mỹ ai cũng biết thành ngữ này vì nó rất dễ.
+W 4=Hey, how did you do on the exam? | Này, cậu thi thế nào?
+F 5=I got an A. | Mình được điểm A.
+F 6 | *Bài thi dễ như ăn kẹo.
+H 7>it means | Trong tiếng Anh Mỹ, khi bạn nói cái gì đó "is a piece of cake", | nghĩa là việc đó rất dễ làm.
+H 8=In the 19th and early 20th centuries, / African Americans started cakewalks. | Vào thế kỷ 19 và đầu thế kỷ 20, | người Mỹ gốc Phi mở ra những cuộc thi đi bộ giành bánh.
+H 9>and the best | Họ đi hoặc nhảy từng cặp quanh một chiếc bánh, | và cặp đẹp nhất được chiếc bánh đó.
+H 10=This is how the idioms "cakewalk" and "piece of cake" came about, | Hai thành ngữ "cakewalk" và "piece of cake" ra đời như vậy,
+H 11=both meaning that something is very easy to do. | cả hai đều có nghĩa là việc gì đó rất dễ làm.
+#3|It's up to you|Tuỳ bạn, bạn quyết đi|Nói khi muốn để người kia chọn.|Bạn rủ đi ăn tối. Hãy để người kia chọn món.
+H 1 | Đưa ra quyết định là việc quan trọng, và có khi rất khó.
+H 2+3=When you ask people to decide something, / you might hear them say, | Khi bạn nhờ người khác quyết định điều gì, | bạn có thể nghe họ nói:
+V 4 | Tuỳ bạn đấy.
+H 5 | Để biết câu này nghĩa là gì, hãy nghe đoạn hội thoại này.
+W 6 | Tối nay cậu muốn ăn gì?
+F 7 | Mình chưa biết nữa.
+F 8 | Cậu muốn ăn gì?
+W 9 | *Tuỳ cậu đấy.
+W 10 | Cậu muốn ăn gì thì mình ăn nấy.
+H 11>that you want | Khi bạn nói "it's up to you", đó là một cách nói khác | rằng bạn muốn người kia chọn.
+H 12>or you are | Có thể vì bạn không quyết được, | hoặc vì bạn tử tế nhường người khác chọn.
+V 13 | Tuỳ bạn đấy.
+#4|Grab a bite|Ăn nhanh cái gì đó|Ăn cho đỡ đói, không phải bữa ăn sang trọng.|Bạn đang đói. Rủ một người bạn đi ăn nhanh cái gì đó.
+H 1 | Bạn đã từng nghe câu này chưa?
+V 2+3=I'm starving. | Đói quá.
+V 4 | Đi ăn cái gì đi.
+H 5>that they were>this is | Nếu có ai từng nói với bạn bằng tiếng Anh | rằng họ sắp đi "grab a bite" và bạn không hiểu, | thì chương trình này đúng là dành cho bạn.
+W 6 | Nói chuyện đồ ăn nãy giờ làm mình đói quá.
+M 7 | Ừ, mình cũng đói lắm rồi.
+M 8=Do you wanna grab a bite? | *Cậu muốn đi ăn cái gì không?
+W 9 | Hay đấy.
+H 10>it means>or that | Trong tiếng Anh Mỹ, khi bạn nói muốn "grab a bite", | nghĩa là bạn muốn ăn ngay, | hoặc bạn muốn ăn nhanh một chút.
+H 11>and have>you may | Nếu bạn muốn hẹn trước, hay ngồi xuống | và ăn một bữa sang trọng ở nhà hàng, | thì nên dùng câu khác.
+#5|Under the weather|Thấy trong người không khoẻ|Mệt, cảm, hơi ốm.|Nhắn sếp xin nghỉ một buổi vì bạn thấy không khoẻ.
+H 1=Sometimes American English doesn't seem to make sense, like this. | Đôi khi tiếng Anh Mỹ nghe rất vô lý, như câu này.
+V 2 | Mình thấy không được khoẻ.
+H 3 | "Under the weather"?
+H 4 | Câu đó có thể nghĩa là gì?
+W 5 | Cậu ổn không?
+F 6 | Ừm, không ổn lắm.
+F 7 | *Chắc mình hơi ốm rồi.
+W 8 | Cậu nên về nhà nghỉ đi.
+F 9 | Ừ, chắc vậy là hay nhất.
+H 10>you might have>and you might | Nếu bạn đứng dưới trời xấu, | có thể trên đầu bạn là đám mây đen giông bão, | và bạn sẽ thấy không khoẻ lắm.
+H 11>it means | Khi bạn nói mình "under the weather", | nghĩa là bạn bị ốm hoặc thấy không khoẻ.
+H 12 | Câu này bắt nguồn từ những thuỷ thủ đi biển.
+H 13=If a ship was in bad weather and if sailors were sick, / the crew would go below deck / to get out from under the weather to try and feel better. | Khi tàu gặp thời tiết xấu và thuỷ thủ bị ốm, | họ xuống dưới boong tàu | để tránh thời tiết xấu và thấy dễ chịu hơn.
+#6|Break a leg|Chúc may mắn!|Nói với người sắp lên sân khấu, đi thi hay phỏng vấn.|Bạn của bạn sắp lên sân khấu. Chúc bạn ấy một câu.
+H 1=You probably have heard someone say, "Break a leg." | Chắc bạn từng nghe ai đó nói "Break a leg", nghe như bảo gãy chân.
+H 2 | Đừng lo, cô ấy không định bẻ gãy chân ai đâu.
+H 3 | Đây là cách nói có nghĩa là chúc may mắn.
+H 4 | Hãy nghe một đoạn hội thoại để hiểu rõ.
+F 5=I'm so nervous. / Tonight is the first night of the play. | Mình hồi hộp quá. | Tối nay là đêm diễn đầu tiên.
+W 6 | Vậy à?
+W 7=Well, go out there and break a leg! | *Vậy thì ra sân khấu đi, chúc may mắn nhé!
+H 8 | Câu này ban đầu là lời chúc may mắn dành cho diễn viên.
+H 9>good might | Người làm sân khấu tin rằng nếu chúc nhau điều xấu | thì điều tốt sẽ đến.
+H 10=So when you hear "break a leg," it really means do well. | Vậy khi bạn nghe "break a leg", thật ra nó nghĩa là hãy làm thật tốt.
+H 11 | Nó cũng có thể nghĩa là dốc hết sức làm việc gì đó.
+#7|Hit the sack|Đi ngủ|Nói thân mật khi đã mệt.|Nói với bạn cùng nhà rằng bạn mệt và đi ngủ đây.
+H 1 | Nếu bạn từng nghe tiếng Anh Mỹ, có thể bạn đã nghe câu này.
+V 2 | Đi ngủ thôi.
+H 3 | Câu này nghĩa là gì?
+H 4 | Cùng nghe đoạn hội thoại này để biết nhé.
+M 5 | Mình kiệt sức rồi, không thức thêm được phút nào nữa.
+M 6 | *Mình đi ngủ đây.
+W 7 | Chắc mình cũng nên đi ngủ.
+W 8 | Hôm nay dài quá.
+H 9 | Nghe như họ mệt và sắp đi ngủ.
+H 10 | "Hit the sack" nghĩa là như vậy.
+H 11 | Là bạn đi ngủ.
+H 12 | Trong Thế chiến thứ hai, lính Mỹ gọi túi ngủ của họ là "sack".
+H 13 | Vì thế "hit the sack" có nghĩa là đi ngủ.
+H 14 | Ngày nay người ta dùng câu này suốt.
+V 15 | Đi ngủ thôi.
+#8|It's been ages|Lâu lắm rồi|Nói khi lâu ngày mới gặp lại.|Bạn vừa gặp lại một người bạn cũ. Nói rằng đã lâu lắm rồi hai người chưa gặp.
+H 0>and you see>you haven't seen>you could say | Nếu bạn đang nói tiếng Anh Mỹ | và gặp một người bạn cũ hay đồng nghiệp | mà lâu rồi bạn chưa gặp, | bạn có thể nói: "Lâu lắm rồi mình chưa nói chuyện".
+H 1 | Câu này nghĩa là gì?
+H 2 | Để biết, hãy nghe một đoạn hội thoại thật.
+M 3 | Cậu khoẻ không?
+M 4 | Mấy năm rồi mình không gặp cậu.
+W 5 | Mình khoẻ lắm.
+W 6 | *Lâu lắm rồi mình chưa nói chuyện nhỉ?
+M 7 | Lâu thật, chắc chắn rồi.
+H 8>is another way>or a long time>since you've | Trong tiếng Anh Mỹ, "it's been ages" | là một cách khác để nói đã lâu rồi, | hay đã một thời gian dài trôi qua | kể từ lần cuối hai người gặp nhau.
+H 9>being used>like the | Có thể bạn nhớ từ "ages" | được dùng để nói về các thời kỳ trong lịch sử, | như Kỷ băng hà, Thời đồ đá hay Thời đồ đồng.
+H 10>by saying>since something | Nói "it's been ages" là nói quá lên, | như thể đã nhiều thời kỳ dài như vậy trôi qua | kể từ khi việc gì đó xảy ra.
+#9|Stay in touch|Giữ liên lạc nhé|Cũng nói "keep in touch". Hay dùng lúc chia tay.|Bạn sắp chia tay một người bạn. Dặn bạn ấy giữ liên lạc.
+H 1 | Nếu bạn từng nghe người Mỹ chào tạm biệt, chắc bạn đã nghe câu này.
+V 2 | Nhớ giữ liên lạc nhé.
+H 3>like to find | Những người không gặp nhau thường xuyên | hay tìm cách giữ liên lạc.
+H 4 | Nhưng câu đó nghĩa là gì?
+W 5 | Gặp lại cậu ở buổi họp lớp vui quá.
+W 6 | *Giờ nhớ giữ liên lạc đấy nhé.
+W 7 | Mình muốn nói chuyện với cậu trước lần họp lớp tới.
+F 8 | Nhất định rồi.
+F 9 | Mình sẽ giữ liên lạc, tuần sau mình sẽ gọi cho cậu.
+H 10>says that | "Staying in touch" hay "keeping in touch" | nghĩa là bạn muốn trò chuyện với ai đó.
+H 11>maybe by | Nghĩa là bạn muốn giữ liên lạc, | có thể qua điện thoại hay email.
+H 12=Even though you don't see that person often, / make sure to stay in touch. | Dù bạn không gặp người đó thường xuyên, | hãy nhớ giữ liên lạc.
+#10|Couch potato|Người suốt ngày nằm dài xem tivi|Gần như chê người ta lười, nên cẩn thận khi dùng.|Kể về một người hay nằm dài xem phim cả ngày.
+H 1 | Ghế sofa để ngồi, còn khoai tây để ăn.
+H 2 | Nhưng "couch potato" là gì?
+A 3 | Dan này, bạn cùng nhà mới của cậu thế nào?
+D 4 | *Cậu ấy suốt ngày nằm ườn xem tivi.
+D 5>and watches | Cậu ấy đi làm về | là xem mấy chương trình kỳ quặc cả đêm.
+A 6 | Ừ thì vẫn còn đỡ.
+D 7 | Đỡ thật à?
+D 8=He watches Norwegian zombie films on very loud speakers. | Cậu ấy xem phim thây ma Na Uy bằng loa mở rất to.
+H 9 | Nghe như anh này cần tai nghe, và có lẽ cần một sở thích mới.
+H 10>who spends | "Couch potato" là người | dành rất nhiều thời gian ngồi xem tivi.
+H 11 | Hãy cẩn thận khi dùng cách nói này.
+H 12 | Nó giống như bảo ai đó lười.
+H 13 | Bị gọi là "couch potato" thì không hay ho gì.
+#11|Night owl|Cú đêm, người hay thức khuya|Trái lại là "early bird", người dậy sớm.|Bạn là cú đêm hay người dậy sớm? Nói một câu về mình.
+H 1 | Cú là một loài chim có ở khắp nơi trên thế giới.
+V 2 | Cú đêm.
+H 3 | Vì sao lại gọi một người là cú đêm?
+A 4 | Thế là mình làm được rồi.
+A 5=I finished "Apartment of Cards." | Mình xem hết phim "Apartment of Cards" rồi.
+J 6 | Sao mà nhanh vậy?
+J 7 | Tuần trước cậu mới bắt đầu xem mà.
+A 8 | *Mình xưa nay vẫn là cú đêm mà, Jonathan.
+A 9 | Nên mình thức khuya để xem cho hết phim.
+J 10 | Cậu chẳng ngủ chút nào, đúng không?
+H 11 | "Night owl" là người hay thức khuya.
+H 12 | Cú hoạt động nhiều nhất vào ban đêm.
+H 13 | Cách nói này bắt nguồn từ đó.
+H 14=The opposite of "night owl" is an "early bird," | Trái với "night owl" là "early bird",
+H 15=someone who favors waking up very early in the morning. | người thích dậy thật sớm vào buổi sáng.
+#12|Make up your mind|Quyết định đi|Nói khi ai đó cứ phân vân mãi.|Bạn của bạn chọn món mãi không xong. Giục bạn ấy một câu.
+H 1>what do you | Nếu người ta bảo bạn cần "make up your mind", | theo bạn họ có ý gì?
+H 2 | Cùng nghe nhé.
+W 3>or Italy>or maybe | Mình muốn đi Pháp để xem tháp Eiffel, | hoặc đi Ý vì đồ ăn ngon tuyệt, | hay là đi Tây Ban Nha vì biển quá đẹp.
+F 4 | *Thôi được rồi, cậu quyết đi nào.
+V 5 | Quyết định đi!
+H 6>or pick | "Make up your mind" là cách nói hãy ra quyết định, | hay chọn một thứ đi.
+H 7 | Có thể là chọn một trong hai thứ hay nhiều thứ.
+H 8 | Có người rất khó đưa ra quyết định.
+H 9=So others might tell them, "Make up your mind and pick one." | Nên người khác có thể bảo họ: "Quyết đi, chọn một cái thôi."
+V 10 | Quyết định đi!
+#13|Keep your chin up|Ngẩng cao đầu, cố lên|An ủi người đang gặp chuyện buồn.|Bạn của bạn vừa có một ngày tệ. An ủi bạn ấy.
+H 1 | Nếu bạn từng nghe tiếng Anh Mỹ, có thể bạn đã nghe câu này.
+V 2 | Cố lên nhé.
+H 3 | Câu này nghĩa là gì?
+H 4 | Cùng nghe một đoạn hội thoại để biết nhé.
+M 5=I don't know if I can take it anymore. | Mình không biết có chịu nổi nữa không.
+M 6>then I was>and now | Đầu tiên là xe hỏng, | rồi mình đi làm muộn, | và giờ sếp giận mình vì đi muộn.
+W 7 | Ngày mai sẽ khá hơn thôi.
+W 8 | *Cứ ngẩng cao đầu nhé.
+H 9>and remain | "Keep your chin up" nghĩa là giữ tinh thần | và vẫn vui vẻ trong lúc khó khăn.
+V 10 | Cố lên nhé.
+H 11>and everybody | Đây là cách nói thân mật, dùng lúc nào cũng được, | và ở Mỹ ai cũng hiểu bạn.
+#14|No pain, no gain|Có công mài sắt có ngày nên kim|Phải chịu khổ mới có kết quả.|Kể một việc bạn phải chịu khổ mới làm được.
+H 1 | Có những câu dễ nhớ hơn vì chúng có vần.
+A 2 | Này, cậu tập chạy tới đâu rồi?
+J 3 | Ôi, mình đang tự hỏi sao mình lại quyết định chạy marathon.
+J 4 | Chân đau, bàn chân đau, tay cũng đau.
+A 5 | *Thì có khổ mới có thành quả chứ.
+A 6>when you | Rồi tất cả sẽ đáng công | khi cậu chạy qua vạch đích.
+H 7 | "No pain, no gain" nghĩa là chẳng có gì tự nhiên mà có.
+H 8>is sometimes | Đau đớn hay một kiểu cực khổ nào đó | đôi khi là cần thiết để đạt mục tiêu.
+H 9 | Không nhất thiết phải là đau về thể xác.
+H 10=A teacher might tell a student, "No pain, no gain," / if they complain about long nights of studying. | Thầy cô có thể bảo học trò "No pain, no gain" | nếu các em than phải học khuya.
+#15|Break the ice|Bắt chuyện cho đỡ ngại|Mở đầu câu chuyện với người chưa quen.|Kể bạn hay bắt chuyện với người lạ bằng cách nào.
+H 1 | Băng là nước đông cứng lại.
+H 2 | Nhưng nếu bạn làm vỡ nó thì nghĩa là gì?
+V 3 | Phá tan sự ngại ngùng.
+H 4 | Có nên sửa lại tảng băng đã vỡ không?
+J 5>but you | Này, mình thấy cậu ở bữa tiệc của mình tối qua, | mà cậu ở lại có chút xíu.
+A 6>and I didn't>with a bunch | Mình chẳng quen ai cả, | *và mình không còn sức để bắt chuyện | với cả đống người lạ.
+J 7 | Đặt câu hỏi là cách bắt chuyện rất hay.
+A 8>I didn't have | Đúng, nhưng dù có bắt chuyện được | thì mình cũng không còn sức mà nghe.
+H 9>with someone | "To break the ice" nghĩa là bắt đầu nói chuyện | với người mà bạn chưa quen.
+H 10 | Mùa đông, tàu thuyền có thể bị kẹt trong băng.
+H 11 | Những con tàu nhỏ hơn phá băng để mở đường đi.
+H 12 | Con người cũng mở đầu câu chuyện theo cách như vậy.
+#16|Call it a day|Hôm nay tới đây thôi, nghỉ|Dừng làm việc cho hôm nay.|Cả nhóm đã mệt. Bạn đề nghị hôm nay nghỉ ở đây.
+H 1 | Bạn biết một tuần có bảy ngày rồi.
+H 2=But what is the "it" in this expression? | Nhưng chữ "it" trong cách nói này là gì?
+A 3>for the past | Jonathan, mình làm dự án này | suốt 15 tiếng rồi.
+A 4 | Mình mệt quá.
+J 5 | 15 tiếng á?
+J 6=I think it's time to call it a day, Anna. | *Mình nghĩ hôm nay tới đây thôi, Anna.
+A 7 | Giờ mình không dừng được, Jonathan.
+A 8 | Mình phải làm cho xong.
+J 9 | Nửa còn lại của dự án tới tháng sau mới phải nộp mà.
+A 10 | Thật à?
+J 11 | Ừ.
+J 12 | Nghỉ thôi, Anna.
+H 13 | "Call it a day" nghĩa là tạm dừng việc đang làm ở đó.
+H 14>when talking | Cách nói này thường dùng | khi nói về ngày làm việc của ai đó.
+H 15>Anna probably | Nhìn thế này | thì chắc Anna nên nghỉ từ mấy tiếng trước rồi.
+#17|It's raining cats and dogs|Mưa như trút nước|Mưa rất to.|Bạn nhìn ra cửa sổ thấy mưa rất to. Nói với bạn mình.
+H 1=If I told you it was raining cats and dogs today, / I don't think you would see this little kitten falling from the sky. | Nếu tôi bảo hôm nay trời "mưa chó mưa mèo", | tôi không nghĩ bạn sẽ thấy chú mèo con này rơi từ trên trời xuống.
+H 2 | Vậy bạn sẽ thấy gì?
+H 3 | Cùng xem để biết nhé.
+W 4 | Mưa to quá.
+F 5=I know! It's raining cats and dogs today. | *Ừ! Hôm nay mưa như trút nước.
+H 6 | Đây là cách nói rất phổ biến trong tiếng Anh Mỹ.
+H 7>it's another way>that it's raining very | Khi bạn nói trời "raining cats and dogs", | đó là một cách khác để nói | rằng mưa rất to hay mưa rất nhiều.
+H 8 | Bạn dùng cách nói này lúc nào cũng được, và ai cũng sẽ hiểu bạn.
+H 9 | Vậy hẹn lần sau, nhớ đừng để ướt nhé.
+#18|Cost an arm and a leg|Đắt cắt cổ|Giá rất cao. Nói thân mật, đừng dùng trong công việc.|Kể một món đồ bạn thấy đắt cắt cổ.
+H 1=Let's say you buy something, and when you pay for it, / you say, "This cost me an arm and a leg." | Giả sử bạn mua món gì đó, và khi trả tiền, | bạn nói: "Cái này tốn của mình một cánh tay và một cái chân."
+H 2 | Bạn có phải đưa họ cánh tay và cái chân của mình không?
+H 3 | Tôi mong là không.
+H 4+5=Let's listen to an American English conversation / to see if we can find out what this means. | Cùng nghe một đoạn hội thoại | để xem câu này nghĩa là gì.
+W 6 | Cậu mua cái máy tính mới đó chưa?
+F 7 | Rồi, mình mua rồi.
+F 8 | Mà nó đắt hơn mình nghĩ nhiều.
+W 9 | Bao nhiêu?
+F 10=Let me just tell you, it cost an arm and a leg! | *Nói cho cậu nghe, nó đắt cắt cổ luôn!
+H 11=When you say in American English / that something costs an arm and a leg, / it means that the price is very, very high. | Trong tiếng Anh Mỹ, khi bạn nói | cái gì đó "costs an arm and a leg", | nghĩa là giá của nó rất, rất cao.
+H 12>everyone in | Nếu bạn dùng câu này, | mọi người ở Mỹ đều hiểu.
+H 13>so don't | Nhưng đây là cách nói thân mật, | nên đừng dùng trong công việc.
+#19|Have a blast|Vui hết cỡ|Vui cực kỳ, vui nổ trời.|Kể lần gần đây bạn chơi vui hết cỡ.
+H 1>that moves>as in | "Blast" có thể là một luồng khí | thổi bật ra rất nhanh và mạnh, | như trong một vụ nổ lớn.
+V 2 | Vui hết cỡ.
+A 3>at Malik's | Jonathan, tối qua cậu có chơi vui | ở tiệc sinh nhật của Malik không?
+J 4 | *Mình vui hết cỡ luôn!
+J 5 | Cậu ấy đúng là biết cách quậy tưng bừng.
+A 6 | Đúng vậy.
+A 7 | Vui gần bằng chuyến đi câu của tụi mình.
+J 8 | Mình tưởng tụi mình thống nhất không bao giờ nhắc chuyện đó nữa mà.
+H 9>but they are>that is intense | Từ "blast" có nhiều nghĩa, | nhưng tất cả đều liên quan tới cái gì đó | mãnh liệt hoặc mạnh mẽ.
+H 10>you are having an | Nếu bạn "are having a blast", | bạn đang vui hết mức.
+H 11>it means | Nếu việc gì diễn ra "at full blast", | nghĩa là ở tốc độ cao nhất hay công suất lớn nhất.
+#20|On the same page|Cùng một ý, hiểu giống nhau|Dùng được cả trong công việc.|Nói rằng bạn và một người bạn nghĩ giống nhau về một chuyện.
+H 1>they are | Nếu hai người đang ở cùng một trang sách, | thì họ đang đọc cùng một thứ.
+H 2 | Nhưng thành ngữ này có thật sự nghĩa như vậy không?
+V 3 | Cùng một ý.
+A 4>but I hate | Quán đó ngon thật, | nhưng mình ghét về nhà mà người ám mùi thuốc lá.
+J 5 | Mình hiểu.
+J 6 | Ước gì thành phố cấm hút thuốc trong nhà cho rồi.
+A 7 | *Chuyện đó thì mình với cậu cùng ý rồi.
+H 8>it means | Nếu bạn "on the same page" với ai đó, | nghĩa là hai người nghĩ giống nhau.
+H 9>or have the | Nghĩa là hai người có ý kiến giống nhau về ai đó hay điều gì đó, | hoặc cùng hiểu một chuyện như nhau.
+H 10 | Hai người không cần phải thật sự đọc cùng một quyển sách.
+V 11 | Có cùng một ý.
+H 12 | Thành ngữ này dùng được trong mọi tình huống.

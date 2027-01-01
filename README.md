@@ -21,6 +21,7 @@ Mở app lần đầu là màn bắt đầu: hồ và núi dưới bầu trời 
 - **Hình nền:** bầu trời theo giờ, mười hai cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, sân khấu, sân bóng, phòng game, trường quay, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
 - **Hồ sơ của bạn** (`#ho-so`): thẻ, số ngày và giờ đã học, huy hiệu, đổi tên, đổi hình. Vào bằng cách bấm hình đại diện cạnh dòng chào ở trang Hôm nay.
 - **Mười cấp độ và quà** (`#cap-do`, `capdo.js`): 1 phút học 1 điểm, mỗi ngày học 10, mỗi huy hiệu 50, mỗi thử thách trong ngày 5. Lên cấp thì mở thêm con vật và phụ kiện cho hình đại diện (24 con vật, 20 phụ kiện, `phukien.js`). Hình đang dùng từ trước không bị khoá.
+- **Phim một phút, phần thưởng theo cấp** (`#phut`, `tnguxem.js`): 20 phim "English in a Minute" của VOA, mỗi phim một thành ngữ do người thật nói, có phụ đề Anh và Việt. Mỗi cấp mở hai phim. Xem ba lần, nói theo câu chính của phim, rồi nói một câu của chính mình; phim nào cũng có Shadowing và Chép chính tả.
 - **Thử thách hôm nay:** mỗi ngày ba việc ngắn, một việc nghe, một việc nói, một việc về từ hoặc đọc viết, đếm thẳng từ sổ học.
 - Hồ sơ nằm trong sổ học và file sao lưu. App không gửi tên, tuổi, giới tính cho máy chủ nào.
 
@@ -306,6 +307,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `canhmo.js` | Bảy cảnh vẽ cho màn mở đầu và trang Văn hoá: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney, hồ núi Canada |
 | `vanhoa.js`, `vhxem.js` | Văn hoá: nội dung bốn nước và trang kể về Việt Nam; trang, hộ chiếu, con dấu, đố vui |
 | `phukien.js` | Tám con vật mới và hai mươi phụ kiện cho hình đại diện; mã hình có dạng `cho` hoặc `cho+vuongmien` |
+| `phimphut.js`, `thanhngu.js`, `tnguxem.js` | Phim một phút: lời và mốc giây (tạo bằng `tools/phim/phut/`), bảng thành ngữ, trang `#phut` và phần nói sau khi xem |
 | `capdo.js` | Mười cấp độ, điểm tính từ sổ học, ba thử thách mỗi ngày, màn mở quà, trang `#cap-do`. Sổ riêng ở `prog/cap` |
 | `damminh.js`, `damxem.js` | Nghe cho thấm và Đắm mình: chữ và video; trang, cái cây, cách chọn video vừa tầm. Sổ riêng ở `prog/dam` |
 | `en.js`, `ento.js` | Giao diện tiếng Anh: `ento.js` là bảng chữ (mỗi dòng: chữ Việt¦chữ Anh, `{}` là chỗ điền số hoặc tên), `en.js` thay chữ ngay lúc trang hiện ra. Trang nào cũng vẫn viết bằng tiếng Việt; thêm chữ mới thì thêm một dòng vào bảng, thiếu thì chỗ đó hiện tiếng Việt |
@@ -363,7 +365,7 @@ node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ �
 node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node amnhac.js dulieu trang bat hat              # Âm nhạc: danh sách bài, trang bài, Bắt từ, karaoke
-node capdo.js bang trang mo viec chon  # Cấp độ, quà, thử thách mỗi ngày: điểm cộng đúng, mỗi cấp mở quà một lần, hình đang dùng không bị khoá
+node capdo.js bang trang mo viec chon phim  # Cấp độ, quà, thử thách mỗi ngày: điểm cộng đúng, mỗi cấp mở quà một lần, hình đang dùng không bị khoá; phim một phút mở đúng cấp
 node dam.js dulieu trang nghe ngay  # Nghe cho thấm và Đắm mình: chọn video vừa tầm, cây lớn theo giờ nghe, việc trong ngày, thử thách 30 ngày
 node en.js bang doi trang chao       # Giao diện tiếng Anh: bảng chữ sạch, đổi qua đổi lại, hai mươi trang không tràn, màn chào
 node vanhoa.js dulieu trang do sau nuoc theo tieng tro  # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi

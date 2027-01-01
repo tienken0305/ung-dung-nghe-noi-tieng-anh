@@ -10,10 +10,12 @@ const VHHOI = {my:['What surprises you about life in America?','How do people in
 function moVH(arg){
   // nói về một bài hát: chỉ hỏi cảm nhận, dặn không đọc lại lời bài
   const b=arg.startsWith('bh-')&&bhBy(arg.slice(3)); if(b) return {nhan:'Bài hát',ten:b.n,tenen:`the song "${b.n}" by ${b.ca}: what it is about, how it makes the learner feel, when they listen to it. Never quote the lyrics`,cd:'',q:['What do you think this song is about?','How does it make you feel?','When do you like to listen to music?'],w:b.tu.slice(0,8).map(w=>w[0]),en:`Let's talk about "${b.n}"! How does this song make you feel?`,vi:`Mình nói về bài ${b.n} nhé! Bài này làm bạn thấy thế nào?`,tips:[{en:'It makes me feel calm.',vi:'Nó làm tôi thấy nhẹ người.'},{en:'I like the chorus because it is easy to sing.',vi:'Tôi thích điệp khúc vì dễ hát.'}],hinh:()=>bhAnh(b,'chat')};
+  // kể một chuyện của mình có dùng thành ngữ vừa học trong phim một phút
+  const tn=arg.startsWith('tn-')&&TNGU[arg.slice(3)-1]; if(tn) return {nhan:'Thành ngữ',ten:tn[0],tenen:`the idiom "${tn[0]}" (Vietnamese meaning: ${tn[1]}): help the learner use it about their own life, and use it naturally yourself`,cd:'',q:[tn[7]],w:[tn[4]],en:tn[7],vi:tn[8],tips:[{en:tn[5],vi:tn[6]}],hinh:()=>tngAnh(+arg.slice(3))};
   const [,k,id]=arg.match(/^(vh|th)-(.+)$/)||[], v=k==='vh'&&(vhBy(id)||suBy(id)), t=k==='th'&&thBy(id), x=v||t; if(!x) return null; const [en,vi,...g]=x.ai, tips=[]; for(let i=0;i+1<g.length;i+=2) tips.push({en:g[i],vi:g[i+1]});
   return {nhan:v?'Văn hoá':'Sở thích',ten:v?v.ten:t.n,tenen:!v?`${t.en}: what the learner enjoys about it, a favorite moment, and advice for a beginner`:id==='viet'?'telling a visitor about Vietnam: food, family, holidays and places worth seeing':suBy(id)?`${v.en}: fun facts, examples, and what the learner has noticed`:`everyday life, manners and culture in ${v.en}, compared with Vietnam`,cd:'',q:v?VHHOI[id]:t.hoi.map(h=>h[0]),w:(x.tu||[]).slice(0,8).map(w=>w[0]),en,vi,tips,hinh:()=>v?(v.canh?vhCanh(v.canh,'ch'+id):suHinh(v,'ch')):thAnh(t)};
 }
-// arg: free là bài của hôm nay, tu-do là nói gì cũng được, cd-<chủ đề>, bai-<tháng>-<số>, vh-<nước>, th-<sở thích>, bh-<bài hát>.
+// arg: free là bài của hôm nay, tu-do là nói gì cũng được, cd-<chủ đề>, bai-<tháng>-<số>, vh-<nước>, th-<sở thích>, bh-<bài hát>, tn-<số phim một phút>.
 // Trả về lời mở đầu {en,vi,tips}, tên chuyện để hiện {nhan,ten}, và phần dặn Claude {tenen, q câu có thể hỏi, w từ nên dùng}
 function moLoi(arg='free',W=null){
   const T=daNoi(), n=T.filter(t=>t.day===TODAY).length, [h,hv]=loiChao(), chao=([en,vi])=>/^(hi|hello)\b/i.test(en)?[en,vi]:[`${h} ${en}`,`${hv} ${vi}`], cap2=L=>[{en:L[0],vi:L[1]},...(L[2]?[{en:L[2],vi:L[3]}]:[])];

@@ -2,8 +2,8 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng. Thêm tên gói ở cuối (ví dụ mo) thì chỉ lấy mấy gói đó.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','vansu.js','vannuoc.js','damminh.js','thichvd.js','thich.js','amnhac.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau})';
-const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau}=vm.runInNewContext(src);
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','vansu.js','vannuoc.js','damminh.js','thichvd.js','thich.js','amnhac.js','thanhngu.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau,tnCau})';
+const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau,tnCau}=vm.runInNewContext(src);
 const packs=[], P=(id,L,acc)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items,...(acc?{acc}:{})}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
 THEMES.forEach(t=>P('t-'+t.id,[...t.chunks.map(c=>[c[1],'w1']),...t.q.map(q=>[q,askVoice(q)])]));
@@ -34,5 +34,6 @@ const DOI5=['w1','m1','w3','m3','w5'], doiG=(L,k)=>L.map(([t,l],i)=>[t,l?'w1':DO
 // âm nhạc (amnhac.js): câu hát của ba bài tự viết, mỗi bài một gói; từ khoá của các bài khác chưa có ở gói từ lẻ nào thì gom vào gói bh-tu
 // nghe cho thấm, đắm mình (damminh.js)
 P('dam',doiG(dmCau(),2));
+P('tngu',doiG(tnCau(),2));
 BHAPP.forEach((b,k)=>P('bh-'+b.id,doiG(bhCau(b).map(x=>[x[0]]),k))); P('bh-tu',[...BAIHAT,...BHAPP].flatMap(b=>b.tu.map(x=>x[0])).filter(w=>/[\s-]/.test(w)||!IPA[w.toLowerCase()]).map(w=>[w,'w1',/\s/.test(w)?'bai':'word']));
 const chi=process.argv.slice(2); process.stdout.write(JSON.stringify(chi.length?packs.filter(p=>chi.includes(p.id)):packs));

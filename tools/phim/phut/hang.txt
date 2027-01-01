@@ -1,0 +1,20 @@
+1|what's up|Hey, Linh! What's up? I haven't seen you all week.|Ê Linh! Có gì mới không? Cả tuần nay không gặp cậu.|Hey! What's up? Did anything fun happen today?|Chào bạn! Có gì mới không? Hôm nay có chuyện gì vui không?
+2|piece of cake|Making instant noodles is a piece of cake.|Nấu mì gói dễ như ăn kẹo.|What is a piece of cake for you, but hard for other people?|Việc gì với bạn dễ như ăn kẹo mà người khác lại thấy khó?
+3|up to you|We can have noodles or pizza. It's up to you.|Mình ăn mì hay pizza đều được. Tuỳ cậu.|Let's plan a free day. The beach or the mountains? It's up to you!|Mình lên kế hoạch một ngày rảnh nhé. Ra biển hay lên núi? Tuỳ bạn!
+4|grab a bite|I'm so hungry. Do you want to grab a bite near the office?|Mình đói quá. Cậu muốn đi ăn nhanh gì đó gần công ty không?|I'm getting hungry! Where do you usually grab a bite?|Bara đói rồi! Bạn hay đi ăn nhanh ở đâu?
+5|under the weather|I feel a bit under the weather, so I need to stay home today.|Tôi thấy trong người không khoẻ nên hôm nay xin ở nhà.|What do you do when you feel under the weather?|Khi thấy trong người không khoẻ, bạn thường làm gì?
+6|break a leg|Your show starts in ten minutes. Break a leg!|Mười phút nữa là tới lượt bạn diễn. Chúc may mắn nhé!|Who can you say "break a leg" to this month? What will they do?|Tháng này bạn có thể nói "break a leg" với ai? Người đó sắp làm gì?
+7|hit the sack|I'm really tired. I'm going to hit the sack.|Mình mệt lắm rồi. Mình đi ngủ đây.|What time do you usually hit the sack?|Bạn thường đi ngủ lúc mấy giờ?
+8|been ages|Wow, it's been ages! How have you been?|Ôi, lâu lắm rồi! Dạo này cậu thế nào?|It's been ages since my last holiday! What haven't you done for a long time?|Lâu lắm rồi Bara chưa được đi chơi! Việc gì lâu rồi bạn chưa làm?
+9|in touch|It was great to see you. Let's stay in touch!|Gặp cậu vui lắm. Nhớ giữ liên lạc nhé!|Who do you still stay in touch with from your old school?|Bạn còn giữ liên lạc với ai ở trường cũ?
+10|couch potato|My brother is a couch potato. He watches TV all day on Sundays.|Anh tôi lười lắm, Chủ nhật nào cũng nằm xem tivi cả ngày.|Be honest! When are you a couch potato?|Nói thật nhé! Khi nào thì bạn nằm dài xem tivi?
+11|night owl|I'm a night owl. I study best after ten o'clock at night.|Tôi là cú đêm. Sau mười giờ tối tôi học vào nhất.|Are you a night owl or an early bird?|Bạn là cú đêm hay là người dậy sớm?
+12|make up your mind|Come on, make up your mind! The food will get cold.|Nào, quyết đi! Đồ ăn nguội mất.|When is it hard for you to make up your mind?|Khi nào thì bạn thấy khó quyết định?
+13|chin up|Keep your chin up. Tomorrow will be better.|Cố lên nhé. Ngày mai sẽ tốt hơn.|What do you say to a friend who is having a bad day?|Bạn nói gì với một người bạn đang có ngày tệ?
+14|no pain no gain|I practice English every night. No pain, no gain!|Tối nào tôi cũng luyện tiếng Anh. Có khổ mới có thành công!|No pain, no gain! What are you working hard on this year?|Có khổ mới có thành công! Năm nay bạn đang cố gắng việc gì?
+15|the ice|I told a funny story to break the ice.|Tôi kể một chuyện vui cho mọi người đỡ ngại.|How do you break the ice with someone new?|Bạn làm gì để bắt chuyện với người mới quen?
+16|call it a day|We've worked for ten hours. Let's call it a day.|Mình làm mười tiếng rồi. Hôm nay nghỉ thôi.|What time do you usually call it a day?|Bạn thường nghỉ tay lúc mấy giờ?
+17|cats and dogs|Take an umbrella! It's raining cats and dogs outside.|Mang ô đi! Ngoài trời mưa như trút.|It's raining cats and dogs! What do you like to do on a rainy day?|Mưa như trút nước! Ngày mưa bạn thích làm gì?
+18|an arm and a leg|My new phone cost an arm and a leg.|Cái điện thoại mới của tôi đắt cắt cổ.|What did you buy that cost an arm and a leg?|Bạn từng mua món gì đắt cắt cổ?
+19|a blast|We had a blast at the beach last weekend.|Cuối tuần trước bọn mình đi biển vui hết cỡ.|When was the last time you had a blast?|Lần gần đây nhất bạn vui hết cỡ là khi nào?
+20|the same page|My boss and I are on the same page about the plan.|Tôi và sếp cùng một ý về kế hoạch này.|Who in your family is usually on the same page as you?|Trong nhà, ai hay cùng ý với bạn?

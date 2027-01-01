@@ -143,8 +143,10 @@ ROOMS.chep={open(root,arg){
   el.addEventListener('click',e=>{ const b=e.target.closest('[data-pw]'); if(b) wordSheet(b.dataset.pw) }); draw(); return ()=>canh.close();
 }};
 // chọn một tập để chép, nghe ngược hoặc nghe lặp. ghi: dòng nhỏ dưới tên tập
-const tapGrid = (ghi,h)=>[1,2].map(lv=>{ const L=VOA.filter(v=>v.lv===lv&&CANH[v.id]); return L.length?`<h2>Cấp ${lv}</h2><ul class="grid">${L.map(v=>`<li class="cd"><a href="#${h}-${v.id}"><span class="im">${vidPhoto(vid(v.id))}<em>${canhCua(v.id).length} cảnh</em></span><b lang="en">${esc(v.t)}</b><span class="ft">${ghi(v.id)}</span></a></li>`).join('')}</ul>`:'' }).join('');
+const tapThe = (v,ghi,h)=>`<li class="cd"><a href="#${h}-${v.key}"><span class="im">${vidPhoto(v)}<em>${canhCua(v.key).length} cảnh</em></span><b lang="en">${esc(v.t)}</b><span class="ft">${ghi(v.key)}</span></a></li>`;
+const tapGrid = (ghi,h)=>[1,2].map(lv=>{ const L=VOA.filter(v=>v.lv===lv&&CANH[v.id]); return L.length?`<h2>Cấp ${lv}</h2><ul class="grid">${L.map(v=>tapThe(vid(v.id),ghi,h)).join('')}</ul>`:'' }).join('');
 function chepList(root){
+  const ghi=k=>{ const p=Object.values(chepOf(k).c||{}); return p.length?`${ico('check')}<span>${p.length}/${canhCua(k).length} cảnh, đúng ${Math.round(avg(p))}%</span>`:'<span>Chưa chép</span>' };
   const nx=nextVoa(), el=frame(root,{title:'Chép chính tả',sk:'nghe',lead:'Xem một cảnh ngắn của người thật, rồi nghe từng câu và gõ lại. Đúng thì xanh, sai thì đỏ, ngay khi bạn gõ.',back:['#nghe','Nghe']});
-  el.innerHTML=`${CANH[nx]?`<a class="btn big" href="#chep-${nx}">${ico('play')}<span>Bắt đầu: ${esc(tenTap(nx))}</span></a>`:''}${tapGrid(k=>{ const p=Object.values(chepOf(k).c||{}); return p.length?`${ico('check')}<span>${p.length}/${canhCua(k).length} cảnh, đúng ${Math.round(avg(p))}%</span>`:'<span>Chưa chép</span>' },'chep')}`; root.onclick=null;
+  el.innerHTML=`${CANH[nx]?`<a class="btn big" href="#chep-${nx}">${ico('play')}<span>Bắt đầu: ${esc(tenTap(nx))}</span></a>`:''}<h2>Phim một phút</h2><ul class="grid">${TNGU.map((_,i)=>i+1).filter(n=>tngMo(n)).map(n=>tapThe(vid('p-'+n),ghi,'chep')).join('')}</ul>${tapGrid(ghi,'chep')}`; root.onclick=null;
 }

@@ -39,3 +39,17 @@ Tạo một thư mục trống rồi đứng trong đó mà chạy. Đặt `MO_H
 | 8 | `soat-tieng.py <kho>` | So hình sóng: tiếng của từng câu có đúng là câu đó trong phim không |
 
 `cum.js` trỏ tới câu phim bằng số thứ tự (`p:'v1-20.40'`), nên nối hay bỏ câu thì phải đổi số theo. `node tests/kho.js phim` bắt được chỗ trỏ sai.
+
+## Phim một phút (`phut/`)
+
+Phim "English in a Minute" của VOA, cùng cách làm nhưng ngắn hơn. `<P>` là thư mục làm việc ở ngoài kho, có `thutu.txt` (số, mã trang VOA, thành ngữ) và phim gốc.
+
+| Bước | Lệnh | Việc |
+|---|---|---|
+| 1 | `cat-phut.py <P> <số,…>` | Bỏ lời chào đầu và cuối, cắt mép có chữ in sẵn, nén phim |
+| 2 | `lap.py <P> <P>/lam` | Ghép lời, nghĩa (`loi-1.txt`) và mốc giờ từng từ |
+| 3 | `tieng-xong.py` (thư mục trên) | Cắt tiếng từng câu, `soat.py` nghe lại xem có đúng lời không |
+| 4 | `anh-phut.py <P>/lam <phần>` | Ảnh bìa và dải khung hình |
+| 5 | `goi-phut.py <kho> <P>/lam` | Chép vào `video/`, `audio/us/`, ghi `phimphut.js` và mục lục tiếng |
+
+Câu mẫu và câu hỏi của từng thành ngữ nằm ở `hang.txt`, đã đưa vào `thanhngu.js`.

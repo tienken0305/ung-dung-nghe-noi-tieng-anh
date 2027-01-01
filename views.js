@@ -8,7 +8,7 @@ const soLine = ()=>{ const n=docs('cards').length, d=dueCards().length; return n
 const rail = (t,href,items,{cls='',sub='',tag='h2'}={})=>`<section class="row1"><${tag} class="sh">${href?`<a href="${href}">${t}${ico('right')}</a>`:t}</${tag}>${sub?`<p class="shs">${sub}</p>`:''}<ul class="rail ${cls}">${items.join('')}</ul></section>`;
 const lvTag = l=>l?`<span class="lv ${esc(l.slice(0,2).toLowerCase())}">${esc(l)}</span>`:'';
 function vidCard(k,{sum=false,cd=false}={}){
-  const v=vid(k), s=vst(k); if(!v) return ''; const film=v.kind==='film', tag=film?(cd?themeBy(v.th).vi:v.film):v.kind==='voa'?`Bài ${v.L.n}`:v.kind==='topic'?({'BBC Learning English':'BBC','Bob the Canadian':'Bob'}[v.ch]||v.ch.split(' ').slice(0,2).join(' ')):v.kind==='kenh'?v.k[2]:v.ch;
+  const v=vid(k), s=vst(k); if(!v) return ''; const film=v.kind==='film', tag=film?(cd?themeBy(v.th).vi:v.film):v.kind==='voa'?`Bài ${v.L.n}`:v.kind==='topic'?({'BBC Learning English':'BBC','Bob the Canadian':'Bob'}[v.ch]||v.ch.split(' ').slice(0,2).join(' ')):v.kind==='kenh'?v.k[2]:v.kind==='phut'?'Cấp '+tngCap(v.n):v.ch;
   return `<li class="cd ${s.done?'done':''}"><a href="#${film?'phim-'+k:v.kind==='kenh'&&!v.k[0]&&bhBy(v.yt)?'am-nhac-'+v.yt:'xem-'+k}"><span class="im">${vidPhoto(v)}<em>${esc(tag)}</em>${v.dur?`<i>${v.dur}</i>`:''}${s.done?`<u>${ico('check')}</u>`:''}</span><b ${film?'':'lang="en"'}>${esc(film?v.t.split(': ').slice(1).join(': '):v.t)}</b>${sum&&v.s?`<p>${esc(v.s)}</p>`:''}<span class="ft">${lvTag(v.lv)}<span>${s.pct?`Hiểu ${s.pct}%`:v.acc?'Giọng '+ACC[v.acc]:''}</span></span></a><button type="button" class="ib mk" data-act="mark" data-k="${k}" aria-pressed="${!!s.save}" aria-label="Lưu ${esc(v.t)}">${ico('mark')}</button></li>`;
 }
 const markVid = (b,after)=>{ const k=b.dataset.k; mut('videos',k,v=>{ v.save=v.save?0:TODAY }); b.setAttribute('aria-pressed',!!vst(k).save); toast(vst(k).save?'Đã lưu video.':'Đã bỏ lưu.'); after?.() };
@@ -80,6 +80,7 @@ VIEWS.nghe={open(root){
     if(tab==='next') return `${free()?`<div class="note freeb"><p><b>Bài hôm nay: xem thoải mái 15 phút.</b> Chọn video nào bạn thích, trong Kênh của bạn hay trên điện thoại. Không bài tập, không cần hiểu hết.</p><button type="button" class="btn" data-act="free">${ico('check')}<span>Tôi đã xem 15 phút</span></button></div>`:''}
       ${dmThe()}
       ${rail('Bài kế tiếp của bạn','',[nextVoa(),nextTopic(now.id),nextFilm()].map(k=>vidCard(k,{sum:true})),{cls:'big3'})}
+      ${tngHang()}
       ${rail('Kênh của bạn','#kenh',KENH.map(kenhThe),{sub:`${KENH.length} kênh YouTube bạn hay xem, có video mới nhất của từng kênh.`})}
       ${nhHang()}${pvHang()}
       <section class="row1"><h2 class="sh"><a href="#video-cua-toi">Video của bạn${ico('right')}</a></h2><p class="shs">Thấy đoạn nào hay trên YouTube, TikTok, Facebook thì mang vào đây.</p>${oDan()}${tepCua().length?`<ul class="rail">${tepCua().slice(0,8).map(k=>vidCard(k)).join('')}</ul>`:SOLO?`<h3 class="sh3">Thử ngay: Ronaldo nhận giải ở Dubai</h3><ul class="grid">${GOIY.map(gyThe).join('')}</ul>`:''}</section>

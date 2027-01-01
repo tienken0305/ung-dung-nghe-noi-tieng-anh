@@ -10,6 +10,7 @@ const ACC = {us:'Mỹ',ca:'Bắc Mỹ',uk:'Anh',au:'Úc',ie:'Ireland',kr:'Hàn',
 function vid(key){
   if(!key) return null; let m;
   if(m=VOA.find(x=>x.id===key)){ const d=CANH[key]?mmss(CANH[key].d):m.d; return {key,kind:'voa',t:m.t,no:`Bài ${m.n}, cấp ${m.lv}`,ch:'VOA Learning English',acc:'us',lv:m.lv===1?'A1–A2':'A2–B1',dur:d,sec:secs(d),yt:m.yt,url:m.yt?'https://www.youtube.com/watch?v='+m.yt:`https://learningenglish.voanews.com/a/${m.u}.html`,page:`https://learningenglish.voanews.com/a/${m.u}.html`,s:m.s,L:m} }
+  if(m=key.match(/^p-(\d+)$/)){ const X=TNGU[m[1]-1], u=X&&`https://learningenglish.voanews.com/a/${X[10]}.html`; if(X&&CANH[key]) return {key,kind:'phut',n:+m[1],X,t:X[0],ch:'English in a Minute',acc:'us',lv:'A2–B1',dur:mmss(CANH[key].d),sec:CANH[key].d,yt:'',url:u,page:u,s:X[1]} }
   if(m=key.match(/^t-([a-z]+)-(\d+)$/)){ const x=TOPICS[m[1]]?.[m[2]]; if(x) return {key,kind:'topic',th:m[1],t:x[1],ch:x[2],acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6]} }
   if(m=key.match(/^f-(\d+)$/)){ const x=FILMS[m[1]]; if(x) return {key,kind:'film',t:`${x[1]}: ${x[2]}`,film:x[1],ch:'Cảnh phim',acc:x[3],lv:x[4],dur:x[5],sec:secs(x[5]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[6],th:x[7]} }
   if(m=KVID.get(key)||XVID.get(key)){ const [k,x]=m; return {key,kind:'kenh',k,t:x[1],ch:k[1],acc:k[3],lv:x[2],dur:x[3],sec:secs(x[3]),yt:x[0],url:'https://www.youtube.com/watch?v='+x[0],s:x[4]} }
