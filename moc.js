@@ -5,6 +5,7 @@ const MOCN = [
  ['Ngày học','cal','#ffd257','ngày học',()=>streakOf(DB.days).n,'d1:1 d7:7 d30:30 d100:100 d200:200 d300:300',1],
  ['Giờ học','slow','#8fd0ff','giờ',()=>total(dayMin)/60,'h10:10 h50:50 h100:100 h200:200',1],
  ['Bài nói','talk','#ffb3c8','bài',()=>bnDem(),'n10:10 n30:30 n100:100 n365:365',1],
+ ['Trạm','noi','#f6b26b','trạm',()=>trDem(),'t4:4 t12:12 t24:24'],
  ['Từ nói ra','mic','#97e2ae','từ',()=>total(d=>d.w||0),'w1k:1000:1k w10k:10000:10k w50k:50000:50k'],
  ['Bài VOA','ear','#ffb778','bài',()=>mocBai(/^v\d/),'v10:10 v26:26 v52:52'],
  ['Cảnh phim','film','#cbbaff','cảnh',()=>mocBai(/^f-/),'f5:5 f20:20'],

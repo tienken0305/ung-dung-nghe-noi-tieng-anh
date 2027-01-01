@@ -2,7 +2,7 @@
 // node tools/voice-text.js > texts.json   rồi đưa cho tools/voices.py để thu giọng. Thêm tên gói ở cuối (ví dụ mo) thì chỉ lấy mấy gói đó.
 // Lời thoại phim VOA không nằm ở đây: gói tiếng v1-1… cắt thẳng từ phim, do người thật nói.
 const fs=require('fs'), vm=require('vm'), path=require('path'), D=path.join(__dirname,'..');
-const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','modau.js','vanhoa.js','vansu.js','vannuoc.js','damminh.js','thichvd.js','thich.js','amnhac.js','thanhngu.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau,tnCau})';
+const src=['ipa.js','data.js','voa.js','videos.js','plan.js','lines.js','skills.js','cum.js','cumphim.js','nghia.js','bai.js','tram.js','modau.js','vanhoa.js','vansu.js','vannuoc.js','damminh.js','thichvd.js','thich.js','amnhac.js','thanhngu.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n;\n')+'\n;({IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau,tnCau})';
 const {IPA,THEMES,LESSONS,SCENES,VOA,SOUNDS,READS,TESTS,SPOKEN,PLAYS,PEOPLE,lineVoice,askVoice,SWAP,COLLO,KHO,KHOP,KHOH,khoGiong,CUM,slot,baiThang,bnDoi,MODAU,MOCHAO,VANHOA,vhCau,KEVIET,nsCau,dmCau,SUGOI,THICH,thCau,BAIHAT,BHAPP,bhCau,tnCau}=vm.runInNewContext(src);
 const packs=[], P=(id,L,acc)=>{ const seen=new Set(), items=L.filter(x=>x[0]&&!seen.has(x[0])&&seen.add(x[0])); if(items.length) packs.push({id,items,...(acc?{acc}:{})}) };
 LESSONS.forEach(v=>P(v.id,v.lines.map(([w,t])=>[t,lineVoice(v.id,w)])));
@@ -23,7 +23,7 @@ const hid=s=>{ let h=5381; for(const c of s) h=((h*33)^c.codePointAt(0))>>>0; re
 // kho cụm từ (cum.js): mỗi nhóm một gói k-…, chỉ gom những câu và cụm chưa nằm ở gói nào khác
 const co=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))); KHO.forEach(g=>P('k-'+g.id,g.L.flatMap(([w,,en])=>[[w.replace(/\s*…\s*/g,' '),'w1'],[en,'w1']]).filter(x=>!co.has(x[0]))));
 // bài nói từng ngày: mỗi bài một gói b-<tháng>-<ngày>, có câu hỏi, câu trả lời mẫu, lời mở đầu và các cụm từ mới. Một người hỏi, một người trả lời, đổi giọng theo bài. Để cuối cùng để các gói cũ không đổi.
-for(let m=0;m<=12;m++) baiThang(m).forEach(b=>{ const [h,d]=bnDoi(b); P('b-'+b.id,[...b.q.flatMap(x=>[[x.q,h],[x.a,d]]),...(b.mo?[[b.mo[0],'w1'],[b.mo[2],d]]:[]),...b.w.filter(x=>/[\s-]/.test(x.en)).map(x=>[x.en,'w1'])].map(x=>[...x,'bai'])) });
+const goiBai=m=>baiThang(m).forEach(b=>{ const [h,d]=bnDoi(b); P('b-'+b.id,[...b.q.flatMap(x=>[[x.q,h],[x.a,d]]),...(b.mo?[[b.mo[0],'w1'],[b.mo[2],d]]:[]),...b.w.filter(x=>/[\s-]/.test(x.en)).map(x=>[x.en,'w1'])].map(x=>[...x,'bai'])) }); for(let m=0;m<=12;m++) goiBai(m);
 // kho cụm từ, phần học qua phim (cumphim.js): cụm, câu hỏi và câu đáp mẫu của từng nhóm; rồi câu hỏi cho những cụm cũ ở cum.js. Chỉ có giọng mới (tools/giong-moi.py).
 const cu=new Set(packs.flatMap(p=>p.items.map(x=>x[0]))), them=(id,L)=>P(id,L.filter(x=>!cu.has(x[0])).map(x=>[...x,'bai'])); KHOP.forEach(g=>them('k-'+g.id,g.L.flatMap(([w,,,,,q,,en])=>{ const [h,d]=khoGiong(w); return [[w.replace(/\s*…\s*/g,' '),'w1'],[q,h],[en,d]] })));
 KHO.forEach(g=>them('kh-'+g.id,g.L.filter(([w])=>KHOH[w]).map(([w])=>[KHOH[w][3],khoGiong(w)[0]])));
@@ -35,5 +35,7 @@ const DOI5=['w1','m1','w3','m3','w5'], doiG=(L,k)=>L.map(([t,l],i)=>[t,l?'w1':DO
 // nghe cho thấm, đắm mình (damminh.js)
 P('dam',doiG(dmCau(),2));
 P('tngu',doiG(tnCau(),2));
+// hai đường học cho người đi học và người đi làm (tram.js): cùng cách với bài nói từng ngày, gói b-h-1 … b-l-12
+['h','l'].forEach(goiBai);
 BHAPP.forEach((b,k)=>P('bh-'+b.id,doiG(bhCau(b).map(x=>[x[0]]),k))); P('bh-tu',[...BAIHAT,...BHAPP].flatMap(b=>b.tu.map(x=>x[0])).filter(w=>/[\s-]/.test(w)||!IPA[w.toLowerCase()]).map(w=>[w,'w1',/\s/.test(w)?'bai':'word']));
 const chi=process.argv.slice(2); process.stdout.write(JSON.stringify(chi.length?packs.filter(p=>chi.includes(p.id)):packs));

@@ -3032,7 +3032,7 @@ NR>Let's look back. What are you proud of this year?|Mình nhìn lại một ch�
 const docBai = t=>{ const L=[]; let g={}; for(const l of t.trim().split('\n')){ const c=l[0], r=l.slice(1).split('|'); if(!l) continue; if(c==='@') g={cd:r[2],cvi:r[0]}; else if(c==='#') L.push({...g,vi:r[0],en:r[1],mo:null,q:[],w:[]}); else if(c==='>') L.at(-1).mo=r; else if(c==='=') L.at(-1).w=r.map(x=>{ const i=x.indexOf(':'); return {en:x.slice(0,i),vi:x.slice(i+1)} }); else { const [q,qv,a,av]=l.split('|'); L.at(-1).q.push({q,qv,a,av}) } } return L };
 const BAIM = {}, baiThang = m=>BAIM[m]??=docBai(BAITX[m]||'').map((b,i)=>({...b,id:m+'-'+(i+1)}));
 // giọng của một bài: người hỏi và người trả lời, đổi theo từng ngày (tên giọng như trong lines.js). tools/voice-text.js thu đúng theo bảng này
-const BNDOI = [['m1','w1'],['w2','m2'],['m3','w3'],['w4','m1'],['m2','w5']], bnDoi = b=>{ const [m,d]=b.id.split('-').map(Number); return BNDOI[(m+d-1)%5] };
+const BNDOI = [['m1','w1'],['w2','m2'],['m3','w3'],['w4','m1'],['m2','w5']], bnDoi = b=>{ const [m,d]=b.id.split('-'); return BNDOI[((({h:13,l:14})[m]??+m)+ +d-1)%5] }; // h, l: hai đường học ở tram.js
 // bài nói của một ngày: trong năm 2027 theo đúng ngày của tháng, trước đó xoay vòng mấy bài khởi động
 function baiNgay(k=TODAY){ const d=dparse(k), n=d.getDate(), som=k<'2027-01-01', L=baiThang(som?0:d.getMonth()+1); return som?L[(n+400-28)%L.length]:L[Math.min(n,L.length)-1]||null }
 const cdTheo = id=>CHUDE.find(c=>c[1]===id)||null;

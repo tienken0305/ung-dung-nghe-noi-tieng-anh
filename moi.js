@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['hai-duong','2027-01-01','Hai con đường riêng cho người đi học và người đi làm: mỗi đường 12 trạm, mỗi trạm là một tình huống có thật, nói xong thì nhập vai','#lo-trinh'],
  ['phim-phut','2027-01-01','Phim thưởng theo cấp độ: 20 phim một phút, mỗi phim một thành ngữ do người thật nói, lên một cấp mở thêm hai phim','#phut'],
  ['cap-do','2027-01-01','Mười cấp độ và quà: học là có điểm, lên cấp thì mở thêm hình đại diện và phụ kiện, mỗi ngày ba thử thách nhỏ chừng 5 phút','#cap-do'],
  ['tieng-anh','2027-01-01','App có thêm giao diện tiếng Anh: vào Cài đặt, mục Ngôn ngữ của app, chọn English. Nghĩa và phụ đề vẫn có tiếng Việt','#cai-dat'],

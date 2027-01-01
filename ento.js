@@ -4277,4 +4277,99 @@ Bạn nhìn ra cửa sổ thấy mưa rất to. Nói với bạn mình.¦You loo
 Kể một món đồ bạn thấy đắt cắt cổ.¦Tell us about something that was far too expensive.
 Kể lần gần đây bạn chơi vui hết cỡ.¦Tell us about the last time you had great fun.
 Nói rằng bạn và một người bạn nghĩ giống nhau về một chuyện.¦Say that you and a friend agree about something.
+Đường đi học¦School road
+Đường đi làm¦Work road
+đường đi học¦the school road
+đường đi làm¦the work road
+trạm¦stops
+12 chuyện bạn sẽ gặp thật ở trường. Mỗi trạm chừng 7 phút: nghe, nói theo, tự đáp, rồi nhập vai.¦12 real situations at school. Each stop takes about 7 minutes: listen, speak along, answer, then play the part.
+12 chuyện bạn sẽ gặp thật ở chỗ làm. Mỗi trạm chừng 7 phút: nghe, nói theo, tự đáp, rồi nhập vai.¦12 real situations at work. Each stop takes about 7 minutes: listen, speak along, answer, then play the part.
+Vào trạm {}¦Go to stop {}
+Được {} trong {} sao¦{} of {} stars
+Nói được ở trường mà không run¦Speak up at school without nerves
+Nói được ở chỗ làm mà không run¦Speak up at work without nerves
+Bạn đã tới đích!¦You made it!
+Xong 12 trạm là tới đích.¦Finish 12 stops to get here.
+Giờ quay lại trạm nào cũng được, lần này kể chuyện của chính mình.¦Go back to any stop, and this time tell your own story.
+Bạn đi học hay đi làm?¦At school or at work?
+Hai con đường riêng, mỗi đường 12 trạm¦Two separate roads, 12 stops each
+Đường đi học, trạm {} trong 12¦School road, stop {} of 12
+Đường đi làm, trạm {} trong 12¦Work road, stop {} of 12
+Đường đi học, đủ 12 trạm¦School road, all 12 stops
+Đường đi làm, đủ 12 trạm¦Work road, all 12 stops
+. Đường đi học, trạm {} trong 12, năm câu hỏi, chừng 7 phút.¦. School road, stop {} of 12, five questions, about 7 minutes.
+. Đường đi làm, trạm {} trong 12, năm câu hỏi, chừng 7 phút.¦. Work road, stop {} of 12, five questions, about 7 minutes.
+Ghé lại trạm nào cũng được.¦Visit any stop again.
+Trạm {}¦Stop {}
+Trạm {}: {}¦Stop {}: {}
+12 tình huống có thật. Bạn đi làm thì qua¦12 real situations. If you work, take
+12 tình huống có thật. Bạn đi học thì qua¦12 real situations. If you study, take
+Rồi nhập vai:¦Then play the part:
+nói chuyện với thầy y như ngoài đời.¦talk with your teacher just like in real life.
+nói chuyện với {} y như ngoài đời.¦talk with {} just like in real life.
+Mang ra đời thật:¦Use it for real:
+Mang ra đời thật¦Use it for real
+Ba sao của trạm này¦Three stars at this stop
+Luyện nói¦Speaking practice
+Xong rồi.¦Done.
+Nhập vai¦Play the part
+Nhập vai lại¦Play it again
+Trạm¦Stops
+Bốn trạm đầu tiên¦First four stops
+Bốn tình huống thật, bạn đã có câu để nói.¦Four real situations, and you know what to say.
+Mười hai trạm¦Twelve stops
+Bằng trọn một con đường.¦As long as one whole road.
+Hai mươi bốn trạm¦Twenty-four stops
+Ở trường hay ở chỗ làm, bạn đều mở miệng được.¦At school or at work, you can speak up.
+Hai con đường riêng cho người đi học và người đi làm: mỗi đường 12 trạm, mỗi trạm là một tình huống có thật, nói xong thì nhập vai¦Two separate roads for students and for people at work: 12 stops each, every stop is a real situation, and you play the part at the end
+Bạn bước vào lớp mới, chưa quen ai. Một bạn tên Emma tới bắt chuyện.¦You walk into a new class and know nobody. A girl called Emma starts talking to you.
+Ghi âm 20 giây giới thiệu mình: tên, ngành học, một sở thích.¦Record 20 seconds about yourself: your name, your major and one hobby.
+Thầy vừa giảng xong mà bạn chưa hiểu. Giơ tay hỏi đi.¦The teacher has finished, but you don't get it. Raise your hand and ask.
+Viết ra một chỗ bạn đang thắc mắc trong bài học, rồi hỏi to bằng tiếng Anh.¦Write down one thing you don't understand in a lesson, then ask about it out loud in English.
+Cả lớp chia nhóm làm dự án. Bạn phải nhận việc, góp ý và hẹn ngày gặp.¦The class splits into groups for a project. Take a task, give your opinion and set a day to meet.
+Nhắn vào nhóm lớp một câu tiếng Anh hẹn giờ gặp.¦Send your class group one message in English to set a meeting time.
+Bạn cần mượn sách và làm thẻ. Cô thủ thư chỉ nói tiếng Anh.¦You need to borrow a book and get a card. The librarian only speaks English.
+Ra nhà sách hoặc thư viện, tìm một cuốn tiếng Anh mỏng và đọc to trang đầu.¦Go to a bookshop or library, find a thin English book and read the first page out loud.
+Tới giờ ăn, mấy bạn nước ngoài rủ bạn ngồi chung bàn.¦It's lunchtime, and some foreign students ask you to sit with them.
+Trưa nay gọi tên năm món trên bàn bằng tiếng Anh.¦At lunch today, name five things on the table in English.
+Câu lạc bộ đang tuyển người. Bạn tới hỏi và xin vào.¦A club is looking for new members. Go and ask to join.
+Nói 30 giây: vì sao bạn thích sở thích của mình.¦Talk for 30 seconds about why you like your hobby.
+Bạn tới lớp trễ mười phút, bài tập lại để quên ở nhà.¦You are ten minutes late, and your homework is still at home.
+Viết một tin nhắn ngắn bằng tiếng Anh xin thầy cô thêm hai ngày.¦Write a short message in English asking your teacher for two more days.
+Tuần sau thi. Bạn rủ một người bạn học chung.¦The exam is next week. You ask a friend to study with you.
+Giải thích một ý trong bài học bằng tiếng Anh, như đang giảng cho bạn cùng bàn.¦Explain one idea from a lesson in English, as if you were teaching the person next to you.
+Tới lượt bạn đứng trước lớp. Nói xong thì có người hỏi.¦It's your turn in front of the class. When you finish, people have questions.
+Đứng trước gương, nói một phút về một bức hình trong điện thoại.¦Stand in front of a mirror and talk for one minute about a photo on your phone.
+Một bạn từ Canada vừa chuyển tới trường. Bạn là người dẫn đường.¦A student from Canada has just joined your school. You are the guide.
+Kể cho Bara nghe ba món nhất định phải ăn ở quê bạn.¦Tell Bara about three dishes people must try in your hometown.
+Quán cà phê gần trường đang tìm người làm. Chủ quán hỏi bạn mấy câu.¦A coffee shop near school needs help. The owner asks you a few questions.
+Ra quán quen, nghĩ sẵn câu gọi món bằng tiếng Anh rồi nói thầm trước khi gọi.¦At your usual café, plan your order in English and whisper it before you order.
+Ba thầy cô ngồi trước mặt bạn. Mười phút để họ nhớ tên bạn.¦Three teachers sit in front of you. You have ten minutes to make them remember your name.
+Quay video một phút trả lời: bạn tự hào nhất về điều gì?¦Film a one-minute answer: what are you most proud of?
+Công ty mới, bàn mới, chưa biết ai. Mark ở cùng nhóm tới chào bạn.¦New company, new desk, and you know nobody. Mark from your team comes over to say hi.
+Ghi âm 20 giây giới thiệu mình: tên, công việc, làm được bao lâu.¦Record 20 seconds about yourself: your name, your job and how long you have done it.
+Năm phút bên ly cà phê. Chuyện phiếm thôi, mà nhờ vậy mới thân.¦Five minutes over coffee. It's only small talk, but that's how people get close.
+Hỏi một đồng nghiệp bằng tiếng Anh: cuối tuần của bạn thế nào? Hỏi cho vui cũng được.¦Ask a coworker in English: how was your weekend? Just for fun is fine.
+Máy trục trặc, việc gấp. Bạn cần nhờ người bên cạnh.¦Your computer is acting up and the work is urgent. Ask the person next to you.
+Viết một tin nhắn tiếng Anh nhờ đồng nghiệp xem giúp một việc.¦Write a message in English asking a coworker to look at something for you.
+Điện thoại reo, đầu dây bên kia nói tiếng Anh. Sếp bạn không có ở đó.¦The phone rings, and the caller speaks English. Your boss is not there.
+Tập ba lần câu nghe máy: tên công ty, tên bạn, rồi hỏi giúp gì được.¦Practice answering three times: company name, your name, then how you can help.
+Cuộc họp bằng tiếng Anh, và người ta vừa hỏi ý kiến bạn.¦The meeting is in English, and they have just asked what you think.
+Trước cuộc họp tới, viết sẵn một câu tiếng Anh góp ý và đọc to.¦Before your next meeting, write one comment in English and read it out loud.
+Sếp ghé bàn hỏi việc tới đâu rồi. Bạn có một phút để báo.¦Your boss stops by and asks how the work is going. You have one minute.
+Cuối ngày nói 30 giây: hôm nay làm xong gì, mai làm gì.¦At the end of the day, talk for 30 seconds: what you finished today and what's next.
+Bạn bị sốt, hoặc nhà có việc. Phải xin nghỉ cho khéo.¦You have a fever, or something came up at home. Ask for time off politely.
+Viết một email ba câu bằng tiếng Anh xin nghỉ một ngày.¦Write a three-sentence email in English asking for a day off.
+Khách từ Singapore vừa xuống sân bay. Cả ngày hôm nay bạn đi cùng.¦A visitor from Singapore has just landed. You will be with them all day.
+Nói một phút giới thiệu chỗ làm của bạn cho một vị khách tưởng tượng.¦Talk for one minute and show an imaginary guest around your workplace.
+Đồng nghiệp đưa ra một ý mà bạn thấy không ổn. Nói sao cho không mất lòng?¦A coworker has an idea you don't like. How do you say it without hurting anyone?
+Chọn một ý bạn không đồng ý trong tuần, nói lại bằng tiếng Anh thật lịch sự.¦Pick something you disagreed with this week and say it again politely in English.
+Khách muốn mua nhiều, nhưng đòi giảm giá và giao sớm.¦The customer wants to buy a lot, but asks for a discount and early delivery.
+Đọc to bằng tiếng Anh giá của năm món đồ quanh bạn.¦Say the prices of five things around you out loud in English.
+Món hàng không chạy, khách đang bực. Bạn phải xin lỗi và gỡ rối.¦The product doesn't work and the customer is upset. Apologize and sort it out.
+Tập xin lỗi bằng tiếng Anh ba lần, mỗi lần chậm hơn và nhẹ giọng hơn.¦Practice saying sorry in English three times, slower and softer each time.
+Công việc bạn muốn, người phỏng vấn nói tiếng Anh. Hít sâu rồi vào thôi.¦The job you want, and the interviewer speaks English. Take a deep breath and go in.
+Quay video một phút tự giới thiệu như đang phỏng vấn.¦Film a one-minute introduction as if you were in the interview.
+36 chủ đề¦36 topics
+. Còn {} trạm nữa.¦. {} more stops.
 `;

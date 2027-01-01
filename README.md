@@ -21,6 +21,7 @@ Mở app lần đầu là màn bắt đầu: hồ và núi dưới bầu trời 
 - **Hình nền:** bầu trời theo giờ, mười hai cảnh vẽ riêng cho app (pháo hoa, Hồ Gươm hoa đào, Hạ Long, ruộng bậc thang, Hội An, Sài Gòn, cực quang, sân khấu, sân bóng, phòng game, trường quay, vũ trụ), sáu ảnh thật, hoặc để app tự đổi theo mùa. Hình đã chọn nằm ở đầu trang Hôm nay.
 - **Hồ sơ của bạn** (`#ho-so`): thẻ, số ngày và giờ đã học, huy hiệu, đổi tên, đổi hình. Vào bằng cách bấm hình đại diện cạnh dòng chào ở trang Hôm nay.
 - **Mười cấp độ và quà** (`#cap-do`, `capdo.js`): 1 phút học 1 điểm, mỗi ngày học 10, mỗi huy hiệu 50, mỗi thử thách trong ngày 5. Lên cấp thì mở thêm con vật và phụ kiện cho hình đại diện (24 con vật, 20 phụ kiện, `phukien.js`). Hình đang dùng từ trước không bị khoá.
+- **Hai con đường cho người đi học và người đi làm** (`#lo-trinh-hoc`, `#lo-trinh-lam`, `tram.js`, `tramxem.js`): mỗi đường 12 trạm, mỗi trạm là một tình huống sẽ gặp thật, từ ngày đầu vào lớp tới phỏng vấn học bổng, từ ngày đầu nhận việc tới phỏng vấn xin việc. Mỗi trạm học trong phòng bài nói (`#bai-h-1` … `#bai-l-12`) rồi lấy đủ ba sao: luyện nói, nhập vai với thầy AI, mang ra đời thật. App theo thẻ học viên mà chọn đường, và đổi được bất cứ lúc nào.
 - **Phim một phút, phần thưởng theo cấp** (`#phut`, `tnguxem.js`): 20 phim "English in a Minute" của VOA, mỗi phim một thành ngữ do người thật nói, có phụ đề Anh và Việt. Mỗi cấp mở hai phim. Xem ba lần, nói theo câu chính của phim, rồi nói một câu của chính mình; phim nào cũng có Shadowing và Chép chính tả.
 - **Thử thách hôm nay:** mỗi ngày ba việc ngắn, một việc nghe, một việc nói, một việc về từ hoặc đọc viết, đếm thẳng từ sổ học.
 - Hồ sơ nằm trong sổ học và file sao lưu. App không gửi tên, tuổi, giới tính cho máy chủ nào.
@@ -307,6 +308,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `canhmo.js` | Bảy cảnh vẽ cho màn mở đầu và trang Văn hoá: Hồ Gươm ngày Tết, chợ hoa miền Tây, Sài Gòn đêm năm mới, London, New York, Sydney, hồ núi Canada |
 | `vanhoa.js`, `vhxem.js` | Văn hoá: nội dung bốn nước và trang kể về Việt Nam; trang, hộ chiếu, con dấu, đố vui |
 | `phukien.js` | Tám con vật mới và hai mươi phụ kiện cho hình đại diện; mã hình có dạng `cho` hoặc `cho+vuongmien` |
+| `tram.js`, `tramxem.js` | Hai con đường đi học, đi làm: 24 bài (ghi giống `bai.js`, mã `h-1` … `l-12`), tình huống, vai của thầy, việc ngoài đời; con đường 12 trạm ở trang Lộ trình, thẻ trạm kế tiếp, ba sao |
 | `phimphut.js`, `thanhngu.js`, `tnguxem.js` | Phim một phút: lời và mốc giây (tạo bằng `tools/phim/phut/`), bảng thành ngữ, trang `#phut` và phần nói sau khi xem |
 | `capdo.js` | Mười cấp độ, điểm tính từ sổ học, ba thử thách mỗi ngày, màn mở quà, trang `#cap-do`. Sổ riêng ở `prog/cap` |
 | `damminh.js`, `damxem.js` | Nghe cho thấm và Đắm mình: chữ và video; trang, cái cây, cách chọn video vừa tầm. Sổ riêng ở `prog/dam` |
@@ -357,7 +359,7 @@ node phimanh.js                                   # mục Phim ảnh: chủ đ�
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node bong.js trang cau kho px long im chan yt      # Shadowing với phim thật, tai nghe thật và micro giả biết nói: tự thu, mốc 50%, phản xạ, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
-node lotrinh.js dulieu trang chude ke goiy claude  # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề
+node lotrinh.js dulieu trang chude ke goiy claude duong phong  # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề; hai con đường đi học, đi làm
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub

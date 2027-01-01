@@ -75,7 +75,7 @@ async function fillCards(ids){
 
 // ---- phần nghĩa và nút Lưu trong tờ giấy của một từ (gọi từ wordSheet) ----
 // từ và cụm từ mới của các bài nói (bai.js), của trang văn hoá và sở thích đã có nghĩa ở ngay trong bài
-let tuBaiM=null; const tuBai = w=>{ tuBaiM??=new Map([...[...BAIHAT,...BHAPP,...VANHOA,...THICH].flatMap(x=>arr(x.tu)).map(([w,m])=>[w.toLowerCase(),m]),...Array.from({length:13},(_,m)=>baiThang(m)).flat().flatMap(b=>b.w.map(x=>[x.en.toLowerCase(),x.vi]))]); return tuBaiM.get(String(w).toLowerCase())||'' };
+let tuBaiM=null; const tuBai = w=>{ tuBaiM??=new Map([...[...BAIHAT,...BHAPP,...VANHOA,...THICH].flatMap(x=>arr(x.tu)).map(([w,m])=>[w.toLowerCase(),m]),...['h','l',...Array(13).keys()].flatMap(baiThang).flatMap(b=>b.w.map(x=>[x.en.toLowerCase(),x.vi]))]); return tuBaiM.get(String(w).toLowerCase())||'' };
 function meanOf(w,ctx){ const c=findCard(w,ctx?.en), g=/\s/.test(w)?null:nghiaOf(w), p=/\s/.test(w)?Object.entries(CUM).find(([k])=>docw(k)===w.toLowerCase())?.[1]:''; return {vi:c&&docw(c.w).toLowerCase()===w.toLowerCase()&&c.m||p||tuBai(w)||g?.vi||'',base:g&&g.base!==lowW(w)?g.base:''} }
 const markIn = (en,at)=>en.split(/\s+/).map((x,i)=>`${at.includes(i)&&!at.includes(i-1)?'<mark>':''}${esc(x)}${at.includes(i)&&!at.includes(i+1)?'</mark>':''}`).join(' ');
 const coHTML = c=>c.co?.length?`<h3>Hay đi cùng</h3><ul class="phr">${c.co.map((p,i)=>`<li><button type="button" class="ib" data-n="say" data-t="${esc(docw(p.en))}" aria-label="Nghe ${esc(p.en)}">${ico('play')}</button><span><b lang="en">${esc(p.en)}</b><small>${esc(p.vi)}</small></span></li>`).join('')}</ul>`:'';

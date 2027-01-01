@@ -1,5 +1,5 @@
 // Lộ trình: 36 chủ đề của năm 2027, mỗi tháng ba chủ đề, mỗi chủ đề chừng mười ngày.
-// Trang #lo-trinh: chủ đề đang học, rồi thẻ ảnh theo từng tháng. Phòng #lo-trinh-<chủ đề>: sáu phần cần làm kèm số đã làm, bài nói từng ngày, phim và video cùng chủ đề. #lo-trinh-thang-3 mở trang ở tháng 3.
+// Trang #lo-trinh: chọn đường đi học, đường đi làm (tramxem.js) hoặc 36 chủ đề: chủ đề đang học, rồi thẻ ảnh theo từng tháng. #lo-trinh-hoc, #lo-trinh-lam, #lo-trinh-nam mở đúng thẻ đó. Phòng #lo-trinh-<chủ đề>: sáu phần cần làm kèm số đã làm, bài nói từng ngày, phim và video cùng chủ đề. #lo-trinh-thang-3 mở trang ở tháng 3.
 const ltSo = c=>CHUDE.indexOf(c), ltCap = s=>s[0].toUpperCase()+s.slice(1);
 // chủ đề này học từ ngày nào tới ngày nào
 const ltNgay = c=>{ const m=Math.floor(ltSo(c)/3)+1, n=new Date(2027,m,0).getDate(), D=[]; for(let d=1;d<=n;d++) if(cdNgay(`2027-${p2(m)}-${p2(d)}`)===c) D.push(d); return D.length?`Từ ${D[0]} đến ${D.at(-1)} tháng ${m}`:`Tháng ${m}` };
@@ -17,16 +17,25 @@ function ltThe(c,rong){
 // thẻ ở trang Hôm nay: chủ đề đang học và bài nói của ngày
 const ltNay = ()=>{ const c=cdNgay(), b=baiNgay(), n=ltPct(ltPhan(c)); return `<a class="card tcard" href="#lo-trinh-${c[1]}"><span class="im">${anhCd(c)}<em>${themeOf(TODAY).warm?'Khởi động':`Chủ đề ${ltSo(c)+1} trong 36`}</em></span><div class="in"><h2>${esc(c[2])}</h2><p class="sub">${b?`Hôm nay: ${esc(b.vi)}`:ltNgay(c)}</p>${n?ltThanh(n):''}</div></a>` };
 let ltThang=0;
+// ba thẻ: đường đi học, đường đi làm (tramxem.js) và 36 chủ đề của năm
 VIEWS['lo-trinh']={open(root){
-  const c=cdNgay(), b=baiNgay(), n=ltPct(ltPhan(c)), xong=CHUDE.filter(x=>ltPct(ltPhan(x))===100).length, m0=Math.floor(ltSo(c)/3);
-  root.innerHTML=`${dauTrang('Lộ trình của bạn',{anh:'sunup',vt:'50% 50%',mau:'#b4400a',cls:'dai',tem:bara('noi',{chu:'Đi thôi~'}),duoi:`<p class="lead">36 chủ đề cho cả năm 2027, mỗi tháng ba chủ đề. Mỗi chủ đề đều nghe, nói theo, đáp lại, rồi tự nói.</p>`})}
-  <div class="wide sec"><section class="card bnay"><a class="im" href="#lo-trinh-${c[1]}" aria-label="Mở chủ đề ${esc(c[2])}">${anhCd(c)}</a><div><p class="meta">Đang học, chủ đề ${ltSo(c)+1} trong 36</p><h2>${esc(c[2])}</h2><p>${b?`Hôm nay nói về: <a href="#bai-${b.id}"><b>${esc(b.vi)}</b></a>. `:''}${xong?`Bạn đã xong ${xong} chủ đề.`:ltNgay(c)+'.'}</p>${n?ltThanh(n):''}<a class="btn big" href="#lo-trinh-${c[1]}">${ico('next')}<span>${n?`Học tiếp, đã làm ${n}%`:'Vào chủ đề'}</span></a></div></section>
-  ${THEMES.map((t,i)=>`<section class="row1 ltm" id="lt-${i+1}"><p class="meta">Tháng ${i+1}${i===m0?', đang học':''}</p><h2 class="sh">${esc(t.vi)}</h2><p class="shs">${esc(t.can)}</p><ul class="grid lt3">${CHUDE.slice(i*3,i*3+3).map((x,j)=>ltThe(x,!j)).join('')}</ul></section>`).join('')}</div>`; acts(root,{});
+  let tab=ltThang?'nam':ls.get('lt-tab','')||trDuong()||'nam', theo=null;
+  root.innerHTML=`${dauTrang('Lộ trình của bạn',{anh:'sunup',vt:'50% 50%',mau:'#b4400a',cls:'dai',tem:bara('noi',{chu:'Đi thôi~'}),duoi:'<p class="lead"></p>'})}<div class="wide sec"><div class="trm-chon"></div><div class="lt-noi"></div></div>`;
+  const nam=()=>{ const c=cdNgay(), b=baiNgay(), n=ltPct(ltPhan(c)), xong=CHUDE.filter(x=>ltPct(ltPhan(x))===100).length, m0=Math.floor(ltSo(c)/3);
+    return `<section class="card bnay"><a class="im" href="#lo-trinh-${c[1]}" aria-label="Mở chủ đề ${esc(c[2])}">${anhCd(c)}</a><div><p class="meta">Đang học, chủ đề ${ltSo(c)+1} trong 36</p><h2>${esc(c[2])}</h2><p>${b?`Hôm nay nói về: <a href="#bai-${b.id}"><b>${esc(b.vi)}</b></a>. `:''}${xong?`Bạn đã xong ${xong} chủ đề.`:ltNgay(c)+'.'}</p>${n?ltThanh(n):''}<a class="btn big" href="#lo-trinh-${c[1]}">${ico('next')}<span>${n?`Học tiếp, đã làm ${n}%`:'Vào chủ đề'}</span></a></div></section>
+  ${THEMES.map((t,i)=>`<section class="row1 ltm" id="lt-${i+1}"><p class="meta">Tháng ${i+1}${i===m0?', đang học':''}</p><h2 class="sh">${esc(t.vi)}</h2><p class="shs">${esc(t.can)}</p><ul class="grid lt3">${CHUDE.slice(i*3,i*3+3).map((x,j)=>ltThe(x,!j)).join('')}</ul></section>`).join('')}` };
+  const ve=()=>{ theo?.disconnect(); theo=null; const k=TRD[tab]?trKe(tab):0;
+    $('.lead',root).textContent=TRD[tab]?TRD[tab].d:'36 chủ đề cho cả năm 2027, mỗi tháng ba chủ đề. Mỗi chủ đề đều nghe, nói theo, đáp lại, rồi tự nói.';
+    $('.trm-chon',root).innerHTML=seg('Lộ trình',[['h',TRD.h.n],['l',TRD.l.n],['nam','36 chủ đề']],tab); $('.lt-noi',root).innerHTML=TRD[tab]?trHTML(tab):nam();
+    const o=$('.trm-o',root); if(o){ trVe(o,k); theo=new ResizeObserver(()=>trVe(o,k)); theo.observe(o) } };
+  acts(root,{seg:b=>{ tab=b.dataset.v; ls.set('lt-tab',tab); if(TRD[tab]) ls.set('duong',tab); ve(); $(`.trm-chon [data-v="${tab}"]`,root).focus({preventScroll:true}) }}); ve();
   if(ltThang){ const e=$('#lt-'+ltThang,root); ltThang=0; requestAnimationFrame(()=>e?.isConnected&&scrollTo(0,e.getBoundingClientRect().top+scrollY-80)) }
+  return ()=>theo?.disconnect();
 }};
 
 // ---- một chủ đề ----
 ROOMS['lo-trinh']={open(root,arg){
+  const dg={hoc:'h',lam:'l',nam:'nam'}[arg]; if(dg){ ls.set('lt-tab',dg); if(TRD[dg]) ls.set('duong',dg); frame(root,{title:'Lộ trình của bạn'}); return void location.replace('#lo-trinh') }
   const th=/^thang-(\d+)$/.exec(arg); if(th&&+th[1]>=1&&+th[1]<=12){ ltThang=+th[1]; frame(root,{title:'Lộ trình của bạn'}); return void location.replace('#lo-trinh') }
   const c=cdTheo(arg); if(!c) return lost(root); const i=ltSo(c), T=THEMES[Math.floor(i/3)], P=ltPhan(c), n=ltPct(P), nx=P.find(x=>x.can&&x.lam<x.can), S=canhCd(c[0]), Y=ytCd(c[0]), B=baiCua(c[1]), ke=CHUDE[(i+1)%36], nay=baiNgay()?.id;
   const el=frame(root,{title:c[2],lead:`<span lang="en">${esc(c[3])}</span>. Chủ đề ${i+1} trong 36, ${ltNgay(c).toLowerCase()}.`,back:['#lo-trinh','Lộ trình']});
