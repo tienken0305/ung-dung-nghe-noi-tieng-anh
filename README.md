@@ -144,6 +144,7 @@ Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đ�
 - **Phụ đề gọn từng cụm:** câu nói dài được cắt thành các cụm ngắn, mỗi cụm một ý, hiện lần lượt theo tiếng nói; chữ Việt được cắt cùng lúc nên cụm nào ra nghĩa cụm đó. Cỡ vừa thì mỗi thứ tiếng nhiều nhất hai dòng. Câu trước, Câu sau, Lặp câu và Nói theo đều chạy theo cụm. Phụ đề đã cất trên máy từ trước cũng tự gọn lại lúc mở ra, bản cất vẫn giữ câu gốc (`catcau.js`).
 - **Chỉnh chữ:** nút cạnh nút Giải thích. Kéo cỡ chữ, chọn chữ nằm trên hình, trong hình hay dưới hình, và cách hình bao xa; phim vẫn chạy ngay phía trên nên thấy chữ đổi theo tay. Chữ trong hình chỉ có ở phim của app và video từ máy, vì YouTube không cho đặt gì đè lên khung của họ. Bảng này cũng có trong Cài đặt > Phụ đề (`cochu.js`).
 - **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi cả câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
+- **Mổ xẻ từng đoạn:** thẻ ngay dưới khung phim, cho mọi video YouTube và video từ máy đã có phụ đề (`moxe.js`). Xem một lượt để nắm chuyện trong lúc Bara viết bài; rồi phim chia thành từng đoạn ngắn, mỗi đoạn bốn bước: xem đoạn, giải nghĩa từng cụm khó (câu trong phim có tô màu cụm đó, nghĩa, khi nào dùng, nói nhanh nghe thành gì, một ví dụ khác), nghe ba lần (chậm hai thứ chữ, tốc độ thật chữ Anh, tốc độ thật không chữ), đố tai. Xong các đoạn thì xem cả phim không chữ. Bỏ dở lúc nào thì lần sau học tiếp đúng đoạn đó. Mỗi phim chỉ hỏi Gemini một lần rồi cất trên máy; hết lượt thì app tự chia đoạn và lấy nghĩa từ từ điển có sẵn. Video riêng của người học thì phải bấm đồng ý mới gửi lời phụ đề đi.
 - **Xoay ngang:** nút ở góc trên bên phải, dùng được cả khi iPhone đang khoá xoay dọc. Xem ngang thì phim, chữ và thanh tua nằm gọn trong một màn hình, các nút xếp thành hai cột hai bên.
 - **Khoá màn hình:** nút ổ khoá cạnh nút Chỉnh chữ. Khoá thì phòng phim thành rạp: mọi nút lặn đi, phim nở ra hết cỡ, phụ đề to hơn, chung quanh là ánh màu của phim. Chạm nhầm cũng không dừng hay tua. Chạm vào màn hình thì hiện nút Mở khoá (cầm dọc còn có nút Xoay ngang)
 
@@ -330,6 +331,7 @@ node tools/pho-bien.js phim.txt ngay.txt    # đếm lại độ phổ biến, g
 | `kenh.js`, `kenhxem.js` | Kênh của bạn: 13 kênh YouTube hay xem, mỗi kênh hơn chục video đã thử chạy trong app, xếp từ dễ tới khó; trang kênh lấy video mới nhất thẳng từ YouTube |
 | `phude.js` | Phụ đề Anh + Việt cho mọi video YouTube: Google Gemini nghe và dịch bằng khoá miễn phí của người học, cất trên máy đó. Hai tay cùng làm: bản nhẹ viết từng đoạn ngắn để có chữ sớm, bản giỏi nghe cả khúc dài rồi thay bằng bản dịch kỹ. Đang xem danh sách nào thì app làm sẵn 40 giây đầu cho mấy video đang hiện. Nắn mốc giờ cho câu này không lấn sang câu kia, và giải thích câu đang phát. Kho này không chứa lời thoại phim |
 | `tepmay.js` | Trang Video của bạn, video chọn từ máy: cất, làm ảnh bìa, nhặt phần tiếng để làm phụ đề, chỉ cách lưu video TikTok và Facebook |
+| `moxe.js` | Mổ xẻ phim từng đoạn: gom phụ đề thành câu, nhờ Gemini chia đoạn và giải nghĩa cụm, rồi cầm lái phim qua bốn bước xem, giải nghĩa, nghe ba lần, đố tai |
 | `suoi.js` | Suối cam của Bara: phần thưởng theo số ngày học, trang riêng và thẻ ở Hôm nay, Tiến bộ |
 | `moi.js` | Tự lấy bản mới trên GitHub Pages (so cỡ từng file với máy chủ mỗi lần mở app), và danh sách `MOI` cho dòng "Mới" ở Hôm nay |
 | `mua.js`, `canh/` | Sáu giao diện theo mùa, đầu trang có ảnh thật, hai sticker ảnh |
@@ -373,6 +375,7 @@ node en.js bang doi trang chao       # Giao diện tiếng Anh: bảng chữ s�
 node vanhoa.js dulieu trang do sau nuoc theo tieng tro  # Văn hoá, Sở thích, Phỏng vấn: nội dung, giọng đọc, đố vui, con dấu, theo dõi
 node chao.js mo bo cu sua nen nhac modau canh    # màn chào, thẻ học viên, hồ sơ, hình nền, nhạc, màn mở đầu
 node tepmay.js chon link xoa goi-y tieng          # video chọn từ máy, link TikTok và Facebook, clip gợi ý
+node moxe.js dulieu bai dodang hetluot rieng dai ngang   # mổ xẻ phim từng đoạn: trọn một bài, học dở, hết lượt Gemini, video riêng, video dài, cầm ngang
 node suoi.js dem trang moi                        # suối cam: số cam, thùng, bạn tới đúng với số ngày học
 node rooms3.js phim soi chep tai typed y           # phim đủ và đúng mốc, chép chính tả, luyện tai
 node rooms3.js nguoc lap laptay doi doinoai loa giong   # nghe ngược, nghe lặp, đổi câu, giọng Claude

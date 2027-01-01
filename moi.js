@@ -24,6 +24,7 @@ const banMoi = (()=>{
 
 // Thứ vừa thêm, mới nhất đứng trước: [mã, ngày lên, tên, đường dẫn]. Trang Hôm nay hiện một dòng cho mục mới nhất chưa bấm vào, trong 14 ngày.
 const MOI = [
+ ['mo-xe','2027-01-01','Phim khó thì mổ xẻ từng đoạn: Bara kể chuyện, giải nghĩa từng cụm, bạn nghe lại ba lần rồi đố tai. Mở một phim, bấm Mổ xẻ từng đoạn','#phim-anh'],
  ['hai-duong','2027-01-01','Hai con đường riêng cho người đi học và người đi làm: mỗi đường 12 trạm, mỗi trạm là một tình huống có thật, nói xong thì nhập vai','#lo-trinh'],
  ['phim-phut','2027-01-01','Phim thưởng theo cấp độ: 20 phim một phút, mỗi phim một thành ngữ do người thật nói, lên một cấp mở thêm hai phim','#phut'],
  ['cap-do','2027-01-01','Mười cấp độ và quà: học là có điểm, lên cấp thì mở thêm hình đại diện và phụ kiện, mỗi ngày ba thử thách nhỏ chừng 5 phút','#cap-do'],

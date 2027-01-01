@@ -4372,4 +4372,79 @@ Công việc bạn muốn, người phỏng vấn nói tiếng Anh. Hít sâu r�
 Quay video một phút tự giới thiệu như đang phỏng vấn.¦Film a one-minute introduction as if you were in the interview.
 36 chủ đề¦36 topics
 . Còn {} trạm nữa.¦. {} more stops.
+Mổ xẻ từng đoạn¦Take it apart
+Mổ xẻ lại phim này¦Take this film apart again
+Mổ xẻ tiếp, đoạn {}¦Carry on from part {}
+Bara giải nghĩa từng cụm khó, rồi bạn nghe lại từng đoạn cho tới khi hiểu.¦Bara explains the tricky phrases, then you replay each part until it clicks.
+Bài mổ xẻ đi theo lời phim, nên cần bật phụ đề Anh + Việt trước. Miễn phí, bật một lần cho mọi video.¦This lesson follows the spoken lines, so turn on English + Vietnamese subtitles first. It is free, and one time covers every video.
+Video này chưa mổ xẻ được ở đây.¦This video can't be taken apart here yet.
+Về trang phim¦Back to the film
+Trang phim¦Film
+Xem đoạn¦Watch
+Giải nghĩa¦Phrases
+Nghe 3 lần¦Listen 3 times
+Đố tai¦Ear quiz
+Chậm, có cả hai thứ chữ¦Slow, both subtitles
+Nhìn chữ mà nghe, nhận ra các cụm vừa học.¦Read along and spot the phrases you just learned.
+Tốc độ thật, chỉ chữ Anh¦Full speed, English only
+Mắt theo chữ, tai theo tiếng.¦Eyes on the words, ears on the voices.
+Tốc độ thật, không chữ¦Full speed, no subtitles
+Chỉ nghe thôi. Cụm nào sáng lên là họ vừa nói cụm đó.¦Just listen. A phrase lights up when they say it.
+Câu chuyện¦The story
+Xem cả phim¦Watch the whole film
+Đoạn {}¦Part {}
+Lưu vào sổ từ¦Save to word book
+Xem cho hiểu chuyện¦Watch for the story
+Xem một lượt xem ai đang nói với ai, chuyện gì đang xảy ra.¦Watch it once. Who is talking to whom, and what is going on?
+Xem đoạn này trước, có cả hai thứ chữ.¦Watch this part first, with both subtitles.
+Nói nhanh nghe như¦Said fast, it sounds like
+Lần {} trong {}¦Round {} of {}
+Câu vừa nghe nghĩa là gì?¦What did that line mean?
+Đúng rồi!¦That's right!
+Chưa đúng, nghe lại câu này nhé¦Not quite. Hear it again
+Xong đoạn {}¦Part {} done
+Nghe ra cả {} câu. Tai bạn bắt được rồi đó.¦You caught all {} lines. Your ear has got it.
+Nghe ra {} trong {} câu. Nghe thêm một lượt nữa là chắc.¦You caught {} of {} lines. One more listen and it will stick.
+Đoạn này khó, nghe lại một lượt nữa nhé.¦This part is tough. Give it one more listen.
+Đi tiếp nào.¦On we go.
+Cả phim, không chữ¦Whole film, no subtitles
+Cứ để phim chạy một mạch. So với lần xem đầu, lần này bạn nghe ra nhiều hơn hẳn. Bí quá thì bật Chữ Anh.¦Let it run straight through. You will catch far more than the first time. Stuck? Turn on English subtitles.
+Bara đang viết đoạn tiếp theo…¦Bara is writing the next part…
+Đang mở lại chỗ học dở…¦Taking you back to where you stopped…
+Chủ video này chỉ cho xem trên YouTube, nên chưa mổ xẻ ở đây được. Bạn chọn phim khác nhé.¦The owner only allows this video on YouTube, so it can't be taken apart here. Please pick another film.
+Bara đang bận nên app tự chia đoạn.¦Bara is busy, so the app split the film itself.
+Nhờ Bara viết kỹ hơn¦Ask Bara for a fuller version
+App gửi lời phụ đề của video này tới Google để viết lời giải nghĩa.¦The app sends this video's subtitles to Google to write the explanations.
+Nhờ Bara giải nghĩa¦Ask Bara to explain
+Bara đang giải nghĩa từng cụm khó…¦Bara is explaining the tricky phrases…
+Video này không có lời nói nên không có gì để mổ xẻ.¦Nobody speaks in this video, so there is nothing to take apart.
+Chưa có lời phim nên chưa mổ xẻ được. Bấm Thử lại ở ngay dưới khung phim.¦No subtitles yet, so it can't be taken apart. Tap Try again just below the picture.
+Bấm Làm phụ đề ở trên trước, rồi Bara giải nghĩa từng đoạn cho bạn.¦Tap Make subtitles above first, then Bara explains it part by part.
+Bara đang chép lời phim để giải nghĩa cho bạn…¦Bara is writing down the lines to explain them…
+Bara đang chép lời phim để giải nghĩa cho bạn: {}%¦Bara is writing down the lines to explain them: {}%
+Giải nghĩa {} cụm¦See {} phrases
+Tiếp {}/{}¦Next {}/{}
+Từ đầu¦Restart
+Học lại¦Redo
+Nghỉ¦Pause here
+Tôi đã xem xong¦I have watched it
+Mổ xẻ xong cả phim¦You took apart the whole film
+Đố tai đúng {}%.¦Ear quiz: {}% right.
+Hiểu dưới {}%.¦You understood less than {}%.
+Hiểu {} đến {}%.¦You understood {} to {}%.
+Hiểu gần hết.¦You understood almost all of it.
+Phim này còn khó. Vài hôm nữa mở lại nghe thêm một lượt nhé.¦This one is still tough. Come back in a few days for another listen.
+Đúng tầm rồi. Cuối tuần nghe lại một lần là chắc.¦Just the right level. One more listen this weekend and it will stick.
+Tai bạn theo kịp phim thật rồi đó.¦Your ear keeps up with real films now.
+{} cụm bạn đã học¦{} phrases you learned
+Lưu cả {} cụm vào sổ từ¦Save all {} phrases to word book
+Đã lưu, mai app hỏi lại¦Saved. The app will ask you tomorrow
+Cụm này đã có trong sổ từ.¦This phrase is already in your word book.
+Đã lưu vào sổ từ.¦Saved to your word book.
+Xong {} đoạn¦{} parts done
+Còn {} đoạn. Lần sau mở phim này là học tiếp ngay.¦{} parts left. Open this film again and you carry on right there.
+Còn lượt xem cả phim không chữ. Lần sau mở lại là tới đó ngay.¦Only the whole film without subtitles is left. You will land there next time.
+Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Bấm Giải thích thì gửi câu đó và hai câu ngay trước. Mổ xẻ phim thì gửi tên video và lời phụ đề của video đó. Đừng gửi khoá cho ai.¦The key stays on this device and goes only to Google. The app sends Google the public video link, never your study records. For a video on your device it sends only the sound, when you tap to make subtitles. Explain sends that line and the two before it. Taking a film apart sends the video's title and its subtitles. Never share your key.
+Phim khó thì mổ xẻ từng đoạn: Bara kể chuyện, giải nghĩa từng cụm, bạn nghe lại ba lần rồi đố tai. Mở một phim, bấm Mổ xẻ từng đoạn¦Tough film? Take it apart: Bara tells the story and explains the phrases, you listen three times, then take an ear quiz. Open a film and tap Take it apart
+Xoay ngang¦Landscape
 `;
