@@ -78,7 +78,7 @@ function watchRoom(mode){ return {open(root,key){
     if(m.chu!==undefined){ if(tham) ls.set('chutham',m.chu); if(!n&&!rieng&&L.length>1&&/vi|hai/.test(m.chu)) ls.set('chu1',m.chu); return } // lần xem đầu: bạn thích một hay hai thứ chữ thì video sau cũng vậy
     if(m.err){ bad=true; L=tham?LAPS.tham:mode==='on'?LAPS.one:LAPS.base; ls.set('watch',null); R.close(); box.remove(); root.classList.remove('coi'); xoay.tat(); return draw() }
     if(m.dur){ if(!v.sec) v.sec=Math.round(m.dur); if(v.kind==='my') mut('videos',key,x=>{ x.len=Math.round(m.dur); if(m.name&&x.t==='Video YouTube') x.t=m.name.slice(0,120) }); return }
-    if(m.end) khoaMan.mo(); if(n>=L.length) return; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=can();
+    if(m.end) khoaMan.mo(); if(n>=L.length) return m.end?veHetL():undefined; const x=w()||{key,lap:n,t0:Date.now()}, was=x.s||0; if(m.got!==undefined){ x.s=(x.s0||0)+m.got } ls.set('watch',x); const need=can();
     if(m.end&&x.s>=need*.4) end=true; if(m.play||m.end||(was<need*.6&&x.s>=need*.6)){ ask=false; draw() } else veLan() }}); const x=w(); if(x?.s) ls.set('watch',{...x,s0:x.s}) };
   // sang lần xem thứ i. tinh: lần vừa rồi được tính là đã xem xong
   const sang=(i,tinh)=>{ ask=false; if(tinh) qua.add(n); n=i; mut('videos',key,x=>{ x.lapDay=TODAY; x.lapMode=mode; x.lapN=n; x.lapOk=[...qua].sort(); if(tinh) x.laps=(x.laps||0)+1; x.last=TODAY }); if(inPage()){ if(n<L.length) play(); else R.pause() } draw() };

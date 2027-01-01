@@ -1,7 +1,7 @@
 // Shadowing, chạy với phim thật, tai nghe thật trong máy (may/) và micro giả biết nói bằng chính tiếng diễn viên: trang, bốn bước tự chạy, chưa tới 50% thì nói lại, phản xạ, lồng tiếng rồi ghép vào phim, video YouTube.
 // Chạy: node bong.js [trang cau kho px long im chan yt]. Cần Chromium mở được phim mp4 (bản đi kèm Playwright ở đây mở được).
 const {start,go}=require('./run.js'), F=require('./rooms.js'); let bad=0; const ok=(v,t,x='')=>{ console.log(`  ${v?'ok  ':'FAIL'} ${t}${x!==''?' :: '+String(x).slice(0,260):''}`); if(!v) bad++ };
-const PH={w:390,h:844,touch:true}, CANHTHU='v1-46.1', T={}; // cảnh ngắn, hai vai: Anna chào, Marsha đáp rồi mượn giấy bút, Anna đồng ý
+const PH={w:390,h:844,touch:true,may:1}, CANHTHU='v1-46.1', T={}; // cảnh ngắn, hai vai: Anna chào, Marsha đáp rồi mượn giấy bút, Anna đồng ý
 const het=p=>ok(!p.errs.length,'không lỗi JS',p.errs.join(' | ')), tran=async(p,n='')=>ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,'không tràn ngang '+n), chu=(p,s)=>p.evaluate(s=>document.querySelector(s)?.textContent.replace(/\s+/g,' ').trim()||'',s), co=(p,s,t=9000)=>p.waitForSelector(s,{timeout:t}), c=(p,s)=>p.click(s,{timeout:6000});
 // micro giả: có tiếng ồn nền như phòng thật; __noi(câu, trễ) thì "người học" nói bằng tiếng diễn viên
 const MIC=()=>{ const G=window.AudioContext, tao=URL.createObjectURL.bind(URL), chay=HTMLMediaElement.prototype.play; window.__wav=[]; window.__mo=0; URL.createObjectURL=b=>{ if(b?.type==='audio/wav') __wav.push(b); return tao(b) }; HTMLMediaElement.prototype.play=function(){ if(this.tagName==='AUDIO') window.__loa=this; return chay.call(this) };

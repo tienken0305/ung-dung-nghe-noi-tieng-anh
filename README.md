@@ -120,6 +120,8 @@ Dưới sáu phần là danh sách bài nói từng ngày, cảnh phim người 
 
 Cả năm 2027 ngày nào cũng có bài riêng: năm câu hỏi, năm câu trả lời mẫu, sáu từ mới (2.190 từ, không từ nào lặp lại), thêm bốn bài khởi động cho những ngày trước năm mới. Ngày nào trong lịch cũng có bài của ngày đó, mở nhanh thì vào **Nói**, thẻ **Bài nói hôm nay**. Mỗi bài chừng bảy phút, hai lượt:
 
+- **Ô nói theo dùng chung cho mọi phòng** (`sayBox` trong `voice.js`): bấm **Nghe rồi nói theo** một lần, máy đọc mẫu, dứt lời là tự thu, nói xong tự chấm. Từ 50% là qua; chưa tới thì máy đọc mẫu lại cho bạn nói lại, nhiều nhất ba lần. Muốn bỏ câu mẫu thì bấm **Nói luôn**.
+- **Mở khẩu hình:** phần đọc từ cũng chỉ bấm một lần, máy dẫn từng từ. Đọc lẫn sang từ khác (think thành sink) thì máy nói ra từ đó và chỉ cách sửa.
 - **Nói theo:** một bạn hỏi, một bạn trả lời mẫu, rồi bạn nói lại câu trả lời. Từ nào đúng thì xanh, sai thì đỏ.
 - **Tự đáp:** chữ được giấu đi, chỉ còn câu hỏi. Bạn trả lời bằng chuyện của mình, máy bấm giờ từ lúc hỏi xong tới lúc bạn mở miệng. Bí quá bốn giây thì hiện gợi ý.
 
@@ -360,6 +362,7 @@ node kho.js nd cap page hoc mot dolai on lich phim thang noai iphone    # kho c�
 node phimanh.js                                   # mục Phim ảnh: chủ đề, trang phim, tìm phim, phim thứ Bảy
 node kenh.js                                      # Kênh của bạn: danh sách, video mới nhất, phòng xem, Shadowing, kênh chặn phát
 node bong.js trang cau kho px long im chan yt      # Shadowing với phim thật, tai nghe thật và micro giả biết nói: tự thu, mốc 50%, phản xạ, lồng tiếng rồi ghép vào phim, tiếng ồn, micro bị chặn
+node noi.js o tu cham im                            # Ô nói theo và phòng Mở khẩu hình, với tai nghe thật và micro giả biết nói: tự thu sau câu mẫu, mốc 50%, đọc lẫn từ, im lặng, rời trang
 node phanxa.js dulieu trang buoi sua lich tay iphone claude   # Phản xạ: kho câu, một buổi trọn vẹn, câu quay lại theo ngày, tự chấm, iPhone
 node lotrinh.js dulieu trang chude ke goiy claude duong phong  # Lộ trình 36 chủ đề: đường dẫn, số đã làm, nói ba lượt theo chủ đề; hai con đường đi học, đi làm
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm

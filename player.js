@@ -13,7 +13,7 @@ const xoay=(()=>{ const H=document.documentElement, DU=!!window.CSS?.supports?.(
   const ve=()=>{ const cu=H.classList.contains('ngang'), g=DU&&(NGANG.matches||!!kieu)&&!$('.mox.xongl'), css=kieu==='css'; H.classList.toggle('ngang',g); if(kieu) H.dataset.xoay=kieu; else delete H.dataset.xoay; for(const k of ['touchstart','touchmove','touchend','touchcancel']) document[css?'addEventListener':'removeEventListener'](k,keo,{passive:false}); if(cu&&!g&&$('.coi .xem')) scrollTo(0,Y); for(let i=0;i<2;i++) dispatchEvent(new Event('resize')) }; // resize: khung YouTube đậu lại đúng chỗ, chữ dài tự vừa ô
   addEventListener('scroll',()=>{ if(!kieu&&!NGANG.matches) Y=scrollY },{passive:true});
   const hen=(p,ms)=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x(Error('cham')),ms))]), thoat=()=>{ if(document.fullscreenElement) Promise.resolve(document.exitFullscreen()).catch(()=>{}) };
-  const bat=async()=>{ if(kieu||NGANG.matches||!DU) return; const o=screen.orientation;
+  const bat=async()=>{ if(kieu||NGANG.matches||!DU) return; const o=screen.orientation; $('.coi.xongl:not(.mox)')?.classList.remove('xongl'); // xem xong cả ba lần rồi xem lại: vẫn xoay ngang được
     if(document.fullscreenEnabled&&H.requestFullscreen&&o?.lock) try{ await hen(H.requestFullscreen({navigationUI:'hide'}),1500); await hen(o.lock('landscape'),1500); kieu='may'; return ve() }catch{ thoat() }
     if($('.coi .xem')){ kieu='css'; ve() } };
   const tat=()=>{ if(!kieu) return; const k=kieu; kieu=''; if(k==='may'){ try{ screen.orientation.unlock() }catch{} thoat() } ve() };

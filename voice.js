@@ -158,38 +158,64 @@ const wordsHTML = (res,cls='',ten={})=>res.words.map((x,i)=>`<button type="butto
 const plainWords = t=>String(t).split(/\s+/).map(w=>`<button type="button" class="w" data-pw="${esc(w)}">${esc(w)}</button>`).join(' ');
 function faults(res,max=3){ const seen=new Set(), L=res.words.filter(x=>(x.st==='bad'||x.st==='miss')&&!seen.has(clean(x.w))&&seen.add(clean(x.w))); return L.sort((a,b)=>clean(b.w).length-clean(a.w).length).slice(0,max).map(x=>({...x,why:whyWord(x.w,x.h)})).filter(x=>!x.why.ok) }
 const faultHTML = L=>L.length?`<ul class="faults">${L.map(x=>`<li><button type="button" class="w ${x.st}" data-pw="${esc(x.w)}" data-h="${esc(x.h||'')}">${esc(x.w)}</button><span>${esc(x.why.t)}</span></li>`).join('')}</ul>`:'';
-const scoreWord = p=>p>=95?'Rất rõ':p>=80?'Rõ, còn vài từ':p>=60?'Nghe được, cần chậm hơn':'Chậm lại, nói từng cụm';
+const scoreWord = p=>p>=95?'Rất rõ':p>=80?'Rõ, còn vài từ':p>=60?'Nghe được, cần chậm hơn':p>=50?'Vừa đủ qua, nói rõ từng từ hơn':'Chưa tới 50%, nghe lại rồi nói lại nhé';
 
+// Hai cách nói. "Nghe rồi nói theo": máy đọc mẫu, dứt lời là tới bạn, máy tự thu, nói xong tự chấm; chưa tới 50% thì tự đọc mẫu lại cho bạn nói lại, tối đa ba lần.
+// "Nói luôn": bỏ câu mẫu, thu ngay. Ai nghe và chấm thì hỏi thuCham (maynghe.js).
+// o: {vi nghĩa, rate v pack real cách đọc câu mẫu, mau tự phát câu mẫu (câu trong video), dung dừng nó lại trước khi thu, kia từ dễ lẫn, hide giấu câu mẫu để tự nhớ, onScore(kết quả), tiep() đạt từ 80% thì làm gì tiếp, chỉ gọi khi máy đang dẫn; 50 tới 79% thì đứng lại cho xem chữ nào chưa rõ}
 function sayBox(el,text,o={}){
-  const st={busy:'',res:null,az:null,url:'',blob:null,msg:'',live:'',typed:false,ses:null}; el.classList.add('saybox');
+  // busy: '' rảnh, mau: đang đọc mẫu, hear: đang thu, wait: đang chấm, tape: máy không chấm được, chỉ ghi âm. lan: đổi số là mọi việc đang chờ tự thôi
+  const st={busy:'',res:null,az:null,url:'',blob:null,msg:'',live:'',typed:false,ses:null,lan:0,hen:0,cho:0,nghe:'',dai:0}; el.classList.add('saybox');
+  const qua=()=>st.res&&(st.az?st.az.score:st.res.pct)>=QUACAU, nut=(d,ic,t,cls='',x='')=>`<button type="button" class="btn ${cls}" ${d} ${x}>${ico(ic)}<span>${t}</span></button>`;
+  const dong=(t,h,b,s='')=>`<div class="sbk" data-t="${t}" role="status">${h}<p${/dat|rot/.test(t)?' class="verdict"':''}><b>${b}</b>${s?`<span>${s}</span>`:''}</p></div>`, hinh=x=>`<i>${x}</i>`;
+  const khung=()=>{ const B=st.busy, r=st.res;
+    if(B==='mau') return dong('mau',hinh(ico('ear')),'Nghe câu mẫu','Dứt lời là tới bạn, máy tự thu.'); if(B==='hear') return dong('thu',hinh(ico('mic')),'Tới bạn, nói luôn!','Nói xong máy tự dừng.'); if(B==='wait') return dong('so',hinh('<span class="dots"><i></i><i></i><i></i></span>'),st.cho?'Đang mở bộ chấm giọng…':'Đang chấm…');
+    if(!r||B) return o.hide&&!r?'':'<p class="tip sbh">Nghe câu mẫu, dứt lời là máy tự thu giọng bạn. Từ 50% là qua.</p>'; if(st.az) return '';
+    return dong(qua()?'dat':'rot',`<span class="sbd" style="--p:${r.pct}"><b>${r.pct}<small>%</small></b></span>`,scoreWord(r.pct),`${r.ok}/${r.n} từ đúng.${!qua()&&st.nghe&&st.nghe.length<80?` Máy nghe thành “${esc(st.nghe)}”.`:''}`) };
   const draw=()=>{
-    if(!el.isConnected&&st.res) return; const az=azure.on(), h=st.busy==='hear', t=st.busy==='tape', kind=az?'azure':earKind();
+    if(!el.isConnected&&st.res) return; const az=azure.on(), B=st.busy, h=B==='hear', t=B==='tape', kind=az?'azure':earKind(), r=!B&&st.res, hen=st.hen?`hent`:'';
     const giau=o.hide&&!st.res; // đang giấu câu mẫu: câu tiếng Việt là đề bài, đứng trên, chữ đậm
-    el.innerHTML=`${giau&&o.vi?`<p class="vi debai">${esc(o.vi)}</p>`:''}<p class="en ${text.length>70?'long':''}">${giau?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res):plainWords(text)}</p>${o.vi&&!giau?`<p class="vi">${esc(o.vi)}</p>`:''}
-    <div class="pair"><button type="button" class="btn soft" data-model>${ico('play')}<span>${o.mau?'Nghe câu này':'Giọng mẫu'}</span></button><button type="button" class="btn soft" data-mine ${st.url?'':'disabled'}>${ico('play')}<span>Giọng của tôi</span></button>${st.url?`<button type="button" class="btn soft wide" data-both>${ico('redo')}<span>Nghe hai giọng liền nhau</span></button>`:''}</div>
-    <div class="mics"><button type="button" class="btn big mic ${h?'on':''}" data-mic aria-pressed="${h}">${ico(h?'stop':'mic')}<span>${h?'Đang nghe, bấm để dừng':st.res?'Nói lại':'Nói để chấm'}</span></button>${kind==='azure'||kind==='gem'||!hasTape?'':`<button type="button" class="btn line ${t?'on':''}" data-tape aria-pressed="${t}">${ico(t?'stop':'rec')}<span>${t?'Đang ghi, bấm để dừng':st.url?'Ghi lại':'Ghi âm giọng tôi'}</span></button>`}</div>
-    <p class="live" aria-live="polite">${esc(st.live)}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}
-    ${st.typed?`<form class="typed"><label>Đọc to câu trên, rồi gõ lại đúng những gì bạn vừa nói. Trên điện thoại: chọn bàn phím tiếng Anh rồi bấm micro của bàn phím.<textarea rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en"></textarea></label><button class="btn">Chấm</button></form>`:''}
-    <div class="out">${st.az?azureHTML(st.az):st.res?`<p class="verdict"><b>${st.res.ok}/${st.res.n} từ đúng.</b> ${scoreWord(st.res.pct)}.</p>${faultHTML(faults(st.res))}`:''}</div>`;
+    el.innerHTML=`${giau&&o.vi?`<p class="vi debai">${esc(o.vi)}</p>`:''}<p class="en ${text.length>70?'long':''}">${giau?`<button type="button" class="lk" data-show>Hiện câu mẫu</button>`:st.res?wordsHTML(st.res,'',{near:'chưa rõ'}):plainWords(text)}</p>${o.vi&&!giau?`<p class="vi">${esc(o.vi)}</p>`:''}
+    ${khung()}<p class="live" aria-live="polite">${esc(st.live)}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}<p class="maytai" hidden></p>
+    <div class="out">${st.az&&!B?azureHTML(st.az):r&&qua()?faultHTML(faults(r,2)):''}</div>
+    <div class="mics">${B==='mau'?nut('data-mic','mic','Nói luôn','big soft'):h?nut('data-mic','stop','Nói xong','big mic on','aria-pressed="true"'):B==='wait'?nut('disabled','mic','Đang chấm…','big'):giau?nut('data-mic','mic','Nói để chấm','big mic'):nut('data-theo',r?'redo':'play',r?qua()?'Nghe và nói lại':'Nghe lại rồi nói lại':'Nghe rồi nói theo',`${r&&qua()?'soft':'big'} ${hen}`,hen?`style="--hen:${st.hen}ms"`:'')}${B==='hear'||B==='mau'||B==='wait'||kind==='azure'||kind==='gem'||!hasTape||mayNghe.duoc()?'':nut('data-tape',t?'stop':'rec',t?'Đang ghi, bấm để dừng':st.url?'Ghi lại':'Ghi âm giọng tôi',`line ${t?'on':''}`,`aria-pressed="${t}"`)}</div>
+    ${B&&!t?'':`<div class="pair">${giau?'':nut('data-mic','mic','Nói luôn','soft')}${nut('data-model','play',o.mau?'Nghe câu này':'Giọng mẫu','soft')}${st.url?nut('data-mine','play','Giọng của tôi','soft')+nut('data-both','redo','Nghe hai giọng','soft'):''}</div>`}
+    ${st.typed?`<form class="typed"><label>Đọc to câu trên, rồi gõ lại đúng những gì bạn vừa nói. Trên điện thoại: chọn bàn phím tiếng Anh rồi bấm micro của bàn phím.<textarea rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en"></textarea></label><button class="btn">Chấm</button></form>`:''}`; veTai();
   };
-  const done=(res,az)=>{ st.res=res; st.az=az||null; st.busy=''; st.live=''; noteWords(res); addPt('say',az?az.score:res.pct); addWords(res.ok); if(res.pct>=90) dungSai(true); else if(res.pct<50) dungSai(false); draw(); o.onScore?.(res,az) };
-  const fail=c=>{ st.busy=''; st.live=''; if(c==='type'||c==='denied'||c==='lang') st.typed=true; st.msg=c==='type'?'':(EARMSG[c]||EARMSG.fail)(); if(c==='cancel') st.msg=''; draw() };
-  async function mic(){
-    if(st.busy==='hear') return st.ses?.stop(); if(st.busy) return; st.msg=''; st.live=''; st.typed=false;
-    if(azure.on()){ st.busy='hear'; const s=st.ses=record({auto:true,max:25000}); draw(); const r=await s.done; if(r.code!=='ok') return fail(r.code); setUrl(r); st.live='Azure đang chấm từng âm…'; st.busy='wait'; draw(); try{ const a=await azureScore(r.blob,text); done(a.res,a) }catch(e){ st.busy=''; st.live=''; st.msg=String(e?.message||e); draw() } return }
-    if(earKind()==='type') return fail('type');
-    const both=!isPhone&&hasTape&&ls.get('micok',0)&&earKind()!=='gem'; st.busy='hear'; const s=st.ses=hear({ref:text,line:true,onText:t=>{ st.live=t; const l=$('.live',el); if(l) l.textContent=t }}); let tp=null; if(both) tp=record({auto:false,max:60000}); draw();
-    const r=await s.done; if(tp){ await wait(150); tp.stop(); const q=await tp.done; if(q.code==='ok') setUrl(q) } if(r.blob) setUrl({blob:r.blob,url:URL.createObjectURL(r.blob)}); if(r.code!=='ok') return fail(r.code); done(matchWords(text,r.text));
+  const done=(res,az)=>{ st.res=res; st.az=az||null; st.busy=''; st.live=''; noteWords(res); addPt('say',az?az.score:res.pct); addWords(res.ok); if(res.pct>=90) dungSai(true); else if(res.pct<50) dungSai(false); draw(); o.onScore?.(res,az); return res };
+  const fail=c=>{ st.busy=''; st.live=''; if(c==='type'||c==='denied'||c==='lang') st.typed=true; st.msg=c==='type'||c==='cancel'?'':c==='auto'?'Tới bạn rồi: bấm Nói luôn rồi nói.':c==='chua'?'Bộ chấm giọng chưa tải xong. Bản thu vẫn nghe lại được, lát nữa nói lại để chấm.':(EARMSG[c]||EARMSG.fail)(); draw(); return c };
+  const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob }, song=()=>el.isConnected&&el.getClientRects().length>0&&!document.hidden;
+  // thôi mọi việc đang làm: câu mẫu, lượt thu, nút đang đếm lùi
+  const ngat=()=>{ st.lan++; st.hen=0; const s=st.ses; st.ses=null; if(st.busy==='hear'||st.busy==='wait') s?.cancel?.(); hush(); o.dung?.(); st.busy='' };
+  // thu một lượt rồi chấm. Trả kết quả, hoặc mã lỗi
+  async function thu(auto){
+    const n=st.lan; st.msg=''; st.live=''; st.typed=false; st.cho=0; st.nghe='';
+    if(azure.on()){ st.busy='hear'; const s=st.ses=record({auto:true,max:25000}); draw(); const r=await s.done; if(n!==st.lan) return 'cancel'; if(r.code!=='ok') return fail(r.code); setUrl(r); st.busy='wait'; draw(); try{ const a=await azureScore(r.blob,text); return n!==st.lan?'cancel':done(a.res,a) }catch(e){ st.busy=''; st.msg=String(e?.message||e); draw(); return 'fail' } }
+    if(earKind()==='type'&&!mayNghe.duoc()) return fail('type');
+    st.busy='hear'; const s=st.ses=thuCham(text,{dai:st.dai,kia:o.kia,auto,chu:t=>{ st.live=t; const l=$('.live',el); if(l) l.textContent=t },xong:()=>{ if(n===st.lan&&st.busy==='hear'){ st.busy='wait'; draw() } },cho:()=>{ st.cho=1; if(n===st.lan&&st.busy==='wait') draw() }}); draw();
+    const r=await s.done; if(n!==st.lan){ if(r.url) URL.revokeObjectURL(r.url); return 'cancel' } st.ses=null; if(r.url) setUrl(r); if(r.code!=='ok') return fail(r.code); st.nghe=r.text; return done(r.res);
   }
-  const setUrl=r=>{ if(st.url) URL.revokeObjectURL(st.url); st.url=r.url; st.blob=r.blob };
-  async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
   const mau=()=>o.mau?o.mau():say(text,{rate:o.rate,v:o.v,pack:o.pack,real:o.real}); // o.mau: tự phát câu mẫu (câu trong video), o.dung: dừng nó lại trước khi thu
-  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; if(!('model' in b.dataset||'both' in b.dataset)) o.dung?.();
-    if('model' in b.dataset) return talking?hush():mau(); if('mine' in b.dataset) return playUrl(st.url); if('both' in b.dataset){ if(await mau()) await playUrl(st.url); return }
-    if('mic' in b.dataset) return mic(); if('tape' in b.dataset) return rec(); if('show' in b.dataset){ o.hide=false; return draw() }
-    if(b.dataset.w){ const x=st.res.words[b.dataset.w]; return wordSheet(x.w,x.h,x.st) } if(b.dataset.pw!==undefined) return wordSheet(b.dataset.pw,b.dataset.h||'') };
+  // máy dẫn: đọc mẫu, tự thu, chấm; chưa qua thì làm lại
+  async function theo(){
+    ngat(); st.dan=true; const n=st.lan, con=()=>n===st.lan&&song(); let im=0; // dan: máy đang dẫn, phòng gọi thì câu sau cũng tự chạy
+    if(mayNghe.duoc()||earKind()==='gem'){ st.busy='mau'; draw(); const m=await xinMic(); if(!con()) return; if(m!=='ok') return fail(m==='none'||m==='cancel'?'fail':m) }
+    for(let k=0;k<3;k++){
+      st.msg=''; st.typed=false; st.busy='mau'; draw(); const t0=performance.now(), r=await mau(); if(!con()||st.busy!=='mau'||!r&&talking) return; if(r&&!o.mau) st.dai=performance.now()-t0; o.dung?.(); await wait(90); if(!con()) return;
+      const q=await thu(true); if(!con()) return; if(typeof q==='string'){ if(q!=='no-speech'||im++) return } else if(qua()){ if(!o.tiep||q.pct<80) return; await wait(1300); if(con()&&!st.busy&&!$('#sheet').open) o.tiep(); return }
+      if(k===2){ st.msg='Câu này khó thật. Bấm Giọng mẫu nghe thêm vài lần cho quen tai, hoặc để sau quay lại.'; return draw() }
+      st.hen=q==='no-speech'?1500:2400; draw(); await wait(st.hen); if(!con()||st.busy) return; st.hen=0;
+    }
+  }
+  const mic=()=>{ if(st.busy==='hear') return st.ses?.stop(); if(st.busy==='wait') return; ngat(); return thu(false) };
+  async function rec(){ if(st.busy==='tape') return st.ses?.stop(); if(st.busy) return; ngat(); st.busy='tape'; st.msg=''; const s=st.ses=record({auto:true}); draw(); const r=await s.done; st.busy=''; if(r.code!=='ok'){ st.msg=r.code==='cancel'?'':r.code==='denied'||r.code==='none'?EARMSG.denied():(EARMSG[r.code]||EARMSG.fail)(); return draw() } setUrl(r); draw(); await wait(isIOS?260:60); if(!st.busy&&!ear.cur&&el.isConnected) await playUrl(r.url) }
+  el.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+    if('theo' in d) return theo(); if('mic' in d) return mic(); if('tape' in d) return rec(); if('show' in d){ o.hide=false; return draw() }
+    const dang=talking; if(st.busy||st.hen){ ngat(); draw() } else if(!('model' in d||'both' in d)) o.dung?.();
+    if('model' in d) return dang?hush():mau(); if('mine' in d) return playUrl(st.url); if('both' in d){ if(await mau()) await playUrl(st.url); return }
+    if(d.w){ const x=st.res.words[d.w]; return wordSheet(x.w,x.h,x.st) } if(d.pw!==undefined) return wordSheet(d.pw,d.h||'') };
   el.onsubmit=e=>{ e.preventDefault(); e.stopPropagation(); const v=$('textarea',el).value; if(v.trim()){ st.typed=false; st.msg=''; done(matchWords(text,v)) } };
-  draw(); return {st,draw,mic,play:mau};
+  draw(); if(ls.get('may-mo')&&!mayNghe.san) mayNghe.mo(); return {st,draw,mic,theo,play:mau,ngat};
 }
 
 // ---- tờ giấy của một từ: phiên âm, khẩu hình từng âm, nghe chậm, nói thử ----
@@ -205,7 +231,7 @@ function wordSheet(raw,heard='',stt=''){
       if(b.dataset.ph){ const p=ph[b.dataset.ph]; hush(); mouthTo(m,SHAPE[p]); $('.dau',m).innerHTML=dauMieng(DAUPH[p]); $('#phtip',d).textContent=`/${p}/ ${PHTIP[p]||''}`; $$('.ph',d).forEach(x=>x.classList.toggle('on',x===b)); return }
       if('phim' in b.dataset){ hush(); return timThe($('.wph',d),phim,w,{may:canhNho,gon:true}).phat() }
       if('n1' in b.dataset){ canhNho.stop(); return say(w) } if('s' in b.dataset){ canhNho.stop(); return say(w,{rate:.62}) }
-      if('m' in b.dataset){ if(busy) return ses.stop(); const out=$('#wsay',d), sp=$('span',b); if(earKind()==='type'){ out.textContent=EARMSG.denied(); return } busy=true; b.classList.add('on'); sp.textContent='Đang nghe'; ses=hear({ref:w,line:true,wait:6000,quiet:1400}); const r=await ses.done; busy=false; b.classList.remove('on'); sp.textContent='Nói lại'; if(r.code==='cancel') return; if(r.code!=='ok'){ out.textContent=(EARMSG[r.code]||EARMSG.fail)(); return } const res=matchWords(w,r.text), ok=res.pct===100||!many&&wordsOf(r.text).some(x=>clean(x)===clean(w)||sameSound(x,w)); noteWords(ok&&!many?{words:[{w,st:'ok'}]}:res); out.className='live '+(ok?'good':'badt'); out.textContent=ok?'Đúng rồi, máy nghe ra ngay.':many?`Máy nghe thành “${r.text}”. Nói lại lần nữa.`:whyWord(w,r.text.split(' ')[0]).t } } });
+      if('m' in b.dataset){ if(busy) return ses.stop(); const out=$('#wsay',d), sp=$('span',b); if(earKind()==='type'&&!mayNghe.duoc()){ out.textContent=EARMSG.denied(); return } busy=true; b.classList.add('on'); sp.textContent='Đang nghe'; out.textContent=''; ses=thuCham(w,{kia:kiaCua(w),im:6000,xong:()=>{ sp.textContent='Đang chấm…' }}); const r=await ses.done; if(r.url) URL.revokeObjectURL(r.url); busy=false; b.classList.remove('on'); sp.textContent='Nói lại'; if(r.code==='cancel') return; if(r.code!=='ok'){ out.textContent=r.code==='chua'?'Bộ chấm giọng chưa tải xong, lát nữa nói lại nhé.':(EARMSG[r.code]||EARMSG.fail)(); return } const k=chamTu(w,r); noteWords(k.ok&&!many?{words:[{w,st:'ok'}]}:r.res); out.className='live '+(k.ok?'good':'badt'); out.textContent=k.t } } });
 }
 
 // ---- thử micro trước buổi đầu ----

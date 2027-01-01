@@ -4244,7 +4244,7 @@ Nói câu của bạn¦Say your sentence
 Giấu câu mẫu¦Hide the example
 Bí? Xem câu mẫu¦Stuck? See an example
 Nói to câu của bạn, rồi gõ lại đây.¦Say your sentence out loud, then type it here.
-Nghe câu mẫu¦Hear the example
+Nghe câu mẫu¦Listen to the model
 Hay lắm. Bạn vừa dùng thành ngữ này cho chuyện của mình.¦Great. You just used this idiom about your own life.
 Máy chưa nghe thấy “{}”. Nói lại chậm hơn một chút nhé.¦The app didn't catch “{}”. Try again a little more slowly.
 Shadowing phim này¦Shadow this film
@@ -4447,4 +4447,31 @@ Còn lượt xem cả phim không chữ. Lần sau mở lại là tới đó nga
 Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Bấm Giải thích thì gửi câu đó và hai câu ngay trước. Mổ xẻ phim thì gửi tên video và lời phụ đề của video đó. Đừng gửi khoá cho ai.¦The key stays on this device and goes only to Google. The app sends Google the public video link, never your study records. For a video on your device it sends only the sound, when you tap to make subtitles. Explain sends that line and the two before it. Taking a film apart sends the video's title and its subtitles. Never share your key.
 Phim khó thì mổ xẻ từng đoạn: Bara kể chuyện, giải nghĩa từng cụm, bạn nghe lại ba lần rồi đố tai. Mở một phim, bấm Mổ xẻ từng đoạn¦Tough film? Take it apart: Bara tells the story and explains the phrases, you listen three times, then take an ear quiz. Open a film and tap Take it apart
 Xoay ngang¦Landscape
+Nghe câu mẫu, dứt lời là máy tự thu giọng bạn. Từ 50% là qua.¦Listen to the model. When it ends, your recording starts by itself. 50% or more is a pass.
+Dứt lời là tới bạn, máy tự thu.¦When it ends it's your turn. Recording starts by itself.
+Nghe rồi nói theo¦Listen, then repeat
+Nghe và nói lại¦Listen and repeat
+Nghe hai giọng¦Hear both voices
+Vừa đủ qua, nói rõ từng từ hơn¦Just a pass, say each word more clearly
+Chưa tới 50%, nghe lại rồi nói lại nhé¦Not 50% yet, listen and say it again
+{}/{} từ đúng. Máy nghe thành “{}”.¦{}/{} words right. We heard “{}”.
+Tới bạn rồi: bấm Nói luôn rồi nói.¦Your turn: tap Speak now and talk.
+Bộ chấm giọng chưa tải xong. Bản thu vẫn nghe lại được, lát nữa nói lại để chấm.¦The voice checker is still downloading. You can play your recording now and try again later to be checked.
+Bộ chấm giọng chưa tải xong, lát nữa nói lại nhé.¦The voice checker is still downloading. Try again in a moment.
+Bộ chấm giọng chưa tải xong, lát nữa đọc lại nhé.¦The voice checker is still downloading. Try again in a moment.
+Câu này khó thật. Bấm Giọng mẫu nghe thêm vài lần cho quen tai, hoặc để sau quay lại.¦This one is hard. Tap Model voice a few more times to get used to it, or come back later.
+Gần đúng rồi, đọc rõ hơn chút nữa.¦Almost right. Say it a little more clearly.
+Chưa ra {}. {}¦Not quite: {}. {}
+Dứt lời là bạn đọc.¦When it ends, you read.
+Đọc luôn: {}¦Say it now: {}
+Máy đang thu, đọc xong tự dừng.¦Recording. It stops by itself when you finish.
+Đạt!¦Passed!
+Gần đúng, qua¦Close enough, passed
+Chưa đúng, nghe lại nhé¦Not right yet, listen again
+Đạt {}/{} từ.¦{} of {} words passed.
+Bấm một lần, máy dẫn từng từ: nghe mẫu, dứt lời là bạn đọc.¦One tap and the app leads you word by word: listen, then read.
+Bắt đầu đọc¦Start reading
+Đọc tiếp¦Keep reading
+Đọc lại {} từ chưa đạt¦Retry {} words
+Phần Nói: bấm một lần, nghe mẫu xong là máy tự thu, từ 50% mới qua. Từng từ đọc lẻ cũng được chấm chuẩn hơn hẳn.¦Speaking: tap once, and recording starts by itself when the model ends. 50% is a pass. Single words are checked much better too.
 `;
