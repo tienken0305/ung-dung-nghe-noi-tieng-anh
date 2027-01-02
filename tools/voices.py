@@ -7,6 +7,7 @@ Giọng: Kokoro-82M v1.0 (giấy phép Apache 2.0). Cách đọc từng từ: mi
   python tools/voices.py texts.json <kokoro-nhip.onnx> <voices.bin> <thư mục tạm> 0/3 [<thư mục parakeet>]   # thu phần 0 trong 3 phần, chạy lại thì chỉ thu câu mới
   python tools/voices.py texts.json - - <thư mục tạm> pack                                             # gói lại
 Chỉ thêm hay sửa vài gói (ví dụ gói mo): node tools/voice-text.js mo > texts.json, thu như trên, rồi thay chữ pack bằng chữ them.
+Chỉ thêm vài từ lẻ vào các gói w-…: để trong texts.json đúng những từ mới, thu như trên, rồi thay chữ pack bằng chữ noi. Chữ them viết lại cả gói nên sẽ mất từ cũ.
 Bước 'model' sửa hai chỗ: cho xem độ dài từng âm (để biết câu nằm ở đâu mà cắt) và cho đặt nhịp riêng từng âm. Nếu đọc chậm cả khoảng
 lặng hai đầu thì máy tự chèn tiếng "ờ" vào đó, nên chỉ phần chữ được đọc chậm lại: xem hàm timed() và cut() ở dưới.
 Có thư mục parakeet (bộ nhận giọng nói của sherpa-onnx) thì mỗi bản thu được nghe lại; nghe ra sai thì thu lại.
@@ -25,7 +26,7 @@ CAST = {
 }
 KBPS = {'': 48, 'word': 40, 'bai': 32} # bài nói từng ngày có hơn bốn nghìn câu, thu gọn hơn cho nhẹ
 # từ điển đọc sai hoặc có hai cách đọc: ghi rõ cách đọc (giọng Mỹ, giọng Anh)
-WORD = {'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
+WORD = {'ai':('ˌAˈI','ˌAˈI'),'live':('lˈɪv','lˈɪv'),'use':('jˈuz','jˈuːz'),'record':('ɹəkˈɔɹd','ɹɪkˈɔːd'),'object':('ˈɑbʤɛkt','ˈɒbʤɛkt'),'progress':('pɹˈɑɡɹˌɛs','pɹˈQɡɹɛs'),'presents':('pɹˈɛzᵊnts','pɹˈɛzᵊnts'),'address':('ˈædɹˌɛs','ədɹˈɛs'),'an':('ˈæn','ˈan'),'a':('ə','ə'),'the':('ðə','ðə'),'ms':('mˈɪz','mˈɪz'),'dr':('dˈɑktəɹ','dˈɒktə'),'hmm':('hˈʌm','hˈʌm'),
         'close':('klˈOs','klˈQs'),'houses':('hˈWzᵻz','hˈWzɪz'),'lives':('lˈɪvz','lˈɪvz'),'catch':('kˈæʧ','kˈaʧ'),'august':('ˈɔɡəst','ˈɔːɡəst'),'anna':('ˈænə','ˈanə'),"anna's":('ˈænəz','ˈanəz'),'hanoi':('hænˈY','hanˈY')}
 LEX = {'Los':('lˈɔs','lˈɒs'),'Angeles':('ˈænʤələs','ˈanʤəlɪz'),'Orleans':('ˈɔɹlɪnz','ɔːlˈiːnz'),'Uluru':('ˌuləɹˈu','ˌuːləɹˈuː'),'toque':('tˈuk','tˈuːk'),'respawn':('ɹˌispˈɔn','ɹˌiːspˈɔːn'),'mi':('mˈi','mˈiː'),'barista':('bəɹˈistə','bəɹˈiːstə'),'Fluentia':('fluˈɛnʃə','fluːˈɛnʃə'),'Bara':('bˈɑɹə','bˈɑːɹə'),'banh':('bˈɑn','bˈan'),'chung':('ʧˈʊŋ','ʧˈʊŋ'),'babies':('bˈAbiz','bˈAbiz'),'presentation':('pɹˌɛzᵊntˈAʃən','pɹˌɛzᵊntˈAʃən'),'wanting':('wˈɑntɪŋ','wˈɒntɪŋ'),'ninety':('nˈInti','nˈInti'),'drawing':('dɹˈɔɪŋ','dɹˈɔːɪŋ'),'typed':('tˈIpt','tˈIpt'),'Huy':('hwˈi','hwˈiː'),'Anna':('ˈænə','ˈanə'),"Anna's":('ˈænəz','ˈanəz'),'Tan':('tˈɑn','tˈan'),'Hanoi':('hænˈY','hanˈY')}
 import re
@@ -240,6 +241,20 @@ if __name__ == '__main__':
                 open(os.path.join(root, acc, p['id']+'.mp3'), 'wb').write(buf); idx[p['id']] = ' '.join(L); tot += len(buf)
             json.dump(idx, open(os.path.join(root, acc+'.json'), 'w'), separators=(',', ':'))
         print('gói xong', round(tot/1e6, 1), 'MB, từ thêm chưa thu', miss); sys.exit()
+    if mode == 'noi': # nối từ mới vào cuối gói w-… sẵn có, từ đã thu thì giữ nguyên
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio'); b36 = lambda n: np.base_repr(n, 36).lower()
+        for acc in CAST:
+            f = os.path.join(root, acc+'.json'); idx = json.load(open(f)); co = {x.split(':')[0] for k, x in idx.items() if k.startswith('w-') for x in x.split()}; them = miss = 0
+            for p in texts:
+                g = os.path.join(root, acc, p['id']+'.mp3'); L = idx[p['id']].split(); buf = open(g, 'rb').read(); assert p['id'].startswith('w-') and sum(int(x.split(':')[1], 36) for x in L) == len(buf), p['id']
+                for it in p['items']:
+                    h = b36(h32(it[0])); q = path((acc, it[0], it[1], it[2]))
+                    if h in co: continue
+                    if not os.path.exists(q): miss += 1; continue
+                    b = open(q, 'rb').read(); co.add(h); L.append(h+':'+b36(len(b))); buf += b; them += 1
+                idx[p['id']] = ' '.join(L); open(g, 'wb').write(buf)
+            json.dump(idx, open(f, 'w'), separators=(',', ':')); print(acc, 'nối thêm', them, 'từ, chưa thu', miss)
+        sys.exit()
     n, m = (int(x) for x in mode.split('/')) # chia việc cho nhiều tiến trình: 0/3, 1/3, 2/3
     todo = [j for i, j in enumerate(J) if i % m == n and not os.path.exists(path(j))]; G = g2p(); sp = Speaker(model, voices, 1); ear = Ear(sys.argv[6], G) if len(sys.argv) > 6 else None;
     if ear: ear.pre = {a: loud(sp.say(G[a]('The word is')[0].strip(), CAST[a]['w1'][0], .8)[0]) for a in CAST}

@@ -191,7 +191,7 @@ Mở từ trang Hôm nay, trang Nói hoặc từ Sổ từ vựng. Có 446 cụm
 2. Ở **Source** chọn **Deploy from a branch**. Ở **Branch** chọn `main`, thư mục `/ (root)`, bấm **Save**.
 3. Đợi vài phút rồi mở `https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/`. Trang vào thẳng ứng dụng.
 
-Một trang trên GitHub Pages chỉ chứa [tối đa 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Kho đang khoảng 620 MB (30/12/2026), phần lớn là phim và giọng đọc. Trước khi thêm nhiều phim, xem lại con số bằng `git ls-files -z | xargs -0 du -cb | tail -1`.
+Một trang trên GitHub Pages chỉ chứa [tối đa 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Kho đang khoảng 725 MB (2/1/2027), phần lớn là phim và giọng đọc. Trước khi thêm nhiều phim, xem lại con số bằng `git ls-files -z | xargs -0 du -cb | tail -1`.
 
 ## Ghim ra màn hình chính iPhone
 
