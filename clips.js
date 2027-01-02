@@ -1,11 +1,11 @@
 // Giọng thu sẵn: mọi câu và từ trong bài được thu một lần bằng giọng tự nhiên, gói theo từng bài thành file mp3 trong thư mục audio/.
 // audio/us.json và audio/uk.json: tên gói -> "mã câu:độ dài mã câu:độ dài …". Câu nằm ở đâu trong file = tổng độ dài các câu đứng trước.
 // audio/tn.json và audio/tn/: giọng Mỹ mới, lên xuống như người nói chuyện (tools/giong-moi.py). Câu nào có ở đó thì dùng bản này trước bản trong audio/us; hai mục lục có chung khuôn nên trộn làm một.
-// Gói v… và m… là tiếng thật của diễn viên trong phim, cắt đúng từng câu theo thứ tự trong phim.js; chỉ có một bản, để trong audio/us.
+// Gói v…, m… và p-… (phim một phút) là tiếng thật của người trong phim, cắt đúng từng câu theo thứ tự lời phim; chỉ có một bản, để trong audio/us.
 // Mục ">file:chỗ" nghĩa là các câu sau đó nằm ở file này, bắt đầu từ byte này: dùng khi giữa hai câu có khúc bỏ qua, khi câu nằm ở gói bù v0-them, và khi nhiều gói nằm chung một file (tools/gop.js).
 const clips = (()=>{
   const BASE=(FILE1?WEB:'')+'audio/', idx={}, packs=new Map(), A=new Audio(); A.preload='auto'; A.preservesPitch=A.webkitPreservesPitch=true;
-  const that=p=>/^[vm]\d/.test(p||''), giong=p=>that(p)||/^vh-(my|canada|khac-my|noi-my)(-2)?$/.test(p||'')?'us':/^vh-(anh|uc|khac-anh|noi-anh)(-2)?$/.test(p||'')?'uk':conf('accent'); let end=null, guard=0, woke=false;
+  const that=p=>/^(?:[vm]|p-)\d/.test(p||''), giong=p=>that(p)||/^vh-(my|canada|khac-my|noi-my)(-2)?$/.test(p||'')?'us':/^vh-(anh|uc|khac-anh|noi-anh)(-2)?$/.test(p||'')?'uk':conf('accent'); let end=null, guard=0, woke=false;
   const lay=ten=>fetch(BASE+ten+'.json').then(r=>{ if(!r.ok) throw 0; return r.json() });
   const index=acc=>idx[acc]??=Promise.all([acc==='us'?lay('tn').catch(()=>null):null,lay(acc)]).then(([tn,j])=>{ const at=new Map(), by={}; for(const [J,d] of [[tn||{},'tn/'],[j,acc+'/']]) for(const p in J){ const m=by[p]??=new Map(); m.L=[]; let f=d+p, o=0; for(const x of J[p].split(' ')){ const [h,l]=x.split(':'); if(h[0]==='>'){ f=d+h.slice(1); o=parseInt(l,36); continue } const c={p:f,o,n:parseInt(l,36)}; m.L.push(c); if(!m.has(h)) m.set(h,c); if(!at.has(h)) at.set(h,c); o+=c.n } } return {at,by} }).catch(()=>{ delete idx[acc]; return null });
   // tìm cả câu; một từ thì bỏ dấu câu rồi tìm; nhiều câu thì ghép từng câu lại
@@ -49,5 +49,5 @@ const clips = (()=>{
   // iPhone chỉ cho phát tiếng sau một cú bấm: cú bấm đầu tiên trong trang mở khoá máy phát này
   const QUIET='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA'+'gICA'.repeat(133);
   addEventListener('click',()=>{ if(woke||end) return; woke=true; A.src=QUIET; A.play()?.catch(e=>{ if(e?.name==='NotAllowedError') woke=false }); if(isIOS) try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch{} },true);
-  return {say,run,stop,ready,index,giong,tape,QUIET};
+  return {say,run,stop,ready,index,giong,that,tape,QUIET};
 })();

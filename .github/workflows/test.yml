@@ -19,7 +19,7 @@ jobs:
       run:
         working-directory: tests
     steps:
-      # Chỉ lấy lần lưu mới nhất; bỏ qua video/ và audio/ vì bài thử này không cần phim và giọng thu (thiếu file thì trang vẫn chạy)
+      # Chỉ lấy lần lưu mới nhất; bỏ qua video/, audio/ và may/ vì bài thử này không cần phim, giọng thu và tai nghe trên máy (thiếu file thì trang vẫn chạy)
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -29,6 +29,8 @@ jobs:
             !/video/
             !/audio/us/
             !/audio/uk/
+            !/audio/tn/
+            !/may/
 
       - uses: actions/setup-node@v4
         with:
