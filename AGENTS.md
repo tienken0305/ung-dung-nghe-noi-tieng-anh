@@ -18,7 +18,7 @@ Fluentia là app học nghe, nói tiếng Anh kèm 1-1 cho người Việt mới
 | Thư mục | Vai trò |
 |---|---|
 | gốc repo | Toàn bộ mã của app. GitHub Pages phục vụ thẳng từ đây, nên `index.html` và `.nojekyll` phải nằm yên ở gốc |
-| `audio/` | 1.300 file, 350 MB: câu và từ thu sẵn, tiếng phim, nhạc nền (`audio/mo/`) |
+| `audio/` | 1.313 file, 351 MB: câu và từ thu sẵn, tiếng phim, nhạc nền (`audio/mo/`) |
 | `video/` | 625 file, 349 MB: phim VOA đã cắt (`.mp4`) và ảnh |
 | `img/`, `canh/`, `icons/` | Ảnh minh hoạ; ảnh theo mùa và sticker; biểu tượng app |
 | `may/` | Bộ nhận giọng nói chạy ngay trên điện thoại, chấm nói không cần khoá |
@@ -129,25 +129,29 @@ File người học đã xuất, kể cả file cũ tên `mo-mieng-….json`, ph
 
 - `audio/<tn|us|uk>/<gói>.mp3` là nhiều bản thu nối liền nhau. `audio/<tn|us|uk>.json` là mục lục: `"gói":"mã:độ-dài mã:độ-dài …"`, số ghi ở hệ 36, đúng thứ tự trong file. App chỉ tải đúng khúc cần phát, nên đổi file mp3 mà không làm lại mục lục là phát sai câu.
 - Mã tính từ nguyên văn câu (`hid()` trong `teacher.js`). Sửa một chữ hay một dấu trong câu là câu đó mất bản thu, phải thu lại.
-- Mục `>file:chỗ` nghĩa là các câu đứng sau nằm ở file đó, từ byte đó. 79 file `audio/us/v…-them.mp3` không đứng tên trong mục lục nhưng được trỏ tới bằng cách này. Đừng tưởng thừa mà xoá.
+- Mục `>file:chỗ` nghĩa là các câu đứng sau nằm ở file đó, từ byte đó. 92 file `audio/us/…-them.mp3` (79 của phim VOA, 13 của phim một phút) không đứng tên trong mục lục nhưng được trỏ tới bằng cách này. Đừng tưởng thừa mà xoá.
 - Giọng Mỹ tìm trong `tn` (giọng mới, tự nhiên) rồi tới `us`. Giọng Anh tìm trong `uk`, thiếu thì dùng giọng Anh loại hay của máy hoặc bản giọng Mỹ. Không có bản thu nào mới tới giọng Gemini, Claude, Azure hay giọng của máy.
 - Gói `v<số>…` (phim VOA) và `p-<số>` (phim một phút) là tiếng người thật, khớp từng mốc giây với hình. Không thay bằng giọng máy, không nén lại, không đặt tên gói giọng máy theo kiểu này.
 - Mọi bản thu là mp3 mono 24 kHz, tốc độ cố định, bắt đầu đúng ở một khung mp3. Tiếng phim phải giữ 48 kbps vì `clips.tape()` (Nghe lặp, Shadowing) tính giờ theo số byte.
 - Thu thêm câu thì theo mục "Thu lại giọng đọc sau khi sửa câu" trong README. Ba chỗ dễ làm hỏng: `giong-moi.py goi` viết lại cả `tn.json` nên phải đưa đủ danh sách câu; `voices.py … them` viết đè cả gói; chỉ thêm vài từ lẻ thì dùng `noi`.
+
+### Cắt câu trong phim
+
+Áp dụng cho mọi chỗ phát riêng một câu: phòng xem phim, Nói theo, Shadowing, Phản xạ, Kho cụm từ, Ô tìm.
+
+- Trong `phim.js` và `phimphut.js`, `a` và `b` là giây bắt đầu và kết thúc của câu. Cạnh câu có chỗ nghỉ thì mốc đã chừa sẵn chừng 0,2 giây lặng; hai câu nói liền thì `b` của câu trước bằng đúng `a` của câu sau.
+- Phát một câu của phim có sẵn thì lấy hai mép từ `khitCau()` ở `canh.js`, đừng tự cộng thêm giây. Lỗi dính chữ của câu sau (như "so") là do từng phòng tự cộng 0,05 tới 0,12 giây.
+- Câu dài được `catcau.js` cắt thành cụm để hiện chữ. Nút nào phát tiếng thì phải đi trọn câu bằng `tronCau()`, hoặc ít nhất trọn một dòng phụ đề gốc bằng `denThat()`. Không cắt tiếng ở đầu cụm có cờ `u`: giờ ở đó chỉ là ước chừng, lệch trung bình 0,4 giây.
+- Máy nào cũng dừng trễ một chút. App tự đo rồi bấm dừng sớm lên: `mm-tre-may` cho phim có sẵn, `mm-tre-yt` cho YouTube. Đừng bù thêm bằng tay.
+- Một câu còn thừa hay thiếu chữ thì dời đúng mép đó bằng `tools/phim/mep/doi-mep.py`, lệnh này sửa luôn bản thu. Đừng chạy lại `mep.py` cho cả phim: ngày 2/1/2027 hơn 400 mép đã được đặt lại sau bước đó, chạy lại là mất.
 
 ### Repo công khai
 
 - Không đưa lên: khoá API, `.env`, file sao lưu của người học, `mo-mieng.html`, `node_modules/`. `.gitignore` đã chặn các tên quen thuộc, nhưng vẫn phải xem lại `git status` trước khi commit.
 - Chỉ phim VOA (phạm vi công cộng) được lưu thành file. Video YouTube thì nhúng, không chép hình hay lời của họ vào repo, không đặt lớp nào đè lên khung phát.
 
-## 4. Lỗi nhỏ đã biết, chưa sửa
+## 4. Lỗi đã biết, chưa sửa
 
-**Đang nghe từng câu, dùng "Nói theo" xong thì lần bấm Phát đầu tiên dừng lại ngay, phụ đề đứng yên ở câu cũ.**
+Tới 2/1/2027 không còn lỗi nào đã biết mà chưa sửa.
 
-- **Ở đâu:** `player.js`, hàm `soat()`, dòng 103 đến 106, nhánh `if(me.mot)`.
-- **Làm lại lỗi:** mở một video YouTube đang có phụ đề của app, bật "Từng câu". Nghe hết một câu, video dừng. Bấm "Nói theo", nghe câu mẫu, đóng tờ đó lại rồi bấm Phát.
-- **Biểu hiện:** video nhúc nhích chưa tới nửa giây rồi dừng, phụ đề vẫn là câu vừa nghe. Bấm Phát lần nữa thì chạy tiếp bình thường. Khi thử: câu một dừng ở giây 4,9; bấm Phát lần đầu dừng ở giây 5,0 thay vì chạy tới hết câu hai ở giây 9,3.
-- **Nguyên nhân:** `me.nk` là số thứ tự của câu sắp phải dừng. Lúc phát câu mẫu, `toi()` lùi `me.nk` về câu đó. Hết câu mẫu, nhánh `me.mot` dừng video nhưng không đẩy `me.nk` sang câu sau như nhánh nghe từng câu ở dòng 106, nên lần phát kế tiếp lại gặp đúng điểm dừng cũ.
-- **Mức độ:** nhẹ, không mất dữ liệu, không lỗi JS. Không liên quan tới gói audio hay Chế độ tập trung.
-- **Hướng sửa:** ở nhánh `me.mot`, ngay sau `dung(m.b);` thêm `me.nk=cauToi(m.b);`. Đã thử trên một bản sao ngoài repo: hết lỗi, `node phude.js khoa lam cau khit` và `node moxe.js bai` đều đạt. Chưa đưa vào app.
-- **Khi sửa:** thêm chuỗi bấm ở trên vào bài `khit` của `tests/phude.js`. Bài đó hiện không thấy lỗi vì nó tắt rồi bật lại "Từng câu" sau khi đóng tờ "Nói theo". Nhớ thử cả nút nghe trong tờ "Giải thích", vì chỗ đó cũng gọi `motCau()`.
+Lỗi từng ghi ở đây (đang nghe từng câu, dùng "Nói theo" xong thì lần bấm Phát đầu tiên dừng lại ngay) đã sửa ngày 2/1/2027 trong `soat()` của `player.js`. Bài `khit` của `tests/phude.js` giữ chỗ này, thử cả tờ "Nói theo" lẫn tờ "Giải thích".

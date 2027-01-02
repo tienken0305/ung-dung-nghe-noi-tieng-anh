@@ -122,7 +122,7 @@ ROOMS.shadowing={open(root,arg){
   const soGiong=async(q,toi)=>{ const m=await mau(q); if(!m) return null; const r=nhip.so(m,toi,q.t.split(/\s+/),q.w||q.t.split(/\s+/).map((_,k,A)=>(q.b-q.a)*k/A.length),q.b-q.a); return !r||r.im?r:{r,g:nhip.cham(r),mau:m,toi} };
   // tu: bắt đầu từ bước nào. Micro mở trong quãng nghỉ trước bước "nói thật", nên tới lượt bạn là thu được liền
   const chay=async(tu=0)=>{ ngat(); boKq(); giuMan(); veDau(); const n=lan, q=P[i], cung=()=>song()&&n===lan&&b===1; mau(q).catch(()=>{});
-    for(s=tu;s<3;s++){ if(s===2){ viec='chay'; ve(); await moMic(); if(!cung()) return } viec='chay'; ve(); const r=await canh.play(Math.max(0,q.a-.08),q.b+(s===2?.08:.12),{rate:s===1?.8:1,tick:chayChu($('.chu1',d),q)}); if(!cung()) return; if(!r){ viec=''; ve(); if(r===null) mat(); return } if(s<2){ if(s===1) moMic(); await wait(s?350:600); if(!cung()) return } }
+    for(s=tu;s<3;s++){ if(s===2){ viec='chay'; ve(); await moMic(); if(!cung()) return } viec='chay'; ve(); const r=await canh.play(...khitCau(key,q.a,q.b),{rate:s===1?.8:1,tick:chayChu($('.chu1',d),q)}); if(!cung()) return; if(!r){ viec=''; ve(); if(r===null) mat(); return } if(s<2){ if(s===1) moMic(); await wait(s?350:600); if(!cung()) return } }
     if(tu===3){ s=3; viec='thu'; noiRoi=false; await moMic(); if(!cung()) return } thu() };
 
   // ---- tới bạn: máy tự thu, nói xong tự dừng, tự chấm ----
@@ -144,10 +144,10 @@ ROOMS.shadowing={open(root,arg){
 
   // ---- lượt 3: phản xạ. Câu ngay trước trong phim là câu gợi; giấu chữ Anh, chỉ còn nghĩa tiếng Việt ----
   function hoiCua(q){ const j=ca.indexOf(q.L[0])-1; if(j<0) return null; let k=j; while(k>0&&ca[k-1].who===ca[j].who&&ca[k].a-ca[k-1].b<1.2&&ca[j].b-ca[k-1].a<6) k--; const H=ca.slice(k,j+1); return {a:H[0].a,b:H.at(-1).b,who:H[0].who,t:H.map(y=>y.t).join(' ')} }
-  const hoi=async()=>{ ngat(); boKq(); giuMan(); veDau(); const n=lan, q=P[i], h=hoiCua(q), cung=()=>song()&&n===lan&&b===2; s=0; viec='chay'; ve(); mau(q).catch(()=>{}); canh.toi(h?h.a:q.a); await Promise.all([moMic(),wait(h?400:1500)]); if(!cung()) return;
-    if(h){ const r=await canh.play(Math.max(0,h.a-.08),h.b+.1); if(!cung()) return; if(!r){ viec=''; ve(); if(r===null) mat(); return } } thu() };
+  const hoi=async()=>{ ngat(); boKq(); giuMan(); veDau(); const n=lan, q=P[i], h=hoiCua(q), cung=()=>song()&&n===lan&&b===2; s=0; viec='chay'; ve(); mau(q).catch(()=>{}); canh.toi(khitCau(key,...(h?[h.a,h.b]:[q.a,q.b]))[0]); await Promise.all([moMic(),wait(h?400:1500)]); if(!cung()) return;
+    if(h){ const r=await canh.play(...khitCau(key,h.a,h.b)); if(!cung()) return; if(!r){ viec=''; ve(); if(r===null) mat(); return } } thu() };
   // nói xong thì phim nói câu thật để so, rồi mới đi tiếp
-  const phimThat=async(n,ms,f)=>{ const q=P[i], cung=()=>song()&&n===lan; ve(); await wait(isIOS?320:140); if(!cung()) return; const r=await canh.play(Math.max(0,q.a-.06),q.b+.12); if(!cung()) return; if(r===null) mat(); if(!kqua?.tay&&kqua?.t<BONGQUA&&hong>=3){ viec='kho'; return ve() } henDi(Math.max(1400,ms-900),f) };
+  const phimThat=async(n,ms,f)=>{ const q=P[i], cung=()=>song()&&n===lan; ve(); await wait(isIOS?320:140); if(!cung()) return; const r=await canh.play(...khitCau(key,q.a,q.b)); if(!cung()) return; if(r===null) mat(); if(!kqua?.tay&&kqua?.t<BONGQUA&&hong>=3){ viec='kho'; return ve() } henDi(Math.max(1400,ms-900),f) };
 
   // ---- hết một lượt ----
   const hetLuot=()=>{ boKq(); viec='het'; hen=0; luu(); ghiCho(); const du=LT[b].roi.size===P.length; if(du&&b===1) loLen('mlem'); if(du&&b===1) henDi(6000,()=>vaoLuot(2)); else ve() };
@@ -188,12 +188,12 @@ ROOMS.shadowing={open(root,arg){
   const xong=()=>{ ngat(); thoi(); canh.close(); boSan(); ls.set('bong-cho',null); const p=luu(), R=px.filter(v=>v?.[1]!=null).map(v=>v[1]), yeu=kq.filter(v=>v!==undefined&&v<BONGQUA).length;
     finish(el,{diem:p||100,title:p?`Đạt ${p}%`:'Xong một cảnh',line:esc(p?`${vs(p,'bong').trim()}${R.length?` Bật ra sau ${num1(avg(R))} giây.`:''}${yeu?` Còn ${yeu} câu chưa tới ${BONGQUA}%, nằm ở đầu danh sách.`:''}`.trim()||loiGiong(p)+'.':'Miệng đã chạy theo người ta cả cảnh rồi.'),
       extra:`${phimBox(key,'nho')}<ul class="phr">${P.map((q,k)=>[q,k]).sort((y,z)=>(kq[y[1]]??999)-(kq[z[1]]??999)).map(([q,k])=>`<li><span><b lang="en">${esc(q.t)}</b><small>${esc(q.vi||'')}</small></span>${kq[k]!==undefined?`<span class="mn ${kq[k]>=75?'tot':''}">${kq[k]}%</span>`:''}<button type="button" class="ib" data-act="cau" data-i="${k}" aria-label="Nghe câu này">${ico('play')}</button></li>`).join('')}</ul><div class="btns">${yeu?nut('lainoi','mic',`Nói lại ${yeu} câu đó`,'soft'):''}${c+1<C.length?`<a class="btn line" href="#shadowing-${key}.${c+2}">Cảnh tiếp theo</a>`:''}<a class="btn line" href="#shadowing">Chọn cảnh khác</a></div>`});
-    canh.open($('.end .phim',el),key,hinhCho(ca)); acts(root,{cau:z=>{ canh.stop(); const q=P[z.dataset.i]; canh.play(q.a,q.b) },phat:()=>{ if(canh.on()) return canh.stop(); canh.play(a0,b1) },lainoi:()=>{ ls.set('bong-cho',{v:2,ma,d:TODAY,b:1,i:kq.findIndex(v=>v<BONGQUA),kq,px,r1:kq.map((v,k)=>v>=BONGQUA?k:-1).filter(k=>k>=0),r2:[...LT[2].roi]}); route() }}) };
+    canh.open($('.end .phim',el),key,hinhCho(ca)); acts(root,{cau:z=>{ canh.stop(); const q=P[z.dataset.i]; canh.play(...khitCau(key,q.a,q.b)) },phat:()=>{ if(canh.on()) return canh.stop(); canh.play(a0,b1) },lainoi:()=>{ ls.set('bong-cho',{v:2,ma,d:TODAY,b:1,i:kq.findIndex(v=>v<BONGQUA),kq,px,r1:kq.map((v,k)=>v>=BONGQUA?k:-1).filter(k=>k>=0),r2:[...LT[2].roi]}); route() }}) };
   const sangLong=()=>{ ngat(); boKq(); boSan(); b=3; viec=''; luu(); ghiCho(); buoc(); ve3(); scrollTo(0,0) };
   // mọi nút khởi động đều đi qua đây: mở khoá khung phim và xin micro ngay trong cú bấm
   const bam=f=>{ noiLai=false; ngat(); canh.khoi(); xin(f) }, di=()=>{ const k=viec==='kho'?0:s>=3?2:s; hong=im=0; bam(()=>b===2?hoi():chay(k)) };
   function dung(){ ngat(); boSan(); thoi(); viec=''; b===3?ve3():ve() }
-  acts(root,{phat:()=>{ if(viec==='long') return; if(viec==='ban') return xemBan(); if(b===0) return viec?dung():bat(); if(b===3){ if(canh.on()) return canh.stop(); canh.open(box,key,a0); return canh.play(a0,b1) } if(K1()){ giu(); return canh.play(P[i].a,P[i].b) } if(viec==='het') return; viec===''||viec==='im'?di():dung() },
+  acts(root,{phat:()=>{ if(viec==='long') return; if(viec==='ban') return xemBan(); if(b===0) return viec?dung():bat(); if(b===3){ if(canh.on()) return canh.stop(); canh.open(box,key,a0); return canh.play(a0,b1) } if(K1()){ giu(); return canh.play(...khitCau(key,P[i].a,P[i].b)) } if(viec==='het') return; viec===''||viec==='im'?di():dung() },
     bat:()=>bat(), vao:()=>bam(()=>vaoLuot(1)), khong:()=>{ lan++; tay=true; boSan(); sauXin() }, dung, di, cau:()=>viec==='thu'?luot?.stop():viec===''?di():0, buoc:z=>{ hong=0; const k=+z.dataset.k; bam(()=>chay(k)) }, toicau:z=>{ i=+z.dataset.k; hong=im=0; bam(lam) },
     tiep, lai:()=>bam(()=>b===2?hoi():chay(3)), nghelai:()=>bam(()=>b===2?hoi():chay(1)), desau:()=>{ const h=LT[b].hoan; h[i]=(h[i]||0)+1; tiep() }, lam:()=>{ LT[b].hoan={}; bam(()=>vaoLuot(b)) }, sang2:()=>bam(()=>vaoLuot(2)), sang3:sangLong,
     hai:()=>phatHai(), tu:z=>phatHai(+z.dataset.k), toi:()=>{ if(kqua){ giu(); playUrl(kqua.url) } }, vai:z=>{ vai=z.dataset.w; ve3() }, doi:()=>{ if(long?.url) URL.revokeObjectURL(long.url); long=null; ve3() }, long:longTieng, ban:xemBan, xong});

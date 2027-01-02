@@ -51,7 +51,12 @@ const catCau = (()=>{
     let conN=x.n; const cum=String(x.n||'').split(':')[0].toLowerCase().trim(), R=C.map(([e,v],k)=>{ const en=W.slice(...e).join(' '), o={...x,a:!k?x.a:that?+(x.a+x.w[e[0]]).toFixed(2):giay(moc[e[0]][0]),b:k===C.length-1?x.b:that?+(x.a+x.w[e[1]]-.06).toFixed(2):giay(moc[e[1]-1][1]),t:en,vi:V.slice(...v).join(' ')}; delete o.n; delete o.w; if(k&&!that) o.u=1; if(conN&&(k===C.length-1||en.toLowerCase().includes(cum.split(/\s+/)[0]||'\n'))){ o.n=conN; conN='' } return o });
     for(let k=1;k<R.length;k++) R[k-1].b=Math.min(R[k-1].b,+(R[k].a-.02).toFixed(2)); nho.set(x,{kh,R}); return R };
 })();
-// Mấy cụm liền nhau của cùng một câu với cụm thứ k, trả về [đầu, cuối]: nối tới chỗ có dấu chấm, hỏi, than, nghỉ quá lâu hoặc đổi người nói; cả câu nhiều nhất chừng 45 từ
-const caCau = (L,k)=>{ const dai=x=>x.t.split(/\s+/).length, noi=i=>i>=0&&i<L.length-1&&!/[.?!…]["”'’)\]]*$/.test(L[i].t)&&L[i+1].a-L[i].b<1.5&&L[i].who===L[i+1].who; let i=k, j=k, n=dai(L[k]); while(noi(i-1)&&n+dai(L[i-1])<=45) n+=dai(L[--i]); while(noi(j)&&n+dai(L[j+1])<=45) n+=dai(L[++j]); return [i,j] };
+// Cả câu chứa cụm thứ k, trả về [cụm đầu, cụm cuối]: nối tới chỗ có dấu chấm, hỏi, than, nghỉ quá lâu hoặc đổi người nói. Lời thiếu dấu chấm, dài quá 45 từ, thì chia đều. Lúc nào cũng tính từ đầu lời, nên đứng ở cụm nào của câu cũng ra đúng một câu đó
+const caCau = (L,k)=>{ const dai=x=>x.t.split(/\s+/).length, noi=i=>i>=0&&i<L.length-1&&!/[.?!…]["”'’)\]]*$/.test(L[i].t)&&L[i+1].a-L[i].b<1.5&&L[i].who===L[i+1].who; let i=k, j=k, tong=dai(L[k]), n=0; while(noi(i-1)) tong+=dai(L[--i]); while(noi(j)) tong+=dai(L[++j]);
+  if(tong>45){ const vua=tong/Math.ceil(tong/45); for(let q=i;q<j;q++){ n+=dai(L[q]); if(n+dai(L[q+1])/2<vua) continue; if(q>=k) return [i,q]; i=q+1; n=0 } } return [i,j] };
+// Đầu cụm nào chỉ là giờ ước chừng (u) thì không cắt tiếng ở đó: đo với phim có giờ từng từ thì giờ ước lệch trung bình 0,4 giây, cắt là cụt chữ hoặc dính chữ bên cạnh. denThat: nới khúc cụm i..j ra tới hai chỗ có giờ thật, tức là trọn dòng phụ đề gốc
+const denThat = (L,i,j)=>{ while(L[i].u) i--; while(L[j+1]?.u) j++; return [i,j] };
+// Khúc để phát trọn câu có cụm thứ k: Lặp câu, Từng câu, Câu trước, Nghe lại, Câu sau. Hai câu nằm chung một dòng phụ đề mà không biết giờ thật ở giữa thì đi cùng nhau
+const tronCau = (L,k)=>{ let [i,j]=caCau(L,k); while(L[i].u) i=caCau(L,i-1)[0]; while(L[j+1]?.u) j=caCau(L,j+1)[1]; return [i,j] };
 // ghép các cụm từ i tới j thành một câu. Mấy cụm dùng chung một câu chữ Việt thì chỉ lấy một lần
 const ghepCum = (L,i,j)=>{ const M=L.slice(i,j+1); return {a:M[0].a,b:M.at(-1).b,t:M.map(x=>x.t).join(' '),vi:M.map(x=>x.vi||'').filter((v,q,A)=>v&&v!==A[q-1]).join(' ')} };

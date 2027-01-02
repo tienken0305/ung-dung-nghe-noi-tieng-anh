@@ -38,6 +38,20 @@ Tạo một thư mục trống rồi đứng trong đó mà chạy. Đặt `MO_H
 | 7b | `goi.py <kho> goc.json c.json us-goc.json` | Gom lượt chép, ghi `phim.js`, `audio/us.json` và các gói bù |
 | 8 | `soat-tieng.py <kho>` | So hình sóng: tiếng của từng câu có đúng là câu đó trong phim không |
 
+### Dời một mép cho đúng
+
+Nghe thấy một câu còn thừa hay thiếu chữ thì chỉ sửa đúng chỗ đó, không chạy lại cả bảng trên:
+
+```
+python tools/phim/mep/doi-mep.py <kho> v1-17 33 103.115        # hai câu nói liền: câu 32 hết và câu 33 bắt đầu ở giây 103,115
+python tools/phim/mep/doi-mep.py <kho> v1-32 55 cuoi=209.87    # cạnh câu là quãng trống: chỉ dời mép cuối của câu 55
+python tools/phim/mep/doi-mep.py <kho> v2-3 35 dau=144.33 144.36    # chỉ dời mép đầu; số cuối là giây mở miệng nói chữ đầu
+```
+
+Câu đếm từ 0. Lệnh sửa mốc giờ trong `phim.js` (hoặc `phimphut.js`), nén lại tiếng của đúng những câu đó và sửa mục lục `audio/us.json`. Chỉ cần `ffmpeg`. Xong thì chạy `node build.js`, rồi trong `tests/`: `node rooms3.js phim`, `node audio.js file`.
+
+Giờ từng từ do máy nghe ra hay bị trễ, nên bước 4 (`mep.py`) từng đặt nhiều mép lấn vào chữ đầu của câu sau. Ngày 2/1/2027 đã đặt lại 396 chỗ nối giữa hai câu và 56 mép cạnh quãng trống. Chạy lại bước 4 là mất các chỗ này.
+
 `cum.js` trỏ tới câu phim bằng số thứ tự (`p:'v1-20.40'`), nên nối hay bỏ câu thì phải đổi số theo. `node tests/kho.js phim` bắt được chỗ trỏ sai.
 
 ## Phim một phút (`phut/`)

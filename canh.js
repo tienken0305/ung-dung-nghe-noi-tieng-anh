@@ -9,8 +9,8 @@ const canhNguon = (()=>{
 })();
 // một máy chiếu phim, mỗi máy giữ một khung hình. canh: máy của các phòng luyện; canhNho: máy riêng của tờ xem từ, không đụng tới phim đang mở trong phòng
 const mayChieu = ()=>{
-  const nguon=canhNguon; let v=null, xong=null, raf=0, hen=0, khoa='', cam0=[];
-  const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); v?.pause(); if(cam0.length&&v) v.muted=false; cam0=[]; v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
+  const nguon=canhNguon; let v=null, xong=null, raf=0, hen=0, dich=0, khoa='', cam0=[];
+  const het=r=>{ const f=xong; if(!f) return; xong=null; cancelAnimationFrame(raf); clearTimeout(hen); clearTimeout(dich); v?.pause(); if(cam0.length&&v) v.muted=false; cam0=[]; v?.parentElement?.classList.remove('chay'); f(r); tell('phim') };
   const stop=()=>het(false), toi=t=>{ if(v&&!xong) try{ v.currentTime=t }catch{} };
   function close(){ stop(); if(v){ v.removeAttribute('src'); v.load(); v.remove(); v=null } khoa='' }
   // giu: sang phim khác mà vẫn dùng khung hình cũ, vì iPhone chỉ cho khung nào đã được bấm phát một lần tự chạy tiếp
@@ -20,12 +20,17 @@ const mayChieu = ()=>{
   function nap(k,t){ const u=nguon(k), my=v, con=()=>v===my&&khoa===k; if(typeof u==='string') v.src=u+'#t='+t.toFixed(2); else u.then(u=>{ if(con()) v.src=u+'#t='+t.toFixed(2) }).catch(()=>{ if(con()) het(null) }) }
   // chỉ lấy hình, tắt tiếng: nơi gọi tự kéo hình chạy theo tiếng của mình
   function cam(box,k,t){ open(box,k,t); if(v){ v.muted=true; v.setAttribute('muted','') } return v }
+  // Bấm dừng rồi mà loa còn phát nốt một chút, nên bấm sớm hơn đúng chừng đó (tre, giây). Mỗi lần dừng thì xem phim đứng lại thật ở đâu, lệch bao nhiêu thì lần sau chỉnh bấy nhiêu, riêng cho từng máy
+  const treMay=()=>clamp(+ls.get('tre-may',.03)||.03,.01,.12), doTre=(my,b,rate)=>{ const l=performance.now(); my.addEventListener('pause',()=>{ const x=(my.currentTime-b)/rate; if(v!==my||xong||document.hidden||performance.now()-l>500||Math.abs(x)>.2) return; const t=clamp(treMay()+(x+.01)*.5,.01,.12); if(Math.abs(t-treMay())>.002) ls.set('tre-may',+t.toFixed(3)) },{once:true}) };
   // phát từ giây a tới giây b. true: phát hết, false: bị ngắt, null: không phát được. im: [[giây đầu, giây cuối], …] những khúc tắt tiếng để bạn lồng tiếng vào
   function play(a,b,{rate=1,tick,im=[]}={}){
     stop(); if(!v) return Promise.resolve(null); if(talking) hush();
     return new Promise(ok=>{ const my=v; xong=ok; cam0=im; const cua=()=>xong===ok&&v===my; clearTimeout(hen); hen=setTimeout(()=>{ if(cua()&&my.readyState<3) het(null) },20000); my.parentElement.classList.add('chay');
-      const xem=()=>{ if(!cua()) return; const t=my.currentTime; if(t>=b-.03||my.ended) return het(true); if(im.length) my.muted=im.some(([x,y])=>t>=x-.03&&t<y); tick?.(t); raf=requestAnimationFrame(xem) };
-      const di=()=>{ if(!cua()) return; my.playbackRate=rate; if(Math.abs(my.currentTime-a)>.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(e?.name==='NotAllowedError'?false:null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-.03) het(true) }; xem(); tell('phim') } };
+      // xem giờ theo từng khung hình; sắp tới nơi thì hẹn giờ cho đúng chỗ, vì một khung hình dài tới 16 hay 33 phần nghìn giây
+      const tre=treMay(), dung=()=>{ if(!my.ended) doTre(my,b,rate); het(true) };
+      const xem=()=>{ if(!cua()) return; const t=my.currentTime, con=(b-t)/rate-tre; if(con<=.003||my.ended) return dung(); if(con<.05){ clearTimeout(dich); dich=setTimeout(()=>{ if(cua()) dung() },con*1000) } if(im.length) my.muted=im.some(([x,y])=>t>=x-.03&&t<y); tick?.(t); raf=requestAnimationFrame(xem) };
+      // đang đứng trễ hơn đầu câu thì phải tua lại, kẻo mất chữ đầu; đứng sớm hơn một chút thì khỏi
+      const di=()=>{ if(!cua()) return; my.playbackRate=rate; const x=my.currentTime-a; if(x>.02||x<-.04) my.currentTime=a; const p=my.play(); p?.catch?.(e=>{ if(cua()&&e?.name!=='AbortError') het(e?.name==='NotAllowedError'?false:null) }); if(cua()){ my.ontimeupdate=()=>{ if(cua()&&my.currentTime>=b-tre*rate) dung() }; xem(); tell('phim') } };
       my.onerror=()=>{ if(cua()) het(null) }; if(my.readyState>=1) di(); else { my.addEventListener('loadedmetadata',di,{once:true}); my.play()?.catch?.(()=>{}) } });
   }
   // gọi ngay trong cú bấm: iPhone chỉ cho khung phim nào đã được bấm phát một lần tự chạy tiếp về sau, kể cả sau khi hỏi xin micro
@@ -37,6 +42,9 @@ const canh = mayChieu(), canhNho = mayChieu();
 // các câu của một tập. a, b: giây bắt đầu, kết thúc trong phim; w: giây của từng từ tính từ a
 const mocTu = w=>w?(w.match(/../g)||[]).map(x=>parseInt(x,36)/50):null;
 const cauThat = k=>(CANH[k]?.l||[]).map(([who,t,vi,a,b,w],i)=>({who,t,vi,a,b,w:mocTu(w),i,key:k,pack:k,v:'w1'}));
+// Hai mép để phát riêng khúc từ giây a tới giây b của tập k (mepTrai, mepPhai ở player.js). Mốc ghi trong phim.js đã chừa sẵn chừng 0,2 giây lặng ở đầu nào có chỗ nghỉ, nên chỉ nới thêm NOIPHIM giây cho máy dừng không hụt; câu bên cạnh nói liền thì không nới. Nới nhiều hơn là dính tiếng đệm không có trong phụ đề ("No.", "Okay.") nằm giữa hai câu. Phòng nào phát từng câu của phim cũng lấy mép ở đây, đừng tự cộng thêm giây
+const NOIPHIM = .03;
+const khitCau = (k,a,b)=>{ let p=-9, s=1e9; for(const [,,,x,y] of CANH[k].l) if(y<=a+.05) p=Math.max(p,y); else if(x>=b-.05){ s=x; break } return [mepTrai(a,p,NOIPHIM),Math.min(CANH[k].d-.02,mepPhai(b,s,NOIPHIM))] };
 // các cảnh của một tập, mỗi cảnh chừng nửa phút. s: câu đầu của từng cảnh
 const canhCua = k=>{ const L=cauThat(k), s=CANH[k]?.s||[0]; return L.length?s.map((x,i)=>L.slice(x,s[i+1]??L.length)):[] };
 // Chép chính tả thì chép theo lượt nói trọn vẹn, không theo từng mẩu. n (phim.js): câu đầu của từng lượt.
@@ -62,31 +70,31 @@ addEventListener('resize',()=>vuaO($('.xem .phude')),{passive:true});
 
 // ---- rạp nhỏ trong trang: gọi giống tube (YouTube) nhưng chạy phim người thật có sẵn trong app, có nút lùi, chậm và bật tắt chữ ----
 const rap = (()=>{
-  let box=null, k='', L=[], d=0, o={}, en=false, vi=false, at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false, lc=0, ln=1, ng=false, cj=-1, cho=false, luot=0; // lc: lặp câu đang nghe (1 lặp mãi; 3, 5 lần rồi sang câu sau), ln: đang tới lần mấy, ng: hết mỗi câu thì dừng, cj: câu đang phát riêng, cho: đang nghỉ một nhịp giữa hai lần lặp
+  let box=null, k='', L=[], d=0, o={}, en=false, vi=false, at=0, got=0, moi=0, tr=0, rate=1, chu=null, keo=false, lc=0, ln=1, ng=false, cv=null, cho=false, luot=0; // lc: lặp câu đang nghe (1 lặp mãi; 3, 5 lần rồi sang câu sau), ln: đang tới lần mấy, ng: hết mỗi câu thì dừng, cv: [cụm đầu, cụm cuối] của câu đang phát riêng, cho: đang nghỉ một nhịp giữa hai lần lặp
   const giay=t=>{ const r=$('.rapt',box); if(r&&!keo){ r.value=t; keoToi(r,t) } const g=$('.rapg',box); if(g) g.textContent=`${mmss(t)} / ${mmss(d)}` };
-  // đang phát riêng một câu thì chữ giữ đúng câu đó, không nháy sang câu sau
-  const hien=()=>{ const x=L[cj]; if(en||vi) chu(x?Math.min(at,(x.a+x.b)/2):at) };
+  // đang phát riêng một câu thì chữ đi theo các cụm của câu đó, không nháy sang câu trước hay câu sau
+  const hien=()=>{ if(en||vi) chu(cv?clamp(at,L[cv[0]].a,(L[cv[1]].a+L[cv[1]].b)/2):at) };
   const tick=t=>{ const x=t-tr; if(x>0&&x<1.5) got+=x; tr=at=t; hien(); giay(t); if(got-moi>=1){ moi=got; o.on?.({got}) } };
   const nut=()=>{ if(!box) return; $('.phude',box).hidden=!en&&!vi; $('.man',box).classList.toggle('cochu',en||vi); $$('[data-r]',box).forEach(b=>{ const q=b.dataset.r; if(q==='nut'){ const c=dang(); b.innerHTML=ico(c?'pause':'play'); b.setAttribute('aria-label',c?'Dừng':'Phát') } else if(q==='clap') nhanLap(b,lc,ln); else if(/^(en|vi|cham|nghi)$/.test(q)) b.setAttribute('aria-pressed',q==='en'?en:q==='vi'?vi:q==='nghi'?ng:rate<1) }) };
   const laiChu=()=>{ const p=$('.phude',box); p.innerHTML=''; chu=phuDe(p,L,vi,en); hien() };
-  const dang=()=>canh.on()||cho, dung=()=>{ cho=false; luot++; canh.stop() }, dau=i=>mepDau(L,i), duoi=i=>Math.min(d-.02,mepCuoi(L,i));
-  // câu gần nhất chưa nói hết ở giây t; câu đang nói hoặc vừa nói xong
-  const cauKe=t=>{ const i=L.findIndex((_,i)=>duoi(i)-.1>t); return i<0?L.length-1:i }, soCau=()=>{ let j=-1; for(let i=0;i<L.length&&dau(i)<=at+.01;i++) j=i; return j };
-  const chay=async()=>{ if(!box) return; if(dang()){ dung(); return nut() } const my=++luot, b0=box, o0=o, con=()=>my===luot&&box===b0&&o===o0; if(at>=d-.4) at=0; tr=at; o.on?.({play:true}); let r, j=!L.length?-1:lc?Math.max(0,soCau()):ng?cauKe(at):-1; ln=1;
-    for(;;){ cj=j; const z=canh.play(j<0?at:lc?dau(j):Math.max(at,dau(j)),j<0?d-.02:duoi(j),{rate,tick}); nut(); setTimeout(vaoNgang); r=await z; if(r!==true||j<0||!lc||!con()) break;
-      if(lc===1||ln<lc) ln++; else if(j<L.length-1){ j++; ln=1 } else { lc=0; break } cho=true; await wait(350); if(!con()) return; cho=false } // đủ lần thì sang câu sau, tới câu cuối thì thôi lặp
-    nut(); if(!con()) return; if(r===true&&j>=0&&j<L.length-1){ at=duoi(j)+.01; return } if(r===true){ at=0; o.on?.({end:true,got}) } else if(r===null) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') };
-  const toi=t=>{ const c=dang(); dung(); cj=-1; at=clamp(t,0,d); giay(at); hien(); canh.toi(at); if(c) chay(); else nut() };
-  // nghe lại từ đầu câu đang nói, câu trước hoặc câu sau
-  const denCau=i=>{ if(!L.length) return; toi(dau(clamp(i,0,L.length-1))); if(!dang()) chay() };
+  const dang=()=>canh.on()||cho, dung=()=>{ cho=false; luot++; canh.stop() }, dau=i=>mepDau(L,i,NOIPHIM), duoi=i=>Math.min(d-.02,mepCuoi(L,i,NOIPHIM));
+  // Câu dài thì chữ hiện từng cụm, còn lặp, dừng, lùi, tới đều đi trọn câu. ca: [cụm đầu, cụm cuối] của câu có cụm i; cauKe: cụm gần nhất chưa nói hết ở giây t; soCau: cụm đang nói hoặc vừa nói xong
+  const ca=i=>tronCau(L,i), cauKe=t=>{ const i=L.findIndex((_,i)=>duoi(i)-.1>t); return i<0?L.length-1:i }, soCau=()=>{ let j=-1; for(let i=0;i<L.length&&dau(i)<=at+.01;i++) j=i; return j };
+  const chay=async()=>{ if(!box) return; if(dang()){ dung(); return nut() } const my=++luot, b0=box, o0=o, con=()=>my===luot&&box===b0&&o===o0; if(at>=d-.4) at=0; tr=at; o.on?.({play:true}); let r, v=!L.length?null:lc?ca(Math.max(0,soCau())):ng?ca(cauKe(at)):null; ln=1;
+    for(;;){ cv=v; const z=canh.play(!v?at:lc?dau(v[0]):Math.max(at,dau(v[0])),v?duoi(v[1]):d-.02,{rate,tick}); nut(); setTimeout(vaoNgang); r=await z; if(r!==true||!v||!lc||!con()) break;
+      if(lc===1||ln<lc) ln++; else if(v[1]<L.length-1){ v=ca(v[1]+1); ln=1 } else { lc=0; break } cho=true; await wait(350); if(!con()) return; cho=false } // đủ lần thì sang câu sau, tới câu cuối thì thôi lặp
+    nut(); if(!con()) return; if(r===true&&v&&v[1]<L.length-1){ at=duoi(v[1]); return } if(r===true){ at=0; o.on?.({end:true,got}) } else if(r===null) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') };
+  const toi=t=>{ const c=dang(); dung(); cv=null; at=clamp(t,0,d); giay(at); hien(); canh.toi(at); if(c) chay(); else nut() };
+  // nghe lại từ đầu câu đang nói (0), câu trước (-1) hoặc câu sau (1)
+  const denCau=x=>{ if(!L.length) return; const j=soCau(), [p,q]=j<0?[0,-1]:ca(j); toi(dau(ca(clamp(x<0?p-1:x?q+1:p,0,L.length-1))[0])); if(!dang()) chay() };
   function open(b,key,op={}){
     if(box!==b||k!==key){ close(); box=b; k=key; L=cauThat(k).flatMap(catCau); d=CANH[k].d; rate=1; lc=0; ng=false;
       b.innerHTML=`<div class="xem" style="--h:${CANH[k].c||.73}"><div class="man lien">${phimBox(k)}<p class="phude" hidden></p><div class="hgt">${nutGiai('r')}${nutChinh()}${nutKhoa()}</div></div>${dkPhim('r',d,[['ctr','truoc','Câu trước'],['cll','redo','Nghe lại'],['nut'],['clap','lap','Lặp câu'],['csau','sau','Câu sau']],[['en','EN','Chữ Anh'],['vi','VI','Chữ Việt'],['cham','0,75','Chậm'],['nghi','tung','Từng câu']])}${nutGoc()}</div>`;
       canh.open($('.phim',b),k,hinhCho(L));
-      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(soCau()+(q==='ctr'?-1:q==='csau'?1:0)); if(q==='giai'){ const j=soCau(); if(j<0) return toast('Chưa có ai nói. Đợi có chữ hiện lên rồi bấm nhé.'); dung(); nut(); return giaiMo({id:k,ten:tenTap(k),L,k:j,nghe:(i,j)=>{ dung(); cj=j; canh.play(dau(i),duoi(j),{rate,tick}).then(nut); nut() },dung:()=>{ dung(); nut() }}) }
+      b.onclick=e=>{ const x=e.target.closest('[data-r],[data-act=phat],[data-pw]'); if(!x) return; e.stopPropagation(); if(x.dataset.pw){ canh.stop(); return wordSheet(x.dataset.pw) } const q=x.dataset.r; if(x.dataset.act||q==='nut') return chay(); if(/^c(tr|ll|sau)$/.test(q)) return denCau(q==='ctr'?-1:q==='csau'?1:0); if(q==='giai'){ const j=soCau(); if(j<0) return toast('Chưa có ai nói. Đợi có chữ hiện lên rồi bấm nhé.'); dung(); nut(); return giaiMo({id:k,ten:tenTap(k),L,k:j,nghe:(i,j)=>{ dung(); cv=[i,j]; canh.play(dau(i),duoi(j),{rate,tick}).then(nut); nut() },dung:()=>{ dung(); nut() }}) }
         const c=dang(); if(q==='cham'){ rate=rate<1?1:.75; nut(); if(c){ dung(); chay() } return } if(q==='clap'||q==='nghi'){ if(q==='clap'){ const l=lc; lc=vongKe(l); ng=false; if(l&&lc){ ln=1; return nut() } } else { ng=!ng; lc=0 } nut(); if(c||lc){ dung(); chay() } return } if(q==='en') en=!en; else vi=!vi; laiChu(); nut() };
       const r=$('.rapt',b); r.oninput=()=>{ keo=true; keoToi(r,r.value); $('.rapg',b).textContent=`${mmss(+r.value)} / ${mmss(d)}` }; r.onchange=()=>{ keo=false; toi(+r.value) } }
-    dung(); cj=-1; o=op; got=moi=at=0; en=/en|hai/.test(op.cc); vi=/vi|hai/.test(op.cc); laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
+    dung(); cv=null; o=op; got=moi=at=0; en=/en|hai/.test(op.cc); vi=/vi|hai/.test(op.cc); laiChu(); nut(); giay(0); canh.toi(hinhCho(L)); if(op.auto&&navigator.userActivation?.hasBeenActive!==false) chay(); // mở bài là phim chạy luôn; vừa tải lại trang mà chưa bấm gì thì đợi bạn bấm
   }
   function close(){ if(!box) return; dung(); canh.close(); box.onclick=null; box=null; k=''; o={} }
   hearBus('cochu',()=>{ if(box){ laiChu(); nut() } });

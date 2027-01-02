@@ -83,14 +83,14 @@ ROOMS['kho-hoc']={open(root,arg=''){
   const sang=j=>$$('.kl li',B).forEach((e,n)=>e.classList.toggle('on',n===j));
   // phát cả khúc hoặc một câu. Mất mạng, chưa tải được phim thì vẫn nghe được tiếng của câu đó
   const phat=async({j=-1,rate=1}={})=>{ if(canh.on()||talking){ const c=pha==='phim'; im(); pha=''; if(c&&j<0) return } const L=doiThoai(), c=canh1(), S=j<0?L:[L[j]], n=++lan; pha='phim'; let ok=true;
-    if(c){ ok=await canh.play(S[0].a,S.at(-1).b+.05,{rate,tick:t=>{ let m=-1; L.forEach((l,z)=>{ if(t>=l.a-.08&&t<l.b+.2) m=z }); sang(m) }}); if(ok===null&&song()&&n===lan) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') }
+    if(c){ ok=await canh.play(...khitCau(c.k,S[0].a,S.at(-1).b),{rate,tick:t=>{ let m=-1; L.forEach((l,z)=>{ if(t>=l.a-.08&&t<l.b+.2) m=z }); sang(m) }}); if(ok===null&&song()&&n===lan) toast('Chưa tải được phim. Xem lại mạng rồi bấm lần nữa.') }
     else for(const l of S){ sang(L.indexOf(l)); ok=await say(l.t,{v:l.v,pack:x().pack,rate:rate<1?.72:1}); if(!song()||n!==lan) return; if(!ok) break; await wait(350); if(!song()||n!==lan) return }
     if(!song()||n!==lan) return; pha=''; sang(-1); if(ok&&j<0&&!xem){ xem=true; if(phan()==='cum'&&!buoc) veXem() } };
   const datPhim=()=>{ const c=phan()==='cum'&&buoc<2?canh1():null; F.hidden=!c; if(!c) return canh.stop(); P0.style.setProperty('--h',CANH[c.k].c||.73); nen.innerHTML=anhCum(x()); canh.open(P0,c.k,hinhCho([c.y]),true); canh.toi(hinhCho([c.y])) };
 
   // ---- bước 2: nói theo đúng câu trong phim, nghe lại giọng mình cạnh giọng người thật
   const veNoi=()=>{ const c=canh1(), y=x(), t=c?c.y.t:y.en; B.innerHTML=`<div class="sb" data-live></div><div class="btns"><button type="button" class="btn line" data-act="buoc">${ico('next')}<span>Dùng luôn</span></button></div>`;
-    sayBox($('.sb',B),t,{vi:c?c.y.vi:y.vi,pack:y.pack,...(c?{mau:()=>canh.play(c.y.a,c.y.b+.05),dung:()=>canh.stop()}:{v:khoDoi(y)[1]}),onScore:r=>{ ro[i]=Math.max(ro[i]||0,r.pct); $('[data-act=buoc]',B)?.classList.replace('line','big') }}) };
+    sayBox($('.sb',B),t,{vi:c?c.y.vi:y.vi,pack:y.pack,...(c?{mau:()=>canh.play(...khitCau(c.k,c.y.a,c.y.b)),dung:()=>canh.stop()}:{v:khoDoi(y)[1]}),onScore:r=>{ ro[i]=Math.max(ro[i]||0,r.pct); $('[data-act=buoc]',B)?.classList.replace('line','big') }}) };
 
   // ---- bước 3 và phần đáp nhanh: có người hỏi, bạn trả lời bằng chuyện của mình, máy xem có dùng cụm đó không
   const giay=()=>(performance.now()-t1)/1000, bam=()=>{ clearInterval(dong); if(phan()==='nhanh') dong=setInterval(()=>{ const s=giay(), e=$('.pxs',B); if(e) e.textContent=num1(s)+' giây'; if(s>4&&!goi){ goi=true; const g=$('.pxg',B); if(g) g.hidden=false } },100) };

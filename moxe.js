@@ -7,11 +7,11 @@
 const mxTu = (t,en,k='')=>{ const nor=w=>w.toLowerCase().replace(/’/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,''), A=String(t).split(/\s+/).map((w,i)=>[nor(w),i]).filter(x=>x[0]), B=String(en).split(/\s+/).map(nor).filter(Boolean); if(!B.length) return [];
   for(let i=0;i+B.length<=A.length;i++) if(B.every((x,j)=>A[i+j][0]===x)) return B.map((_,j)=>A[i+j][1]); return khop(chiaTu(t),cumTu(en))||k&&khop(chiaTu(t),cumTu(k))||[] };
 const demTu = t=>String(t).split(/\s+/).filter(Boolean).length;
-// các câu trọn vẹn của phim, gom lại từ những cụm ngắn đang hiện (catcau.js). p, q: câu gồm từ cụm thứ mấy tới cụm thứ mấy
-const mxCau = L=>{ const C=[]; for(let k=0;k<L.length;){ const q=Math.max(k,caCau(L,k)[1]); C.push({p:k,q,...ghepCum(L,k,q)}); k=q+1 } return C };
-// câu ngắn thì học trọn câu. Câu dài thì chỉ lấy mấy cụm ngắn có chữ đang học, thêm cụm kế bên cho đủ nghĩa
-const mxVung = (L,c,w)=>{ if(c.p===c.q||demTu(c.t)<=16) return [c.p,c.q]; const O=mxTu(c.t,w.en,w.k), dai=(a,b)=>demTu(L.slice(a,b+1).map(x=>x.t).join(' ')); let n=0, i=-1, j=-1;
-  for(let k=c.p;k<=c.q;k++){ const d=demTu(L[k].t); if(O.some(x=>x>=n&&x<n+d)){ if(i<0) i=k; j=k } n+=d } if(i<0) return [c.p,c.q]; while(dai(i,j)<7&&(i>c.p||j<c.q)) i>c.p&&(j>=c.q||dai(i-1,j)<=dai(i,j+1))?i--:j++; return [i,j] };
+// các câu trọn vẹn của phim, gom lại từ những cụm ngắn đang hiện (catcau.js). p, q: câu gồm từ cụm thứ mấy tới cụm thứ mấy. u: có một đầu chỉ biết giờ ước chừng, vì nằm chung dòng phụ đề với câu khác
+const mxCau = L=>{ const C=[]; for(let k=0;k<L.length;){ const q=Math.max(k,caCau(L,k)[1]); C.push({p:k,q,u:!!(L[k].u||L[q+1]?.u),...ghepCum(L,k,q)}); k=q+1 } return C };
+// câu ngắn thì học trọn câu. Câu dài thì chỉ lấy mấy cụm ngắn có chữ đang học, thêm cụm kế bên cho đủ nghĩa. Đầu nào chỉ là giờ ước chừng thì nới ra tới chỗ có giờ thật (denThat), để tiếng nghe được khớp với chữ đang hiện
+const mxVung = (L,c,w)=>{ if(c.p===c.q||demTu(c.t)<=16) return denThat(L,c.p,c.q); const O=mxTu(c.t,w.en,w.k), dai=(a,b)=>demTu(L.slice(a,b+1).map(x=>x.t).join(' ')); let n=0, i=-1, j=-1;
+  for(let k=c.p;k<=c.q;k++){ const d=demTu(L[k].t); if(O.some(x=>x>=n&&x<n+d)){ if(i<0) i=k; j=k } n+=d } if(i<0) return denThat(L,c.p,c.q); while(dai(i,j)<7&&(i>c.p||j<c.q)) i>c.p&&(j>=c.q||dai(i-1,j)<=dai(i,j+1))?i--:j++; return denThat(L,i,j) };
 
 // Google trả lời từng mẩu: đủ một khối {…} thì đọc được ngay, không đợi hết bài. Chuỗi trong JSON không bao giờ xuống dòng, nên gặp dòng mới mà còn đang trong chuỗi là khối đó viết hỏng: bỏ nó, tìm khối kế tiếp
 const khoiJSON = ()=>{ let i=0, sau=0, tu=0, trong=false; return t=>{ const R=[]; for(;i<t.length;i++){ const c=t[i];
@@ -87,7 +87,7 @@ Write all Vietnamese with full diacritics, natural and warm, the way people in V
 
 // Đố tai: nghe một câu của đoạn vừa học, chọn nghĩa đúng trong ba nghĩa lấy từ chính phim này. Ưu tiên câu có cụm vừa học
 const mxDo = (C,p)=>{ const co=new Set(p.w.map(w=>w.i)), U=[], nor=x=>clean(khongDau(x)); for(let k=p.a;k<=p.b;k++){ const n=wordsOf(C[k].t).length; if(C[k].vi&&n>2&&n<22) U.push(k) }
-  return shuffle(U).sort((x,y)=>co.has(y)-co.has(x)).slice(0,U.length>4?3:2).sort((x,y)=>x-y).map(k=>{ const dung=C[k].vi, M=new Map(); C.forEach((x,j)=>{ if(j!==k&&x.vi&&nor(x.vi)!==nor(dung)&&!M.has(x.vi)) M.set(x.vi,Math.abs(x.vi.length-dung.length)+(Math.abs(j-k)<3?9:0)) }); const sai=shuffle([...M].sort((x,y)=>x[1]-y[1]).slice(0,7).map(x=>x[0])).slice(0,2); return sai.length<2?null:{i:k,dung,C:shuffle([dung,...sai])} }).filter(Boolean) };
+  return shuffle(U).sort((x,y)=>!!C[x].u-!!C[y].u||co.has(y)-co.has(x)).slice(0,U.length>4?3:2).sort((x,y)=>x-y).map(k=>{ const dung=C[k].vi, M=new Map(); C.forEach((x,j)=>{ if(j!==k&&x.vi&&nor(x.vi)!==nor(dung)&&!M.has(x.vi)) M.set(x.vi,Math.abs(x.vi.length-dung.length)+(Math.abs(j-k)<3?9:0)) }); const sai=shuffle([...M].sort((x,y)=>x[1]-y[1]).slice(0,7).map(x=>x[0])).slice(0,2); return sai.length<2?null:{i:k,dung,C:shuffle([dung,...sai])} }).filter(Boolean) };
 
 const moXe = {
   ma:v=>v.may?tepMay.ma(v.key):ytId(v),
@@ -152,7 +152,7 @@ ROOMS['mo-xe']={open(root,key){
   const veDau=()=>{ if(scrollY>12) scrollTo({top:0,behavior:still?'auto':'smooth'}) };
   const ghi=(o={})=>mut('videos',key,x=>{ x.mx={...x.mx,g,ok:diem,t:laDoan()&&doan()&&b.C[doan().a]?Math.floor(b.C[doan().a].a):0,d:TODAY,...o}; x.last=TODAY });
   const phim=(cc,tu=0)=>{ tube.open(box,id,{title:v.t,sec:v.sec,tep:tep?key:'',cc,auto:true,tu,on:nghe1}); if(T.parentNode!==box) box.append(T) };
-  const chay=(a,z,o)=>tube.doan(b.C[a].p,b.C[z].q,o);
+  const chay=(a,z,o)=>tube.doan(...denThat(s.L,b.C[a].p,b.C[z].q),o);
   const di=(G,B2=0)=>{ ngat(); g=G; bu=B2; i=lu=0; het=false; if(!B2||B2===3&&de?.every(q=>q.chon!==undefined)) de=null; veDau(); xoay.tat();
     if(!laDoan()){ viec='chay'; tube.toc(false); phim(g===0?'hai':''); if(g==='ca') ghi(); return ve() }
     if(g>=b.P.length-1) mxBai.can(b,s,true); if(!doan()){ viec='cho'; tube.pause(); return ve() } ghi(); [xemDoan,()=>nghia(0),()=>nghe3(0),()=>doTai(0),hetDoan][bu]() };

@@ -141,9 +141,9 @@ Vào **Nói**, thẻ **Phản xạ**. Hơn 1.000 câu trong phim người thật
 Cảnh phim, video của các kênh, phim VOA và video bạn tự mang vào đều mở trong cùng một phòng nền than, chữ Anh và chữ Việt nằm ngay dưới hình.
 
 - **Ba lần xem:** vạch mỏng **Lần 1, Lần 2, Lần 3** nằm sát video, chạm là sang lần khác, không phải cuộn xuống cuối trang. Vạch đỏ dài ra theo phần đã xem.
-- **Lặp câu:** một nút, bấm để xoay vòng: lặp mãi (∞), lặp 3 lần rồi tự sang câu sau (×3), lặp 5 lần (×5), tắt. Đang bật thì nút sáng lên và ghi đang tới lần thứ mấy.
+- **Lặp câu:** một nút, bấm để xoay vòng: lặp mãi (∞), lặp 3 lần rồi tự sang câu sau (×3), lặp 5 lần (×5), tắt. Đang bật thì nút sáng lên và ghi đang tới lần thứ mấy. Lúc nào cũng lặp trọn câu từ chữ đầu tới chữ cuối, kể cả câu dài mà chữ hiện thành mấy cụm.
 - **Từng câu:** phim tự dừng khi dứt mỗi câu. App xem giờ của video liên tục, và nhớ máy của bạn dừng trễ bao nhiêu để lần sau bấm dừng sớm lên bấy nhiêu.
-- **Phụ đề gọn từng cụm:** câu nói dài được cắt thành các cụm ngắn, mỗi cụm một ý, hiện lần lượt theo tiếng nói; chữ Việt được cắt cùng lúc nên cụm nào ra nghĩa cụm đó. Cỡ vừa thì mỗi thứ tiếng nhiều nhất hai dòng. Câu trước, Câu sau, Lặp câu và Nói theo đều chạy theo cụm. Phụ đề đã cất trên máy từ trước cũng tự gọn lại lúc mở ra, bản cất vẫn giữ câu gốc (`catcau.js`).
+- **Phụ đề gọn từng cụm:** câu nói dài được cắt thành các cụm ngắn, mỗi cụm một ý, hiện lần lượt theo tiếng nói; chữ Việt được cắt cùng lúc nên cụm nào ra nghĩa cụm đó. Cỡ vừa thì mỗi thứ tiếng nhiều nhất hai dòng. Chữ hiện từng cụm, còn Câu trước, Nghe lại, Câu sau, Lặp câu và Từng câu đều đi trọn câu. Nói theo cũng lấy cả câu, câu dài hơn 16 từ thì lấy cụm đang hiện. Phụ đề đã cất trên máy từ trước cũng tự gọn lại lúc mở ra, bản cất vẫn giữ câu gốc (`catcau.js`).
 - **Chỉnh chữ:** nút cạnh nút Giải thích. Kéo cỡ chữ, chọn chữ nằm trên hình, trong hình hay dưới hình, và cách hình bao xa; phim vẫn chạy ngay phía trên nên thấy chữ đổi theo tay. Chữ trong hình chỉ có ở phim của app và video từ máy, vì YouTube không cho đặt gì đè lên khung của họ. Bảng này cũng có trong Cài đặt > Phụ đề (`cochu.js`).
 - **Giải thích:** nút nhỏ dưới dòng chữ. Bấm là có ba bốn dòng tiếng Việt về cụm hay, thành ngữ và sắc thái của câu đang phát. App chỉ gửi cả câu đó, hai câu ngay trước và tên video cho bản Gemini nhẹ. Câu đã hỏi thì cất trên máy, xem lại không tốn lượt.
 - **Mổ xẻ từng đoạn:** thẻ ngay dưới khung phim, cho mọi video YouTube và video từ máy đã có phụ đề (`moxe.js`). Xem một lượt để nắm chuyện trong lúc Bara viết bài; rồi phim chia thành từng đoạn ngắn, mỗi đoạn bốn bước: xem đoạn, giải nghĩa từng cụm khó (câu trong phim có tô màu cụm đó, nghĩa, khi nào dùng, nói nhanh nghe thành gì, một ví dụ khác), nghe ba lần (chậm hai thứ chữ, tốc độ thật chữ Anh, tốc độ thật không chữ), đố tai. Xong các đoạn thì xem cả phim không chữ. Bỏ dở lúc nào thì lần sau học tiếp đúng đoạn đó. Mỗi phim chỉ hỏi Gemini một lần rồi cất trên máy; hết lượt thì app tự chia đoạn và lấy nghĩa từ từ điển có sẵn. Video riêng của người học thì phải bấm đồng ý mới gửi lời phụ đề đi.
@@ -349,7 +349,7 @@ Cần Playwright. Chạy trong thư mục `tests`, mỗi lệnh in `ok` hoặc `
 node smoke.js                                      # mở mọi trang, tìm lỗi và tràn khung
 node rooms.js firstday                             # học trọn buổi đầu tiên
 node rooms.js sound think write resume saybox denied
-node rooms.js tube tubes cham ve rap               # video YouTube và phim VOA chạy ngay trong trang, nút quay lại về đúng chỗ
+node rooms.js tube tubes cham ve rap trongcau      # video YouTube và phim VOA chạy ngay trong trang, nút quay lại về đúng chỗ, lặp và dừng trọn câu
 node chat.js live call errors script               # trò chuyện: có Claude, gọi điện, lỗi, theo kịch bản
 node chat.js mo le viet giu app                    # lời mở đầu, ngày lễ, nói tiếng Việt khi bí, nói tiếp cuộc dở, trong ứng dụng Claude trên iPhone
 node chat.js page pin key stream voice norange     # đường dẫn sang claude.ai, đường dẫn ghim, khoá Claude API (máy chủ giả), giọng thu sẵn
@@ -368,7 +368,7 @@ node lotrinh.js dulieu trang chude ke goiy claude duong phong  # Lộ trình 36 
 node bai.js trang noi bi tay iphone on lich         # Bài nói từng ngày: nói theo, tự đáp, câu cũ quay lại, tự chấm, iPhone, lịch cả năm
 node tim.js dulieu trang video to claude           # Tìm chung: câu trong phim, lọc video, tờ xem từ nghe trong phim
 node chat.js san                                   # đường sang trang Claude ghi sẵn trên bản GitHub
-node phude.js khoa lam nhanh cau khit loi dai san trang nhin co ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
+node phude.js khoa lam nhanh cau khit loi dai san trang nhin co tron ngan   # phụ đề Anh + Việt, bản nhanh và bản kỹ, làm sẵn, cỡ chữ, nghe lại từng câu, cắt câu cho khít, với máy chủ Google giả
 node phude.js kin                                  # nút khoá màn hình khi xem phim
 node phude.js giai lan ngang xoay xoaykho bang     # giải thích câu, thanh ba lần xem, cầm ngang máy, nút Xoay ngang, bảng tên Gemini
 node amnhac.js dulieu trang bat hat              # Âm nhạc: danh sách bài, trang bài, Bắt từ, karaoke
