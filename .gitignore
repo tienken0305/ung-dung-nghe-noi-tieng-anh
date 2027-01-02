@@ -11,4 +11,4 @@ fluentia-*.json
 node_modules/
 /tests/out/
 /tests/fonts/
-tools/__pycache__/
+__pycache__/

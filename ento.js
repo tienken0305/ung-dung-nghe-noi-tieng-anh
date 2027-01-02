@@ -1588,15 +1588,15 @@ Máy nghe thành “{}”, khác khá nhiều. Nói từng âm tiết một.¦Th
 Thiếu âm /{}/{}. Máy nghe thành “{}”.¦Missing sound /{}/{}. The app heard “{}”.
 Thừa âm /{}/{}. Máy nghe thành “{}”.¦Extra sound /{}/{}. The app heard “{}”.
 Âm /{}/{} nghe ra /{}/, nên máy nghe thành “{}”.¦Sound /{}/{} came out as /{}/, so the app heard “{}”.
-Hai cách học mới: Nghe cho thấm (nghe thứ mình hiểu, cây lớn theo giờ nghe) và Đắm mình (mỗi ngày bốn việc nhỏ, thử thách 30 ngày, dán chữ khắp nhà)¦Two new ways to learn: Soak it in (listen to what you understand, and a tree grows with your hours) and Immersion (four small things a day, a 30-day challenge, words all over your home)
-Mỗi nước một trang sâu hơn: lịch sử, một ngày sống, món ăn, chỗ đi chơi, 95 video mới; và sáu chuyện kể về Việt Nam bằng tiếng Anh dễ¦Each country has a deeper page: history, one day of life, food, places to go, 95 new videos. Plus six stories about Vietnam in easy English
-Văn hoá đi sâu: chuyện của tiếng Anh từ thời Viking, Anh Anh khác Anh Mỹ chỗ nào, và tiếng Anh ở mười hai nơi trên bản đồ¦Culture goes deep: the story of English since the Vikings, British or American, and English in twelve places on the map
-Sở thích: 31 điều để mê, hơn 900 video chia nhóm. Thêm V-pop, lịch sử, địa lý, chính trị, giá vàng, nhà đất, AI, huyền học, thể thao, xe…¦Interests: 31 things to love, over 900 videos in groups. New: V-pop, history, geography, politics, gold, property, AI, fortune-telling, sports, cars…
-Phòng Âm nhạc: 84 bài hát thật, nghe hiểu, bắt từ, rồi hát theo như karaoke. Có ba bài app tự viết, chữ chạy đúng từng nốt.¦Music room: 84 real songs. Understand, catch the words, then sing along like karaoke. Three songs made for this app, with words on every note.
-Mục mới: Văn hoá. Hiểu người Mỹ, Anh, Úc, Canada sống và nói chuyện thế nào, rồi nhận con dấu vào hộ chiếu¦New: Culture. See how people in the US, UK, Australia and Canada live and talk, then get stamps in your passport
-Mục mới: Sở thích và Phỏng vấn. Mê K-pop, bóng đá hay cà phê thì học qua đúng điều đó¦New: Interests and Interviews. Love K-pop, football or coffee? Learn through it
-Màn mở đầu mới: mỗi lần mở app là một nơi khác, một bản nhạc khác, kèm vài câu tiếng Anh. Sắp Tết nên có cảnh Tết¦New opening: a new place and new music every time, with a few English lines. Tet is coming, so there is a Tet scene
-Khoá màn hình lúc xem phim: phim to hết cỡ, chung quanh là ánh màu của phim¦Lock the screen in movies: the picture fills the screen with its own colours around it
+Nghe cho thấm: nghe càng nhiều, cây càng lớn¦Soak it in: the more you listen, the taller the tree
+Mỗi nước một trang: lịch sử, món ăn, một ngày sống¦A page for each country: history, food, a day of life
+Chuyện của tiếng Anh, và Anh Anh khác gì Anh Mỹ¦The story of English, and British or American
+Sở thích: 31 điều để mê, hơn 900 video¦Interests: 31 things to love, over 900 videos
+Phòng Âm nhạc: 84 bài hát, hát theo như karaoke¦Music room: 84 songs to sing like karaoke
+Văn hoá: hiểu người Mỹ, Anh, Úc, Canada¦Culture: understand the US, UK, Australia and Canada
+Mê K-pop, bóng đá hay cà phê? Học qua điều đó¦Love K-pop, football or coffee? Learn through it
+Màn mở đầu: mỗi lần một nơi, một bản nhạc¦Opening screen: a new place and new music each time
+Khoá màn hình lúc xem phim, phim to hết cỡ¦Lock the screen in movies for the biggest picture
 Màn bắt đầu mới có nhạc, thẻ học viên và hình nền của bạn¦New start screen with music, a student card and your own background
 Phụ đề gọn từng cụm, tự chỉnh được cỡ chữ và chỗ đặt¦Subtitles in short pieces. You choose the size and place
 Phòng phim: Giải thích câu, lặp ×3 ×5, Xoay ngang¦Movie room: explain a line, repeat ×3 ×5, landscape
@@ -4092,7 +4092,7 @@ Scotland, Ireland, Singapore, Ấn Độ, Jamaica… Mỗi nơi một giọng, m
 Thoải mái, ít câu nệ, rút ngắn mọi từ và gọi ai cũng là mate.¦Relaxed and informal. They shorten every word and call everyone mate.
 Lịch sự có tiếng, hay nói sorry, tự hào vì có rất nhiều nền văn hoá.¦Famous for being polite, quick to say sorry, proud of their many cultures.
 Bạn nước ngoài nào cũng hỏi về nước mình. Chuẩn bị sẵn vài câu là nói mãi không hết chuyện.¦Every foreign friend asks about your country. Prepare a few sentences and you'll never run out of things to say.
-App có thêm giao diện tiếng Anh: vào Cài đặt, mục Ngôn ngữ của app, chọn English. Nghĩa và phụ đề vẫn có tiếng Việt¦The app now speaks English too: Settings, App language. Meanings and subtitles keep their Vietnamese
+App có giao diện tiếng Anh, đổi ở Cài đặt¦The app speaks English too. Change it in Settings
 Cấp độ¦Levels
 Lên nào!¦Let's go!
 Mở ở cấp {}. Còn {} điểm nữa.¦Opens at level {}. {} more points to go.
@@ -4162,7 +4162,7 @@ Không đội gì¦Nothing on
 Hình {}, mở ở cấp {}¦Avatar {}, opens at level {}
 Dùng hình {}¦Use avatar {}
 {}% đường lên cấp tiếp theo¦{}% of the way to the next level
-Mười cấp độ và quà: học là có điểm, lên cấp thì mở thêm hình đại diện và phụ kiện, mỗi ngày ba thử thách nhỏ chừng 5 phút¦Ten levels and gifts: studying earns points, each level opens new avatars and accessories, and there are three 5-minute challenges a day
+Mười cấp độ có quà, mỗi ngày ba thử thách¦Ten levels with gifts, three challenges a day
 Nơ hồng¦Pink bow
 Nơ hồng, mở ở cấp {}¦Pink bow, opens at level {}
 Dùng hình Nơ hồng¦Use Pink bow
@@ -4256,7 +4256,7 @@ Phim thưởng mới¦New bonus films
 Xem cả {} phim¦See all {} films
 Mỗi cấp mở thêm con vật, phụ kiện và hai phim một phút. Chạm vào hình đã mở để dùng.¦Each level opens new animals, accessories and two one-minute films. Tap an unlocked picture to use it.
 Thành ngữ¦Idiom
-Phim thưởng theo cấp độ: 20 phim một phút, mỗi phim một thành ngữ do người thật nói, lên một cấp mở thêm hai phim¦Bonus films by level: 20 one-minute films, one idiom each, spoken by real people. Every level opens two more
+20 phim một phút, lên một cấp mở thêm hai phim¦20 one-minute films, two more at every level
 Bạn gặp một người bạn ngoài đường. Chào rồi hỏi thăm một câu.¦You meet a friend on the street. Say hi and ask how things are.
 Kể một việc với bạn là dễ như ăn kẹo.¦Tell us about something that is really easy for you.
 Bạn rủ đi ăn tối. Hãy để người kia chọn món.¦You're going out for dinner. Let the other person choose the food.
@@ -4321,7 +4321,7 @@ Mười hai trạm¦Twelve stops
 Bằng trọn một con đường.¦As long as one whole road.
 Hai mươi bốn trạm¦Twenty-four stops
 Ở trường hay ở chỗ làm, bạn đều mở miệng được.¦At school or at work, you can speak up.
-Hai con đường riêng cho người đi học và người đi làm: mỗi đường 12 trạm, mỗi trạm là một tình huống có thật, nói xong thì nhập vai¦Two separate roads for students and for people at work: 12 stops each, every stop is a real situation, and you play the part at the end
+Hai con đường: cho người đi học và người đi làm¦Two roads: one for students, one for people at work
 Bạn bước vào lớp mới, chưa quen ai. Một bạn tên Emma tới bắt chuyện.¦You walk into a new class and know nobody. A girl called Emma starts talking to you.
 Ghi âm 20 giây giới thiệu mình: tên, ngành học, một sở thích.¦Record 20 seconds about yourself: your name, your major and one hobby.
 Thầy vừa giảng xong mà bạn chưa hiểu. Giơ tay hỏi đi.¦The teacher has finished, but you don't get it. Raise your hand and ask.
@@ -4445,7 +4445,7 @@ Xong {} đoạn¦{} parts done
 Còn {} đoạn. Lần sau mở phim này là học tiếp ngay.¦{} parts left. Open this film again and you carry on right there.
 Còn lượt xem cả phim không chữ. Lần sau mở lại là tới đó ngay.¦Only the whole film without subtitles is left. You will land there next time.
 Khoá chỉ nằm trong máy này và chỉ gửi tới Google. App gửi cho Google đường dẫn video công khai, không gửi sổ học của bạn. Video trong máy thì chỉ gửi phần tiếng, khi bạn bấm làm phụ đề. Bấm Giải thích thì gửi câu đó và hai câu ngay trước. Mổ xẻ phim thì gửi tên video và lời phụ đề của video đó. Đừng gửi khoá cho ai.¦The key stays on this device and goes only to Google. The app sends Google the public video link, never your study records. For a video on your device it sends only the sound, when you tap to make subtitles. Explain sends that line and the two before it. Taking a film apart sends the video's title and its subtitles. Never share your key.
-Phim khó thì mổ xẻ từng đoạn: Bara kể chuyện, giải nghĩa từng cụm, bạn nghe lại ba lần rồi đố tai. Mở một phim, bấm Mổ xẻ từng đoạn¦Tough film? Take it apart: Bara tells the story and explains the phrases, you listen three times, then take an ear quiz. Open a film and tap Take it apart
+Phim khó: bấm Mổ xẻ từng đoạn ngay dưới phim¦Tough film? Tap Take it apart, just below it
 Xoay ngang¦Landscape
 Nghe câu mẫu, dứt lời là máy tự thu giọng bạn. Từ 50% là qua.¦Listen to the model. When it ends, your recording starts by itself. 50% or more is a pass.
 Dứt lời là tới bạn, máy tự thu.¦When it ends it's your turn. Recording starts by itself.
@@ -4473,5 +4473,5 @@ Bấm một lần, máy dẫn từng từ: nghe mẫu, dứt lời là bạn đ�
 Bắt đầu đọc¦Start reading
 Đọc tiếp¦Keep reading
 Đọc lại {} từ chưa đạt¦Retry {} words
-Phần Nói: bấm một lần, nghe mẫu xong là máy tự thu, từ 50% mới qua. Từng từ đọc lẻ cũng được chấm chuẩn hơn hẳn.¦Speaking: tap once, and recording starts by itself when the model ends. 50% is a pass. Single words are checked much better too.
+Phần Nói: nghe mẫu xong là máy tự thu, tự chấm¦Speaking: hear the model, then the app records and checks you
 `;

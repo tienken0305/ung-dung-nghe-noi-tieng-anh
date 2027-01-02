@@ -24,7 +24,7 @@ def viet(t): # tên An của người Việt không đọc như mạo từ an
 def jobs(P):
     """bài khởi động và tháng 1 trước, rồi các gói dùng quanh năm, rồi các tháng sau"""
     def luot(p):
-        if not p.startswith('b-'): return 2, 0
+        if not re.match(r'b-\d', p): return 2, 0 # b-h-1, b-l-1: bài của hai con đường đi học và đi làm
         m, d = map(int, p[2:].split('-')); return (m if m < 2 else m+3), d
     return list(dict.fromkeys((it[0], it[1]) for p in sorted(P, key=lambda p: luot(p['id'])) for it in p['items'] if cau(it)))
 
