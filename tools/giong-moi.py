@@ -18,8 +18,11 @@ SR = 24000
 CAST = {'w1': (2, .95), 'w2': (1, .86), 'w3': (0, .9), 'w4': (4, .92), 'w5': (3, .86), 'm1': (5, .9), 'm2': (8, .9), 'm3': (9, .95)}
 key = lambda t, v: hashlib.sha1(json.dumps([t, CAST[v], 'st3-1'], ensure_ascii=False).encode()).hexdigest()[:20]
 cau = lambda it: len(it) < 3 or it[2] != 'word'
+# chữ bộ giọng hay đọc sai -> cách viết cho nó đọc đúng: phở đọc như người Mỹ nói (vần với fun), Huế không đọc thành hue (màu sắc)
+DOC = {'latte': 'lah-tay', 'pho': 'phuh', 'banh mi': 'bahn mee', 'banh chung': 'bahn choong', 'toonie': 'toony', 'Hue': 'Hway', 'Hoa': 'Hwah', 'Huy': 'Hwee', 'Minh': 'Min', 'Saigon': 'Sigh-gon'}
 def viet(t): # tên An của người Việt không đọc như mạo từ an
-    return re.sub(r"(I'm|name is|name's|This is) An\b", r'\1 Ahn', t.replace('’', "'").replace('…', '.'))
+    t = re.sub(r"(I'm|name is|name's|This is) An\b", r'\1 Ahn', t.replace('’', "'").replace('…', '.'))
+    return re.sub(r'\b('+'|'.join(DOC)+r')\b', lambda m: DOC[m[0]], t)
 
 def jobs(P):
     """bài khởi động và tháng 1 trước, rồi các gói dùng quanh năm, rồi các tháng sau"""

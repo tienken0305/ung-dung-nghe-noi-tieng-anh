@@ -248,7 +248,7 @@ python tools/giong-moi.py goi texts.json …  # gói những bài đã đủ câ
 python tools/voices.py ...                  # từ lẻ và giọng Anh: thu, nghe lại, rồi gói vào audio/us, audio/uk
 ```
 
-Cách cài và các bước nằm ở đầu hai file đó. Chạy lại thì chỉ thu những câu mới.
+Cách cài và các bước nằm ở đầu hai file đó. Chạy lại thì chỉ thu những câu mới. Chữ nào giọng mới đọc sai (pho, latte, tên người Việt) thì ghi cách đọc vào bảng `DOC` ở đầu `tools/giong-moi.py`.
 
 ## Cắt lại phim
 
