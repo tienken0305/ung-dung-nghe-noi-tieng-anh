@@ -47,7 +47,7 @@ const TTVIEC = [ // [mã, hình, tên, trang mở ra, cần bao nhiêu, đơn v�
 ];
 const ttNay = ()=>{ const i=Math.abs(ddiff(YEAR0,TODAY)); return TTVIEC.map((L,k)=>L[(i+k*(1+Math.floor(i/12)))%L.length]).map(([id,ic,ten,di,can,dv,dem])=>{ const co=Math.min(can,Math.floor(dem())); return {id,ic,ten,di:di(),can,dv,co,xong:co>=can} }) };
 // ghi số thử thách đã xong trong ngày; app.js gọi mỗi lần đổi trang. Vừa xong thêm một việc thì báo điểm
-function ttGhi(){ const n=ttNay().filter(t=>t.xong).length, cu=doc('prog','cap')?.q?.[TODAY]||0; if(n<=cu) return; mut('prog','cap',p=>{ p.q={...p.q,[TODAY]:n} }); setTimeout(()=>toast(n>2?`Xong cả ba thử thách hôm nay: thêm ${TTDIEM(3)-TTDIEM(cu)} điểm.`:`Xong ${n} trên 3 thử thách hôm nay: thêm ${TTDIEM(n)-TTDIEM(cu)} điểm.`),500) }
+function ttGhi(){ const n=ttNay().filter(t=>t.xong).length, cu=doc('prog','cap')?.q?.[TODAY]||0; if(n<=cu) return; mut('prog','cap',p=>{ p.q={...p.q,[TODAY]:n} }); if(!tapTrung()) setTimeout(()=>toast(n>2?`Xong cả ba thử thách hôm nay: thêm ${TTDIEM(3)-TTDIEM(cu)} điểm.`:`Xong ${n} trên 3 thử thách hôm nay: thêm ${TTDIEM(n)-TTDIEM(cu)} điểm.`),500) }
 const ttVong = t=>`<span class="cdo-vg ${t.xong?'xong':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/>${t.co?`<circle class="v" cx="30" cy="30" r="26" pathLength="100" stroke-dasharray="${(t.co/t.can*100).toFixed(1)} 100"/>`:''}</svg>${ico(t.xong?'check':t.ic)}</span>`;
 const ttDS = T=>`<ul class="cdo-tt">${T.map(t=>`<li><a href="${esc(t.di)}"${ngoai(t.di)}>${ttVong(t)}<b>${t.ten}</b><small>${t.xong?'Xong':`${t.co} trên ${t.can} ${t.dv}`}</small></a></li>`).join('')}</ul>`;
 // thẻ ở trang Hôm nay
@@ -56,7 +56,7 @@ const ttThe = ()=>{ const T=ttNay(), n=T.filter(t=>t.xong).length; return `<sect
 // ---- mở quà lúc lên cấp ----
 const capQua = n=>({thu:CAPDO[n-1][4],pk:Object.keys(PHUKIEN).filter(k=>PHUKIEN[k][1]===n),phim:tngCua(n)});
 function capMung(ve){
-  const p=doc('prog','cap')||{}, C=capNay(); if(p.c===undefined&&!p.cu) mut('prog','cap',x=>{ x.cu=hoSo().mat?[hoSo().mat]:[]; if(C.n===1) x.c=1 }); if(C.n<=(p.c||0)||C.n===1||ls.get('cap-im')) return;
+  const p=doc('prog','cap')||{}, C=capNay(); if(p.c===undefined&&!p.cu) mut('prog','cap',x=>{ x.cu=hoSo().mat?[hoSo().mat]:[]; if(C.n===1) x.c=1 }); if(C.n<=(p.c||0)||C.n===1||ls.get('cap-im')||tapTrung()) return;
   if($('#sheet').open||$('.md')||document.body.matches('.inroom,.chaom')||document.hidden) return;
   const moi=!p.c, L=[]; for(let n=Math.max(2,(p.c||1)+1);n<=C.n;n++) L.push(capQua(n)); const c=thuCo(hoSo().mat), thu=L.flatMap(q=>q.thu), pk=L.flatMap(q=>q.pk), phim=[...(moi?tngCua(1):[]),...L.flatMap(q=>q.phim)]; mut('prog','cap',x=>{ x.c=C.n });
   const nut=(m,ten)=>`<button type="button" data-mat="${m}" aria-label="Dùng hình ${esc(ten)}">${thuSVG(m)}</button>`;

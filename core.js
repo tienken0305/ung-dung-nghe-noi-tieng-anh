@@ -9,6 +9,8 @@ const vungSo = ()=>typeof ngon==='object'&&ngon.en?'en-US':'vi-VN', vnum = n=>Ma
 const mmss = s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0') };
 const secs = t=>{ const p=String(t||'').split(':').map(Number); return p.some(isNaN)?0:p.reduce((a,b)=>a*60+b,0) };
 const ls = { get(k,d){ try{ const v=localStorage.getItem('mm-'+k); return v===null?d:JSON.parse(v) }catch{ return d } }, set(k,v){ try{ v===null?localStorage.removeItem('mm-'+k):localStorage.setItem('mm-'+k,JSON.stringify(v)); return true }catch{ return false } } };
+// Chế độ tập trung: lưu riêng trên từng máy (localStorage), không ghi vào sổ học hay file sao lưu; mặc định bật
+const tapTrung = ()=>ls.get('tap',1)!==0;
 // FILE1: bản ghép một file. SOLO: mọi nơi ngoài claude.ai, kể cả trang đặt trên GitHub Pages. PINNED: mở từ biểu tượng trên màn hình chính
 const WEB = 'https://tienken0305.github.io/ung-dung-nghe-noi-tieng-anh/'; // bản trên GitHub Pages
 const HOSTED = !window.MO_MIENG_SOLO&&!window.claude?.use&&!/claude/i.test(location.hostname)&&/^https?:$/.test(location.protocol); // trang đặt trên GitHub Pages: có sẵn thư mục lich/ và ghim được ra màn hình chính
@@ -53,7 +55,7 @@ const ico = (n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true
 const COLS = ['days','cards','mist','journal','videos','lessons','prog','tests','reviews','talks','recs'];
 const COLVI = {days:'ngày học',cards:'cụm từ',mist:'lỗi đã ghi',journal:'bài viết',videos:'video',lessons:'bài nghe',prog:'chỉ số',tests:'lần đo trình độ',reviews:'nhận xét tuần',talks:'cuộc nói chuyện',recs:'bản ghi giọng'};
 const DB = {conf:{}}; COLS.forEach(c=>DB[c]={});
-const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00',cpd:100,cpv:'duoi',cpk:10,gat:1,mo:'luon',thich:[]};
+const CONF0 = {accent:'us',min:45,rest:[],voice:'auto',rate:1,ear:'auto',time:'20:00',cpd:100,cpv:'duoi',cpk:10,gat:1,mo:'tat',thich:[]};
 const conf = k=>DB.conf[k]??CONF0[k];
 const doc = (c,id)=>DB[c][id], docs = c=>Object.entries(DB[c]).map(([id,d])=>({id,...d}));
 const store = {mode:'',uid:'',back:null,dirty:new Map(),busy:new Set(),wrote:new Map(),fail:'',tmr:0,left:false,old:false};

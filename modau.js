@@ -64,7 +64,7 @@ const moNoi=(o,id,L=moCau(id))=>{ const b=$('.md-bub',o); let i=-1, hen=0, doc=0
 
 // ---- tấm màn phủ lên trang Hôm nay lúc vừa mở app ----
 const moDau=(()=>{ let O=null, cau=null, dungP=null, tro=[], an=0;
-  // conf('mo'): luon mỗi lần mở, ngay mỗi ngày một lần, tat. Tải lại trang giữa chừng, mở thẳng một bài, hay chưa qua màn chào thì không hiện
+  // conf('mo'): luon mỗi lần mở, ngay mỗi ngày một lần, tat (mặc định). Tải lại trang giữa chừng, mở thẳng một bài, hay chưa qua màn chào thì không hiện
   const duoc=()=>{ const k=conf('mo'); try{ if(sessionStorage.getItem('mm-mo')) return false }catch{} return k!=='tat'&&!(k==='ngay'&&ls.get('mo-ngay')===TODAY)&&!canChao()&&/^(#(hom-nay)?)?$/.test(location.hash) };
   function mo(ep){ if(O) return; const id=MODAU[ep]?ep:moChon(), ten=goiTen(); moGhi(id); try{ sessionStorage.setItem('mm-mo','1') }catch{}
     O=document.createElement('section'); O.className='md'; O.dataset.id=id; O.setAttribute('role','dialog'); O.setAttribute('aria-modal','true'); O.setAttribute('aria-label','Màn mở đầu');

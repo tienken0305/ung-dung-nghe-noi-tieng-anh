@@ -4474,4 +4474,24 @@ Bắt đầu đọc¦Start reading
 Đọc tiếp¦Keep reading
 Đọc lại {} từ chưa đạt¦Retry {} words
 Phần Nói: nghe mẫu xong là máy tự thu, tự chấm¦Speaking: hear the model, then the app records and checks you
+Bật¦On
+Chế độ tập trung¦Focus mode
+Gọn trang Hôm nay và trang Nghe để tập trung nghe nói.¦Keep Today and Listen simple so you can focus on listening and speaking.
+Tiến độ hôm nay¦Today's progress
+Nghe hôm nay¦Listened today
+Nói hôm nay¦Spoke today
+Chuỗi ngày học¦Study streak
+Nhờ thầy giao thêm¦Ask teacher for more
+Gợi ý¦For you
+Về mục Nghe¦Back to Listen
+Văn hoá, Sở thích, Đắm mình, Âm nhạc và thêm¦Culture, Interests, Immersion, Music and more
+Nghe hiểu, bắt từ, hát theo¦Listen, catch words, and sing along
+Mỗi phim một thành ngữ, người thật nói¦One idiom per clip, real speakers
+Dán đường dẫn YouTube, TikTok, Facebook¦Paste a YouTube, TikTok, or Facebook link
+Chỉnh YouTube, TikTok, Facebook sang tiếng Anh¦Set up YouTube, TikTok, and Facebook in English
+Cấp độ và thử thách¦Levels and challenges
+Cấp {}:¦Level {}:
+Hộ chiếu và cây nghe¦Passport and listening tree
+Hình đại diện và phụ kiện¦Avatars and accessories
+24 con vật, 20 phụ kiện¦24 animals, 20 accessories
 `;
